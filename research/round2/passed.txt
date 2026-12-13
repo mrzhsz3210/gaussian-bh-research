@@ -1,0 +1,6 @@
+PASS middle: 121 levels, 43923622 tested cells, {128: 2, 256: 8, 512: 111}
+PASS q=1/20, FDR/(q/4) <= 399/100
+PASS for z>=10; FDR/h <= 3990000 / 1000000
+PASS
+PASS 216 intervals 578669 terminal boxes {'coupling': 268040, 'infeasible': 163497, 'direct': 106213, 'density': 32061, 'tied': 8113, 'near': 745}
+PASS all intervals

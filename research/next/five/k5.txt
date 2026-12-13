@@ -1,0 +1,4 @@
+PASS all 56 sorted triples, replication deficits {(3, 5, 6): Fraction(1, 6), (3, 6, 6): Fraction(1, 6)}
+PASS 729 pairs of switching paths
+PASS 524800 closed cells, intercept >= 569627417/960000000
+PASS q <= 11/100, pairwise nonpositive truth, FDR/h <= 24943/5000

@@ -1,0 +1,21 @@
+d in [0/1000, 1/1000]
+Counter({'coupling': 2061, 'infeasible': 904, 'direct': 345, 'density': 283, 'tied': 42, 'near': 5})
+d in [1/1000, 2/1000]
+Counter({'coupling': 2112, 'infeasible': 915, 'direct': 337, 'density': 292, 'tied': 41, 'near': 5})
+d in [2/1000, 3/1000]
+Counter({'coupling': 2171, 'infeasible': 937, 'direct': 337, 'density': 302, 'tied': 37, 'near': 5})
+d in [3/1000, 4/1000]
+Counter({'coupling': 2255, 'infeasible': 963, 'direct': 342, 'density': 315, 'tied': 38, 'near': 5})
+d in [4/1000, 5/1000]
+Counter({'coupling': 2367, 'infeasible': 1017, 'direct': 349, 'density': 334, 'tied': 39, 'near': 5})
+d in [5/1000, 6/1000]
+Counter({'coupling': 2502, 'infeasible': 1061, 'density': 356, 'direct': 354, 'tied': 43, 'near': 5})
+d in [6/1000, 7/1000]
+Counter({'coupling': 2675, 'infeasible': 1112, 'density': 378, 'direct': 359, 'tied': 51, 'near': 5})
+d in [7/1000, 8/1000]
+Counter({'coupling': 2886, 'infeasible': 1201, 'density': 409, 'direct': 380, 'tied': 50, 'near': 5})
+d in [8/1000, 9/1000]
+Counter({'coupling': 3154, 'infeasible': 1297, 'density': 441, 'direct': 395, 'tied': 51, 'near': 5})
+d in [9/1000, 10/1000]
+Counter({'coupling': 3661, 'infeasible': 1535, 'density': 523, 'direct': 421, 'tied': 50, 'near': 5})
+PASS for z>=10; FDR/h <= 3990000 / 1000000

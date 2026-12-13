@@ -1,0 +1,30 @@
+K = 1 maximum FDR/q = 1
+K = 2 maximum FDR/q = 1
+K = 3 maximum FDR/q = 1
+K=4, a=1, b=2, m=1, oracle=25/24, monotone by direction: 7/8, 11/12
+K = 4 maximum FDR/q = 1
+K=5, a=1, b=3, m=1, oracle=21/20, monotone by direction: 9/10, 19/20
+K=5, a=2, b=2, m=1, oracle=16/15, monotone by direction: 14/15, 14/15
+K = 5 maximum FDR/q = 1
+K=6, a=1, b=3, m=2, oracle=371/360, monotone by direction: 29/36, 79/90, 107/120
+K=6, a=2, b=2, m=2, oracle=19/18, monotone by direction: 31/36, 1, 31/36
+K=6, a=1, b=4, m=1, oracle=21/20, monotone by direction: 11/12, 29/30
+K=6, a=2, b=3, m=1, oracle=77/72, monotone by direction: 17/18, 23/24
+K = 6 maximum FDR/q = 1
+K=7, a=2, b=2, m=3, oracle=107/105, monotone by direction: 167/210, 33/35, 33/35, 167/210
+K=7, a=1, b=4, m=2, oracle=73/70, monotone by direction: 5/6, 19/21, 97/105
+K=7, a=2, b=3, m=2, oracle=451/420, monotone by direction: 37/42, 33/35, 127/140
+K=7, a=1, b=5, m=1, oracle=22/21, monotone by direction: 13/14, 41/42
+K=7, a=2, b=4, m=1, oracle=16/15, monotone by direction: 20/21, 34/35
+K=7, a=3, b=3, m=1, oracle=15/14, monotone by direction: 27/28, 27/28
+K = 7 maximum FDR/q = 1
+K=8, a=1, b=4, m=3, oracle=1137/1120, monotone by direction: 73/96, 143/168, 587/672, 739/840
+K=8, a=2, b=3, m=3, oracle=101/96, monotone by direction: 197/240, 7/8, 79/80, 137/160
+K=8, a=1, b=5, m=2, oracle=22/21, monotone by direction: 41/48, 13/14, 317/336
+K=8, a=2, b=4, m=2, oracle=259/240, monotone by direction: 43/48, 23/24, 14/15
+K=8, a=3, b=3, m=2, oracle=87/80, monotone by direction: 147/160, 21/20, 147/160
+K=8, a=1, b=6, m=1, oracle=117/112, monotone by direction: 15/16, 55/56
+K=8, a=2, b=5, m=1, oracle=17/16, monotone by direction: 23/24, 47/48
+K=8, a=3, b=4, m=1, oracle=171/160, monotone by direction: 31/32, 39/40
+K = 8 maximum FDR/q = 21/20
+PASS

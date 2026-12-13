@@ -1,0 +1,12 @@
+test_conditioning_and_overlap_weights (test_search.SearchChecks.test_conditioning_and_overlap_weights) ... ok
+test_cut_optimizer_against_brute_force (test_search.SearchChecks.test_cut_optimizer_against_brute_force) ... ok
+test_eight_test_construction (test_search.SearchChecks.test_eight_test_construction) ... ok
+test_independence (test_search.SearchChecks.test_independence) ... ok
+test_rank_one (test_search.SearchChecks.test_rank_one) ... ok
+test_rank_one_extension (test_search.SearchChecks.test_rank_one_extension) ... ok
+test_reduction_at_thresholds_and_ties (test_search.SearchChecks.test_reduction_at_thresholds_and_ties) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.307s
+
+OK

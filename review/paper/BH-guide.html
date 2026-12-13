@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>哪种情况最容易误报？｜BH 四维复核与七维反例</title>
+<style>
+:root{--paper:#f7f6f1;--ink:#142f3b;--soft:#4e6470;--cool:#08695f;--sea:#dbefe9;--line:#cedbd8;--hot:#ad3f27;--redpaper:#fae8e1;--white:#fff;--muted:#e8edec;--serif:"Noto Serif SC","Songti SC","Source Han Serif SC","SimSun",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:22px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.82 "Noto Sans SC","Microsoft YaHei","PingFang SC",sans-serif;letter-spacing:.008em}
+main,.frame{width:min(1010px,100% - 68px);margin:auto}
+header{border-bottom:1px solid var(--line)}
+header .frame,.meta,.lead,.row,.nums,.between,.buttons,.foot{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header .frame{min-height:78px}
+.logo{display:inline-grid;place-items:center;background:var(--ink);color:white;font:700 19px Georgia,serif;letter-spacing:.02em;height:40px;width:46px;border-radius:5px}
+.brand{display:flex;align-items:center;gap:14px;color:var(--ink);font-size:14px;font-weight:650}
+nav{display:flex;gap:24px;font-size:14px}
+a{color:var(--cool);text-decoration-thickness:1px;text-underline-offset:4px}
+nav a{color:var(--soft);text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{padding:51px 0 35px}
+.meta{color:var(--cool);font-size:13px;letter-spacing:.07em;font-weight:650}.meta time{font-family:Consolas,monospace;color:var(--soft);letter-spacing:0}
+h1,h2{font-family:var(--serif);margin:0;line-height:1.38;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(30px,4.5vw,49px);margin:14px 0 16px}h1 em{color:var(--hot);font-style:normal;white-space:nowrap}
+h2{font-size:clamp(25px,3.3vw,35px);margin:.24em 0 .5em}
+h3{font-size:19px;margin:0 0 .4em}
+p{margin:0 0 .9em}
+.lead p{max-width:810px;color:#274654;font-size:18px;line-height:1.85}
+section{padding:39px 0;border-top:1px solid var(--line)}
+.sub{color:var(--cool);font-size:13px;letter-spacing:.055em;font-weight:700}
+.kicker{font-family:Consolas,monospace;margin-right:.6em;color:var(--cool)}
+.summary{background:white;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:15px}
+.row{gap:20px;justify-content:flex-start;padding:17px 22px;border-bottom:1px solid #dde5e3;line-height:1.62}
+.row:last-child{border-bottom:none}
+.entry{display:flex;gap:17px;align-items:center;flex:0 0 230px}
+.dim{display:inline-flex;align-items:baseline;gap:4px;min-width:58px;font-size:14px;font-weight:550;white-space:nowrap;color:var(--soft)}
+.dim b{font:600 29px/1.1 Cambria,Georgia,serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.status{display:inline-flex;white-space:nowrap;align-items:center;gap:7px;font-weight:650;font-size:15px}
+.status.good{color:var(--cool)}.status.bad{color:var(--hot)}.status.part{color:#81611f}
+.row small{font-size:15px;line-height:1.7;color:#354f5b}
+.row.no{background:#fff9f6}
+sup{line-height:0}b,strong{font-weight:700}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:20px 0 0}
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:30px;align-items:start}
+.question{background:#113946;color:#eefaf9;border-radius:10px;padding:26px 30px;line-height:1.75;font-size:17px}
+.question strong{display:block;color:#a6e4d8;font-size:15px;margin-bottom:.4em}.question p:last-child{margin:0}
+.key{border-left:4px solid var(--cool);padding:3px 0 3px 18px;margin:20px 0 0}
+.key.warn{border-color:var(--hot)}
+.muted{color:var(--soft);font-size:14px}
+.demo,.plot{background:white;border:1px solid var(--line);border-radius:10px;margin:18px 0 12px;padding:24px 27px}
+.buttons{align-items:flex-start;flex-wrap:wrap}.cap{font-size:13px;color:var(--soft);margin-bottom:6px}
+.segment{display:inline-flex;background:#eaf0ee;padding:4px;gap:2px;border-radius:8px}
+button{font:600 14px/1.55 "Noto Sans SC","Microsoft YaHei",sans-serif;cursor:pointer;border:1px solid transparent;border-radius:6px;background:transparent;padding:7px 16px;color:var(--ink);touch-action:manipulation}
+button[aria-pressed=true]{background:#0a655f;color:white;box-shadow:0 1px 3px #12454033}
+button:hover{border-color:#47827e}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #b26b1c;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 0;gap:8px}
+.item{border:1px solid #dce5e3;border-radius:8px;background:#f8faf9;padding:16px;text-align:left}
+.item.yes0{background:var(--redpaper);border-color:#e7bfb2}.item.yes1{background:var(--sea);border-color:#a7d1c6}
+.item .l{display:flex;gap:6px;justify-content:space-between;align-items:center}
+.item b{font-size:14px}.item .r{font-size:12.5px;color:#51656e}
+.item .v{font:600 30px/1.3 Cambria,Georgia,serif;margin:7px 0 5px;font-variant-numeric:tabular-nums}
+.item .s{font-size:14px}.item.yes0 .s,.hot{color:var(--hot)}.item.yes1 .s,.cool{color:var(--cool)}
+.item .th{font-size:12.5px;white-space:nowrap;color:var(--soft)}
+#fdp{font:600 32px Cambria,serif;letter-spacing:0;white-space:nowrap}
+.score{border-top:1px solid #e0e9e6;margin-top:19px;padding-top:17px;display:flex;align-items:center;gap:25px}
+.score p{margin:0}.score .k{min-width:135px}.legend{font-size:13px;color:var(--soft);border-top:1px dashed var(--line);margin:15px 0 0;padding-top:14px}
+.notebox{background:#e8f1ed;border-radius:8px;padding:21px 23px}
+.notebox p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0 14px;line-height:1.65}
+th,td{border-bottom:1px solid var(--line);vertical-align:top;text-align:left;padding:12px 11px;font-variant-numeric:tabular-nums}
+th{font-weight:650;color:var(--soft);font-size:14px;background:#e8eeeb}
+.tdnum{font-family:Cambria,"Times New Roman",serif;font-size:18px;white-space:nowrap}
+.figuretitle{font-weight:650;margin-bottom:5px}
+.trackrow{margin:18px 0 8px;display:grid;grid-template-columns:152px 1fr 103px;gap:14px;align-items:center}
+.trackrow .number{font:600 21px Cambria,serif;text-align:right}
+.track{height:14px;background:#e8efed;border-radius:3px}
+.bar{height:100%;background:var(--cool);border-radius:3px;min-width:1px}
+.bar.stop{background:var(--hot)}
+.plot .cap{margin-bottom:0}
+details{margin:12px 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:13px 19px}
+summary{cursor:pointer;font-weight:620;line-height:1.6;color:#18545a}
+details[open] summary{margin-bottom:10px}details p{font-size:15px}
+details p:last-child{margin-bottom:3px}
+.num{font:600 1.08em Cambria,Georgia,serif;font-variant-numeric:tabular-nums}
+.foot{font-size:13px;color:var(--soft);padding:24px 0 38px;border-top:1px solid var(--line)}
+abbr{text-decoration:none}
+@media(max-width:800px){.row{align-items:flex-start;gap:9px}.entry{flex:0 0 191px;gap:9px}.two,.split{grid-template-columns:1fr;gap:12px}.item{padding:11px}.item .v{font-size:26px}.demo,.plot{padding:16px}.hero{padding:32px 0 27px}.brand{font-size:13px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:600px){main,.frame{width:calc(100% - 34px)}body{font-size:15px}nav{gap:11px}nav a{font-size:12px}nav a:first-child{display:none}header .frame{min-height:62px}.brand{gap:7px}.logo{width:35px;height:33px;font-size:16px}.meta{font-size:11px;letter-spacing:.015em}.meta time{font-size:11px}.row{padding:15px 16px;display:block}.entry{gap:10px;margin-bottom:6px}.dim b{font-size:23px}.status{font-size:14px}.row small{font-size:14px}.lead p{font-size:16px}section{padding:28px 0}.question{padding:19px;font-size:16px}.demo,.plot{padding:13px}.score{align-items:baseline;flex-direction:column;gap:9px}.score .cap{display:inline;margin-right:8px}#fdp{font-size:25px}button{font-size:13px;padding:7px 11px}.trackrow{grid-template-columns:1fr auto;gap:4px;margin-top:14px}.track{grid-column:1/-1;grid-row:2}.trackrow .number{font-size:18px}.foot{flex-wrap:wrap}.item .r{font-size:11px}.item b{font-size:13px}.item .v{font-size:24px}.item .th{font-size:11px}table{font-size:13px}th,td{padding:9px 5px}th{font-size:12px}.tdnum{font-size:15px}details{padding:12px 14px}.two{margin-top:10px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white;font-size:11pt;line-height:1.6}main,.frame{width:100%}header nav,.foot a{display:none}section{padding:20px 0}.demo,.summary,.plot,.question,.notebox,table,details{break-inside:avoid}*{print-color-adjust:exact}h2{break-after:avoid}.hero{padding:18px 0}.lead p{font-size:12pt}}
+</style>
+</head>
+<body id="top">
+<header><div class="frame"><div class="brand"><span class="logo">BH</span>统计论文核查</div><nav><a href="#idea">原问题</a><a href="#demo">试算</a><a href="#seven">七维反例</a><a href="#limits">范围</a></nav></div></header>
+<main>
+<div class="hero">
+<div class="meta"><span>单侧高斯多重检验　/　阅读版</span><time>2026.12.13</time></div>
+<h1><span style="white-space:nowrap">四维复算通过。</span><em>七维有反例。</em></h1>
+<div class="lead"><p>这里的“维”是一次同时检验多少个假设。字母 q 表示事先选定的检验水平。四维稿的计算可以重现。沿着同一个问题推到七维，会遇到一种让结论反过来的情况。五维和六维暂时只能回答一部分。</p></div>
+<div class="summary">
+<div class="row"><div class="entry"><span class="dim"><b>4</b> 项</span><span class="status good">原稿通过复算</span></div><small>在材料覆盖的所有检验水平上，未发现足以推翻主证明的错误。仍待独立同行审查。</small></div>
+<div class="row"><div class="entry"><span class="dim"><b>5</b> 项</span><span class="status part">部分成立</span></div><small>名义水平至少为 61.5% 时，任意允许的相关结构都已覆盖。5% 时还有条件限制。</small></div>
+<div class="row"><div class="entry"><span class="dim"><b>6</b> 项</span><span class="status part">部分成立</span></div><small>名义水平至少为 64.5% 时，任意允许的相关结构都已覆盖。更低水平仍有缺口。</small></div>
+<div class="row no"><div class="entry"><span class="dim"><b>7</b> 项</span><span class="status bad">找到反例</span></div><small>当 0 &lt; q ≤ 10<sup>−7</sup> 时，有真实效应的配置可以比所有全零配置都糟。这个反例不能判定常用的 5%。</small></div>
+</div>
+</div>
+<section id="idea">
+<div class="sub"><span class="kicker">01</span>问题到底在问什么</div>
+<h2>假如四项社区服务都没效果</h2>
+<div class="split"><div><p>你同时评估家访、托管、助餐和陪诊。统计检验可能把一项无效的服务误判为有效。统计学把“这项没有效应”的假设叫零假设，事实确实如此，就叫<strong>真零</strong>。</p><p>四项全都没效应，叫<strong>全零</strong>。这时只要报出任何一项显著，当次报出的结果就全错了。要是一项也没报，这次错误比例记为 0。</p><p>把每次的错误比例都记下来，反复做很多次再求平均，就得到<strong>错误发现率（FDR）</strong>。</p></div>
+<div class="question"><strong>这篇论文的问题</strong><p>如果有些服务真的有效，统计程序也可能跟着放宽门槛，顺手让更多无效的服务过关。</p><p>让“全部无效”和“有的有效”各自选最容易出错的相关关系，哪一边的平均错误比例更高？</p></div></div>
+<div class="key"><b>这两边可以分别选最不利的相关关系。</b> 例如家访与陪诊可能服务于同一批居民。论文允许改变这些结果之间怎样一起波动。它没有断言在同一份固定的相关关系下，全零一定最差。</div>
+</section>
+<section id="demo">
+<div class="sub"><span class="kicker">02</span>亲手试一轮</div>
+<h2>一项真的有效，为什么反而能多报一项错的？</h2>
+<p>p 值越小，反对“没有效应”的证据越强。先把名义水平设成 5%。四个 p 值从小到大排队，对应门槛是 0.0125、0.025、0.0375、0.05。找到最后一个不超过本位门槛的 p 值，它和排在它之前的所有项都算显著。</p>
+<div class="demo">
+<div class="buttons">
+<div><div class="cap">选家访的 p 值 · 假定家访确实无效</div><div class="segment" role="group" aria-label="家访的数值"><button data-g="u" data-x="0" aria-pressed="true">0.020　稍大</button><button data-g="u" data-x="1" aria-pressed="false">0.009　更小</button></div></div>
+<div><div class="cap">改变陪诊的证据 · 假定陪诊确实有效</div><div class="segment" role="group" aria-label="陪诊的证据"><button data-g="a" data-x="0" aria-pressed="false">弱　0.820</button><button data-g="a" data-x="1" aria-pressed="true">强　0.006</button></div></div>
+</div>
+<div id="results" aria-live="polite"><div class="grid" id="items"></div>
+<div class="score"><div class="k"><div class="cap">这一次的错误比例</div><div id="fdp">1 / 2 = 50%</div></div><p id="explain"></p></div></div>
+<div class="legend">这里只演示一次筛选。换一个按钮就能看见，陪诊的证据变强，错误比例有时会升高，有时会降低。仅凭一次结果不能得到反复实验的平均值。</div>
+</div>
+</section>
+<section id="four">
+<div class="sub"><span class="kicker">03</span>四维证据</div>
+<h2>复算到底过了什么？</h2>
+<div class="two">
+<div class="notebox"><h3>原稿的关键比较</h3><p>名义水平为 5% 时，三项没效应、一项有效应的平均错误比例，原稿证明最多为 <strong>4.9875%</strong>。四项都没效应且相互独立时，正好可以达到 <strong>5%</strong>。</p></div>
+<div class="notebox"><h3>这个结论的边界</h3><p>把全零项分成两对，让每对内部完全相同、两对的潜在相关系数为 −0.2，算出的实际错误发现率约为 <strong>5.01194%</strong>。所以“全零最坏”不能理解成“从来不超过 5%”。</p></div>
+</div>
+<details><summary>展开核查记录</summary><p>53 项文件散列与清单相符。包内英文论文与 arXiv 的 v1 文件字节一致。原版总程序使用 GCC 16.2.0 从头运行，通过全部区间。另用微软编译器重算中间区间，排除耗时差异，输出与原记录一致。</p><p>中间段覆盖 121 个水平段、43,923,622 个受检盒。把部分计算误差的留量加大后，45,637,073 个受检盒也通过。它们包含之后又被细分的父盒。这里靠的是整片范围共用的数学界，不能把盒数读成独立实验次数。</p><p>额外检查还包括 625 种单备择分箱和 13,035 项跨水平比较。机器复算能确认给定程序的输出，人工审读负责核对程序与数学问题的对应，两者都没有代替外部同行评议。</p></details>
+</section>
+<section id="seven">
+<div class="sub"><span class="kicker">04</span>这次发现的例外</div>
+<h2>一个例外足以否定“七维永远成立”</h2>
+<p>七项里有五项没效应。把其中四项分成两对，每对内部给出相同结果，另留一项单独变化。最后两项有真实效应。它们的 p 值按原模型允许的阶梯规则变化，能在合适的时候放宽门槛。</p>
+<p>回想上面的家访和陪诊。单独那项已经能过关时，陪它过关会把当次错误比例从 100% 降到 50%。单独过不了、差一点才够时，陪它过关会让错误比例从 0 升到 50%。构造里的相关性让后一种变化更容易发生。两边相减，留下很小但严格为正的差额。</p>
+<div class="plot" role="img" aria-label="名义水平千万分之一时，相对于名义值，全零最大错误率的超出幅度至多为百万分之二点一，给定混合配置的超出幅度约为百万分之一百八十七点零一五。">
+<div class="figuretitle">把名义水平当作 1，放大看超过它的部分</div>
+<div class="cap">这里 q = 0.0000001，也就是 0.00001%。条长表示相对超出幅度，单位为百万分之一。</div>
+<div class="trackrow"><div>所有全零配置的上界</div><div class="track"><div class="bar" style="width:1.05%"></div></div><span class="number cool">≤ 2.1</span></div>
+<div class="trackrow"><div>给出的混合配置</div><div class="track"><div class="bar stop" style="width:93.5075%"></div></div><span class="number hot">≈ 187.015</span></div>
+<div class="legend">全零配置中最大的 FDR 不超过 <span class="num">1.0000021 × q</span>。给出的混合配置约为 <span class="num">1.000187015 × q</span>。即使只用保守下界 <span class="num">1.00016 × q</span>，也已经赢过了全零配置的上界。</div>
+</div>
+<div class="key warn"><b>不能把千万分之一偷换成 5%。</b> 把同一构造的规则按 5% 重新设置，直接算得约 4.60133%。七维在 5% 时的一般答案，本次没有解决。</div>
+<details><summary>为什么这次能说是反例？</summary><p>第一步给所有全零配置统一划出上界。第二步只要找出一个合规的混合配置超过这条线即可。一次检查用 729 个格子和单调积分给出严格下界，另一次直接算 576 个格子的概率。两次分箱不同，因为第二种删去了无用的分割点。</p><p>另外有一份只用不等式的证明，单独覆盖更小的一段水平。技术稿第 2 至 5 页写出了构造、上界和推出整个 0 &lt; q ≤ 10<sup>−7</sup> 区间的方法。它用的是原模型允许的单调阶梯备择，对更窄的常规正态均值平移模型还需另证。</p></details>
+</section>
+<section id="limits">
+<div class="sub"><span class="kicker">05</span>推广边界</div>
+<h2>五维和六维还差什么？</h2>
+<p>难点是允许所有相关关系以后，几项没效应的结果可能几乎一起变动。我们已经能覆盖下面这些情形。“相关上限”指任意两项确实没有效应的检验背后的标准正态变量之间的相关系数上限，允许负相关。它没有给真实效应的关联另设上限。</p>
+<table><thead><tr><th scope="col">检验数</th><th scope="col">当 0 &lt; q ≤ 5% 时，足够的相关上限</th><th scope="col">不加相关限制的已证成立范围</th></tr></thead><tbody><tr><td>五项</td><td class="tdnum">≤ 0.07</td><td class="tdnum">61.5% ≤ q &lt; 100%</td></tr><tr><td>六项</td><td class="tdnum">≤ 0.02</td><td class="tdnum">64.5% ≤ q &lt; 100%</td></tr><tr><td>七项</td><td class="tdnum">≤ 0.001</td><td class="tdnum">69.6% ≤ q &lt; 100%</td></tr></tbody></table>
+<p class="muted">表里给的是足够条件，未求最低起点或最宽范围。七维反例中两对变量的组内相关恰好为 1，不落在左列。若所有真零都由同一个正态随机因素决定，五至七维还可单独证明所有水平都成立。</p>
+<div class="key"><b>五、六维还有一个更一般的进展。</b> 先把那些确实没效应的项目之间的相关关系定下来，哪怕其中有些项目总给出相同的结果，也能证明检验水平足够小时，全零最坏的结论成立。但“足够小”取决于这些关系。若允许每次把相关性调得越来越接近完全相同，仍有一部分情况没解决。</div>
+<details><summary>六维为什么特别麻烦？</summary><p>想象四个无效项目分成两对，每对测出相同的结果，另外两个项目有真实效应。在很小的检验水平下，只看误报率最主要的部分，两边恰好打平。必须算清楚两对同时过线时的影响，才能分出高低。技术稿第 16 至 20 页专门处理这个问题。</p></details>
+<details><summary>六维里有一个特别容易误判的例子</summary><p>名义水平 5% 时，两对重复真零和两个分段备择能给出约 5.00062% 的 FDR，确实超出了 5%。但是三对三分组的全零配置能到约 5.01194%。只比名义水平高，仍不足以反驳全零最坏。</p></details>
+<details><summary>这对原始论文和四维稿意味着什么？</summary><p><a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 的原始预印本</a>解决了一到三维，并给出八维反例。它关于八维首次发生膨胀的结论有限制，要求检验水平低于 50%，且模型只由一个正态随机因素决定。本次七维构造用了两个独立因素。两条结论相容，七维反例也没有推翻四维证明。</p></details>
+</section>
+<section>
+<div class="sub"><span class="kicker">06</span>如何介绍这份工作</div>
+<h2>把来源、贡献和进度分开</h2>
+<p>英文原始预印本、四维计算机辅助证明稿、此次 AI 辅助复核和七维推导是三个不同来源。没有核实投稿或发表，也没有做优先权证明。公开介绍时，应分别说明各自的作者、实际参与人和核查进度。</p>
+<p>如果只记一句话，可以说“我在了解一个多重检验问题。它问的是当所有项目都没效果时，平均误报比例是否最容易达到最高。现有四维证明稿能复算，七维在很小的检验水平下有反例。”</p>
+</section>
+<div class="foot"><span>研究核查记录　·　讨论稿　·　<a href="BH-proof.pdf">打开技术证明</a></span><a href="#top">回到开头 ↑</a></div>
+</main>
+<script>
+(function(){
+ const state={u:0,a:1};
+ const show=()=>{
+  const rows=[['家访',state.u?9:20,0],['托管',430,0],['助餐',680,0],['陪诊',state.a?6:820,1]].sort((a,b)=>a[1]-b[1]);
+  let r=0;
+  rows.forEach((a,i)=>{if(a[1]*4<=(i+1)*50)r=i+1;});
+  const v=rows.slice(0,r).filter(a=>!a[2]).length;
+  document.querySelectorAll('button[data-g]').forEach(b=>b.setAttribute('aria-pressed',String(state[b.dataset.g]===+b.dataset.x)));
+  document.getElementById('items').innerHTML=rows.map((a,i)=>'<div class="item '+(i<r?'yes'+a[2]:'')+'"><div class="l"><b>'+a[0]+'</b><span class="r">第 '+(i+1)+' 位</span></div><div class="v">'+(a[1]/1000).toFixed(3)+'</div><div class="th">门槛 '+((i+1)*.0125).toFixed(4)+'</div><div class="s">'+(i<r?(a[2]?'正确报出':'误报'):'未报出')+'</div></div>').join('');
+  const el=document.getElementById('fdp');el.className=v?'hot':'cool';el.textContent=r?v+' / '+r+' = '+Math.round(v/r*100)+'%':'0%';
+  document.getElementById('explain').textContent=state.a?(state.u?'家访本来就能过线。陪诊也过线后，两个结果里错了一个。':'陪诊占了第一位。家访排到第二位，0.020 低于第二位的 0.025，于是一起被报了出来。'):(state.u?'家访的 0.009 足够过第一道门槛。这一轮只报了家访，唯一报出的结果是错的。':'家访的 0.020 过不了第一道门槛，后面也没有人过线。这一轮一项都没报，错误比例按零计算。');
+ };
+ document.querySelectorAll('button[data-g]').forEach(b=>b.addEventListener('click',()=>{state[b.dataset.g]=+b.dataset.x;show()}));show();
+})();
+</script>
+</body>
+</html>

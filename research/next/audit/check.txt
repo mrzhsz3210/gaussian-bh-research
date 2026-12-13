@@ -1,0 +1,3 @@
+sha256 4aade30f3314e821f2820041e9436dd78c34c2338ba031857be429b5a9bfa1a4
+verified levels 121 from 1/20 through 4/7
+total 47964050 depth {128: 2, 256: 6, 512: 113}

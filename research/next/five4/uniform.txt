@@ -1,0 +1,4 @@
+PASS, 756 pointwise inequalities
+triple contribution [0.04837877500883747 +/- 2.02e-18]
+switch cost bound [0.001563679027706549 +/- 3.61e-19]
+total upper bound [0.04994245403654402 +/- 2.66e-18]

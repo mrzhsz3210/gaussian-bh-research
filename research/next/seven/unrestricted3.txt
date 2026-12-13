@@ -1,0 +1,5 @@
+PASS, rational vertices 205
+pair 0 [-0.271267108896 +/- 4.04e-13]
+pair 4/5 [-0.0142179838048 +/- 9.93e-15]
+isolated sum 2928164 / 1000000
+PASS

@@ -1,0 +1,4 @@
+numpy==2.4.2
+python-flint==0.9.0
+# Optional for the exploratory searches and for the separate rerun of the original package
+scipy==1.17.0

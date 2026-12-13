@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Use this citation for the research software and accompanying working materials. Names refer to project credit, without assigning individual manuscript authorship."
+title: "Gaussian BH Research. Gaussian Simes tests and the Benjamini–Hochberg false discovery rate"
+type: software
+authors:
+  - family-names: Tan
+    given-names: Zhehan
+  - family-names: Wu
+    given-names: Di
+  - family-names: Yang
+    given-names: Xizhi
+  - family-names: Zhang
+    given-names: Jialuo
+version: 1.0.0
+date-released: "2026-12-13"
+repository-code: "https://github.com/mrzhsz3210/gaussian-bh-research"
+url: "https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.0.0"
+keywords:
+  - false discovery rate
+  - Gaussian dependence
+  - multiple testing
+  - Simes test
+  - Benjamini-Hochberg

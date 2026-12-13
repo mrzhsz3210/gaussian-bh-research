@@ -1,0 +1,32 @@
+GCC 16.2.0 on Windows x64. Local paths elided.
+PASS ZIP SHA-256 4d53b4b45930a1da64c6a3d7255931e2d09f58fc070a64ea07cc74180bf2f8b9
+PASS 53 digests checked, plus the manifest.
+Attached v1 PDF 47740f506aff12e8e8dfcfad591c62e313e6a0ecf7bf26218180787940f1e78b
+Running python.exe -B <temporary>/BH4\round2\make_inputs.py
+Running g++ -std=c++17 -O3 -fopenmp -ffp-contract=off <temporary>/BH4\round2\sweep.cpp -o <temporary>/sweep.exe
+Running sweep.exe
+PASS middle: 121 levels, 43923622 tested cells, {128: 2, 256: 8, 512: 111}
+Running python.exe -B <temporary>/BH4\round2\theory\certify_pair.py
+PASS q=1/20, FDR/(q/4) <= 399/100
+Running python.exe -B <temporary>/BH4\round2\tail\certify_scaled.py
+PASS for z>=10; FDR/h <= 3990000 / 1000000
+Running python.exe -B <temporary>/BH4\round2\..\certify_high.py
+PASS
+Running python.exe -B <temporary>/BH4\round2\theory\certify_range.py
+PASS 216 intervals 578669 terminal boxes {'coupling': 268040, 'infeasible': 163497, 'direct': 106213, 'density': 32061, 'tied': 8113, 'near': 745}
+PASS all intervals
+
+MATCH results/rank_one.txt
+MATCH results/constants.txt
+MATCH round2/tail/constants.txt
+MATCH results/examples.txt
+
+Kernel and levels ready
+
+PASS 16 planar and 16 interior cases, 4000 CDF entries and 256 payoff upper bounds.
+
+
+Stress check
+PASS middle: 121 levels, 45637073 tested cells, {128: 2, 256: 7, 512: 112}
+
+PASS optional original rerun.

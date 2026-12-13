@@ -1,0 +1,7 @@
+Nonpositive correlations: PASS
+Mixed signs, q <= .05 PASS [1.402673456 +/- 1.28e-10] [1.013072215 +/- 1.58e-10]
+Mixed signs, q <= .10 PASS [1.336164412 +/- 2.89e-10] [0.9141093401 +/- 4.76e-11]
+Mixed signs, q <= .20 PASS [1.088305039 +/- 3.91e-10] [0.6609346300 +/- 2.32e-11]
+Tied pair: PASS [0.7796924822 +/- 2.87e-11] [0.8212937485 +/- 1.39e-11]
+Upper bounds for U(log(3/2)) and U(log(11/4)): -46753859/1039260000 -295577/259815000
+PASS

@@ -1,0 +1,2 @@
+PASS, 252 dual inequalities
+upper bound with true triple and alternative pair [0.04399236276678931 +/- 8.38e-19]

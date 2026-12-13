@@ -1,0 +1,61 @@
+# Reproduce the checks
+
+The scripts cover different parts of the argument. Read [the overview](README.md) and the statements at each link before interpreting a successful run. Experimental searches are separated from the certificate checks. Do not use Python's optimization flag, disable C++ assertions or enable fast-math.
+
+## Start at the repository root
+
+The integrity check uses only Python 3. It reads files and does not execute their contents. The other steps below run the included programs. A 64-bit Python 3.12 environment is recommended. Use the corresponding Python executable on other platforms. These examples use PowerShell.
+
+~~~powershell
+python -B verify_files.py
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r review/requirements.txt
+$py = (Resolve-Path .venv/Scripts/python.exe).Path
+$env:OPENBLAS_NUM_THREADS = "1"
+$env:PYTHONUTF8 = "1"
+~~~
+
+## Seven-test witness
+
+~~~powershell
+& $py -B review/run_checks.py --seven
+~~~
+
+This checks the bin inequalities, encloses the necessary bivariate probabilities, then computes the entire example separately by integration over planar cells. The asymptotic arguments also require the mathematical text. The finite-level witness and the moving-covariance construction have different parameters. The limiting lower bound in the [short proof](review/paper/seven-short.md) is not a uniform bound at every finite level.
+
+## Review collection
+
+~~~powershell
+& $py -B review/run_checks.py
+& $py -B review/run_checks.py --dense
+~~~
+
+The first command runs 11 programs including the seven-test checks. The second uses a finer grid for weak positive correlations. The reference output is in [review/logs](review/logs). The optional raw-archive comparison under review/audit is for holders of the exact historical input only. The public four-test verifier below works without any historical ZIP file or article PDF.
+
+## Research collection
+
+The numerical checks use Python with NumPy, SciPy and python-flint, plus a C++17 compiler named g++ with OpenMP. The exact versions used in the original working materials are in [requirements.txt](research/requirements.txt). Reserve several gigabytes for temporary files. The long-running programs use fresh temporary directories. The following commands assume the Python variable was set at the repository root.
+
+~~~powershell
+& $py -B research/round2/verify_all.py
+& $py -B research/next/verify.py
+& $py -B research/next/general/separate.py
+& $py -B research/next/five4/obstruction.py
+& $py -B research/next/five4/triple.py
+& $py -B research/next/five4/uniform.py
+& $py -B research/next/five4/region.py
+~~~
+
+The [first four-test implementation](research/round2/reproduce.md) and the [integer middle-range implementation](research/next/audit/audit.md) share analytic arguments. Agreement is useful for detecting software errors. Both remain subject to the underlying mathematical assumptions.
+
+To validate the selected formal lemmas, use Lean 4.36.0 on PATH or pass its full executable path as the argument to the checker.
+
+~~~powershell
+& $py -B research/next/lean/check_lean.py
+~~~
+
+The [scope note](research/next/lean/README.md) lists the 8 modules and 19 axiom reports. The full probability theorems have not been checked end to end in Lean.
+
+## What a pass means
+
+Each verifier concerns stated inequalities, pointwise tables, or finite certificates. The limits, isoperimetric argument, conditional couplings, treatment of degeneracies and the correspondence between code and mathematical definitions require independent reading. A computer check does not establish scholarly priority. Reviewers should identify the exact release when reporting a discrepancy.

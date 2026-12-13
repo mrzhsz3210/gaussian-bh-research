@@ -1,0 +1,5 @@
+# Byte-preserving checkouts keep the signed file manifests valid on every platform.
+* -text
+*.pdf binary
+*.tsq binary
+*.tsr binary

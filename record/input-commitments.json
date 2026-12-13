@@ -1,0 +1,25 @@
+{
+  "title": "Gaussian BH Research: Simes bounds, false discovery rates and finite-dimensional configurations",
+  "project_contributors": [
+    "Zhehan Tan",
+    "Di Wu",
+    "Xizhi Yang",
+    "Jialuo Zhang"
+  ],
+  "status": "Research drafts, not peer-reviewed. Significant generative AI assistance in derivation, writing, programming and checks. Project credit does not establish manuscript authorship or scientific priority.",
+  "record": "Input archive commitments. Timestamps on digests are evidence of existence, not dates of publication.",
+  "inputs": [
+    {
+      "archive": "BH-research.zip",
+      "sha256": "10f206eca6c825d1677a5792c6d6f2e3265dddca6e91764641154b952e3d5c1c",
+      "bytes": 2357202,
+      "entries": 161
+    },
+    {
+      "archive": "BH-review.zip",
+      "sha256": "51783201833690b53956fe98d00405e106d2996bd70e6d25819c9f979da4ce40",
+      "bytes": 2051320,
+      "entries": 52
+    }
+  ]
+}

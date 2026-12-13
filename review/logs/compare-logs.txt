@@ -1,0 +1,6 @@
+PASS ZIP SHA-256 4d53b4b45930a1da64c6a3d7255931e2d09f58fc070a64ea07cc74180bf2f8b9
+PASS 53 digests checked, plus the manifest.
+Attached v1 PDF 47740f506aff12e8e8dfcfad591c62e313e6a0ecf7bf26218180787940f1e78b
+PASS MSVC vs archive: 835 lines identical after removing times
+PASS 121 intervals, 43923622 tested cells
+PASS 121 intervals, 45637073 tested cells

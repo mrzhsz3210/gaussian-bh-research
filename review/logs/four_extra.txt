@@ -1,0 +1,4 @@
+PASS single alternative formula at 625 ordered bin states.
+PASS middle level comparison and disjoint losses: 13035 tests across 5 rational cut orders.
+Attainable global-null value with two equal pairs at rho=-1/5: [0.050119354040744901323 +/- 2.35e-22]
+PASS additional independent K=4 checks.

@@ -1,0 +1,21 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BH.rank_equal_count' depends on axioms: [propext, Quot.sound]
+'BH.restore' depends on axioms: [propext, Quot.sound]
+'BH.leave_one_out' depends on axioms: [propext, Quot.sound]
+'BH.Four.exact_scale' depends on axioms: [propext, Quot.sound]
+'BH.Four.loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.High.majorant' depends on axioms: [propext]
+'BH.High.symmetric' depends on axioms: [propext]
+'BH.Low.boundaries' depends on axioms: [propext]
+'BH.Low.residual' does not depend on any axioms
+'BH.Layers.block_rank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Layers.active' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Layers.inactive' depends on axioms: [propext, Quot.sound]
+'BH.Partitions.small' does not depend on any axioms
+'BH.Partitions.change' does not depend on any axioms
+'BH.Partitions.bigger' depends on axioms: [propext]
+'BH.Records.fall' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Records.heights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Copies.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Copies.probability' depends on axioms: [propext, Quot.sound]
+PASS 8 modules, 19 axiom reports

@@ -1,0 +1,3 @@
+baseline derivative [-0.00945831272111 +/- 1.92e-15]
+adjusted switch sum [1.52849097571 +/- 1.51e-12]
+PASS 317152 boxes, partial derivative <= -0.002

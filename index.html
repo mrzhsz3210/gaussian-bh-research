@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaussian BH Research · 13 December 2026</title>
+<style>
+:root{--ink:#112c37;--teal:#006b64;--line:#c5d4d1;--sand:#f8f8f3;--rust:#92402c}
+*{box-sizing:border-box}html{background:var(--sand);color:var(--ink);font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+body{max-width:1090px;margin:0 auto;padding:0 5.2% 50px}
+header,footer{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:24px 0;font-size:.81rem}
+header span{font-weight:700;letter-spacing:.08em;color:var(--teal)}
+nav{display:flex;flex-wrap:wrap;gap:20px}
+h1,h2{font-family:Georgia,"Times New Roman","Noto Serif SC",serif;font-weight:500;line-height:1.13;margin:0}
+h1{font-size:clamp(2.7rem,6.2vw,4.5rem);letter-spacing:-.045em;margin:40px 0 16px}
+h2{font-size:clamp(1.6rem,3vw,2.12rem);letter-spacing:-.025em}
+a{color:var(--teal);text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{color:#973826}p{margin:.7rem 0}
+.lead{font-size:1.18rem;max-width:750px}.status{margin:24px 0 29px;border-left:3px solid var(--rust);color:#653326;background:#f5e9df;font-size:.83rem;padding:13px 18px}
+.line{display:grid;grid-template-columns:18% 1fr;gap:16px;border-top:1px solid var(--line);padding:30px 0}
+.tag{color:var(--teal);font-size:.75rem;letter-spacing:.06em;font-weight:650}.tag b{font:1.8rem Georgia;display:block}
+.line p{max-width:715px;font-size:.96rem}.line nav{font-size:.87rem;font-weight:600;gap:10px 24px}
+footer{border-top:1px solid var(--line);border-bottom:none}small{color:#465d63}strong{font-weight:650}
+@media(max-width:660px){.line{grid-template-columns:1fr;gap:9px}.tag b{display:inline;margin-right:10px;font-size:1.2rem}header{padding-top:17px}h1{margin-top:25px}.lead{font-size:1rem}}
+</style></head><body>
+<header><span>STATISTICS &nbsp; / &nbsp; RESEARCH RECORD</span><nav>13 December 2026 &nbsp; · &nbsp; v1.0.0</nav></header>
+<main>
+<h1>Gaussian BH Research</h1>
+<p class="lead">How large can the false discovery rate become when Gaussian tests are dependent?</p>
+<small>Project contributors</small><br><strong>Zhehan Tan &nbsp;·&nbsp; Di Wu &nbsp;·&nbsp; Xizhi Yang &nbsp;·&nbsp; Jialuo Zhang</strong>
+<div class="status">These working drafts await independent review. Generative AI contributed to mathematical reasoning, writing, code and checks. Project credit and manuscript authorship are distinct. <a href="CONTRIBUTORS.md">Read the disclosure</a>.</div>
+<section class="line"><div class="tag"><b>01</b> MANY TESTS</div><div><h2>Uniform small-level asymptotics</h2><p>A proposed dimension-uniform bound for Gaussian Simes tests, a harmonic asymptotic for unrestricted alternatives, and a construction with coordinatewise monotone alternatives.</p><nav><a href="research/Gaussian-Simes.html">Read the English manuscript →</a><a href="research/BH-research.html" lang="zh-CN">中文总报告</a></nav></div></section>
+<section class="line"><div class="tag"><b>02</b> FIXED DIMENSION</div><div><h2>When is the global null least favourable?</h2><p>The four-test argument and seven-test construction address opposite sides of the same comparison. In the seven-test example, the strict separation occurs at very small levels. The general 5% question remains unsettled here.</p><nav><a href="seven-tests.html">Read the seven-test proof →</a><a href="research/BH4-proof.html" lang="zh-CN">四维证明</a><a href="review/paper/BH-proof.pdf" lang="zh-CN">中文技术稿 PDF</a></nav></div></section>
+<section class="line" lang="zh-CN"><div class="tag"><b>03</b> 入门与复算</div><div><h2>哪种情况最容易误报？</h2><p>试着改变四项社区服务的筛选结果，再比较七维的两种构造。复算说明列出各程序所验证的范围。选择用源码复算时，请先阅读相应的证明条件。</p><nav><a href="review/paper/BH-guide.html">打开互动讲解 →</a><a href="README.zh-CN.md">中文目录</a><a href="REPRODUCING.md">复算说明</a><a href="record/README.md">时间戳核验</a></nav></div></section>
+</main>
+<footer><span>Gaussian Simes tests and the Benjamini–Hochberg procedure</span><nav><a href="https://arxiv.org/abs/2611.19589v1">Lyu and Wang</a><a href="https://arxiv.org/abs/2611.40273v1">Wei</a></nav></footer>
+</body></html>

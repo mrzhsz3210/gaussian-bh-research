@@ -1,0 +1,24 @@
+5 3 delta 0 per alternative 14349867/20000000 multiple [0.1697000000 +/- 3e-15] shift 0 FDR/q <= [0.920937340000 +/- 3e-17]
+5 3 delta 3/40 per alternative 40965421/50000000 multiple [0.2676794750 +/- 1.29e-11] shift [0.07101531607 +/- 3.68e-12] FDR/q <= [0.995462326212 +/- 1.73e-13]
+PASS K 5 n 3 M 80 B 8192 knots 122
+5 4 delta 0 per alternative 3273399/6250000 multiple [0.1894310000 +/- 3e-15] shift 0 FDR/q <= [0.942634968000 +/- 3e-17]
+5 4 delta 7/100 per alternative 456389/781250 multiple [0.2982969732 +/- 2.51e-11] shift [0.1091842572 +/- 4.02e-11] FDR/q <= [0.998331830067 +/- 5.17e-14]
+PASS K 5 n 4 M 80 B 8192 knots 122
+6 3 delta 0 per alternative 10491587/12500000 multiple [0.2180902778 +/- 2.23e-11] shift 0 FDR/q <= [0.956011859630 +/- 3.71e-13]
+6 3 delta 1/50 per alternative 45371833/50000000 multiple [0.2464548000 +/- 1.70e-11] shift [0.02005784960 +/- 1.60e-12] FDR/q <= [0.998137104936 +/- 1.16e-13]
+PASS K 6 n 3 M 80 B 8192 knots 122
+6 4 delta 0 per alternative 36384583/50000000 multiple [0.2883466435 +/- 1.86e-11] shift 0 FDR/q <= [0.957288327253 +/- 8.65e-14]
+6 4 delta 3/125 per alternative 79999807/100000000 multiple [0.3364850905 +/- 3.24e-11] shift [0.05345615058 +/- 4.52e-12] FDR/q <= [0.998322896842 +/- 2.27e-14]
+PASS K 6 n 4 M 80 B 8192 knots 122
+6 5 delta 0 per alternative 13172917/25000000 multiple [0.2666546537 +/- 4.23e-11] shift 0 FDR/q <= [0.965595222290 +/- 3.81e-13]
+6 5 delta 3/100 per alternative 2290657/4000000 multiple [0.3264838839 +/- 2.93e-11] shift [0.08580230561 +/- 1.03e-12] FDR/q <= [0.997491739923 +/- 4.23e-14]
+PASS K 6 n 5 M 80 B 8192 knots 122
+7 4 delta 0 per alternative 86608973/100000000 multiple [0.3810572157 +/- 4.35e-11] shift 0 FDR/q <= [0.997046629392 +/- 8.00e-14]
+7 4 delta 1/1000 per alternative 43374129/50000000 multiple [0.3835625516 +/- 1.69e-11] shift [0.002641609661 +/- 1.84e-13] FDR/q <= [0.998378843040 +/- 3.28e-13]
+PASS K 7 n 4 M 80 B 8192 knots 122
+7 5 delta 0 per alternative 73607527/100000000 multiple [0.4177705357 +/- 1.43e-11] shift 0 FDR/q <= [0.984274439388 +/- 2.45e-13]
+7 5 delta 1/200 per alternative 76522503/100000000 multiple [0.4322166237 +/- 1.80e-11] shift [0.02190327072 +/- 1.33e-12] FDR/q <= [0.997795707777 +/- 4.02e-14]
+PASS K 7 n 5 M 80 B 8192 knots 122
+7 6 delta 0 per alternative 52966681/100000000 multiple [0.3462069713 +/- 3.27e-11] shift 0 FDR/q <= [0.982267683048 +/- 4.82e-13]
+7 6 delta 1/100 per alternative 13896401/25000000 multiple [0.3714175543 +/- 8.11e-12] shift [0.04782998252 +/- 2.73e-12] FDR/q <= [0.996443368118 +/- 8.87e-14]
+PASS K 7 n 6 M 80 B 8192 knots 122

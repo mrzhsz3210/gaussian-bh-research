@@ -1,0 +1,12 @@
+search only 6 3 1e-07 candidates 206 training 0.8730469 hold-out FDR/q 0.8732139 SD 7.27e-05
+search only 6 3 0.05 candidates 206 training 0.8690674 hold-out FDR/q 0.8657326 SD 0.0001497
+search only 6 3 0.3 candidates 206 training 0.863151 hold-out FDR/q 0.860235 SD 8.15e-05
+search only 6 3 0.5 candidates 206 training 0.8929688 hold-out FDR/q 0.890215 SD 0.0001212
+search only 6 4 1e-07 candidates 211 training 1.0 hold-out FDR/q 0.9999186 SD 1.58e-05
+search only 6 4 0.05 candidates 211 training 0.9990234 hold-out FDR/q 0.9996948 SD 0.0
+search only 6 4 0.3 candidates 211 training 1.0084635 hold-out FDR/q 1.0077596 SD 7.45e-05
+search only 6 4 0.5 candidates 211 training 1.0629883 hold-out FDR/q 1.062796 SD 0.0001269
+search only 6 5 1e-07 candidates 211 training 0.9726563 hold-out FDR/q 0.9704186 SD 5.66e-05
+search only 6 5 0.05 candidates 211 training 0.972168 hold-out FDR/q 0.9722036 SD 0.0
+search only 6 5 0.3 candidates 211 training 0.9845378 hold-out FDR/q 0.9840515 SD 5.42e-05
+search only 6 5 0.5 candidates 211 training 1.0436035 hold-out FDR/q 1.0447706 SD 7.49e-05
