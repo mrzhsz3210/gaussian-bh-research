@@ -1,0 +1,45 @@
+Switch coefficient [0.141022237552 +/- 4.63e-13] < 0.142
+Finite audit 2401 labelled cells, 289 monotone path pairs
+PASS six adjacent-pair constants, 14406 labelled configurations
+Angle band 0 180 raw 595517132 bound 595517132 rebate cost 0
+Angle band 180 184 raw 598300012 bound 576566336 rebate cost 24498010
+Angle band 184 188 raw 600963057 bound 578529307 rebate cost 23017110
+Angle band 188 192 raw 603729372 bound 580631541 rebate cost 21884520
+Angle band 192 196 raw 606136632 bound 582438923 rebate cost 20793986
+Angle band 196 200 raw 608420381 bound 584103133 rebate cost 19484590
+Angle band 200 204 raw 610580683 bound 585710850 rebate cost 18476228
+Angle band 204 208 raw 612618176 bound 587217756 rebate cost 17499568
+Angle band 208 212 raw 614702249 bound 588722826 rebate cost 16319390
+Angle band 212 216 raw 616487422 bound 590022348 rebate cost 15404904
+Angle band 216 220 raw 618300984 bound 591342539 rebate cost 14514452
+Angle band 220 224 raw 619843593 bound 592440993 rebate cost 13646066
+Angle band 224 228 raw 621399512 bound 593512090 rebate cost 12588856
+Angle band 228 232 raw 622827430 bound 594512307 rebate cost 11763666
+Angle band 232 236 raw 624028183 bound 595328169 rebate cost 10955090
+Angle band 236 240 raw 625225105 bound 596136869 rebate cost 10161684
+Angle band 240 244 raw 626309660 bound 596820492 rebate cost 9189204
+Angle band 244 248 raw 627364692 bound 597508137 rebate cost 8425102
+Angle band 248 252 raw 628234454 bound 598047490 rebate cost 7672050
+Angle band 252 256 raw 629010702 bound 598510371 rebate cost 6928918
+Angle band 256 260 raw 629762356 bound 598963328 rebate cost 6194636
+Angle band 260 264 raw 630384430 bound 599292088 rebate cost 5287666
+Angle band 264 268 raw 630982483 bound 599624250 rebate cost 4569600
+Angle band 268 272 raw 631466750 bound 599862281 rebate cost 3857184
+Angle band 272 276 raw 631888607 bound 600046093 rebate cost 3149502
+Angle band 276 280 raw 632223095 bound 600159850 rebate cost 2445662
+Angle band 280 284 raw 632534278 bound 600248803 rebate cost 1744794
+Angle band 284 288 raw 632793173 bound 600264571 rebate cost 871576
+Angle band 288 292 raw 632988152 bound 600260786 rebate cost 174264
+Angle band 292 296 raw 633158836 bound 600319908 rebate cost 0
+Angle band 296 300 raw 633280657 bound 600372930 rebate cost 0
+Angle band 300 304 raw 633380236 bound 600404794 rebate cost 0
+Angle band 304 308 raw 633444988 bound 600414035 rebate cost 0
+Angle band 308 312 raw 633488165 bound 600414055 rebate cost 0
+Angle band 312 316 raw 633513350 bound 600408888 rebate cost 0
+Angle band 316 320 raw 633523964 bound 600391420 rebate cost 0
+Angle band 320 512 raw 633524848 bound 600364631 rebate cost 0
+Slab 499/60000 50117/6000000 bands 37 largest upper FDR/h x 10^8 rounded up 600414055 angle band (308, 312)
+Maximum 1801242163/300000000 ratio FDR/h rounded upward x 10^8 600414055
+PASS for K=6 with four true nulls forming two identical pairs throughout 0.049900 <= q <= 0.050117.
+Two-pair approximation charge [0.000100125826867 +/- 3.71e-16] overall excess upper expression [0.000135207726867 +/- 3.71e-16]
+PASS both pair correlations >= 0.999999, FDR < q+0.000136 < the published global-null lower bound.

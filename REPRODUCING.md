@@ -15,7 +15,30 @@ $env:OPENBLAS_NUM_THREADS = "1"
 $env:PYTHONUTF8 = "1"
 ~~~
 
-## Current calculations in bounds
+## Two duplicate pairs among six tests
+
+Use the same environment as above. The finite audit requires only Python. The full suite uses NumPy and python-flint through the adjacent bounds modules. Execute the following at the repository root.
+
+~~~powershell
+& $py -B pairs/run.py --quick
+& $py -B pairs/run.py
+& $py -B bounds/check_six_band.py
+~~~
+
+The second command runs seven calculations in separate processes and compares their pass statements to the logs. They cover all seven symbols in the finite audit, the band and nearly coincident extension, the initial interval, and the level sweep through two thirds. The last three are run at 112 and 160 bits. The third command recomputes an earlier lower bound used in the strict band comparison. The all-level proof instead uses a separate pair of triples as the comparator. See [the assumptions](pairs/README.md) and [the analytical argument](pairs/all-levels.md).
+
+For the detailed level bounds run each script directly, for example
+
+~~~powershell
+& $py -B pairs/initial.py --fine
+& $py -B pairs/middle.py --verbose
+& $py -B pairs/middle.py --fine --verbose
+& $py -B pairs/paired6.py --fine --parts 2 --verbose
+~~~
+
+Keep the original directories together. The different numerical resolutions share analytical assumptions and code. Review these assumptions separately from the arithmetic checks.
+
+## Earlier calculations in bounds
 
 A C++17 compiler named g++ is needed for the full suite. The quick run uses the Python environment above. All commands below start at the repository root.
 

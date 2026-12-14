@@ -1,5 +1,14 @@
 # Release history
 
+## v1.3.0 · 14 December 2026
+
+[Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.3.0) · [Pair supplement](pairs/README.md) · [中文补篇](pairs/README.zh-CN.md)
+
+- Reconstruct the six-test comparison for four true p-values forming two duplicate pairs at every nominal level. The correlation between pair directions is unrestricted.
+- Bound the effect of imperfect duplication on the interval from 4.9900% through 5.0117%. Both within-pair correlations must be at least 0.999999.
+- Include two numerical resolutions, exact price checks and a direct finite audit. The full six-test question with arbitrary true-null dependence remains open here.
+- Preserve the earlier proof directories and the v1.2.0 signed manifest. The new computations were completed after that release.
+
 ## v1.2.0 · 14 December 2026
 
 [Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.2.0) · [Evidence](bounds/README.md) · [中文导读](bounds/README.zh-CN.md)

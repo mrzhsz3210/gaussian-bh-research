@@ -29,6 +29,10 @@ A project research summary and preview of a four-test manuscript supplied the ta
 
 The two-sided work draws on the questions and constructions studied by [Dobriban](https://arxiv.org/abs/2607.12208), [Zhang](https://arxiv.org/abs/2611.02513v1) and [Meng](https://hexagonmath.org/2612.00070v1). The reported seven-test construction may overlap an earlier technical note mentioned in the supplied material. We make no priority claim for that example or any other item.
 
+## v1.3.0 supplement
+
+The project brief also reported an all-level comparison with four true p-values in two perfectly synchronized pairs among six tests. That specific case was reconstructed after v1.2.0 without the underlying proof archive. The [new argument](pairs/all-levels.md) and [estimate for imperfect duplication](pairs/pairs.md), including the mathematical development, programs, rechecks and writing, received substantial assistance from OpenAI Codex. No broader six-test result, individual author role or priority claim is implied.
+
 ## Source material
 
 Earlier results belong to their cited authors. Key sources include [Lyu and Wang](https://arxiv.org/abs/2611.19589v1), [Wei](https://arxiv.org/abs/2611.40273v1), [Zhang](https://arxiv.org/abs/2611.02513v1), [Su](https://arxiv.org/abs/1812.08965) and [Borell](https://doi.org/10.1007/BF01425510). A third-party preprint supplied with the original research materials has been replaced by links to the authors' arXiv record and PDF.

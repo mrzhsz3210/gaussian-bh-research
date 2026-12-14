@@ -1,0 +1,13 @@
+Finite audit 2401 labelled cells, 289 monotone path pairs
+PASS six adjacent-pair constants, 14406 labelled configurations
+PASS three positive rectangle prices and 1848 upper-set tests for nonpositive correlation
+Bernstein coefficients x 6250000 400157 11098191 28171621 48539207
+PASS initial-interval angular constants and Gaussian tail factors
+h endpoints 0 1/100000000 upper excess in units of 1/(30 P) -136057968
+h endpoints 1/100000000 1/100000 upper excess in units of 1/(30 P) -109206636
+h endpoints 1/100000 1/10000 upper excess in units of 1/(30 P) -89007530
+h endpoints 1/10000 1/2000 upper excess in units of 1/(30 P) -59792568
+h endpoints 1/2000 1/1000 upper excess in units of 1/(30 P) -47687906
+h endpoints 1/1000 1/600 upper excess in units of 1/(30 P) -32801972
+PASS normalized positive rectangles, 6 slabs, 20600 fine match cells per slab. Peak -32801972
+PASS initial checks for 0 < q <= 1/100, 112 bits. See all-levels.md for the angular argument.
