@@ -1,0 +1,4 @@
+Endpoint radial factor 1 [0.91130239442572 +/- 6.02e-16]
+Endpoint radial factor 10 [0.92523304929034 +/- 4.95e-15]
+Direction mass bound [0.039342712193150 +/- 3.99e-16] threshold [0.43072729929546 +/- 2.51e-15]
+PASS linear gap coefficient at least 319257577/1337700000000 above 1/5000

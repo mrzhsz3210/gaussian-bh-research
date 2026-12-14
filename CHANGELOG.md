@@ -1,5 +1,19 @@
 # Release history
 
+## v1.4.0 · 14 December 2026
+
+[Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0) · [Proof guide](certificates/README.md) · [中文导读](certificates/README.zh-CN.md) · [Verification](certificates/audit.md)
+
+- Added the all-level five-test argument and its low-, middle- and high-level certificates. Clarified when a mixed configuration ties at one.
+- Derived two-sided bounds on the size of the five-test gap. Added a second interpolation, new checked targets, an equicorrelation bound and a spherical proof of linear decay near the tie.
+- Added the 664-row four-test certificate alongside the earlier 875-row route. Completed the additional Lean table checks from row one through 664.
+- Integrated the unrestricted six-test comparison at 5%. Tightened six continuous goals, giving a mixed upper bound of 5.005%. Extended the comparison interval to 4.9879% through 5.0134%, inclusive.
+- Added a direct 49-cell comparison, a positive definite smooth variant and reproducible checks for the finite bounds and propagation constants.
+- Extended seven-test separation from 0.00003% to 0.00012% with identical signal functions. Checked 800 finite cases in Lean and 550 intervals by both correlation integrals and conditional moments. Increased the limiting lower bound on the relative gap to 0.00629.
+- Included sufficient high-level comparisons from 62.35% in six tests and 68% in seven. Retained the unresolved all-level six-test and 5% seven-test questions.
+- Separated two-sided control and mean-shift examples from the one-sided monotone comparison. Retained the stronger earlier 203-test lower bound.
+- Added a bilingual reader, offline proof index, short four-test paper, input record, verification instructions and separate checks for the reported calculations.
+
 ## v1.3.0 · 14 December 2026
 
 [Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.3.0) · [Pair supplement](pairs/README.md) · [中文补篇](pairs/README.zh-CN.md)

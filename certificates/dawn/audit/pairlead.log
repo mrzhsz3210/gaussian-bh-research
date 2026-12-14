@@ -1,0 +1,6 @@
+Gate False price [[-6, -3, -2, 0], [-3, 0, -1, 0], [-2, -1, 0, 1], [0, 0, 1, 3]]
+Plain price intervals 17
+Gate True price [[-2, -2, -1, 0], [-2, 2, 0, 1], [-1, 0, 0, 1], [0, 1, 1, 3]]
+Gate price intervals 405
+Gate boxes 2576
+PASS

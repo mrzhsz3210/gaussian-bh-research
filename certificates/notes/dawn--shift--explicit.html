@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>单个高斯信号的显式二十维、四十三维反例 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　可以直接代入的参数</a><a class="subitem" href="#s2">2　中心化模型中只需支付多项同时进入的误差</a><a class="subitem" href="#s3">3　以显式误差回到有限水平</a><a class="subitem" href="#s4">4　全零上界和增加维数</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/shift/explicit.md">Markdown ↗</a></div><div class="source-path">dawn/shift/explicit.md</div></div><section lang="zh-CN" data-source="dawn/shift/explicit.md"><h1>单个高斯信号的显式二十维、四十三维反例</h1>
+<p>这里把<a href="dawn--shift--proof.html">原单侧构造</a>和<a href="dawn--window--proof.html">双侧构造</a>中存在但未指定的截距换成固定数，给出具体的正定相关阵和明确的水平区间。直接计算的是中心化模型下的一个下界，避开了反卷积。所给水平非常保守，主要用于消除存在性参数，不能用于推断常用的 5% 水平会失控。</p>
+<h2 id="s1">1　可以直接代入的参数</h2>
+<p>用 <span data-tex="inline">s=1,2</span> 分别表示单侧上尾和双侧。取下表一行，<span data-tex="inline">n=K_0-1</span>，令 <span data-tex="inline">q=sK_0\bar\Phi(z)</span>，<span data-tex="inline">z\ge10^6</span>。各行允许使用整个半无限区间。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">s</span></th>
+<th style="text-align:right"><span data-tex="inline">K_0</span></th>
+<th style="text-align:right"><span data-tex="inline">D</span></th>
+<th style="text-align:right"><span data-tex="inline">c</span></th>
+<th style="text-align:right">已证混合 FDR 除以 <span data-tex="inline">q</span> 的严格下界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">4.70</td>
+<td style="text-align:right"><span data-tex="inline">-1.18</span></td>
+<td style="text-align:right"><span data-tex="inline">1.0008</span></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">43</td>
+<td style="text-align:right">5.32</td>
+<td style="text-align:right"><span data-tex="inline">-0.96</span></td>
+<td style="text-align:right"><span data-tex="inline">1.00013</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>以 <span data-tex="inline">Z,E,\epsilon_1,\ldots,\epsilon_n</span> 为相互独立的标准正态。定义</p>
+<div data-tex="display">H_i=D(\epsilon_i-\bar\epsilon),\quad
+ v=D^2(1-1/n),\quad x=D^2/2+c+\log 2,\quad \lambda=z^{-4}.</div>
+<p>取零均值统计量和唯一非零均值统计量</p>
+<div data-tex="display">X_i=\sqrt{1-v/z^2}\,Z+H_i/z,\qquad
+ X_{K_0}=2z-x/z-\sqrt{1-\lambda^2}\,Z+\lambda E.
+ \tag{1}</div>
+<p>真零间两两相关为 <span data-tex="inline">1-D^2/z^2&gt;0</span>，和信号的相关为 <span data-tex="inline">-\sqrt{(1-v/z^2)(1-\lambda^2)}</span>。真零的差分方向与公共方向均有正方差，信号还有独立噪声，故相关阵正定。双侧可将所有真零同时反号，得到全部相关严格为正的相同反例。取 <span data-tex="inline">P_i=\bar\Phi(X_i)</span> 或 <span data-tex="inline">2\bar\Phi(|X_i|)</span>。</p>
+<p>令 <span data-tex="inline">s_K^{(s)}</span> 表示相同单双侧规则下全零最大拒绝概率。对每个 <span data-tex="inline">K\ge K_0</span>，当</p>
+<div data-tex="display">0&lt;q\le\min\{sK\bar\Phi(10^6),\,10^{-12}/K^3\},
+ \tag{2}</div>
+<p>存在正定、只有一个非零均值的模型满足</p>
+<div data-tex="display">\mathrm{FDR}&gt;q(1+0.005/K)&gt;s_K^{(s)}(q).</div>
+<p>下面给出证明和补项公式。未声称两个维数最小。</p>
+<h2 id="s2">2　中心化模型中只需支付多项同时进入的误差</h2>
+<p>固定表中一行，本节简写 <span data-tex="inline">K=K_0</span>。取 <span data-tex="inline">W_i=e^{H_i-v/2}</span>。在测度 <span data-tex="inline">dt</span> 上对 <span data-tex="inline">t&gt;0</span>，把各真零的归一化数值设为 <span data-tex="inline">t/W_i</span>，用门槛 <span data-tex="inline">1,\ldots,K</span> 实行 BH。唯一信号分别取 <span data-tex="inline">e^x/t</span>、永不过线、总是过线。三种 FDP 积分取期望后记为 <span data-tex="inline">F(x),B,A</span>。只要不拒绝任何真零，FDP 就是 0，故三个积分都至多 <span data-tex="inline">nK</span>。一侧尾部需要 <span data-tex="inline">F</span>，双侧另一侧需要 <span data-tex="inline">A</span>。</p>
+<p>把 <span data-tex="inline">H_i</span> 换成 <span data-tex="inline">D\epsilon_i</span>，并把 <span data-tex="inline">v</span> 换成 <span data-tex="inline">D^2</span>，不改变 <span data-tex="inline">B,A</span>。事实上新权重是旧权重乘公共因子 <span data-tex="inline">\exp(D\bar\epsilon-D^2/(2n))</span>，它均值一且独立于中心化权重。对全不过和全过的信号，因子使积分同比例放大。下文用这一点对 <span data-tex="inline">B,A</span> 作一维条件积分。</p>
+<p>令 <span data-tex="inline">N_j(t)=\#\{i:t\le jW_i\}</span>，<span data-tex="inline">u=x-\log 2</span>。当 <span data-tex="inline">t\ge e^u</span>，信号在第 2 秩已过。若 <span data-tex="inline">N_2\ge1</span> 则 FDP 至少为 <span data-tex="inline">1/2</span>。而无信号的拒绝指标至多 <span data-tex="inline">N_1+\sum_{j=2}^n\mathbf1_{\{N_j\ge j\}}</span>。因此相对基线的增量至少为</p>
+<div data-tex="display">N_2/2-N_1-\tfrac12\binom{N_2}2
+ -\sum_{j=2}^n\mathbf1_{\{N_j\ge j\}} .</div>
+<p>当 <span data-tex="inline">t&lt;e^u</span>，若基线 FDP 降低，只能在某个 <span data-tex="inline">k\ge3</span> 的末秩拒绝信号，损失至多 <span data-tex="inline">1/k</span>，这要求 <span data-tex="inline">t\ge e^x/k</span> 且 <span data-tex="inline">N_k\ge k-1</span>。</p>
+<p>写 <span data-tex="inline">p_k(a)=\bar\Phi((a-\log k+v/2)/\sqrt v)</span>，<span data-tex="inline">w=(a-\log k+v/2)/\sqrt v</span> 及</p>
+<div data-tex="display">L_k(a)=k\bar\Phi((a-\log k-v/2)/\sqrt v)-e^a p_k(a),\quad
+ C_{kr}(a)=\binom nr\frac{e^a p_k(a)^r}{r\phi(w)/(\sqrt v\,p_k(a))-1}.</div>
+<p>第一项为 <span data-tex="inline">\mathbb E(kW_i-e^a)_+</span>。第二项在分母为正时上界 <span data-tex="inline">\int_{e^a}^\infty\mathbb E\binom{N_k(t)}r dt</span>。因为 <span data-tex="inline">H_i</span> 两两协方差负，由 Slepian 比较，任意指定 <span data-tex="inline">r</span> 个同时越界的概率至多是独立边缘概率的乘积。对 <span data-tex="inline">\log t</span> 使用凹函数 <span data-tex="inline">\log p_k</span> 在 <span data-tex="inline">a</span> 的切线后，直接积分即得该式。比较允许奇异阵，亦可先加独立噪声再取极限。于是</p>
+<div data-tex="display">F(x)\ge B+n\{L_2(u)/2-L_1(u)\}
+ -\tfrac12 C_{22}(u)-\sum_{j=2}^n C_{jj}(u)
+ -\sum_{k=3}^K C_{k,k-1}(x-\log k)/k .
+ \tag{3}</div>
+<p><a href="../dawn/shift/explicit.py">核验器</a>在 160 位 Arb 下重算全部分母、增益和误差。对 <span data-tex="inline">B,A</span> 只积 <span data-tex="inline">-20\le\log t\le72</span>，省略质量非负。条件计数、求积误差沿用<a href="dawn--shift--proof.html">第 7 节</a>及<a href="../dawn/shift/audit.py">正项递推</a>，半径 4、段长不超过 1、每段 30 点，整函数模界取 <span data-tex="inline">\exp(76+8n/D^2)</span>。两行均有</p>
+<div data-tex="display">F(x)+(s-1)A&gt;sK+0.022 . \tag{4}</div>
+<p>这是下界的计算，不是对 <span data-tex="inline">F(x)</span> 作精确求值。详见<a href="../dawn/shift/explicit.log">运行记录</a>。</p>
+<h2 id="s3">3　以显式误差回到有限水平</h2>
+<p>写 <span data-tex="inline">h=\bar\Phi(z)=q/(sK)</span>，<span data-tex="inline">z_k=\bar\Phi^{-1}(kh)</span>。对 <span data-tex="inline">Z&gt;0</span> 令 <span data-tex="inline">t=\bar\Phi(Z)/h</span>，双侧另在 <span data-tex="inline">Z&lt;0</span> 令 <span data-tex="inline">t=\bar\Phi(-Z)/h</span>。每侧各有概率元 <span data-tex="inline">h\,dt</span>，只用 <span data-tex="inline">|\log t|\le80</span>。在后一侧使用 <span data-tex="inline">-H_i</span> 代替 <span data-tex="inline">H_i</span>，其分布相同，信号总能过线。这里及下文先限制于 <span data-tex="inline">|H_i|\le200,\ |E|\le100</span>。此时 <span data-tex="inline">X_i</span> 与 <span data-tex="inline">Z</span> 同号，信号统计量为正，在负侧大于 <span data-tex="inline">z</span>。</p>
+<p>对 <span data-tex="inline">|\ell|\le80</span> 设 <span data-tex="inline">Y=z(\bar\Phi^{-1}(he^\ell)-z)</span>。有</p>
+<div data-tex="display">|Y|\le81,\qquad |Y+\ell|\le3400/z^2.</div>
+<p>因正态尾风险率满足 <span data-tex="inline">v'&lt;\phi(v')/\bar\Phi(v')&lt;v'+1/v'</span>（<span data-tex="inline">v'&gt;0</span>），从 <span data-tex="inline">z</span> 积到 <span data-tex="inline">z\pm81/z</span> 即得第一式，再积分到 <span data-tex="inline">z+Y/z</span> 得第二式，误差至多 <span data-tex="inline">81^2/(2z^2)+81/(z^2-81)</span>。对 <span data-tex="inline">\ell=\log k</span> 同样适用。</p>
+<p>把真零与第 <span data-tex="inline">k</span> 个切点比较的差值乘 <span data-tex="inline">z</span>。在正侧，该值与 <span data-tex="inline">H_i-v/2-\log t+\log k</span> 的差小于 <span data-tex="inline">2\cdot10^{-8}=:\Delta</span>。两处分位数误差合计至多 <span data-tex="inline">6800/z^2</span>，乘数 <span data-tex="inline">\sqrt{1-v/z^2}</span> 在 <span data-tex="inline">Y</span> 项贡献至多 <span data-tex="inline">81v/z^2</span>，在常数项用</p>
+<div data-tex="display">|z^2(\sqrt{1-v/z^2}-1)+v/2|\le v^2/(2z^2)</div>
+<p>且 <span data-tex="inline">v&lt;30</span>。负侧相同。对正侧信号，<span data-tex="inline">z(X_K-z_k)</span> 与 <span data-tex="inline">\log t-x+\log k</span> 的差也小于 <span data-tex="inline">\Delta</span>，因为独立噪声及系数改变额外贡献至多 <span data-tex="inline">100/z^3+2/z^6</span>。</p>
+<p>若分箱判断和极限不同，则至少一个相应的线性式绝对值不超过 <span data-tex="inline">\Delta</span>。对每个真零和秩 <span data-tex="inline">k</span>，这段 <span data-tex="inline">t</span> 长度的期望至多 <span data-tex="inline">(e^\Delta-e^{-\Delta})k</span>。若只有信号的判断改变且 FDP 变化，则至少有一个真零在第 <span data-tex="inline">K</span> 秩能通过，故 <span data-tex="inline">t\le K\max_i W_i</span>。在这个范围内，信号的任一长度至多为 <span data-tex="inline">(1-e^{-2\Delta})K\max_i W_i</span>，取期望用 <span data-tex="inline">\mathbb E\max_iW_i\le n</span>。秩 1 的信号判断不影响 FDP。若更高秩可行，结果由更高秩决定。否则仅拒信号贡献零，若有真零已过第 1 秩，信号也过第 1 秩就会使第 2 秩可行。每侧合计至多</p>
+<div data-tex="display">(e^\Delta-e^{-\Delta})[nK(K+1)/2+nK(K-1)]&lt;0.0047.</div>
+<p>极限积分中被省去的左右尾合计至多</p>
+<div data-tex="display">e^{-80}+nK\bar\Phi((80-\log K-v/2)/\sqrt v)&lt;10^{-10}.</div>
+<p>中段限制 <span data-tex="inline">H_i,E</span> 损失至多 <span data-tex="inline">2e^{80}(n e^{-200^2/60}+e^{-100^2/2})&lt;10^{-10}</span>。因此用每侧 <span data-tex="inline">0.0048</span> 的余量即足够，得</p>
+<div data-tex="display">\mathrm{FDR}/q\ge\frac{F(x)+(s-1)A-s\cdot0.0048}{sK}</div>
+<p>及第 1 节表中的严格界。这里没有把 <span data-tex="inline">q</span> 四舍五入成浮点数。指定 <span data-tex="inline">z</span> 即精确指定了 <span data-tex="inline">q</span>。</p>
+<h2 id="s4">4　全零上界和增加维数</h2>
+<p>单侧删项界给出 <span data-tex="inline">s_K^{(1)}(q)\le q+\binom K2q^2</span>，见<a href="dawn--shift--proof.html">先前证明第 2 节</a>。双侧把每个均值为零的统计量替换为 <span data-tex="inline">X_i,-X_i</span> 两个方向，按 <span data-tex="inline">2K</span> 项单侧门槛计算。单侧门槛小于 <span data-tex="inline">1/2</span> 时一对至多一个方向通过。对 <span data-tex="inline">q&lt;1/2</span> 这对所有秩成立，且大于 <span data-tex="inline">K</span> 的秩不可能可行。故 <span data-tex="inline">s_K^{(2)}(q)\le q+\binom{2K}2q^2</span>。表中两个核心例子显然均有 <span data-tex="inline">q&lt;10^{-12}/K^3</span>。</p>
+<p>现在令 <span data-tex="inline">K</span> 为任意不小于 <span data-tex="inline">K_0</span> 的整数，<span data-tex="inline">q</span> 满足 (2)，取 <span data-tex="inline">h=q/(sK)</span>，<span data-tex="inline">z=\bar\Phi^{-1}(h)</span>。用 (1) 构造 <span data-tex="inline">K_0</span> 项核心，补 <span data-tex="inline">d=K-K_0</span> 项独立标准正态真零。记 <span data-tex="inline">h'=q/K</span>。在额外项均未过 <span data-tex="inline">q</span> 时，核心按水平 <span data-tex="inline">K_0h'</span> 测试，故这部分对 FDR 的贡献除以 <span data-tex="inline">h'</span> 后大于</p>
+<div data-tex="display">(1-dq)(K_0+0.0055).</div>
+<p>另计一个指定额外真零过 <span data-tex="inline">2h'</span>、其余所有真零不过 <span data-tex="inline">q</span>、信号过 <span data-tex="inline">2h'</span> 的事件。此时 FDP 为 <span data-tex="inline">1/2</span>，各指定项的事件互斥。信号未通过的概率至多 <span data-tex="inline">\bar\Phi(z-x/z)\le e^{17}h</span>，因为 <span data-tex="inline">0&lt;x&lt;16</span>，由同一风险率界积分即可。故再得至少 <span data-tex="inline">d(1-Kq-e^{17}h)</span>。两项相加大于 <span data-tex="inline">K+0.005</span>，因总损失至多 <span data-tex="inline">3K^2q+e^{17}q&lt;0.0005</span>。结合全零界和 (2) 即得结论。</p>
+<p>复算在本目录执行 <code>py -3.11 -B explicit.py</code>。所用 <a href="../dawn/shift/audit.py">audit.py</a> 只提供正质量的条件递推与 Gauss–Legendre 区间求积。该计算不需要先前的五点有符号加权结果。二十维和四十三维仍为充分维数。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

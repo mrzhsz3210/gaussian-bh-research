@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四维恰两真零的配对构造在有限水平下的可证下界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　唯一根对整个区间适用</a><a class="subitem" href="#s2">2　数值验证</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/audit/pairfinite.md">Markdown ↗</a></div><div class="source-path">dawn/audit/pairfinite.md</div></div><section lang="zh-CN" data-source="dawn/audit/pairfinite.md"><h1>四维恰两真零的配对构造在有限水平下的可证下界</h1>
+<p>沿用<a href="dawn--audit--pairmax.html">小水平最优构型</a>的记号。这里固定备择与真零一一配对，在对应真零 <span data-tex="inline">U_i\le q/4</span> 时备择取 1，否则取 <span data-tex="inline">3q/4</span>，只优化两个真零的相关系数。记所得到的最大 FDR 为 <span data-tex="inline">g(q)</span>。对每个 <span data-tex="inline">0&lt;q\le1/2</span>，这个一参数族的最大点唯一，仍由该文式 (5) 确定，且</p>
+<div data-tex="display">f_{2,4}(q)\ge g(q)=5q/6+J(\rho_q)/6&gt;5q/6.</div>
+<p>前文还证明了充分小的 <span data-tex="inline">q</span> 时 <span data-tex="inline">f_{2,4}=g</span>，尚未给出这一取等区间的明确上端点。<strong>本表是恰有两个真零的一般问题的下界</strong>。四维所有部分真零构型的锐上界见<a href="dawn--tight--proof.html">三真零情形</a>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">q</span></th>
+<th style="text-align:right">配对构造的最优相关 <span data-tex="inline">\rho_q</span></th>
+<th style="text-align:right"><span data-tex="inline">g(q)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.01</td>
+<td style="text-align:right">−0.457307677657683705</td>
+<td style="text-align:right">0.008333345182445368</td>
+</tr>
+<tr>
+<td style="text-align:right">0.05</td>
+<td style="text-align:right">−0.501491941158057554</td>
+<td style="text-align:right">0.041669444647827582</td>
+</tr>
+<tr>
+<td style="text-align:right">0.10</td>
+<td style="text-align:right">−0.539056935465416457</td>
+<td style="text-align:right">0.083364639824187158</td>
+</tr>
+<tr>
+<td style="text-align:right">0.25</td>
+<td style="text-align:right">−0.643263716213499626</td>
+<td style="text-align:right">0.209244864253095537</td>
+</tr>
+<tr>
+<td style="text-align:right">0.50</td>
+<td style="text-align:right">−0.912447181453200833</td>
+<td style="text-align:right">0.435855805610077301</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个显示数值的绝对误差均小于 <span data-tex="inline">5\cdot10^{-19}</span>。潜变量的相关阵允许奇异。这些数值也给正定情形的上确界提供下界，因为给各潜变量加入独立高斯扰动并标准化后，分箱判断几乎处处收敛。</p>
+<h2 id="s1">1　唯一根对整个区间适用</h2>
+<p>令 <span data-tex="inline">w=\bar\Phi^{-1}(q)\ge0</span>，<span data-tex="inline">z_i=\bar\Phi^{-1}(iq/4)</span>，视为 <span data-tex="inline">w</span> 的函数。前文第 4 节证明唯一根时只需要</p>
+<div data-tex="display">4(z_1 z_3-w^2)&gt;z_1^2-w^2 .</div>
+<p>当 <span data-tex="inline">3w\ge z_1</span> 时由 <span data-tex="inline">z_3&gt;w</span> 直接得到。若 <span data-tex="inline">3w&lt;z_1</span>，对 <span data-tex="inline">\lambda(x)=\phi(x)/\bar\Phi(x)</span> 有</p>
+<div data-tex="display">z_1'(w)=\lambda(w)/\lambda(z_1)&lt;1,\qquad
+ z_3'(w)=3\phi(w)/(4\phi(z_3))\ge3/4.</div>
+<p>因 <span data-tex="inline">z_1(0)&lt;1.16</span> 且 <span data-tex="inline">z_3(0)&gt;0.31</span>，可得 <span data-tex="inline">4z_3-z_1&gt;2w\ge 3w^2/z_1</span>。这就补足了另一情形。上述两个常数界用实球复核。其他各步在 <span data-tex="inline">0&lt;q\le1/2</span> 仍然成立，包括 <span data-tex="inline">\rho\ge0</span> 时等长箱的同入比较和 <span data-tex="inline">\rho=-1</span> 时 <span data-tex="inline">J=0</span>。即使 <span data-tex="inline">w=0</span>，除 <span data-tex="inline">44</span> 项之外的 <span data-tex="inline">A_{ij}</span> 仍严格为正，故 <span data-tex="inline">D_q(p)</span> 在无穷处仍趋于 3。</p>
+<h2 id="s2">2　数值验证</h2>
+<p><a href="../dawn/audit/pairfinite.py">复算程序</a>继承 <a href="../dawn/audit/pairmax.py">pairmax.py</a> 直接枚举 BH 拒绝数得到的五个系数 <span data-tex="inline">c_{ij}</span>。用 192 位 Arb 计算并验证 <span data-tex="inline">D_q(1)&lt;0&lt;D_q(32)</span>，再二分 124 次，以整个根区间的像包住 <span data-tex="inline">\rho_q</span>。</p>
+<p>为计算二元概率，令 <span data-tex="inline">e_k</span> 为概率型 Hermite 多项式除以 <span data-tex="inline">\sqrt{k!}</span>，因此 <span data-tex="inline">e_0=1</span>，<span data-tex="inline">e_1=x</span>，</p>
+<div data-tex="display">\sqrt{k+1}\, e_{k+1}=x e_k-\sqrt k\,e_{k-1}.</div>
+<p>以 <span data-tex="inline">b_{i,k}=\int_{z_i}^\infty e_k(x)\phi(x)\,dx</span> 表示半直线指示函数的系数。<span data-tex="inline">b_{i,0}=iq/4</span>，分部积分给出 <span data-tex="inline">b_{i,k}=\phi(z_i)e_{k-1}(z_i)/\sqrt k</span>，<span data-tex="inline">k\ge1</span>。高斯密度的 Mehler 展开给出</p>
+<div data-tex="display">J(\rho)=\sum_{k\ge0}\rho^k\sum_{ij} c_{ij}b_{i,k}b_{j,k}.</div>
+<p>根据 Bessel 不等式 <span data-tex="inline">\sum_k b_{i,k}^2\le1</span>，故 Cauchy 不等式给出保留到第 1024 阶时余项绝对值至多 <span data-tex="inline">14|\rho|^{1025}</span>。将该误差向两侧加入后再比较表中各数。详见<a href="../dawn/audit/pairfinite.log">运行记录</a>。</p>
+<p>在本目录复算可执行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B pairfinite.py
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

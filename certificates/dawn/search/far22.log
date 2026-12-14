@@ -1,0 +1,11 @@
+negative 923 sets, margin 1000
+positive 32 subdivisions, integer prefix margin 7164728435362
+angular 0 10 405 threshold 250 removed 3 PASS
+angular 10 50 405 threshold 250 removed 15 PASS
+angular 50 100 380 threshold 230 removed 30 PASS
+angular 100 130 350 threshold 190 removed 60 PASS
+angular 130 150 330 threshold 125 removed 120 PASS
+angular 150 160 320 threshold 100 removed 150 PASS
+upper angular ranges PASS
+nearly aligned PASS, cost coefficient [1.080472187 +/- 2.53e-10]
+PASS far-angle case

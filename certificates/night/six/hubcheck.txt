@@ -1,0 +1,33 @@
+center 0 /4 leaves 2 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 4
+center 0 /4 leaves 3 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 9
+center 0 /4 leaves 4 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+center 1 /4 leaves 3 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 3
+center 2 /4 leaves 2 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 4
+center 2 /4 leaves 3 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 12
+center 2 /4 leaves 4 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 3
+center 3 /4 leaves 3 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 4
+center 4 /4 leaves 3 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+center 6 /4 leaves 2 /4
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+PASS direct comparison over all 24 labellings
+PASS 42 rows 679 verified subboxes 195 excluded largest upper margin -568 / 24000000
+remaining 356 [  5   0   3  63 285]

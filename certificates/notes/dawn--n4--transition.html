@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>两个重合真零对的固定备择，最优相关随水平的转折 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　负相关时的导数</a><a class="subitem" href="#s2">2　转折点及其右侧</a><a class="subitem" href="#s3">3　转折点左邻的唯一内点</a><a class="subitem" href="#s4">4　最优点和最优值如何接近端点</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n4/transition.md">Markdown ↗</a></div><div class="source-path">dawn/n4/transition.md</div></div><section lang="zh-CN" data-source="dawn/n4/transition.md"><h1>两个重合真零对的固定备择，最优相关随水平的转折</h1>
+<p>令 <span data-tex="inline">0&lt;q&lt;1</span>。沿用<a href="night--optimal.html">两簇一参数模型</a>的构造。标准正态 <span data-tex="inline">X,Y</span> 的相关为 <span data-tex="inline">\rho</span>，记 <span data-tex="inline">U=\Phi(X),V=\Phi(Y)</span>，真零取 <span data-tex="inline">U,U,V,V</span>，两项备择取 <span data-tex="inline">a(U),a(V)</span>，其中</p>
+<div data-tex="display">a(u)=\begin{cases}1&amp;u\le q/3,\\2q/3&amp;u&gt;q/3.\end{cases}</div>
+<p>这些是 <span data-tex="inline">-X,-Y</span> 的非降 Borel 函数。令 <span data-tex="inline">E_q(\rho)=\mathrm{FDR}-q</span>，<span data-tex="inline">z(t)=-\Phi^{-1}(t)</span>。这里仅在这个固定备择的一参数族内优化。允许改变备择函数或相关结构时，极值可以不同。</p>
+<p><strong>定理。</strong> 方程 <span data-tex="inline">z(2q_c/3)+3z(q_c)=0</span> 有唯一根 <span data-tex="inline">q_c\in(1/2,3/5)</span>，约为 <span data-tex="inline">0.54611796065817248609</span>。</p>
+<ol>
+<li>对 <span data-tex="inline">0&lt;q&lt;q_c</span>，最优相关系数唯一，位于 <span data-tex="inline">(-1,0)</span>。</li>
+<li>对 <span data-tex="inline">q_c\le q&lt;1</span>，最优相关系数唯一，等于 <span data-tex="inline">-1</span>。此时</li>
+</ol>
+<div data-tex="display">\max_\rho E_q(\rho)=
+ \begin{cases}
+ 2(2q-1)/3 &amp; q_c\le q\le3/5,\\
+ (1-q)/3 &amp; 3/5\le q\le3/4,\\
+ (6-7q)/9 &amp; 3/4\le q\le6/7,\\
+ (48-56q)/45 &amp; 6/7\le q&lt;1.
+ \end{cases} \tag{1}</div>
+<ol start="3">
+<li>在 <span data-tex="inline">q\uparrow q_c</span> 时，最优相关 <span data-tex="inline">\rho_q</span> 到端点的距离与 <span data-tex="inline">q_c-q</span> 同阶。相对端点的 FDR 增益比任意正幂 <span data-tex="inline">(q_c-q)^m</span> 衰减得更快，具体等价式见第 4 节。</li>
+</ol>
+<h2 id="s1">1　负相关时的导数</h2>
+<p><span data-tex="inline">0&lt;q\le1/2</span> 已由<a href="night--optimal.html">原一参数定理</a>证明。以下设 <span data-tex="inline">q&gt;1/2</span>，写</p>
+<div data-tex="display">a=z(q/3),\quad b=z(q)=-y,\quad c=z(2q/3),\quad d=z(5q/6),
+ \qquad y&gt;0 .</div>
+<p><span data-tex="inline">z</span> 严格递减，<span data-tex="inline">q=1/2</span> 时 <span data-tex="inline">c-3y&gt;0</span>，<span data-tex="inline">q=3/5</span> 时 <span data-tex="inline">c=y&gt;0</span>，故转折点存在唯一。下文只需</p>
+<div data-tex="display">z(1/6)&lt;1,\quad 1/3&lt;z(1/3)&lt;9/20,\quad
+ z(1/5)&gt;4/5,\quad z(3/5)&gt;-3/10,\quad \log(3/2)&gt;2/5 .</div>
+<p>这些常数及根的十进制夹逼见 <a href="../dawn/n4/transition.py">Arb 核验器</a> 和<a href="../dawn/n4/logs/transition.txt">核验记录</a>，从本目录运行 <code>py -3.11 -B transition.py</code> 即可。</p>
+<p>记 <span data-tex="inline">C(s,t)=\Pr(U\le s,V\le t)</span>。从 BH 的逐点拒绝名单可得<a href="night--optimal.html">五项公式</a></p>
+<div data-tex="display">E_q=\tfrac23 C(q,q)-\tfrac13 C(q/3,q)-C(2q/3,q)
+ +\tfrac1{15} C(q/3,q/3)-\tfrac25 C(q/3,5q/6).
+ \tag{2}</div>
+<p>对 <span data-tex="inline">-1&lt;\rho\le0</span> 令 <span data-tex="inline">p=1/(1+\rho)\ge1</span>，并记</p>
+<div data-tex="display">A_{uv}=(u+v)^2/4-y^2,\qquad B_{uv}=(u-v)^2/4,\qquad
+ f_{uv}=pA_{uv}+\frac{p}{2p-1}B_{uv},\qquad R_{uv}=e^{-f_{uv}}.</div>
+<p>用 Plackett 公式，将各项对 <span data-tex="inline">\rho</span> 的导数与 <span data-tex="inline">C(q,q)</span> 的导数相比，再用 <span data-tex="inline">\rho=1/p-1</span>，得到</p>
+<div data-tex="display">\frac{d}{dp}E_q(1/p-1)=
+ -\frac{e^{-py^2}}{2\pi p\sqrt{2p-1}} G(p),\qquad
+ G(p)=\tfrac23-R_{cb}-\tfrac13R_{ab}-\tfrac25R_{ad}+\tfrac1{15}R_{aa}.
+ \tag{3}</div>
+<p>本式也适用于 <span data-tex="inline">b&lt;0</span>。由 <span data-tex="inline">1/3&lt;a&lt;1,\ -1&lt;d\le a</span> 可知 <span data-tex="inline">-3a&lt;d\le a</span>，所以</p>
+<div data-tex="display">\log(R_{aa}/R_{ad})
+ =p\{(a+d)^2/4-a^2\}+\frac{p}{2p-1}(a-d)^2/4
+ &lt;1 .</div>
+<p>于是 <span data-tex="inline">R_{aa}&lt;6R_{ad}</span>，总有 <span data-tex="inline">G(p)&lt;2/3-R_{cb}</span>。</p>
+<h2 id="s2">2　转折点及其右侧</h2>
+<p><span data-tex="inline">q_c\le q\le3/5</span> 时 <span data-tex="inline">c\le3y</span>，从而 <span data-tex="inline">A_{cb}\le0</span>。又 <span data-tex="inline">0&lt;c&lt;9/20,\ y&lt;3/10</span>，故</p>
+<div data-tex="display">f_{cb}\le B_{cb}=(c+y)^2/4&lt;2/5 .</div>
+<p><span data-tex="inline">q\ge3/5</span> 时 <span data-tex="inline">1-q\le2q/3\le q</span>，所以 <span data-tex="inline">|c|\le y</span>，</p>
+<div data-tex="display">f_{cb}\le p(A_{cb}+B_{cb})=p(c^2-y^2)/2\le0.</div>
+<p>两种情形都给出 <span data-tex="inline">R_{cb}&gt;2/3</span>，故 <span data-tex="inline">G&lt;0</span>。由式 (3)，<span data-tex="inline">E_q</span> 在 <span data-tex="inline">[-1,0]</span> 上随 <span data-tex="inline">\rho</span> 严格递减。端点取联合高斯的连续极限，<span data-tex="inline">\rho=-1</span> 时 <span data-tex="inline">C(s,t)=(s+t-1)_+</span>。代回式 (2) 即为式 (1)。</p>
+<p>还需排除 <span data-tex="inline">\rho\ge0</span>。由<a href="night--optimal.html">同相关全零比较</a>有 <span data-tex="inline">E_q(\rho)\le0</span>，所以 <span data-tex="inline">q&lt;6/7</span> 时已够用。对 <span data-tex="inline">q\ge6/7</span>，利用 <span data-tex="inline">st\le C(s,t)\le\min(s,t)</span>，式 (2) 给出</p>
+<div data-tex="display">E_q(\rho)\le(31q-40q^2)/45&lt;(48-56q)/45 .</div>
+<p>最后一步等价于 <span data-tex="inline">40q^2-87q+48&gt;0</span>，其判别式为 <span data-tex="inline">-111</span>。因此在整个右侧，最优点唯一且为 <span data-tex="inline">-1</span>。</p>
+<h2 id="s3">3　转折点左邻的唯一内点</h2>
+<p>设 <span data-tex="inline">1/2&lt;q&lt;q_c</span>。此时</p>
+<div data-tex="display">0&lt;3y&lt;c&lt;9/20,\quad 4/5&lt;a&lt;1,\quad 0&lt;d&lt;a.</div>
+<p>四个非常数项的 <span data-tex="inline">A_{uv}</span> 均为正，故 <span data-tex="inline">G(\infty)=2/3</span>。又 <span data-tex="inline">f_{cb}(1)=(c^2-y^2)/2&lt;2/5</span>，所以 <span data-tex="inline">G(1)&lt;0</span>。</p>
+<p>设 <span data-tex="inline">G(p)\ge0</span>。由第 1 节，<span data-tex="inline">f_{cb}&gt;\log(3/2)&gt;2/5</span>。注意 <span data-tex="inline">B_{cb}&lt;9/100</span> 且 <span data-tex="inline">A_{cb}&lt; (9/20)^2/4</span>，由此</p>
+<div data-tex="display">p A_{cb}&gt;31/100,\qquad p&gt;6 .</div>
+<p>因 <span data-tex="inline">f'_{uv}=A_{uv}-B_{uv}/(2p-1)^2</span>，且 <span data-tex="inline">p/(2p-1)^2\le1</span>，有 <span data-tex="inline">pf'_{cb}&gt;31/100-9/100&gt;0</span>。由 <span data-tex="inline">y&lt;3/20</span> 和 <span data-tex="inline">4/5&lt;a&lt;1</span> 还得</p>
+<div data-tex="display">f'_{ab}&gt;
+ \frac{(4/5-3/20)^2}4-\left(\frac3{20}\right)^2
+ -\frac{(1+3/20)^2}{4\cdot121}&gt;0.</div>
+<p>最后</p>
+<div data-tex="display">f'_{ad}\ge\frac{a^2}4\left(1-\frac1{121}\right)-y^2
+ &gt;\frac{a^2}6\ge f'_{aa}/6 .</div>
+<p>这里 <span data-tex="inline">y/a&lt;3/16</span>。又 <span data-tex="inline">f_{ad}\le p(A_{ad}+B_{ad})\le p(a^2-y^2)=f_{aa}</span>，故 <span data-tex="inline">R_{ad}\ge R_{aa}</span>，得到</p>
+<div data-tex="display">G'(p)=R_{cb}f'_{cb}+\tfrac13R_{ab}f'_{ab}
+       +\tfrac25R_{ad}f'_{ad}-\tfrac1{15}R_{aa}f'_{aa}&gt;0
+ \quad\text{当 }G(p)\ge0.</div>
+<p>所以 <span data-tex="inline">G</span> 恰好有一个零点，记为 <span data-tex="inline">p_q</span>。式 (3) 先正后负，唯一内点最大值严格高于 <span data-tex="inline">E_q(-1)=2(2q-1)/3&gt;0</span>。非负相关仍由 <span data-tex="inline">E_q\le0</span> 排除。</p>
+<h2 id="s4">4　最优点和最优值如何接近端点</h2>
+<p>记 <span data-tex="inline">y_c=-z(q_c)&gt;0</span>、<span data-tex="inline">L=\log(3/2)-2y_c^2&gt;0</span>。当 <span data-tex="inline">q\uparrow q_c</span> 时，</p>
+<div data-tex="display">1+\rho_q\sim \frac{A_{cb}}{L}
+ =\frac{(c-3y)(c+y)}{4L},\qquad
+ E_q(\rho_q)-E_q(-1)\sim
+ \frac{L}{3\sqrt2\,\pi y_c^4}\,p_q^{-5/2}e^{-p_q y^2}.
+ \tag{4}</div>
+<p>第一式右侧与 <span data-tex="inline">q_c-q</span> 成正比到一阶，因为 <span data-tex="inline">c-3y</span> 在 <span data-tex="inline">q_c</span> 处导数有限且严格为负，<span data-tex="inline">c+y\to4y_c</span>。</p>
+<p>为证式 (4)，先由 <span data-tex="inline">p_q A_{cb}&gt;31/100</span> 和 <span data-tex="inline">A_{cb}\to0</span> 得 <span data-tex="inline">p_q\to\infty</span>。在该极限下，<span data-tex="inline">A_{ab},A_{ad},A_{aa}</span> 一致远离零，故相应的 <span data-tex="inline">R</span> 及其 <span data-tex="inline">p</span> 导数在 <span data-tex="inline">p\ge p_q</span> 上均指数衰减。由 <span data-tex="inline">G(p_q)=0</span> 可知 <span data-tex="inline">R_{cb}(p_q)\to2/3</span>。由于 <span data-tex="inline">p_q B_{cb}/(2p_q-1)</span> 趋于 <span data-tex="inline">B_{cb}(q_c)/2=2y_c^2</span>，得到 <span data-tex="inline">p_q A_{cb}\to L</span>。这证明第一式。</p>
+<p>固定 <span data-tex="inline">s\ge0</span>，则 <span data-tex="inline">R_{cb}(p_q+s)\to 2/3</span> 且 <span data-tex="inline">p_q f'_{cb}(p_q+s)\to L</span>，故</p>
+<div data-tex="display">p_q G'(p_q+s)\to 2L/3,\qquad
+ p_q G(p_q+s)\to (2L/3)s .</div>
+<p>第一式的左侧在 <span data-tex="inline">s\ge0</span> 上一致有界，因为 <span data-tex="inline">p_q A_{cb}</span> 有界、<span data-tex="inline">B_{cb}</span> 有界且其余各项指数衰减。第二式由积分得到，并且左侧绝对值至多为常数乘 <span data-tex="inline">s</span>。将式 (3) 从 <span data-tex="inline">p_q</span> 积到无穷，再写成</p>
+<div data-tex="display">p_q^{5/2} e^{p_q y^2}\{E_q(\rho_q)-E_q(-1)\}
+ =\int_0^\infty \frac{e^{-s y^2}}{2\pi}
+ \frac{p_q^{3/2}}{(p_q+s)\sqrt{2(p_q+s)-1}}p_q G(p_q+s)\,ds.</div>
+<p>右侧被常数乘 <span data-tex="inline">s e^{-s y_c^2/2}</span> 控制。由支配收敛和 <span data-tex="inline">\int_0^\infty s e^{-s y_c^2}\,ds=y_c^{-4}</span> 得式 (4) 的第二式。</p>
+<p><strong>附注。</strong> 在 <span data-tex="inline">1/2&lt;q\le3/5</span>，取 <span data-tex="inline">\rho=-1</span>，同相关的全零三个 <span data-tex="inline">U</span>、三个 <span data-tex="inline">V</span> 配置的超额为 <span data-tex="inline">2q-1</span>。式 (2) 在这个端点给出 <span data-tex="inline">2(2q-1)/3</span>。所以<a href="night--optimal.html">原比较</a>中相对于同相关三加三构造的系数 <span data-tex="inline">2/3</span> 可以取到。六维全零最坏值可能更大，此处不主张相对全零上确界也能取到该系数。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

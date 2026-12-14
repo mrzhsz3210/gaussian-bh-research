@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维四真零的两对相关条件 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　门槛与逐点不等式</a><a class="subitem" href="#s3">3　几何覆盖</a><a class="subitem" href="#s4">4　连续角度核验</a><a class="subitem" href="#s5">5　三个双副本的全零下界</a><a class="subitem" href="#s6">6　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/duoplus/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/duoplus/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/duoplus/proof.md"><h1>六维四真零的两对相关条件</h1>
+<h2 id="s1">1　结论</h2>
+<p>沿用单侧高斯模型。四个真零 <span data-tex="inline">p_i=\Phi(X_i)</span>，两个备择为 <span data-tex="inline">A_\ell(Y_\ell)</span>，其中 <span data-tex="inline">A_\ell:\mathbb R\to[0,1]</span> 是任意 Borel 非降函数。所有潜变量联合中心高斯，边缘方差一，允许奇异。令 <span data-tex="inline">t_{ij}=\arccos(\operatorname{corr}(X_i,X_j))/\pi</span>。</p>
+<p><strong>定理。</strong> 若四个真零可以配成两个不相交的对子，重标号后满足</p>
+<div data-tex="display">t_{12}\le77/512,\qquad t_{34}\le77/512,</div>
+<p>则在 <span data-tex="inline">0.049986\le q\le0.050005</span> 上，该子族 FDR 的上确界严格小于六维全零上确界 <span data-tex="inline">s_6(q)</span>。每一对各自允许的最大夹角为 <span data-tex="inline">27.0703125^\circ</span>。四条跨对边及所有涉及备择的相关均无附加条件。</p>
+<p>这里直接对四个真零分别计价。所用第三秩门槛上界来自<a href="night--finite6--duo--proof.html">两个重合对的论证</a>第 2、3 节，该上界只涉及两个标准正态和一个备择潜变量，使用它时不要求任何两个坐标重合。</p>
+<h2 id="s2">2　门槛与逐点不等式</h2>
+<p>先固定 <span data-tex="inline">q=1/20</span>，<span data-tex="inline">h=1/120</span>。按 <span data-tex="inline">h,2h,\ldots,6h</span> 将 <span data-tex="inline">p</span> 值分七箱，箱号从 1 开始，阈值归入左箱。真零箱号记为 <span data-tex="inline">b_i</span>，备择通过第三秩的指标记为 <span data-tex="inline">I_\ell</span>。令</p>
+<div data-tex="display">g=(60,60,30,30,0,0,0),\qquad a=(-10,-10,10,0,0,0,0).</div>
+<p>对任意备择，存在 <span data-tex="inline">v\in[0,1]</span> 使 <span data-tex="inline">I=\mathbf1_{\{\Phi(-Y)&gt;v\}}</span> 几乎处处。写 <span data-tex="inline">d_i=\mathbb E[a_{b_i}I]/(10h)</span>。由<a href="../night/finite6/duo/gates.py">门槛核验</a>，任意两真零满足</p>
+<div data-tex="display">d_i+d_j\le B(t_{ij}).</div>
+<p>具体地，取 <span data-tex="inline">k=\min(44,\lfloor64t\rfloor)</span>。<span data-tex="inline">k&lt;4</span> 时取 <span data-tex="inline">B(t)=2</span>，其余用<a href="../night/finite6/duo/gates.txt">门槛记录</a>最后 41 行中首项为 <span data-tex="inline">k</span> 的行，第二项除以 <span data-tex="inline">10^6</span> 即 <span data-tex="inline">B(t)</span>。每行对所有 <span data-tex="inline">t\ge k/64</span> 有效。</p>
+<p>记跨对边集合 <span data-tex="inline">\mathcal E=\{13,23,14,24\}</span>。<a href="../night/finite6/duoplus/prices.txt">价格文件</a>每行包含 6 个几何端点、3 组各 28 个的价格及一个门槛系数。除前 6 个端点，其余各项除以 <span data-tex="inline">10^6</span>，得到三个对称数组 <span data-tex="inline">P,Q,F</span> 和非负数 <span data-tex="inline">\lambda</span>。数组按 <span data-tex="inline">1\le i\le j\le7</span> 的字典序给出。每行使用的逐点不等式为</p>
+<div data-tex="display">\begin{aligned}
+ 60\,\mathrm{FDP}
+ &amp;\le \tfrac12\sum_{i=1}^4 g_{b_i}
+     +\tfrac\lambda2 (I_1+I_2)\sum_{i=1}^4 a_{b_i}\\
+ &amp;\quad+P_{b_1b_2}+Q_{b_3b_4}
+     +\tfrac14\sum_{ij\in\mathcal E}F_{b_i b_j}.
+\end{aligned}\tag{1}</div>
+<p>两对各自内部交换、两个备择互换均不改变 (1)。<a href="../night/finite6/duoplus/check.py">核验程序</a>将每个二元箱号非降排列，对每行的 <span data-tex="inline">28^3</span> 个状态乘 <span data-tex="inline">4\cdot10^6</span> 做整数比较。拒绝数为按升序第 <span data-tex="inline">j</span> 个箱号不超过 <span data-tex="inline">j</span> 的最大秩，空集取零。代码把箱号平移为 <span data-tex="inline">0,\ldots,6</span>，因此改为严格小于 <span data-tex="inline">j</span>。</p>
+<p>基线项期望为 <span data-tex="inline">60q</span>。对每个备择，跨对边求和使每个顶点出现两次，故 <span data-tex="inline">\sum_i d_i\le\frac12\sum_{ij\in\mathcal E} B(t_{ij})</span>。定义 <span data-tex="inline">H_A(t)=120\,\mathbb E[A_{b_i b_j}]</span>，其中对应真零角度为 <span data-tex="inline">t</span>。对 (1) 取期望，得</p>
+<div data-tex="display">7200(\mathrm{FDR}-q)\le
+ H_P(t_{12})+H_Q(t_{34})+
+ \tfrac14\sum_{ij\in\mathcal E}\{H_F(t_{ij})+20\lambda B(t_{ij})\}. \tag{2}</div>
+<p>同一项 <span data-tex="inline">20\lambda</span> 已计入两个备择。</p>
+<h2 id="s3">3　几何覆盖</h2>
+<p>以 <span data-tex="inline">1/512</span> 为单位。允许互换两对，并在两对各自内部重标号，使最短跨对边为 <span data-tex="inline">13</span>。每行前六个整数 <span data-tex="inline">a,b,c,d,e,f</span> 表示</p>
+<div data-tex="display">512t_{12}\in[a,b],\qquad 512t_{34}\in[c,d],\qquad
+ 512t_{13}\in[e,f].</div>
+<p>程序检查所有 <span data-tex="inline">77^2\cdot512</span> 个单位小格均被至少一行或其互换覆盖。每个小格包含闭端点。四条跨对边 <span data-tex="inline">13,23,14,24</span> 的范围依次取</p>
+<div data-tex="display">[e,f],\quad [\max(e,a-f),\,b+f],\quad [\max(e,c-f),\,d+f],\quad
+ [\max(e,a-d-f,c-b-f),\,b+d+f],</div>
+<p>上端均截到 512。这些界由最短性和球面三角不等式直接得到。例如 <span data-tex="inline">512t_{24}\ge512(t_{12}-t_{13}-t_{34})\ge a-f-d</span>。因此右侧六个一元函数可以分别在各自的区间取上界。</p>
+<h2 id="s4">4　连续角度核验</h2>
+<p>令 <span data-tex="inline">C_{ij}(t)</span> 为对应角度两真零分别不超过 <span data-tex="inline">ih,jh</span> 的联合概率。按两坐标差分求和，</p>
+<div data-tex="display">H_A(t)=120A_{77}+2\sum_{i=1}^6 i(A_{i7}-A_{i+1,7})+
+ \sum_{i,j=1}^6\Delta_{ij} A\cdot120 C_{ij}(t),</div>
+<p>其中 <span data-tex="inline">\Delta_{ij}A=A_{ij}-A_{i+1,j}-A_{i,j+1}+A_{i+1,j+1}</span>。程序合并对称项。</p>
+<p>这里的误差界比<a href="../night/finite6/duo/verify.py">重合对程序</a>单独使用总变差更小。记 <span data-tex="inline">x=\Phi^{-1}(ih),y=\Phi^{-1}(jh)</span>，<span data-tex="inline">a=(x+y)^2/4,b=(x-y)^2/4</span>，则</p>
+<div data-tex="display">-C_{ij}'(t)=w(t)=\tfrac12e^{-r-s},\quad
+ r=\frac a{1+\cos\pi t},\quad s=\frac b{1-\cos\pi t}.</div>
+<p>系数为零的项恒取零。程序用 Arb 检查所有非零的 <span data-tex="inline">a,b</span> 均大于 <span data-tex="inline">1/625</span>。设 <span data-tex="inline">u=1+\cos\pi t</span>，由 <span data-tex="inline">|u'|\le\pi\sqrt{2u}</span>，<span data-tex="inline">|u''|\le\pi^2</span>，</p>
+<div data-tex="display">|r'|\le\pi\sqrt2\,r^{3/2}/\sqrt a,\quad |r''|\le 5\pi^2 r^2/a,</div>
+<p><span data-tex="inline">s</span> 同理。<span data-tex="inline">r',s'</span> 符号相反。对 <span data-tex="inline">v\ge0</span>，<span data-tex="inline">v^{3/2}e^{-v}\le1</span>、<span data-tex="inline">v^2 e^{-v}\le1</span>、<span data-tex="inline">v^3e^{-v}\le2</span>，故</p>
+<div data-tex="display">|w'|&lt;80,\qquad
+ |w''|\le\tfrac12e^{-r-s}\{(r'+s')^2+|r''|+|s''|\}
+ \le 7\pi^2\cdot625&lt;43750.</div>
+<p>其中 <span data-tex="inline">(r'+s')^2</span> 取两个平方的较大者作界。靠近端点时，有正系数的奇异分母所产生的逆幂被相应指数衰减控制，故这些导数界延续到闭段。</p>
+<p>以 <span data-tex="inline">M=2^{18}</span> 等分，从 <span data-tex="inline">C_{ij}(0)=\min(i,j)h</span> 出发用中点公式积分 <span data-tex="inline">w</span>。每个中点乘 <span data-tex="inline">2^{29}</span> 后经 Arb 检查与所取整数相差小于 1。保留 <span data-tex="inline">N=2^{14}</span> 等分的结点，将 <span data-tex="inline">120 C_{ij}</span> 向下取整到 <span data-tex="inline">1/T</span>，<span data-tex="inline">T=2^{23}</span>，相邻结点间线性插值。由二阶导数的中点和弦插值误差界，任意角度处总误差小于</p>
+<div data-tex="display">120\left(\frac{80}{8N^2}+\frac{43750}{24M^2}+2^{-29}\right)+T^{-1}&lt;10^{-5}.</div>
+<p>因此线性组合可先在网格点求值，再加 <span data-tex="inline">10^{-5}\sum_{ij}|\Delta_{ij} A|</span>。所有区间端点和 <span data-tex="inline">B</span> 的跳点都在网格上。跳点处取左右邻段门槛上界的较大者，程序检查门槛表非增。每个闭小段两端都有相应的门槛预算，故取最大结点值即可覆盖整段。</p>
+<p>整数核保留价格尺度 <span data-tex="inline">10^6</span> 和概率尺度 <span data-tex="inline">T</span>。代码直接核查线性组合常数的绝对值加上系数绝对值之和的 7 倍，再乘 <span data-tex="inline">T</span> 小于 <span data-tex="inline">2^{61}</span>，且所有概率整数绝对值小于 <span data-tex="inline">7T</span>。门槛增量先以 Python 整数向上取整再进入数组，上界为 <span data-tex="inline">40\cdot10^6T</span>。最后求和转用 Python 整数。<a href="../night/finite6/duoplus/check.txt">核验记录</a>给出的中心上界为</p>
+<div data-tex="display">\mathrm{FDR}\le\frac1{20}+\frac1{7200}\cdot
+ \frac{2715344295149}{4194304000000}
+ &lt;0.050089916 .\tag{3}</div>
+<h2 id="s5">5　三个双副本的全零下界</h2>
+<p>令三个代表元为标准高斯经 <span data-tex="inline">\Phi</span> 的变换，三个潜相关均为 <span data-tex="inline">\rho=-9/50</span>。相关矩阵特征值为 <span data-tex="inline">1-\rho,1-\rho,1+2\rho</span>，都为正。各代表元复制两次，取 <span data-tex="inline">x=q/3</span>，记 <span data-tex="inline">L</span> 为不超过 <span data-tex="inline">x</span> 的代表元数，<span data-tex="inline">J</span> 为落在 <span data-tex="inline">(x,2x]</span> 的个数。拒绝事件至少包含 <span data-tex="inline">L\ge1</span> 或 <span data-tex="inline">J\ge2</span>，因而拒绝指标至少为</p>
+<div data-tex="display">L-\binom L2+\binom J2-2\mathbf1_{L+J=3}.</div>
+<p>当 <span data-tex="inline">L+J\le2</span> 可直接对照前述事件，<span data-tex="inline">L+J=3</span> 时右端至多为 1 且必有拒绝。</p>
+<p>令 <span data-tex="inline">C</span> 为两个代表元的联合分布函数。给定两个潜变量均不超过 <span data-tex="inline">z=\Phi^{-1}(2x)</span>，第三个潜变量低于 <span data-tex="inline">z</span> 的概率不超过</p>
+<div data-tex="display">p=\Phi\left(\frac{z(1-2\rho/(1+\rho))}{\sqrt{1-2\rho^2/(1+\rho)}}\right),</div>
+<p>因为两个回归系数均为 <span data-tex="inline">\rho/(1+\rho)&lt;0</span>。取期望得到</p>
+<div data-tex="display">s_6(q)\ge q+3[C(2x,2x)-2C(x,2x)]-2C(2x,2x)p.\tag{4}</div>
+<p><a href="../night/finite6/duoplus/lower.py">下界程序</a>用 Arb 从独立点积分 Plackett 导数。式 (4) 在 <span data-tex="inline">0.049986</span> 时大于 <span data-tex="inline">0.05012273</span>，在 <span data-tex="inline">0.05</span> 时大于 <span data-tex="inline">0.05013682</span>。对两个闭段分别取左端的全零下界，因为同一个全零模型的拒绝概率随水平非降。</p>
+<p>由<a href="advance--variation.html">水平变化引理</a>，从中心向下、向上时混合 FDR 上界的单位增量分别至多为 <span data-tex="inline">11/5,8</span>。变换不改变潜相关矩阵。式 (3) 加上相应增量，均严格小于对应左端的式 (4)，证明定理。</p>
+<p><strong>附带推论。</strong> 五真零单调备择的<a href="night--finite6--wide--proof.html">分离条件</a>、<a href="night--finite6--mixed--pair--proof.html">单对条件</a>、<a href="night--finite6--mixed--separated--proof.html">分簇条件</a>均可在 <span data-tex="inline">0.04998\le q\le0.050005</span> 上严格比较。上述情形的共同中心上界为 <span data-tex="inline">28853/576000</span>，其中全簇分支可直接用<a href="night--finite6--near--proof.html">小直径界</a>在中心给出的 <span data-tex="inline">q</span>。五真零时向下、向上的单位增量为 <span data-tex="inline">1,25/3</span>，式 (4) 在 <span data-tex="inline">0.04998</span> 时大于 <span data-tex="inline">0.05011669</span>。两段比较亦见同一记录。</p>
+<h2 id="s6">6　复算</h2>
+<p>使用 Python 3.11、NumPy、python-flint。第一条 Python 命令重建门槛表。第二条从整数价格和门槛表重建全部 21 张积分表，检查离散不等式、角域覆盖和最终比较。任何非零退出码均表示该次复核失败。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+py -3.11 -B ../duo/gates.py &gt; ../duo/gates.txt
+py -3.11 -B check.py
+</code></pre>
+<p>63 套整数价格由有限网格线性规划提出，搜索最小化式 (2) 在分段网格上的上界，并对价格混合差分的绝对值之和作小幅惩罚。整数核验不使用线性规划解的浮点最优性。记录包含 1382976 个离散状态和 3035648 个几何小格。以上属于计算机辅助证明，未作 Lean 端到端形式化或外部独立审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

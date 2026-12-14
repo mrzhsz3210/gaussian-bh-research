@@ -1,0 +1,11 @@
+checked 90 samples
+checked 180 samples
+checked 270 samples
+checked 360 samples
+checked 450 samples
+checked 540 samples
+checked 630 samples
+checked 720 samples
+checked 810 samples
+checked 900 samples
+PASS. Largest absolute discrepancy on 900 samples <= 7438 / 10^12

@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维首项中允许另一条近边的改进 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　扣除重复项，按条件方差控制截断</a><a class="subitem" href="#s2">2　拆成两个单变量函数</a><a class="subitem" href="#s3">3　沿轴积分的下界和单侧界</a><a class="subitem" href="#s4">4　沿轴直接控制总增益</a><a class="subitem" href="#s5">5　核验</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/paths/single.md">Markdown ↗</a></div><div class="source-path">night/paths/single.md</div></div><section lang="zh-CN" data-source="night/paths/single.md"><h1>六维首项中允许另一条近边的改进</h1>
+<p>采用<a href="night--paths--proof.html">单对证明</a>的同簇条件。以下两类都满足</p>
+<div data-tex="display">\lim\mathrm{FDR}/q\le 5.9999/6&lt;1 .</div>
+<p>可先将四个真零重标号。将距离乘 20 后，条件分别如下。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">20d_{12}</span></th>
+<th><span data-tex="inline">20d_{13}</span></th>
+<th><span data-tex="inline">20d_{14},20d_{23},20d_{24},20d_{34}</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">[12,20]</span></td>
+<td><span data-tex="inline">\ge44</span></td>
+<td>各 <span data-tex="inline">\ge44</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">[20,44]</span></td>
+<td><span data-tex="inline">\ge44</span></td>
+<td>各 <span data-tex="inline">\ge55</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>使用<a href="night--paths--proof.html">单对证明</a>的逐路径式 (1) 与期望式 (2)，改用各边自己的下端。第一行使用<a href="../night/paths/narrow44.json">新三段价格</a>，第二行使用<a href="../night/paths/tested55.json">原表</a>末七段。四个真零必须共用两条备择路径的切点。下文补充四种增加精度的估计。采用<a href="night--six--proof.html">轴投影证明</a>的记号 <span data-tex="inline">X_i=c_{3i}W_i,Y_i=c_{2i}W_i,v,w,R,\phi_{LJ},D(s,u),F_{LJ}</span>，此处 <span data-tex="inline">i,j</span> 表示两个备择。当前真零的单项增益为 <span data-tex="inline">\mathbb E R</span>。双副本仍用原表。也一并取<a href="night--six--excess.html">单项超额界</a>。</p>
+<h2 id="s1">1　扣除重复项，按条件方差控制截断</h2>
+<p>对 <span data-tex="inline">i\ne j</span>，令</p>
+<div data-tex="display">\delta_i=\phi_{12}(\min(X_i,Y_j))-\phi_{12}(X_i),\qquad
+ H_i=\phi_{13}(X_i)+\delta_i .</div>
+<p>有恒等式</p>
+<div data-tex="display">R=H_1+H_2-\phi_{13}(\min(X_1,X_2)). \tag{1}</div>
+<p>较大的 <span data-tex="inline">X_i</span> 给出 <span data-tex="inline">H_i=R</span>，较小者有 <span data-tex="inline">\delta_j=0</span>。发生并列时同样成立。对每一项都能分别使用轴投影证明第三节的
+<span data-tex="inline">H_i\le A_\lambda(X_i)+(\phi_{12}(Y_j)-\lambda)_+</span>，因为该证明对 <span data-tex="inline">\min(X_i,Y_j)</span> 本身成立。</p>
+<p>给定 <span data-tex="inline">X_i=x</span>。若 <span data-tex="inline">x\le1</span>，则 <span data-tex="inline">\delta_i\le0</span>。若 <span data-tex="inline">x&gt;1</span>，置 <span data-tex="inline">b=\min(x,2)</span>，有</p>
+<div data-tex="display">\delta_i=\min(Y_j,1)-\tfrac12\min(Y_j,b)-1+b/2 .</div>
+<p>用实际长度单位，两个备择距离为 <span data-tex="inline">T</span>，真零到轴的距离为 <span data-tex="inline">z</span>，到第 <span data-tex="inline">i</span> 个备择距离为 <span data-tex="inline">s_i</span>。当 <span data-tex="inline">s_i&gt;0</span> 时，给定 <span data-tex="inline">\log X_i</span> 后 <span data-tex="inline">\log Y_j</span> 的标准差等于 <span data-tex="inline">\sigma=Tz/s_i</span>，这是两位移所张平行四边形的面积除以底边。故条件期望不超过</p>
+<div data-tex="display">\eta_\sigma(b)=\sup_u\{D(\sigma,u)-\tfrac b2D(\sigma,u-\log b)-1+b/2\}.</div>
+<p>对 <span data-tex="inline">b</span> 凸，因为每个固定分布下 <span data-tex="inline">-\min(Y_j,b)</span> 凸。对 <span data-tex="inline">\sigma</span> 非增，因为增加的方差可分解成独立的乘法因子，给定这个因子只改变位置参数。零方差上界为 <span data-tex="inline">(b-1)/2</span>，也可用于 <span data-tex="inline">s_i=0</span>。</p>
+<p><a href="../night/paths/chord.py">条件制表</a>将 <span data-tex="inline">\sigma</span> 换成以 <span data-tex="inline">1/4</span> 为单位、截到 6 的下界。若距离以 <span data-tex="inline">1/20</span> 编码，轴间距下端为 <span data-tex="inline">T_0</span>，离轴下端为 <span data-tex="inline">z_0</span>，<span data-tex="inline">s_i</span> 所在格号不超过 <span data-tex="inline">k&lt;120</span>，则下界的编号为 <span data-tex="inline">\min(24,\lfloor T_0z_0/(5(k+1))\rfloor)</span>。末距格不用此界。<span data-tex="inline">b=1</span> 时值为零。对于 <span data-tex="inline">b=5/4,3/2,7/4,2</span>，正标准差时导数符号为</p>
+<div data-tex="display">2\Phi(a)-\Phi(a+\log b/\sigma),\qquad a=-u/\sigma-\sigma/2 .</div>
+<p>按<a href="night--six--excess.html">单项超额界</a>的正态密度比论证只有一个极大点。程序检查两端符号后做 50 步二分，对正系数项用右端、负系数项用左端。以各节点上界连弦，再把上界延伸至 <span data-tex="inline">x\le1</span> 时为零、<span data-tex="inline">x\ge2</span> 时为最后节点值。</p>
+<p>将弦加到 <span data-tex="inline">\phi_{13}(x)</span> 上后，得到若干 <span data-tex="inline">\min(x/t,1)</span> 的线性组合。节点 <span data-tex="inline">t</span> 的系数是该处斜率降幅乘 <span data-tex="inline">t</span>。程序检查系数绝对值之和不超过 4，采用轴投影证明第四节的双线性插值误差及向外取整。对于 <span data-tex="inline">\log c_3\le-5</span> 直接用 <span data-tex="inline">H_i\le\min(X_i,1)</span>，期望至多 <span data-tex="inline">e^{-5}</span>。对于 <span data-tex="inline">\log c_3\ge8</span> 用末节点值加 <span data-tex="inline">\frac23\Pr(X_i\le3)</span>，概率按同一文稿的尾部界计算。</p>
+<h2 id="s2">2　拆成两个单变量函数</h2>
+<p><a href="../night/paths/surplus.py">另一组价格</a>使用 16 对参数 <span data-tex="inline">\lambda=i/16,t=j/12</span>，均满足 <span data-tex="inline">4\lambda/3\le t\le2/3</span>。定义</p>
+<div data-tex="display">\begin{aligned}
+ M(x)&amp;=\max(t,\phi_{13}(x),\phi_{23}(x)+\lambda),\\
+ N(x)&amp;=(\phi_{23}(x)+\min(x,1)/2-t)_+,\\
+ L_\lambda(y)&amp;=\min(y/2,\max(\lambda,1-y/2)).
+\end{aligned}</div>
+<p>有两个方向的逐点界，其中之一为</p>
+<div data-tex="display">R\le M(X_1)+N(X_2)+L_\lambda(Y_2)-\lambda .\tag{2}</div>
+<p>当 <span data-tex="inline">Y_2\ge2\lambda</span>，<span data-tex="inline">L_\lambda(Y_2)\ge\max(\lambda,\phi_{12}(Y_2))</span>。若 <span data-tex="inline">v=X_1</span>，用 <span data-tex="inline">w=v</span> 或 <span data-tex="inline">w=Y_2</span> 分别比较。若 <span data-tex="inline">v=X_2</span>，用 <span data-tex="inline">w\le v</span> 与 <span data-tex="inline">\phi_{12}(w)\le\min(v,1)/2</span>，所以 <span data-tex="inline">R\le t+N(X_2)</span>。当 <span data-tex="inline">Y_2&lt;2\lambda</span>，有 <span data-tex="inline">w\le Y_2</span> 且 <span data-tex="inline">L_\lambda(Y_2)=Y_2/2</span>。若 <span data-tex="inline">v=X_1</span> 用 <span data-tex="inline">M\ge\phi_{23}+\lambda</span>。若 <span data-tex="inline">v=X_2</span>，则 <span data-tex="inline">\phi_{23}(v)\le Y_2/6\le t-\lambda</span>。式 (2) 得证。</p>
+<p>末两项的期望至多为 <span data-tex="inline">\eta_{s_2}(2-2\lambda)</span>，取距离下端。<span data-tex="inline">M,N</span> 在 <span data-tex="inline">[0,1],[1,2],[2,3]</span> 各是仿射函数的最大值，在 3 后为常数。沿步长 <span data-tex="inline">1/8</span> 取弦，以分母 96 将折线表示为常数及 <span data-tex="inline">\min(x/u,1)</span> 的组合，系数绝对值之和不含常数小于 8。制表同第一节。小切点用初值加 <span data-tex="inline">e^{-5}</span>，大切点用末值加 <span data-tex="inline">\Pr(X\le3)</span>，距离至少 6 时用初值加 <span data-tex="inline">\mathbb E\min(X,1)</span> 的上界。后者是因为两函数都不超过初值加 <span data-tex="inline">\min(x,1)</span>。<a href="../night/paths/sur.hpp">整数读取</a>在两方向和全部参数中取小。</p>
+<h2 id="s3">3　沿轴积分的下界和单侧界</h2>
+<p>以下两节只用于有限轴面板。令 <span data-tex="inline">U,Z</span> 为轴投影证明的两个独立标准正态，按实际长度记轴坐标为 <span data-tex="inline">x</span>。给定 <span data-tex="inline">U</span>，</p>
+<div data-tex="display">m_1=\log c_{31}-xU-x^2/2,\qquad
+ m_2=\log c_{32}+(T-x)U-(T-x)^2/2,\qquad
+ X_i=\exp(m_i+zZ-z^2/2).</div>
+<p>记</p>
+<div data-tex="display">\psi_{LJ}(z,m)=D(z,m-\log L)-D(z,m-\log J).</div>
+<p>这是 <span data-tex="inline">\phi_{LJ}</span> 在给定轴坐标随机量后的条件期望。对固定 <span data-tex="inline">z&gt;0</span>，关于 <span data-tex="inline">m</span> 单峰。导数符号判据同第一节，把 2 改成 <span data-tex="inline">J/L</span>，把 <span data-tex="inline">\log b</span> 改成 <span data-tex="inline">\log(J/L)</span>，<span data-tex="inline">a</span> 中的 <span data-tex="inline">u</span> 用 <span data-tex="inline">m-\log L</span>。对 <span data-tex="inline">z&gt;0</span> 的导数符号为 <span data-tex="inline">2m-\log(LJ)-z^2</span>，直接用 <span data-tex="inline">D_z</span> 相减可得。由连续性，闭矩形上的最小值在四角之一，即使矩形含 <span data-tex="inline">z=0</span> 也成立。</p>
+<p><a href="../night/paths/capcurve.py">积分表</a>在 <span data-tex="inline">U\in[-3,3]</span> 上分成 120 格，用分布函数左右外包之差作为各格质量下界。对每格，把 <span data-tex="inline">m_i</span> 区间按 <span data-tex="inline">1/40</span> 向外取整。线性自变量 <span data-tex="inline">U</span> 只需看两端，对轴向坐标还要检验抛物线顶点。离轴区间宽度为 <span data-tex="inline">1/10</span>。矩形的 <span data-tex="inline">m</span> 范围超出 <span data-tex="inline">[-8,8]</span> 就用零作期望下界。代码中对 <span data-tex="inline">\log c_3</span> 两个无界端以 <span data-tex="inline">\pm250</span> 标记，只在与有限窗口比较时用，轴向绝对值至多 16、<span data-tex="inline">|U|\le3</span>，位移幅度不超 176，故标记在位移后仍严格位于窗口外。</p>
+<p>将两个 <span data-tex="inline">m_i</span> 逐端取较小，使用 <span data-tex="inline">\psi_{13}</span> 的四角下界，乘每格质量下界求和，得到 (1) 中被扣项的下界。未积分的尾部只贡献非负量。</p>
+<p>还可估计 <span data-tex="inline">\delta_1</span>。因 <span data-tex="inline">\log(Y_2/X_1)</span> 的 <span data-tex="inline">U</span> 系数为 <span data-tex="inline">T</span>，存在含无穷端点的截断 <span data-tex="inline">r</span>，使</p>
+<div data-tex="display">\mathbb E\delta_1=\mathbb E\big[\mathbf1_{\{U\le r\}}(\phi_{12}(Y_2)-\phi_{12}(X_1))\big].</div>
+<p>当 <span data-tex="inline">T=0</span> 只需恒真或恒假两种。对一格内的 <span data-tex="inline">r</span>，减项用整个位于截断左侧的格按 <span data-tex="inline">\psi_{12}</span> 做下界。正项在该格上端 <span data-tex="inline">r_+</span> 取上界，可用以下三项之最小。</p>
+<div data-tex="display">F_{12}(s_2),\qquad \Phi(r_+)F_{12}(z),\qquad
+ \int_0^{1/2}\big[\Phi(h)-\Phi(h-l)\big]\,dy ,
+ \quad l=\frac{\log((1-y)/y)}{|T-x|},\quad h=\min(r_+,l/2).</div>
+<p>第一项直接取整条正态的超水平集界，第二项给定 <span data-tex="inline">U</span>，第三项给定 <span data-tex="inline">Z</span>。第三项利用 <span data-tex="inline">U\le r_+</span> 中正态质量最大的长度 <span data-tex="inline">l</span> 区间以 <span data-tex="inline">h</span> 为右端。轴距离用下界，为零时改用 <span data-tex="inline">\Phi(r_+)/2</span>。函数对 <span data-tex="inline">y</span> 非增，取 128 等分左和。最左一格包含全部 <span data-tex="inline">r\le-2.95</span>，最右包含 <span data-tex="inline">r\ge3</span>，取上端 <span data-tex="inline">+\infty</span>。交换两端时令 <span data-tex="inline">U</span> 反向。由此可分别给两个 <span data-tex="inline">H_i</span> 取更小的上界。</p>
+<h2 id="s4">4　沿轴直接控制总增益</h2>
+<p>给定 <span data-tex="inline">U</span>，<span data-tex="inline">v,w</span> 都具有同一个随机乘数 <span data-tex="inline">\exp(zZ-z^2/2)</span>。<span data-tex="inline">v</span> 的对数位置为 <span data-tex="inline">m=\max(m_1,m_2)</span>，<span data-tex="inline">w</span> 的对数位置不大于 <span data-tex="inline">m</span>。于是</p>
+<div data-tex="display">\mathbb E[R\mid U]\le\psi_{23}(z,m)+\sup_{a\le m}\psi_{12}(z,a).</div>
+<p><a href="../night/paths/peak.py">峰值表</a>在 <span data-tex="inline">[-8,8]</span> 上按 <span data-tex="inline">1/200</span> 取点。每个格点对 <span data-tex="inline">z</span> 考虑两端及区间内的驻点 <span data-tex="inline">z^2=2m-\log(LJ)</span>。各 <span data-tex="inline">\psi</span> 对位置参数的 Lipschitz 常数至多 1，可从 <span data-tex="inline">\phi_{LJ}(e^x)</span> 的分段导数看出。以最近点舍入，函数各补 <span data-tex="inline">1/400</span>，并对 <span data-tex="inline">\psi_{12}</span> 取前缀最大值。最近点映射非降，故 <span data-tex="inline">a\le m</span> 不会被漏掉。小于 <span data-tex="inline">-8</span> 的前缀用 <span data-tex="inline">e^{-8}/2</span>，若 <span data-tex="inline">m&lt;-8</span> 总和至多 <span data-tex="inline">e^{-8}</span>。若 <span data-tex="inline">m&gt;8</span>，总和至多 <span data-tex="inline">1/2+\Pr(v\le3\mid U)/3</span>。</p>
+<p><a href="../night/paths/hpeak.hpp">投影核</a>把小格合成 <span data-tex="inline">1/40</span> 的格，使用覆盖查询区间的两个重叠等长二进制块求最大。对于退化到边界一点的区间，可任选覆盖该点的一侧。若各格质量下界为 <span data-tex="inline">p_i</span>，增益上界为 <span data-tex="inline">b_i</span>，则取 <span data-tex="inline">1-\sum_i p_i(1-b_i)</span>，尾部按 1 处理。</p>
+<h2 id="s5">5　核验</h2>
+<p><a href="../night/paths/check_asym.py">主程序</a>从头生成全部表并在临时目录重编译<a href="../night/paths/asym.cpp">几何程序</a>。价格用 <span data-tex="inline">10^{-6}</span> 整数。条件表和区间表均在 Python 中用 Arb 包围，混合矩阵的最大绝对整数和不超过 <span data-tex="inline">8\cdot10^6(10^6+1)</span>。轴积分用带符号 64 位整数，单个累积质量至多 <span data-tex="inline">10^6</span>，上界表各项不超过 <span data-tex="inline">2\cdot10^6</span>。几何条件沿用<a href="night--paths--proof.html">单对证明</a>。只有对应两行或两列的跨边要求完全相同时才准许组内交换剪枝。第二行不对 34 边加实际的上端限制，程序中的 1000 大于有限格间可出现的轴向差，末面板的异侧下界也不会达到这一数值。路径系数中后两项固定为 <span data-tex="inline">(4,0)</span>。</p>
+<p><a href="../night/paths/asym-run.log">完整日志</a>检验 10 段、每段 12 套路径不等式、121 个轴面板和每面板 253 个切点类别对，所有结果均不超过初始目标 <span data-tex="inline">1.9999</span>。沿用式 (2) 的期望比较，得所述结论。</p>
+<pre><code class="language-powershell">py -3.11 -B -u check_asym.py
+py -3.11 -B intersect.py
+</code></pre>
+<p>第二步需先运行<a href="night--paths--proof.html">单对验证</a>和<a href="night--six--radial.html">最短距离 2.2 验证</a>。<a href="../night/paths/intersect.py">交集程序</a>按全部标记排列核查。<a href="../night/paths/intersect.txt">输出</a>中 846 类被单对证明排除 163 类，另由本页两行分别排除 20 与 112 类，<a href="../night/paths/after_single.csv">剩余 551 类</a>。类数取决于固定的格划分。</p>
+<p>三段候选的重拟合可用以下命令。核查现有证书无需 SciPy。</p>
+<pre><code class="language-powershell">py -3.11 -B -c &quot;from publish_price import *; ranges[:]=[(12,16),(16,18),(18,20)]; publish(44,'trial')&quot;
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

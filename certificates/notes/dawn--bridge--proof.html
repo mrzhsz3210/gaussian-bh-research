@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Two-sided Gaussian BH can exceed 5% with 203 tests · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. Examples and context</a><a class="subitem" href="#s2">2. A bounded statistic with finitely many thresholds</a><a class="subitem" href="#s3">3. The conditional polynomials at the starting correlation</a><a class="subitem" href="#s4">4. Varying the signal correlation with the null law fixed</a><a class="subitem" href="#s5">5. Error balance and reproducibility</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/bridge/proof.md">Markdown ↗</a></div><div class="source-path">dawn/bridge/proof.md</div></div><section lang="en" data-source="dawn/bridge/proof.md"><h1>Two-sided Gaussian BH can exceed 5% with 203 tests</h1>
+<p><strong>Research draft, 14 December 2026.</strong> We give finite Gaussian counterexamples with strictly positive correlations and a positive definite covariance matrix. At a nominal level of <span data-tex="inline">0.05</span> the number of tests is 203 with two signals, or 210 with one. The main device is to keep the null law fixed and increase the correlation between a signal and the standardized average null statistic. A complex Gaussian integral computes the change using only the signal thresholds.</p>
+<h2 id="s1">1. Examples and context</h2>
+<p>Let <span data-tex="inline">K=n+m</span> denote the total number of tests, <span data-tex="inline">m</span> the number of nonzero means. With <span data-tex="inline">Z,E,E_j,\epsilon_i</span> mutually independent standard normals, define</p>
+<div data-tex="display">X_i=bZ+\sigma\epsilon_i,\quad 1\le i\le n,\qquad
+ \sigma=\sqrt{1-b^2},\quad B=\sqrt{b^2+\sigma^2/n},\qquad
+ U=\frac{1}{nB}\sum_{i=1}^n X_i .</div>
+<p>Set</p>
+<div data-tex="display">d=\frac{996}{1000}(B/b-1),\qquad
+ \gamma=(1+d)b/B,\qquad Y=\gamma U+\sqrt{1-\gamma^2}\,E .</div>
+<p>Each signal statistic is</p>
+<div data-tex="display">T_j=\mu+\sqrt{1-\varepsilon^2}Y+\varepsilon E_j,\qquad 1\le j\le m,
+ \tag{1}</div>
+<p>where <span data-tex="inline">\varepsilon=10^{-12}</span> if <span data-tex="inline">m=2</span>, zero if <span data-tex="inline">m=1</span>. The independent residuals and <span data-tex="inline">\gamma&lt;1</span> imply positive definiteness. All off-diagonal correlations are strictly positive. Use the two-sided values <span data-tex="inline">2\bar\Phi(|X_i|)</span> and <span data-tex="inline">2\bar\Phi(|T_j|)</span>. For the BH last rank <span data-tex="inline">R=\max(\{0\}\cup\{j:P_{(j)}\le jq/K\})</span> and the number <span data-tex="inline">V</span> of rejected true nulls, let <span data-tex="inline">\mathrm{FDR}=\mathbb E[V/(R\vee1)]</span>.</p>
+<p><strong>Theorem.</strong> In each row the FDR divided by <span data-tex="inline">q</span> strictly exceeds the last column. All terminating decimals specifying the models are exact. The integer <span data-tex="inline">L</span> is a computational cutoff, not a change to the BH procedure.</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">K</span></th>
+<th style="text-align:right"><span data-tex="inline">m</span></th>
+<th style="text-align:right"><span data-tex="inline">q</span></th>
+<th style="text-align:right"><span data-tex="inline">b</span></th>
+<th style="text-align:right"><span data-tex="inline">\mu</span></th>
+<th style="text-align:right"><span data-tex="inline">L</span></th>
+<th style="text-align:right">Lower bound</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">203</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.05</td>
+<td style="text-align:right">0.271</td>
+<td style="text-align:right">4.550</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">1.000019</td>
+</tr>
+<tr>
+<td style="text-align:right">210</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.05</td>
+<td style="text-align:right">0.232</td>
+<td style="text-align:right">4.615</td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">1.000006</td>
+</tr>
+<tr>
+<td style="text-align:right">116</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.01</td>
+<td style="text-align:right">0.329</td>
+<td style="text-align:right">5.153</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">1.000037</td>
+</tr>
+<tr>
+<td style="text-align:right">83</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.001</td>
+<td style="text-align:right">0.442</td>
+<td style="text-align:right">6.240</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">1.000103</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="https://hexagonmath.org/pdf/2612.00070v1#page=12">Meng, Table 1 and Open Problem 2</a> reports witnesses with 220, 237, 124 and 86 tests respectively in a one-factor family. We used those examples as starting points. In (1) the signal is allowed to depend on the average of the independent null residuals. This changes the admissible model. In particular the last row does not contradict <a href="https://doi.org/10.5281/zenodo.24799171">He’s sharp half-window bound</a> at level <span data-tex="inline">0.001</span>, which assumes conditional independence from the nulls given the common factor. Combining the first row with the <a href="dawn--twoside--three.html">four-test theorem</a> gives</p>
+<div data-tex="display">5\le K^*(0.05,\mathcal G)\le203</div>
+<p>in the unrestricted two-sided Gaussian class. We claim no minimality of the examples. The comparison here is with the nominal level. It does not compare with the worst global-null FDR in dimension 203.</p>
+<h2 id="s2">2. A bounded statistic with finitely many thresholds</h2>
+<p>First put <span data-tex="inline">\varepsilon=0</span>. Interpolate the signal correlation using <span data-tex="inline">r\in[1,1+d]</span> in place of <span data-tex="inline">1+d</span> in <span data-tex="inline">\gamma</span>, and write <span data-tex="inline">Y_r</span> for the resulting standard normal. Thus <span data-tex="inline">\operatorname{cov}(X_i,Y_r)=rb</span>. At <span data-tex="inline">r=1</span> the joint law is the same as with <span data-tex="inline">Y_1=Z</span>. Set</p>
+<div data-tex="display">z_j=\bar\Phi^{-1}(qj/(2K)),\qquad c_j=z_j-\mu,\qquad
+ N_j=\#\{i\le n:|X_i|\ge z_j\}.</div>
+<p>Approximate a signal's rank-<span data-tex="inline">j</span> criterion by <span data-tex="inline">Y_r\ge c_j</span>, paying at most <span data-tex="inline">\bar\Phi(z_K+\mu)</span> in expected FDP for the discarded negative arm. Only <span data-tex="inline">j&gt;m</span> matters. Let <span data-tex="inline">R_1</span> be the last rank if all signals always pass, and <span data-tex="inline">R_0</span> that if none passes. Then <span data-tex="inline">R_1\ge m</span> and <span data-tex="inline">N_{R_1}=R_1-m</span>. If the signal passes at <span data-tex="inline">R_1</span>, the rank is <span data-tex="inline">R_1</span>. Otherwise the FDP is the indicator of <span data-tex="inline">R_0&gt;0</span>, with only nulls rejected. Indeed in the latter case the signal cannot pass at any smaller rank. When <span data-tex="inline">R_1=m</span> the FDP is zero either way.</p>
+<p>For computation only, set the payoff to zero when <span data-tex="inline">N_L&gt;L-m</span>. Otherwise use the same rule with both ranks restricted to <span data-tex="inline">j\le L</span>. Call the bounded result <span data-tex="inline">f</span>. Whenever <span data-tex="inline">R_1\le L</span> this rule is exact for the positive arm, and always <span data-tex="inline">0\le f\le1</span>. Its expected error is at most</p>
+<div data-tex="display">\Pr(R_1&gt;L)\le\sum_{j=L+1}^K\Pr(N_j=j-m).
+ \tag{2}</div>
+<p>We bound the probability of the union conditionally on <span data-tex="inline">Z=y</span>. Put</p>
+<div data-tex="display">p_j(y)=\bar\Phi((z_j-by)/\sigma)+\bar\Phi((z_j+by)/\sigma).</div>
+<p>This is even and nondecreasing on <span data-tex="inline">y\ge0</span>. On each interval <span data-tex="inline">[i/20,(i+1)/20]</span>, <span data-tex="inline">0\le i&lt;140</span>, bound the conditional binomial mass for <span data-tex="inline">j</span> by clipping <span data-tex="inline">(j-m)/n</span> to the interval of values of <span data-tex="inline">p_j</span>. Cap the sum at one, multiply by the Gaussian mass of the interval and double for the two signs. Add <span data-tex="inline">2\bar\Phi(7)</span> for the remaining tail. Denote the result by <span data-tex="inline">P_{\rm hi}</span>.</p>
+<h2 id="s3">3. The conditional polynomials at the starting correlation</h2>
+<p>Here conditional nulls given <span data-tex="inline">Y_1=y</span> are independent <span data-tex="inline">N(by,\sigma^2)</span> variables. We suppress <span data-tex="inline">y</span> in <span data-tex="inline">p_j</span>. Put <span data-tex="inline">M=L-m</span>. For <span data-tex="inline">k=M,\ldots,1</span>, define</p>
+<div data-tex="display">H_k=\sum_{u=0}^{M-k}\binom{n-k}{u}p_L^u(1-p_L)^{n-k-u}
+       -\sum_{l=k+1}^M\binom{n-k}{l-k}p_{l+m}^{l-k}H_l .
+ \tag{3}</div>
+<p>Given <span data-tex="inline">k</span> specified passing nulls at rank <span data-tex="inline">k+m</span>, <span data-tex="inline">H_k</span> is the probability, for the remaining <span data-tex="inline">n-k</span> nulls, of respecting the cap on <span data-tex="inline">N_L</span> and failing to trigger a larger rank up to <span data-tex="inline">L</span>. To see the recursion, from the cap probability subtract cases classified by the largest larger feasible rank <span data-tex="inline">l+m</span>. Exactly <span data-tex="inline">l-k</span> of the remaining nulls then pass at <span data-tex="inline">l+m</span>, by failure of the next rank or by the cap at <span data-tex="inline">L</span>. In particular, when the capped rank is <span data-tex="inline">k+m</span>, exactly <span data-tex="inline">k</span> true nulls pass there. No additional null p-value is at most that rank's p-value cutoff, including when <span data-tex="inline">k=M</span>.</p>
+<p>For <span data-tex="inline">k</span> independent uniforms let <span data-tex="inline">T_k(u)</span> be the probability that their maximum is at most <span data-tex="inline">u</span> and each of their order statistics exceeds its corresponding <span data-tex="inline">p_j</span>, <span data-tex="inline">1\le j\le k</span>. For <span data-tex="inline">u\ge p_k</span>, integration over the maximum gives <span data-tex="inline">T'_k(u)=kT_{k-1}(u)</span> and <span data-tex="inline">T_k(p_k)=0</span>. Consequently</p>
+<div data-tex="display">a_0=1,\quad a_k=-\sum_{j&lt;k}\binom kj a_j p_k^{k-j},\qquad
+ T_k(u)=\sum_{j=0}^k\binom kj a_j u^{k-j}.</div>
+<p>The uniform coordinates stand for conditional probability transforms of the two-sided values. At capped rank <span data-tex="inline">j=k+m</span>, failure of the pure-null rule depends only on these <span data-tex="inline">k</span> passing nulls. The contribution of this rank conditional on <span data-tex="inline">Y_1=y</span>, with the signal passing or failing there respectively, is</p>
+<div data-tex="display">\binom nk H_k
+ \begin{cases}
+ (k/j)p_j^k,&amp;\text{pass},\\
+ p_j^k-T_k(p_j),&amp;\text{fail}.
+ \end{cases}</div>
+<p>Let <span data-tex="inline">g_j(y)</span> denote the first quantity minus the second. It is the conditional expectation of a function <span data-tex="inline">D_j(X)\in[-1,1]</span> of the true vector alone. Thus <span data-tex="inline">f</span> is a term depending only on <span data-tex="inline">X</span> whose expectation is independent of <span data-tex="inline">r</span> plus <span data-tex="inline">\sum_{j=m+1}^L D_j(X)\mathbf1_{\{Y_r\ge c_j\}}</span>. Equations (3) and the polynomials compute <span data-tex="inline">g_j</span> also for complex <span data-tex="inline">y</span> by analytic continuation.</p>
+<p>For the base integral at <span data-tex="inline">r=1</span> split <span data-tex="inline">[-7,7]</span> at the <span data-tex="inline">c_j</span>, using the corresponding pass or fail terms. The omitted contribution is nonnegative. Write <span data-tex="inline">A=nb^2/\sigma^2</span>. For any fixed function of the true vector bounded in modulus by one, its conditional expectation at <span data-tex="inline">y+it</span> has modulus at most <span data-tex="inline">e^{At^2/2}</span>, by integrating the absolute values of the translated Gaussian densities. The continuation is entire by local domination. This applies to each <span data-tex="inline">g_j</span> and to the entire conditional payoff with fixed signal bin. Including the density of <span data-tex="inline">Y_1</span>, the modulus on each disk of radius one about the real line is bounded by <span data-tex="inline">e^{(A+1)/2}</span>. With subinterval length <span data-tex="inline">l&lt;0.46</span> (equality also allowed), 19-point Gauss–Legendre quadrature and the degree-37 Taylor polynomial give the error bound</p>
+<div data-tex="display">2l\, e^{(A+1)/2}(l/2)^{38}/(1-l/2).</div>
+<p>This uses positive weights and exactness on that polynomial. The <a href="../dawn/shift/audit.py">shared quadrature routine</a> uses each actual subinterval length. Write <span data-tex="inline">P_0</span> for the resulting enclosed truncated integral.</p>
+<h2 id="s4">4. Varying the signal correlation with the null law fixed</h2>
+<p>For <span data-tex="inline">c=c_j</span> the change in the expected contribution is</p>
+<div data-tex="display">\phi(c)\int_1^{1+d}\int_{\mathbb R}
+        g'_j(rc+i\sqrt{r^2-1}\,t)\phi(t)\,dt\,dr .
+ \tag{4}</div>
+<p>We give the justification because differentiating a conditional probability under a changing covariance requires care.</p>
+<p>Conditional on <span data-tex="inline">Y_r=y</span>, <span data-tex="inline">X</span> has mean <span data-tex="inline">rby\,\mathbf1</span> and covariance <span data-tex="inline">\sigma^2 I-b^2(r^2-1)\mathbf1\mathbf1^\top</span>. Thus the conditional expectation of <span data-tex="inline">D_j</span> equals</p>
+<div data-tex="display">h(r,y)=\int g_j(ry+i\sqrt{r^2-1}\,t)\phi(t)\,dt .</div>
+<p>Indeed the integral of the complex product densities is absolutely convergent since <span data-tex="inline">A(r^2-1)&lt;0.997</span>. Taking its Fourier transform in the observation vector gives the ordinary characteristic function with exactly the stated mean and covariance. The rank-one subtraction in the covariance comes from averaging a real exponential in <span data-tex="inline">t</span>. Uniqueness of Fourier transforms of finite measures gives the identity. Derivatives under the integral are justified by the same bound with polynomial factors, obtained by differentiating Gaussian densities. For <span data-tex="inline">r&gt;1</span> Gaussian integration by parts in <span data-tex="inline">t</span> gives</p>
+<div data-tex="display">\partial_r h=y\,\mathbb E g'_j(ry+i\sqrt{r^2-1}\,T)
+              -r\,\mathbb E g''_j(ry+i\sqrt{r^2-1}\,T),\qquad T\sim N(0,1).</div>
+<p>This extends continuously from the right at <span data-tex="inline">r=1</span>. Integrating against <span data-tex="inline">\phi(y)</span> on <span data-tex="inline">[c,\infty)</span> leaves precisely the boundary term in (4).</p>
+<h3>4.1. Tail of the complex integral</h3>
+<p>Set <span data-tex="inline">\xi^2=A(r^2-1)</span> and <span data-tex="inline">\lambda=\xi t/\sqrt n</span>. Conditional on a real value <span data-tex="inline">rc</span>, put <span data-tex="inline">p=p_L((1+d)c)</span>, an upper bound on <span data-tex="inline">p_L(rc)</span> since <span data-tex="inline">c&lt;0</span>. The sum of the absolute bin masses of one complex translated normal, over the bins determined by ranks up to <span data-tex="inline">L</span>, is bounded by</p>
+<div data-tex="display">e^{\lambda^2/2}(e^{-\lambda^2/2}+2p).</div>
+<p>In fact the bins that pass at <span data-tex="inline">L</span> have total absolute mass at most <span data-tex="inline">p e^{\lambda^2/2}</span>, while the remaining bin has mass one minus their sum. The sum of absolute differentiated masses is at most <span data-tex="inline">(b/\sigma)(1+|\lambda|)e^{\lambda^2/2}</span> by the normal score identity. Since <span data-tex="inline">D_j</span> is bounded by one and depends only on bins up to <span data-tex="inline">L</span>, the product rule bounds the integrand in (4), before multiplication by <span data-tex="inline">\phi(c)</span>, by</p>
+<div data-tex="display">\frac{nb}{\sigma\sqrt{2\pi}}(1+|t|/\sqrt n)
+ e^{-(1-\xi^2)t^2/2}(e^{-\xi^2t^2/(2n)}+2p)^{n-1}.</div>
+<p>The product of the last two factors is nondecreasing in <span data-tex="inline">\xi^2</span> by logarithmic differentiation. Use <span data-tex="inline">\xi^2=0.997</span>, then on <span data-tex="inline">|t|\ge10</span> replace the exponential inside the parentheses by <span data-tex="inline">e^{-49.85/n}</span>. Integrating the other factors over the whole line gives the bound</p>
+<div data-tex="display">B_j=\frac{2nb}{\sigma\sqrt{2\pi}}
+ (e^{-49.85/n}+2p)^{n-1}
+ \left[\sqrt{\frac{\pi}{2h}}+\frac1{\sqrt n\,h}\right],\qquad h=0.003 .</div>
+<p>It is checked that <span data-tex="inline">B_j&lt;10^{-8}</span> for each use. The actual, smaller bound is retained.</p>
+<h3>4.2. An enclosed contour computation on the compact part</h3>
+<p>Set <span data-tex="inline">u=r-1</span>, <span data-tex="inline">w=uc+i\sqrt{2u+u^2}\,t</span>, <span data-tex="inline">a=10.1/\sqrt A</span>, <span data-tex="inline">b_*=22.5/\sqrt A</span>, <span data-tex="inline">x=a/b_*</span>, <span data-tex="inline">C=\exp(Ab_*^2/2)</span>, <span data-tex="inline">N=512</span>. On <span data-tex="inline">|t|\le10</span>, the verifier checks <span data-tex="inline">|w|&lt;a</span>. On the larger circle the modulus of <span data-tex="inline">g_j(c+w)</span> is at most <span data-tex="inline">C</span>. Use the discrete Fourier transform of its <span data-tex="inline">N</span> values on <span data-tex="inline">w=a e^{2\pi i l/N}</span> to approximate the Taylor coefficients of degrees <span data-tex="inline">0,\ldots,N-1</span>, dividing transform component <span data-tex="inline">k</span> by <span data-tex="inline">Na^k</span>. For a coefficient of degree <span data-tex="inline">k</span>, higher coefficients of degrees <span data-tex="inline">k+hN</span> contribute an error at most <span data-tex="inline">C b_*^{-k} x^N/(1-x^N)</span> by Cauchy's estimate. Conjugate symmetry allows half of the samples to be reused. Coefficients are real, and the enclosures of their imaginary parts are required to contain zero.</p>
+<p>Differentiate the resulting polynomial. Summing coefficient errors with weights <span data-tex="inline">k a^{k-1}</span> and separately bounding the omitted Taylor tail shows that its derivative approximates <span data-tex="inline">g'_j(c+w)</span> with error at most</p>
+<div data-tex="display">B_*=\frac C{b_*}\frac{x^{N-1}(N+2)}{(1-x)^2(1-x^N)}&lt;10^{-40}.</div>
+<p>For each degree <span data-tex="inline">k\ge1</span> the multiplier for its coefficient in (4), before <span data-tex="inline">\phi(c)</span>, is</p>
+<div data-tex="display">k\sum_{l=0}^{\lfloor(k-1)/2\rfloor}
+ \binom{k-1}{2l}(-1)^l c^{k-1-2l}
+ \frac{2^l\gamma(l+1/2,50)}{\sqrt\pi}
+ \int_0^d u^{k-1-l}(2+u)^l\,du.</div>
+<p>This follows from the even moments on <span data-tex="inline">|t|\le10</span>, where <span data-tex="inline">\gamma</span> is the lower incomplete gamma function. The power integrals satisfy <span data-tex="inline">I_{p,l}=2I_{p,l-1}+I_{p+1,l-1}</span> and <span data-tex="inline">I_{p,0}=d^{p+1}/(p+1)</span>. Add the symmetric uncertainty <span data-tex="inline">d(B_j+B_*)</span> before multiplication by <span data-tex="inline">\phi(c)</span>. Write <span data-tex="inline">P_1</span> for the sum of (4).</p>
+<h2 id="s5">5. Error balance and reproducibility</h2>
+<p>For identical signals a lower bound on FDR is</p>
+<div data-tex="display">P_0+P_1-P_{\rm hi}-\bar\Phi(z_K+\mu).</div>
+<p>The interval below encloses <strong>this expression divided by <span data-tex="inline">q</span></strong>, not the exact ratio. Each displayed central number has absolute uncertainty below <span data-tex="inline">10^{-11}</span>.</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">K</span></th>
+<th style="text-align:right">Lower estimate before perturbation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">203</td>
+<td style="text-align:right">1.000019342331</td>
+</tr>
+<tr>
+<td style="text-align:right">210</td>
+<td style="text-align:right">1.000006202872</td>
+</tr>
+<tr>
+<td style="text-align:right">116</td>
+<td style="text-align:right">1.000037616580</td>
+</tr>
+<tr>
+<td style="text-align:right">83</td>
+<td style="text-align:right">1.000104002431</td>
+</tr>
+</tbody>
+</table></div>
+<p>For <span data-tex="inline">m=2</span> perturb by (1). For either sign and each threshold the probability of a changed decision on that side is at most <span data-tex="inline">\arcsin(\varepsilon)/\pi\le\varepsilon/2</span>. Indeed condition on the length in the plane of <span data-tex="inline">Y,E_j</span>. The angle is uniform, and a fixed threshold picks an arc whose symmetric difference under rotation has length at most twice the rotation angle. For all signal decisions the expected FDP loss is at most <span data-tex="inline">mK\varepsilon</span>. Subtracting this amount establishes the table in Section 1. The construction with <span data-tex="inline">m=1</span> is already positive definite.</p>
+<p>Run <code>py -3.11 -B verify.py</code> in this directory with python-flint and assertions enabled. The <a href="../dawn/bridge/verify.py">verifier</a> checks the complex and real evaluations with 224-bit ball arithmetic. Its <a href="../dawn/bridge/verify.log">log</a> records intermediate values, including the ranks at which the correlation correction is concentrated. The cutoff, model parameters and constants were chosen using exploratory numerical calculations. Only the enclosed inequalities enter the theorem. This proof has not undergone external peer review or end-to-end proof-assistant verification.</p>
+<h3>5.1. Additional checks</h3>
+<p>The <a href="../dawn/bridge/check.py">exact small-dimensional enumeration</a> compares the rank polynomials with BH on all bin multisets for <span data-tex="inline">1\le n\le7</span>, <span data-tex="inline">1\le m\le3</span>, each allowed cutoff and one rational mass vector per cutoff. The <a href="../dawn/bridge/check.log">log</a> gives 336 matched conditional payoffs and 252 successive differences. These examples exercise the formulas and do not replace the argument for arbitrary <span data-tex="inline">n</span>.</p>
+<p>The <a href="../dawn/bridge/Bridge.lean">Lean 4 file</a> proves the deterministic gate switch, count identity at a valid cap, agreement below the cutoff and the necessary count event above the cutoff for any finite list. It imports the repeated-bin identities in <a href="../dawn/audit/Contraction.lean">Contraction</a>. See the <a href="../dawn/bridge/Bridge.log">axiom log</a> and the <a href="dawn--audit--verification.html">reproduction instructions</a>. Probability, analytic continuation, quadrature and the numerical inequalities are outside that formalization.</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

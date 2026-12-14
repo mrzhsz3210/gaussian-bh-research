@@ -1,0 +1,3 @@
+'BH.Circle.witness' does not depend on any axioms
+'BH.Circle.sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Circle.sevenDirections' depends on axioms: [propext, Classical.choice, Quot.sound]

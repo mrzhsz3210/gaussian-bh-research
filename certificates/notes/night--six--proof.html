@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维同簇、四个真零间距至少 2.5 时的首项 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">一、从路径积分转为四个单项</a><a class="subitem" href="#s2">二、沿两个反向备择所在直线投影</a><a class="subitem" href="#s3">三、逐锚点的其他上界</a><a class="subitem" href="#s4">四、用球算术构造整数上界表</a><a class="subitem" href="#s5">五、覆盖连续几何参数</a><a class="subitem" href="#s6">与旧网格的对应</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/proof.md">Markdown ↗</a></div><div class="source-path">night/six/proof.md</div></div><section lang="zh-CN" data-source="night/six/proof.md"><h1>六维同簇、四个真零间距至少 2.5 时的首项</h1>
+<p><strong>结论。</strong> 沿用<a href="next--seven--README.html">首项模型</a>，六个假设中有四个真零，四个真零和两个有效备择都在同一极值簇。若任意两个真零的极值距离 <span data-tex="inline">d_{ij}\ge 5/2</span>，则</p>
+<div data-tex="display">\lim \operatorname{FDR}/q =\mathbb E I/6 &lt; 1-0.00088/6 .</div>
+<p>极限沿参数收敛的子列取。这里 <span data-tex="inline">I</span> 是按 <span data-tex="inline">h=q/6</span> 归一化的簇积分。结论不要求方向共线，不限制备择的切点，也不要求原始相关矩阵非奇异。它只处理首项。没有给出适用的正水平阈值。</p>
+<h2 id="s1">一、从路径积分转为四个单项</h2>
+<p>记 <span data-tex="inline">I_i</span> 为只保留真零 <span data-tex="inline">i</span> 和原来两个备择时的积分，<span data-tex="inline">G_i=\mathbb E I_i-1</span>。对径向权重 <span data-tex="inline">w_i</span>，令 <span data-tex="inline">B_u(w_i,w_j)=\min(\min(w_i,w_j),u\max(w_i,w_j))</span>。取 <span data-tex="inline">\mu=23/25</span>，有</p>
+<div data-tex="display">I-\mu\sum_i I_i\le (1-\mu)\frac{11}6\sum_i w_i+
+ \sum_{i&lt;j}\sum_u c_u B_u(w_i,w_j). \tag{1}</div>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">u</span></th>
+<th><span data-tex="inline">1/5</span></th>
+<th><span data-tex="inline">1/4</span></th>
+<th><span data-tex="inline">1/3</span></th>
+<th><span data-tex="inline">2/5</span></th>
+<th><span data-tex="inline">1/2</span></th>
+<th><span data-tex="inline">3/4</span></th>
+<th><span data-tex="inline">1</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">c_u</span></td>
+<td><span data-tex="inline">-1/66</span></td>
+<td><span data-tex="inline">-14/55</span></td>
+<td><span data-tex="inline">-141/275</span></td>
+<td><span data-tex="inline">-107/110</span></td>
+<td><span data-tex="inline">-18/25</span></td>
+<td><span data-tex="inline">-8/75</span></td>
+<td><span data-tex="inline">21/10</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../night/six/verify.py">复算脚本</a>调用<a href="../advance/critical/chamber.py">有理路径检验</a>，两条备择路径的最小通过秩均按 <span data-tex="inline">7,6,\ldots,2</span> 移动。在真零的全部 <span data-tex="inline">kw_i</span>, <span data-tex="inline">1\le k\le6</span> 切段内，FDP 只依赖备择的状态。可用该段收益最大的已访状态替换整段，再对坐标分别取前缀最大值。归一化 <span data-tex="inline">\max w_i=1</span> 后，每个切段顺序区间内，路径最大值为仿射函数的最大值。检验全部顶点足够。顶点的正权重通过切段等式链连到 1，否则可以整体微调。由此枚举得到 3729 个有理顶点，逐一检验 (1)。细节与<a href="advance--critical--split.html">分簇引理</a>第一节相同。</p>
+<p>由该引理第二节，令 <span data-tex="inline">g_c(d)=\sum c_u\mathbb E B_u</span>。所有 <span data-tex="inline">u&lt;1</span> 的系数非正，故 <span data-tex="inline">d\ge5/2</span> 时 <span data-tex="inline">g_c(d)</span> 不超过 <span data-tex="inline">g_c(5/2)</span> 与零的较大者。由 Arb 算术 <span data-tex="inline">0&lt;g_c(5/2)&lt;0.000473966</span>，于是</p>
+<div data-tex="display">\mathbb E I-6\le (1-\mu)4/3+\mu\Big(\sum_iG_i-2\Big)+6g_c(5/2).</div>
+<p>下面证明 <span data-tex="inline">\sum_i G_i\le 1.88</span>。</p>
+<h2 id="s2">二、沿两个反向备择所在直线投影</h2>
+<p>在同簇极限中，四个真零和两个反向备择是同一欧氏空间内的点。这可由相关矩阵的 Gram 向量乘高斯极值阈值并平移到同一原点后取极限得到。固定一个真零作为锚点，以两反向备择所在直线为第一轴，使反向备择坐标为 <span data-tex="inline">0,T</span>，锚点的投影为 <span data-tex="inline">x</span>，离轴距离为 <span data-tex="inline">z</span>。若两点重合可任选过该点的轴。取独立标准正态 <span data-tex="inline">U,Z</span>，令</p>
+<div data-tex="display">s_1^2=x^2+z^2,\qquad s_2^2=(T-x)^2+z^2,\qquad
+ \log W_1=-xU+zZ-s_1^2/2,\qquad
+ \log W_2=(T-x)U+zZ-s_2^2/2 .</div>
+<p>这给出了对锚点作高斯回归后的联合分布，协方差为两位移向量的内积。锚点改变时，各秩的切点系数 <span data-tex="inline">c_{k\ell}</span> 不变。记</p>
+<div data-tex="display">X_\ell=c_{3\ell}W_\ell,\quad Y_\ell=c_{2\ell}W_\ell,\quad
+ 0\le c_{3\ell}\le c_{2\ell}\le\infty,\qquad
+ v=\max(X_1,X_2),\quad w=\min(v,Y_1,Y_2).</div>
+<p>由<a href="next--seven--same.html">单组积分恒等式</a>，令</p>
+<div data-tex="display">\phi_{LJ}(t)=\min(t/L,1)-\min(t/J,1),\qquad
+ G_i=\mathbb E R,\qquad R=\phi_{12}(w)+\phi_{23}(v).</div>
+<p>先按有限正切点证明，零与无穷切点由保序截断和有界收敛得到。</p>
+<p><strong>投影引理。</strong> 令 <span data-tex="inline">M</span> 表示 <span data-tex="inline">v,w</span> 或 <span data-tex="inline">\min(v,Y_\ell)</span>。当 <span data-tex="inline">0&lt;x&lt;T</span> 时，令 <span data-tex="inline">l=x,r=T-x</span>。若表达式中有 <span data-tex="inline">n_1</span> 条来自第一备择的不同对数直线、<span data-tex="inline">n_2</span> 条来自第二备择的不同对数直线，取</p>
+<div data-tex="display">b=\big(n_1/l+n_2/r\big)^{-1}.</div>
+<p>这里可对每个 <span data-tex="inline">X,Y</span> 各计一次，即使两条线重合。若 <span data-tex="inline">x\notin(0,T)</span>，取 <span data-tex="inline">b=\operatorname{dist}(x,[0,T])</span>。任意长度为 <span data-tex="inline">a</span> 的区间捕获 <span data-tex="inline">\log M</span> 的概率不超过</p>
+<div data-tex="display">2\Phi\left(a/(2\sqrt{b^2+z^2})\right)-1</div>
+<p>（分母为零时用 1）。</p>
+<p>证明时先去掉共同的 <span data-tex="inline">zZ</span>。在段内，事件的原像包含于各条直线对区间的原像之并，长度至多 <span data-tex="inline">a/b</span>。在段外，所有直线斜率同号且绝对值至少 <span data-tex="inline">b</span>，取最大最小后仍有此单调增量下界。标准正态在同一长度下由中心区间取得最大概率。令去掉 <span data-tex="inline">zZ</span> 的变量为 <span data-tex="inline">V</span>，任给中心 <span data-tex="inline">m</span>，则 <span data-tex="inline">|V-m|</span> 在随机序上不小于 <span data-tex="inline">|bU|</span>。加回独立 <span data-tex="inline">zZ</span> 时，给定 <span data-tex="inline">V</span> 的命中概率随 <span data-tex="inline">|V-m|</span> 非增。代入 <span data-tex="inline">|bU|</span> 即得所述卷积上界。</p>
+<p>设</p>
+<div data-tex="display">F_{LJ}(s,\lambda)=\int_{\lambda}^{1-L/J}
+ \left[2\Phi\!\left(\frac{\log((J-L)(1-y)/(Ly))}{2s}\right)-1\right]dy,\quad
+ F_{LJ}(s)=F_{LJ}(s,0).</div>
+<p>在 <span data-tex="inline">s=0</span> 取上端减下端。由超水平集的对数区间长度，投影引理给出
+<span data-tex="inline">\mathbb E(\phi_{LJ}(M)-\lambda)_+\le F_{LJ}(\sqrt{b^2+z^2},\lambda)</span>。
+以 <span data-tex="inline">\sigma_{pq}</span> 记 <span data-tex="inline">n_1=p,n_2=q</span> 所对应的有效标准差。因 <span data-tex="inline">\phi_{12}(w)</span> 的值来自 <span data-tex="inline">v,Y_1,Y_2</span> 三者之一，得到以下四个可同时使用的上界，记 <span data-tex="inline">Q_\ell=\mathbb E\phi_{12}(Y_\ell)</span>。</p>
+<div data-tex="display">\begin{aligned}
+ G_i&amp;\le F_{12}(\sigma_{22})+F_{23}(\sigma_{11}),\\
+ G_i&amp;\le F_{13}(\sigma_{11})+Q_1+Q_2,\\
+ G_i&amp;\le F_{12}(\sigma_{12})+F_{23}(\sigma_{11})+Q_1,\\
+ G_i&amp;\le F_{12}(\sigma_{21})+F_{23}(\sigma_{11})+Q_2.
+\end{aligned}</div>
+<p>最后两行分别用 <span data-tex="inline">\min(v,Y_2),\min(v,Y_1)</span> 替代 <span data-tex="inline">w</span>，再加上被删项的非负收益。</p>
+<h2 id="s3">三、逐锚点的其他上界</h2>
+<p>下面的每个式子都是 <span data-tex="inline">G_i</span> 的一个上界，可分别求值取小。令 <span data-tex="inline">\lambda\in\{0,1/8,2/8,3/8,4/8\}</span>，定义</p>
+<div data-tex="display">\begin{aligned}
+ A_\lambda(t)&amp;=\phi_{13}(t)+\min(t/2,1)-(1-\lambda)\min(t/(2-2\lambda),1),\\
+ P(t)&amp;=\phi_{13}(t)+(1/2-2t/3)_+,\\
+ H(t)&amp;=A_{1/4}(t)+(1/2-2t/3)_+,\qquad
+ Q_{\ell,\lambda}=\mathbb E(\phi_{12}(Y_\ell)-\lambda)_+ .
+\end{aligned}</div>
+<p>注意 <span data-tex="inline">Q_{\ell,0}=Q_\ell</span>。</p>
+<ol>
+<li>在 <span data-tex="inline">v=X_1</span> 时有 <span data-tex="inline">R\le A_\lambda(X_1)+(\phi_{12}(Y_2)-\lambda)_+</span>。若 <span data-tex="inline">w=v</span>，由 <span data-tex="inline">A_\lambda\ge\phi_{13}</span> 即得。若 <span data-tex="inline">w&lt;v</span>，必有 <span data-tex="inline">w=Y_2</span>。当 <span data-tex="inline">v\le1</span> 时 <span data-tex="inline">\phi_{12}(w)\le\phi_{12}(v)</span>，当 <span data-tex="inline">v\ge1</span> 时 <span data-tex="inline">A_\lambda(v)-\phi_{13}(v)=(\lambda-\phi_{12}(v))_+</span>。将两个方向的非负上界相加再分别选 <span data-tex="inline">\lambda</span>，得</li>
+</ol>
+<div data-tex="display">G_i\le\min_\lambda(\mathbb E A_\lambda(X_1)+Q_{2,\lambda})
+       +\min_\lambda(\mathbb E A_\lambda(X_2)+Q_{1,\lambda}).</div>
+<ol start="2">
+<li>对 <span data-tex="inline">\psi_\ell=\max(\phi_{13}(X_\ell),\phi_{12}(Y_\ell))</span>，有 <span data-tex="inline">R\le\psi_1+\psi_2</span>。当 <span data-tex="inline">w&lt;v</span> 时，两个增益来自不同备择，且 <span data-tex="inline">\phi_{23}\le\phi_{13}</span>。又 <span data-tex="inline">X_\ell\le Y_\ell</span> 意味着 <span data-tex="inline">\psi_\ell\le P(X_\ell)</span>，所以</li>
+</ol>
+<div data-tex="display">G_i\le\sum_{\ell=1,2}\min\{\mathbb E P(X_\ell),F_{13}(s_\ell)+F_{12}(s_\ell)\}.</div>
+<ol start="3">
+<li>若 <span data-tex="inline">v=X_1</span>，采用第 1 条的 <span data-tex="inline">\lambda=1/4</span>。若 <span data-tex="inline">v=X_2</span>，则 <span data-tex="inline">w\ge X_1</span>，从而 <span data-tex="inline">\phi_{12}(w)\le P(X_1)\le H(X_1)</span>。因此</li>
+</ol>
+<div data-tex="display">G_i\le\mathbb E H(X_1)+\mathbb E\phi_{23}(X_2)+Q_{2,1/4}.</div>
+<p>交换两个下标亦然。
+4. 由 <span data-tex="inline">w\le Y_\ell</span> 得</p>
+<div data-tex="display">G_i\le\min\{1/3,\sum_\ell\mathbb E\phi_{23}(X_\ell)\}+
+                  \min_\ell\tfrac12\mathbb E\min(Y_\ell,1).</div>
+<ol start="5">
+<li>对任一 <span data-tex="inline">\ell</span>，若 <span data-tex="inline">R&gt;2/3</span> 则 <span data-tex="inline">w&lt;v</span>。若 <span data-tex="inline">w=Y_\ell</span>，用 <span data-tex="inline">\phi_{23}(v)\le1/3</span>，若 <span data-tex="inline">v=X_\ell</span>，用 <span data-tex="inline">\phi_{12}(w)\le1/2</span>。故</li>
+</ol>
+<div data-tex="display">R\le 2/3+(\phi_{12}(Y_\ell)-1/3)_++(\phi_{23}(X_\ell)-1/6)_+ .</div>
+<p>当峰值为 <span data-tex="inline">a=1-L/J</span> 时，<span data-tex="inline">\int_0^\infty(\phi_{LJ}(t)-b)_+\,dt/t =(1-b)\log((1-b)/(1-a))-b\log(a/b)</span>。将上式的两项积分乘对数正态的对数密度上界 <span data-tex="inline">1/(s_\ell\sqrt{2\pi})</span>，经 Arb 检验得到
+<span data-tex="inline">G_i\le 2/3+0.051/\max(s_1,s_2)</span>。分母为零时改用无条件上界 <span data-tex="inline">5/6</span>。</p>
+<h2 id="s4">四、用球算术构造整数上界表</h2>
+<p><a href="../night/six/tables.py">制表程序</a>将所有上界按 <span data-tex="inline">10^{-6}</span> 为单位向上包围。距离格宽 <span data-tex="inline">1/20</span>，第 120 格为 <span data-tex="inline">[6,\infty)</span>。所有 <span data-tex="inline">F</span> 函数在标准差上非增，各格用左端。在积分变量上亦非增，采用 512 等分左和。令</p>
+<div data-tex="display">D(s,u)=\mathbb E\min(1,e^{u+sZ-s^2/2})
+ =\Phi(u/s-s/2)+e^u\Phi(-u/s-s/2)</div>
+<p>并在 <span data-tex="inline">s=0</span> 连续延拓。</p>
+<p>每一备择按 <span data-tex="inline">\log c_{2\ell}</span> 是否超过 10 二分，分类对<strong>全部四个锚点共用</strong>。低类用 <span data-tex="inline">\tfrac12 D(s,10)</span> 控制第 4 条的末项，高类用 <span data-tex="inline">1/2</span>。两类都能用 <span data-tex="inline">F_{12}(s,\lambda)</span> 控制 <span data-tex="inline">Q_{\ell,\lambda}</span>。高类还可取 <span data-tex="inline">a=2(1-\lambda)</span>，由</p>
+<div data-tex="display">(\phi_{12}(y)-\lambda)_+\le \tfrac12((a-y)_+-(1-y)_+)</div>
+<p>和右端对 <span data-tex="inline">y</span> 非增，得到上界 <span data-tex="inline">[a(1-D(s,10-\log a))-(1-D(s,10))]/2</span>。它随 <span data-tex="inline">s</span> 非减，因为 <span data-tex="inline">D_s=-\varphi(u/s-s/2)</span>，其中 <span data-tex="inline">\varphi</span> 是标准正态密度，导数两项的正负幅度比为 <span data-tex="inline">\sqrt a\exp((20\log a-(\log a)^2)/(2s^2))\ge1</span>。故用格右端，末格只保留通用 <span data-tex="inline">F</span> 界。</p>
+<p>每一备择按 <span data-tex="inline">\log c_{3\ell}</span> 的 11 类再细分。内部断点为 <span data-tex="inline">(0,4,9,16,24,32,44,60,80,96)/40</span>，同样由四个锚点共用。表中八行依次控制五种 <span data-tex="inline">\mathbb E A_\lambda(X)</span>、<span data-tex="inline">\mathbb E\phi_{23}(X)</span>、<span data-tex="inline">\mathbb E\psi</span>、<span data-tex="inline">\mathbb E H(X)</span>。这些期望除 <span data-tex="inline">\psi</span> 用 <span data-tex="inline">P</span> 作上界外，都能直接表示为 <span data-tex="inline">D(s,\log c_3-\log t)</span> 的线性组合与常量。所用 <span data-tex="inline">t</span> 为 <span data-tex="inline">1,2,3,7/4,3/2,5/4,3/4</span>。</p>
+<p>在 <span data-tex="inline">s\in(0,6]</span>、<span data-tex="inline">\log c_3\in[-5,8]</span> 的矩形，用四段等距网格作双线性插值。对 <span data-tex="inline">p=u/s-s/2</span>，</p>
+<div data-tex="display">|D_{ss}|\le 0.30/s+0.25,\qquad
+ D_{uu}=D_u-\varphi(p)/s,\qquad |D_{uu}|\le\max(1,0.4/s).</div>
+<p>第一式用 <span data-tex="inline">\sup p^2\varphi(p)&lt;0.30,\ \sup |p|\varphi(p)&lt;0.25</span>，末式用 <span data-tex="inline">0\le D_u\le1</span>。一维线性插值的最大误差界为二阶导数上界乘步长平方再除以 8，沿两轴相加即可。在 <span data-tex="inline">[0,1/400]</span> 用 <span data-tex="inline">s=1/400</span> 与 <span data-tex="inline">|D_s|\le0.4</span> 补足。网格规格及误差包围如下。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">400s</span> 范围</th>
+<th><span data-tex="inline">400\Delta s</span></th>
+<th><span data-tex="inline">\Delta\log c_3</span></th>
+<th>前七行至多四个单位系数的总补偿，单位 <span data-tex="inline">10^{-6}</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 至 4</td>
+<td>1</td>
+<td>1/200</td>
+<td>6008</td>
+</tr>
+<tr>
+<td>4 至 20</td>
+<td>2</td>
+<td>1/200</td>
+<td>888</td>
+</tr>
+<tr>
+<td>20 至 80</td>
+<td>5</td>
+<td>1/80</td>
+<td>1124</td>
+</tr>
+<tr>
+<td>80 至 2400</td>
+<td>10</td>
+<td>1/40</td>
+<td>1180</td>
+</tr>
+</tbody>
+</table></div>
+<p>各顶点 <span data-tex="inline">D</span> 的 Arb 半径检查为小于 <span data-tex="inline">10^{-10}</span>，乘 <span data-tex="inline">10^6</span> 后取中点下整。插值误差之外每个单位系数补 2 个整数单位，足以覆盖取整和 Arb 半径。乘 <span data-tex="inline">1-\lambda</span> 的负项向下整后扣除，半倍正部向上整。第八行系数绝对值之和至多 4.5，补偿再乘 <span data-tex="inline">9/8</span> 向上取整。每个小格用四个角的最大值加补偿。</p>
+<p>尾部按下列方式合并到相应分类。</p>
+<ul>
+<li>当 <span data-tex="inline">\log c_3\le-5</span>，前六行不超过 <span data-tex="inline">\mathbb E X\le e^{-5}</span>，后两行再加 <span data-tex="inline">1/2</span>。</li>
+<li>当 <span data-tex="inline">\log c_3\ge8</span>，用 <span data-tex="inline">p=\Phi((\log3-8)/s+s/2)</span> 控制 <span data-tex="inline">X\le3</span> 的概率，取格右端。五个 <span data-tex="inline">A_\lambda</span> 的期望不超过 <span data-tex="inline">\lambda+\min(F_{13}(s),2p/3)</span>。另三项分别不超过 <span data-tex="inline">\min(F_{23}(s),p/3),2p/3,1/4+2p/3</span>。</li>
+<li>当 <span data-tex="inline">s\ge6</span>，对有限上端 <span data-tex="inline">u</span> 的切点类，前六行不超过 <span data-tex="inline">D(6,u)</span>，因为 <span data-tex="inline">A_\lambda(t)\le\min(1,t)</span>。无穷上端用 <span data-tex="inline">F_{13}(6)+\lambda,F_{23}(6)</span>。后两行分别用 <span data-tex="inline">F_{13}(6)+F_{12}(6), F_{13}(6)+3/4</span>。</li>
+</ul>
+<h2 id="s5">五、覆盖连续几何参数</h2>
+<p><a href="../night/six/project.cpp">整数搜索</a>只读上一节生成的表。以下将所有距离都乘 20，目标间距 <span data-tex="inline">d=50</span>，轴向和离轴坐标的格宽 <span data-tex="inline">w_0=2</span>。为避免与第二节的切换点 <span data-tex="inline">w</span> 混淆，本节的 <span data-tex="inline">w_0</span> 在源码中写作 <code>w</code>。</p>
+<ul>
+<li>若 <span data-tex="inline">T&lt;240</span>，取 <span data-tex="inline">T\in[T_0,T_0+2]</span>，<span data-tex="inline">T_0=0,2,\ldots,238</span>。每个真零在 <span data-tex="inline">[-d,T_0+2+d]\times[0,d]</span> 内用正方形覆盖，矩形外的真零统一为自由项。第二节的投影引理给出自由项上界 <span data-tex="inline">F_{12}(d/20)+F_{23}(d/20)</span>，因其到线段的距离至少 <span data-tex="inline">d</span>。</li>
+<li>若 <span data-tex="inline">T\ge240</span>，对沿轴距左端不超过 120 的点用 <span data-tex="inline">[-d,120]\times[0,d]</span> 覆盖，右端镜像，并把另一备择距离归入末格。中间两距离均至少 120，直接用第三节前四项。中间点和外部点都记为自由项，取两种上界的较大者。左右两侧之间不要求任何几何约束。</li>
+<li>真零所处格的两端距离各有一个上下界，分别向下取整并截到 120，遍历其间各距离格取最大。<span data-tex="inline">F</span> 中的标准差取格内下界，若 <span data-tex="inline">x\in[x_0,x_0+2]</span> 且 <span data-tex="inline">x_0&gt;0,\ T_0&gt;x_0+2</span>，则 <span data-tex="inline">l\ge x_0,r\ge T_0-x_0-2</span>。第二节的 <span data-tex="inline">b</span> 关于 <span data-tex="inline">l,r</span> 都不减，故可以用两下端代入。其它格可用轴投影到线段的距离下界。所有平方根与比值的下整都用整数比较。第三节第 5 项用两距离下界中的较大者。</li>
+<li>对固定的一对备择类别，给每格以上界作为分值。两个备择互换不影响结论，共检查 <span data-tex="inline">22\cdot23/2=253</span> 种类别对。每个真零可在不同格中，也允许多个点取同一格。以下检查任取四个真零的总分值。</li>
+</ul>
+<p>对两个非自由且位于同一侧的格，记左端 <span data-tex="inline">x_i,x_j</span>，离轴上端 <span data-tex="inline">z_i,z_j</span>。其真实离轴向量分别记为 <span data-tex="inline">y_i,y_j</span>。定义</p>
+<div data-tex="display">L_{ij}=\max(0,d^2-(|x_i-x_j|+w_0)^2).</div>
+<p>不同侧或含自由项的对取 <span data-tex="inline">L_{ij}=0</span>。任何可行选择都满足</p>
+<div data-tex="display">L_{ij}\le(z_i+z_j)^2,\qquad
+ \sum_{i&lt;j,\ i,j\in S} L_{ij}\le |S|\sum_{i\in S} z_i^2\qquad (|S|=3,4).</div>
+<p>第二式由 <span data-tex="inline">\sum_{i&lt;j}\|y_i-y_j\|^2=|S|\sum_i\|y_i\|^2-\|\sum_i y_i\|^2</span> 得出。自由项可将离轴向量置零，其关联下界已去掉。同一侧、同一 <span data-tex="inline">x_i</span> 的格若有另一个离轴上端更大且分值不低的格，就用后者替代，所有必要条件只会放宽。分值不高于自由项的格可直接替换成自由项。这是程序 <code>prepare</code> 的删减依据。</p>
+<p>另一个预筛选 <code>pack</code> 用轴上的不相交区间。以各真零为中心、半径 <span data-tex="inline">d/2</span> 的开球不相交，与轴的交区间也不相交。取 <span data-tex="inline">h_i=\lfloor\sqrt{d^2-4z_i^2}\rfloor</span>（根号内非正时取零），则在两倍轴坐标下，每个格对应的必含开区间为
+<span data-tex="inline">(2x_i+2w_0-h_i,2x_i+h_i)</span>。若上下端逆序则该格在这一预筛选中可自由选择。左右两侧在末面板中平移到互不相交的坐标段。用四轮动态规划计算可选取的最大总分。每轮先假设加一个自由项，再对每个非空区间用上轮截至其左端的分数加该区间的分数更新右端，最后取前缀最大值。若结果已不超过目标，不必再细分。替代格的必含区间只会缩短，故预筛选对替代后的选择仍成立。</p>
+<p>若需继续，<code>branch</code> 按分值从高到低选取四个格，逐步检验上述二、三、四点必要条件，允许重复。后续格分值之和不超过剩余格数乘当前分值。这个上界不超过目标即可截断。若已选三格，第一个可行的第四格分值最高。</p>
+<p><a href="../night/six/verify.txt">核验记录</a>中所有面板的四项和均不超过 <span data-tex="inline">1\,880\,000</span> 个整数单位。由 (1) 得 <span data-tex="inline">\mathbb E I-6\le-0.00088954149</span>。生成表时使用 python-flint 80 位 Arb 运算，顶点检验使用 Python 有理数，几何搜索使用整数并以 <code>-ftrapv</code> 编译检查有符号溢出。源码中每个表项小于 <span data-tex="inline">2\cdot10^6</span>，每个完整分值和小于 <span data-tex="inline">10^7</span>。几何坐标绝对值小于 1000，平方后再乘分母平方的步骤用 64 位整数。复跑命令为本目录中的 <code>py -3.11 -B -u verify.py</code>，需要项目已有的 <code>.deps</code> 和 <code>g++</code>。程序会重制所有表并重新编译，无需缓存。</p>
+<h2 id="s6">与旧网格的对应</h2>
+<p><a href="advance--critical--scan.html">旧网格</a>按六对真零距离的区间下端分组。本条件覆盖最小格号至少 6 的所有未决类别，以及最小格号为 5 但实际最短距离不低于 2.5 的部分。它没有覆盖其它所有类别，不能由此推断整个六维结论。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

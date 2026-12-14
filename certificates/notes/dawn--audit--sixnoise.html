@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维混合构型超过标称水平所需的最小特征值尺度 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　近等号下的准确逐点损失</a><a class="subitem" href="#s3">3　阈值窄带的极限</a><a class="subitem" href="#s4">4　凸性给出锐系数</a><a class="subitem" href="#s5">5　最小特征值约束取等，临界值唯一</a><a class="subitem" href="#s6">6　常数和数值复核</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../dawn/audit/sixnoise.md">Markdown ↗</a></div><div class="source-path">dawn/audit/sixnoise.md</div></div><section lang="zh-CN" data-source="dawn/audit/sixnoise.md"><h1>六维混合构型超过标称水平所需的最小特征值尺度</h1>
+<p>采用<a href="night--small6.html">六维小水平定理</a>的单侧高斯模型。<span data-tex="inline">R</span> 表示六个标准高斯潜变量的相关矩阵，允许每个备择取自身坐标的任意非降 Borel 函数。写</p>
+<div data-tex="display">M(q,\lambda)=\max_{\substack{0\le n&lt;6\\ R\succeq\lambda I}}\mathrm{FDR},
+ \qquad h=q/6,\quad z=-\Phi^{-1}(h),\quad
+ \sigma=\sqrt\lambda,\quad b=\sigma z.</div>
+<p>最大化包括相关阵、真零数和全部备择映射。约束相当于每个坐标均有标准差 <span data-tex="inline">\sigma</span> 的独立高斯噪声，其余部分仍任意相关。这里比较的对象是标称水平 <span data-tex="inline">q</span>。<a href="night--limit6.html">全零上确界</a>在充分小水平下已经严格大于 <span data-tex="inline">M(q,0)</span>，故下述超过标称水平的构型均未推翻六维小水平的全零最不利性。</p>
+<h2 id="s1">1　结论</h2>
+<p>设 <span data-tex="inline">G_1,G_2,G_3</span> 为三个独立标准正态，令</p>
+<div data-tex="display">W=\max(G_1,G_2)-G_3,\qquad
+ m_*=\operatorname{median}(W),\qquad
+ C=\frac1{\sqrt\pi}+\frac13\mathbb E|W-m_*|.</div>
+<p>数值为 <span data-tex="inline">m_*=0.55651992129875\ldots</span>，<span data-tex="inline">C=0.90894856923624\ldots</span>。</p>
+<p><strong>定理。</strong> 在 <span data-tex="inline">q\downarrow0,\ \lambda&gt;0,\ b\to0</span> 的任意联合极限下，</p>
+<div data-tex="display">\boxed{M(q,\lambda)=M(q,0)-C q b+o(qb).} \tag{1}</div>
+<p>这允许 <span data-tex="inline">\lambda</span> 比 <span data-tex="inline">q</span> 的任意幂还小。充分靠后时所有最大点满足 <span data-tex="inline">\lambda_{\min}(R)=\lambda</span>。经重新标号，四个真零分为两对，每对附带一个备择。对每组，把两个真零潜变量和反号后的备择潜变量列为三元组。每组三个非对角相关系数都是 <span data-tex="inline">1-\lambda+o(\lambda)</span>，该组备择 <span data-tex="inline">A</span> 满足</p>
+<div data-tex="display">\frac{\Pr(A&gt;4h)}h=2-2m_* b+o(b). \tag{2}</div>
+<p>组间相关不由此式确定。</p>
+<p><strong>推论。</strong> 对每个充分小的 <span data-tex="inline">q&gt;0</span>，存在唯一 <span data-tex="inline">\lambda_*(q)\in(0,1)</span> 使</p>
+<div data-tex="display">M(q,\lambda_*(q))=q.</div>
+<p>小于临界值时严格大于 <span data-tex="inline">q</span>，大于临界值时严格小于 <span data-tex="inline">q</span>。取<a href="night--optimal.html">六维一参数分析</a>第 4 节的常数 <span data-tex="inline">p_*=1.494207391358\ldots</span> 和 <span data-tex="inline">A_*=0.06029134807174959\ldots</span>，则</p>
+<div data-tex="display">\boxed{\displaystyle
+ \lambda_*(q)\sim
+ \left(\frac{M(q,0)-q}{Cqz}\right)^2
+ \sim\frac{A_*^2}{2C^2}
+ q^{4p_*-2}[\log(1/q)]^{2p_*-5}.} \tag{3}</div>
+<p>系数 <span data-tex="inline">A_*^2/(2C^2)=0.00219989206181167\ldots</span>，两个幂次约为 <span data-tex="inline">3.97683</span> 和 <span data-tex="inline">-2.01159</span>。定理未给出充分小水平的显式截止值。</p>
+<h2 id="s2">2　近等号下的准确逐点损失</h2>
+<p>先考虑任意 <span data-tex="inline">\mathrm{FDR}\ge q-o(h)</span> 的混合序列。<a href="night--small6.html">首项分类</a>仍适用，因为其第 2 节只需子列极限至少为 1，其他情形的上界均严格小于 1。取子列并重新标号，两组真零、备择反号坐标记为</p>
+<div data-tex="display">U_i=\Phi(X_i),\quad U'_i=\Phi(X'_i),\quad
+ V_i=\Phi(-Y_i),\quad
+ D_i=\mathbf1_{\{A_i&gt;4h\}}=\mathbf1_{\{V_i\le c_i h\}},\qquad i=1,2 .</div>
+<p>以 <span data-tex="inline">\theta</span> 记潜变量夹角，则</p>
+<div data-tex="display">z\theta(U_1,U_2)\to\infty,\qquad
+ \eta=\max_i\{z\theta(U_i,U'_i),\,z\theta(U_i,V_i),\,|c_i-2|\}\to0 .
+ \tag{4}</div>
+<p>这里和以下只考虑 <span data-tex="inline">\eta&gt;0</span>，由 <span data-tex="inline">\lambda&gt;0</span> 自动满足。记</p>
+<div data-tex="display">I_i=\mathbf1_{\{U_i\le2h\}},\quad J_i=\mathbf1_{\{U_i\le4h\}},
+ \qquad L_i=(I_i+I'_i+J_i+J'_i)/4,\quad
+ L_i^*=(I_i+J_i)/2</div>
+<p>其中加撇表示用 <span data-tex="inline">U'_i</span> 替换 <span data-tex="inline">U_i</span>。无下标的 <span data-tex="inline">L,L^*</span> 均表示两组之和，两者期望为 <span data-tex="inline">q</span>。令 <span data-tex="inline">\mathrm{FDP}^*</span> 为固定两个主元 <span data-tex="inline">U_1,U_2</span>，两副本均精确等于主元，备择分别在 <span data-tex="inline">I_i=1</span> 和 <span data-tex="inline">I_i=0</span> 时取 <span data-tex="inline">1</span> 和 <span data-tex="inline">4h</span> 所得的 FDP。设</p>
+<div data-tex="display">Q_i=\frac{|I_i-I'_i|+|J_i-J'_i|}{4}
+       +\frac{|I_iI'_i-D_i|}{2},\qquad Q=Q_1+Q_2.</div>
+<p>我们将使用分解</p>
+<div data-tex="display">\mathrm{FDP}=\mathrm{FDP}^*+L-L^*-Q-B,\qquad
+ \mathbb E B_-=o(h\eta), \tag{5}</div>
+<p>其中 <span data-tex="inline">B_-=\max(-B,0)</span>。定义 <span data-tex="inline">B</span> 为等式给出的逐点余项，它一致有界。进一步，在 <span data-tex="inline">A_i</span> 精确按 <span data-tex="inline">D_i=1,0</span> 分别取 <span data-tex="inline">1,4h</span> 时有 <span data-tex="inline">\mathbb E|B|=o(h\eta)</span>，这一点只需 (4)。</p>
+<p><strong>证明。</strong> 调用<a href="advance--critical--six_boundary.html">六维边界估计</a>第 2 节的窄带引理。它给出以下事实。</p>
+<ul>
+<li>同组坐标在同一固定秩的阈值判断不同，概率为 <span data-tex="inline">O(h\eta)</span>。在固定间隔的两个阈值发生逆序，概率为 <span data-tex="inline">o(h\eta)</span>，例如 <span data-tex="inline">U_i&gt;3h</span> 但 <span data-tex="inline">D_i=1</span>。两种情形都允许把 <span data-tex="inline">2h</span> 的一侧改为 <span data-tex="inline">c_i h</span>。</li>
+<li>上述差异与另一组主元不超过 <span data-tex="inline">6h</span> 的交集概率为 <span data-tex="inline">o(h\eta)</span>。另有 <span data-tex="inline">\Pr(U_1\le6h,U_2\le6h)=o(h)</span>。</li>
+<li>若 <span data-tex="inline">i\ne j</span>，则 <span data-tex="inline">\Pr(U_i\le2h,A_j\le3h)=o(h)</span>，且组 <span data-tex="inline">i</span> 的阈值差异与 <span data-tex="inline">A_j\le3h</span> 的交集概率为 <span data-tex="inline">o(h\eta)</span>。这是该文第 3 节式 (5) 及其后的条件回归结论。原论证先把联合入尾和全部差异作为 <span data-tex="inline">o(h)</span> 误差，其余区域 <span data-tex="inline">\mathrm{FDP}\le L</span>，且 <span data-tex="inline">U_i\le2h,A_j\le3h</span> 时损失至少 <span data-tex="inline">1/3</span>。因此 <span data-tex="inline">\mathrm{FDR}\ge q-o(h)</span> 仍足够。若备择只取 <span data-tex="inline">1,4h</span>，此类事件为空。</li>
+</ul>
+<p>在两个主元同时不超过 <span data-tex="inline">6h</span> 时，除概率 <span data-tex="inline">o(h\eta)</span> 外，真零的所有箱与副本吻合，且 <span data-tex="inline">D_i=I_i</span>。此时 <span data-tex="inline">Q=0,\ L=L^*</span> 且 <span data-tex="inline">\mathrm{FDP}\le\mathrm{FDP}^*</span>，见<a href="night--limit6.html">极值归约</a>第 3 节的四行表。两个主元都超过 <span data-tex="inline">6h</span> 时，除副本跨过固定间隔降至 <span data-tex="inline">4h</span> 以下外，都不能拒绝真零，式 (5) 的 <span data-tex="inline">B=0</span>，这里也排除了 <span data-tex="inline">D_i=1</span> 的固定间隔例外。</p>
+<p>若仅 <span data-tex="inline">U_i\le6h</span>，另一组除小概率外有 <span data-tex="inline">U'_j&gt;6h,\ D_j=0</span>。这时 <span data-tex="inline">\mathrm{FDP}^*=L^*</span>。以 <span data-tex="inline">x,y,a,d</span> 分别记 <span data-tex="inline">U_i,U'_i,A_i,A_j</span> 首次通过的秩，未通过记为 7。只需考虑</p>
+<div data-tex="display">|x-y|\le1,\quad d\le4,\qquad
+ a&gt;4\ \Rightarrow\
+ \big[\max(x,y)\le3,\quad d=4\ \text{或}\ \max(x,y)\le2\big].</div>
+<p>最后一项因 <span data-tex="inline">D_i=1</span> 且有本组真零超过 <span data-tex="inline">2h</span> 时存在阈值差异，故可排除 <span data-tex="inline">d\le3</span>。逐点有 <span data-tex="inline">L_i-\mathrm{FDP}\ge Q_i</span>，在 <span data-tex="inline">a\in\{4,7\},\ d=4</span> 时取等。具体而言，两个真零都通过第 2 秩时，<span data-tex="inline">D_i=0</span> 损失 <span data-tex="inline">1/2</span>，<span data-tex="inline">D_i=1</span> 用 <span data-tex="inline">\mathrm{FDP}\le1</span>。两者分居第 2、3 箱时，<span data-tex="inline">D_i=0</span> 损失 <span data-tex="inline">1/4</span>，<span data-tex="inline">D_i=1</span> 损失 <span data-tex="inline">3/4</span>。两者都在第 2 箱之后时，<span data-tex="inline">D_i=1</span> 强制同在第 3 箱且 <span data-tex="inline">d=4</span>，损失 <span data-tex="inline">1/2</span>。若 <span data-tex="inline">D_i=0</span>，则仅在真零分居第 4、5 箱时损失 <span data-tex="inline">1/4</span>。以上比较亦由<a href="../dawn/audit/sixnoise.py">有理枚举</a>核对。所有排除项的概率合计为 <span data-tex="inline">o(h\eta)</span>，证得 (5)。</p>
+<p>还要记录一条支持集性质。上述排除项均属于有限个<strong>同组阈值差异事件</strong>的并，涉及固定秩或 <span data-tex="inline">2h,c_i h</span> 的比较。即使跨越固定间隔也可由同一阈值的差异覆盖，例如 <span data-tex="inline">U_i&gt;3h,D_i=1</span> 蕴含 <span data-tex="inline">I_i\ne D_i</span>。在所有差异都不发生时，<span data-tex="inline">B_-=0</span>。此外 <span data-tex="inline">B</span> 的非零部分均要求至少一个真零不超过 <span data-tex="inline">6h</span> 或某个 <span data-tex="inline">D_i=1</span>，因为其他点式 (5) 各项都为零。</p>
+<h2 id="s3">3　阈值窄带的极限</h2>
+<p>若 (4) 中的 <span data-tex="inline">\eta=O(b)</span>，在组内取</p>
+<div data-tex="display">T=(X_i,X'_i,-Y_i),\qquad
+ H_\sigma=((T_2-T_1)/\sigma,(T_3-T_1)/\sigma),
+ \qquad d_i=(c_i-2)/b .</div>
+<p>取子列使 <span data-tex="inline">H_\sigma</span> 依分布趋于 <span data-tex="inline">(H_2,H_3)</span> 且 <span data-tex="inline">d_i</span> 趋于 <span data-tex="inline">d</span>。各差的方差有界。记</p>
+<div data-tex="display">\mathcal L_d(H_2,H_3)=
+ \frac32|H_2|+
+ \left|\max(0,H_2)-H_3+d/2\right|.</div>
+<p>则</p>
+<div data-tex="display">\frac{\mathbb E Q_i}{hb}\longrightarrow
+ \mathbb E\mathcal L_d(H_2,H_3). \tag{6}</div>
+<p>为后面求导，给出带权的论证。将反号后全部六个坐标表示为 <span data-tex="inline">PG+\sigma E</span>，其中 <span data-tex="inline">G,E</span> 为独立的六维标准正态，<span data-tex="inline">PP^\top=R-\lambda I</span>，<span data-tex="inline">R</span> 现表示反号后的相关矩阵。按需再取子列使 <span data-tex="inline">\sigma^{-1}</span> 倍的组内两行之差收敛。于是 <span data-tex="inline">H_\sigma</span> 的极限是</p>
+<div data-tex="display">(E_2-E_1,E_3-E_1)+V ,
+ \tag{7}</div>
+<p>其中按本组编号写 <span data-tex="inline">E_1,E_2,E_3</span>，<span data-tex="inline">V</span> 为与 <span data-tex="inline">E</span> 独立的中心高斯向量。定义</p>
+<div data-tex="display">S=\frac{\lambda}{2}(\|G\|^2-6)+
+       \frac{1-\lambda}{2}(6-\|E\|^2),\qquad S_0=(6-\|E\|^2)/2 .</div>
+<p>式 (6) 把左右期望分别改为 <span data-tex="inline">\mathbb E[S Q_i]</span> 和 <span data-tex="inline">\mathbb E[S_0\mathcal L_d]</span> 后仍成立。任一第 2 节同组差异事件 <span data-tex="inline">F</span> 也满足 <span data-tex="inline">\mathbb E[S^2\mathbf1_F]=O(hb)</span>。</p>
+<p>具体地，令 <span data-tex="inline">a_r=\Phi^{-1}(rh)</span>。对 <span data-tex="inline">r=2,4</span> 分别在 <span data-tex="inline">T_1=a_r+\sigma x</span> 条件化，<span data-tex="inline">x\in\mathbb R</span>。有</p>
+<div data-tex="display">\frac{\sigma\phi(a_r+\sigma x)}{hb}\to r,\quad
+ \frac{a_{c_i}-a_2}{\sigma}\to d/2.</div>
+<p>前式由 <span data-tex="inline">\phi(a_r)\sim rhz</span>，后式由分位数的导数得到。<span data-tex="inline">H_\sigma</span> 每项对 <span data-tex="inline">T_1</span> 的回归系数为 <span data-tex="inline">O(\sigma)</span>，<span data-tex="inline">E</span> 对 <span data-tex="inline">T_1</span> 的系数也为 <span data-tex="inline">O(\sigma)</span>，故固定 <span data-tex="inline">x</span> 时条件联合分布仍趋向 (7) 及其对应的 <span data-tex="inline">E</span>。同时 <span data-tex="inline">\sigma G</span> 条件下趋于零。阈值指示在极限对几乎所有 <span data-tex="inline">x</span> 连续。对 <span data-tex="inline">x</span> 积分，秩 <span data-tex="inline">r</span> 处的副本差异贡献长度 <span data-tex="inline">|H_2|</span>，秩 2 处的乘积与 <span data-tex="inline">D_i</span> 差异贡献长度 <span data-tex="inline">|\max(0,H_2)-H_3+d/2|</span>。乘上各自的 <span data-tex="inline">r</span> 和第 2 节系数即为 (6)。</p>
+<p>上述积分均可支配收敛。密度比至多为 <span data-tex="inline">C_1 e^{C_1|x|}</span>。只要发生相应差异，就有 <span data-tex="inline">|x|\le C_2+\|H_\sigma\|</span>，而 <span data-tex="inline">H_\sigma</span> 条件均值为 <span data-tex="inline">O(b+\sigma^2|x|)</span>，条件方差一致有界。因此条件概率至多 <span data-tex="inline">C_3e^{-c_3x^2}</span>，增大常数后对所有 <span data-tex="inline">x</span> 有效。<span data-tex="inline">S</span> 的条件四阶矩至多为 <span data-tex="inline">C_4(1+|x|^8)</span>，由条件高斯公式直接得到。Cauchy 不等式即可同时控制带 <span data-tex="inline">1,S,S^2</span> 的各项。其余固定秩的差异作完全相同的估计。</p>
+<h2 id="s4">4　凸性给出锐系数</h2>
+<p>取 <span data-tex="inline">v=-H_2/2,\ u=H_2/2-H_3+d/2</span>。有</p>
+<div data-tex="display">\mathcal L_d=3|v|+\big||v|+u\big|
+       =\max(4|v|+u,\,2|v|-u).</div>
+<p>所以对 <span data-tex="inline">(H_2,H_3)</span> 联合凸。(7) 中舍去独立均值零的 <span data-tex="inline">V</span> 后，期望只会下降。若 <span data-tex="inline">V</span> 不恒为零，下降严格。确实，沿 <span data-tex="inline">V</span> 的支撑空间中任一非零方向，该函数在整条直线上均非仿射。方向的 <span data-tex="inline">v</span> 分量非零时，两端均趋于正无穷，因为函数至少为 <span data-tex="inline">3|v|</span>。否则由 <span data-tex="inline">u</span> 分量非零得到同样结论。高斯在其支撑空间上有全支撑，故不可能在一个支撑仿射函数上几乎处处取等。</p>
+<p>舍去 <span data-tex="inline">V</span> 后，期望为</p>
+<div data-tex="display">\frac3{\sqrt\pi}+\mathbb E|W+d/2|\ge 3C,</div>
+<p>且仅当 <span data-tex="inline">d=-2m_*</span> 取等，因为 <span data-tex="inline">W</span> 具有严格正的连续密度。</p>
+<p><strong>构造。</strong> 取<a href="night--optimal.html">六维一参数最优相关</a> <span data-tex="inline">\rho_q</span>。令两个标准高斯公共因子的相关系数为 <span data-tex="inline">\rho_q/(1-\lambda)</span>，合法性由 <span data-tex="inline">\rho_q\to-0.33074886\ldots</span> 保证。每组的三个反号约定下的坐标均为该组公共因子乘 <span data-tex="inline">\sqrt{1-\lambda}</span> 再分别加 <span data-tex="inline">\sigma</span> 倍的独立标准正态。令 <span data-tex="inline">c_i=2-2m_* b</span>，按 <span data-tex="inline">D_i=1,0</span> 分别取 <span data-tex="inline">A_i=1,4h</span>。这样 <span data-tex="inline">R\succeq\lambda I</span>，两主元相关恰为 <span data-tex="inline">\rho_q</span>。式 (4) 成立，<span data-tex="inline">\eta=O(b)</span>，(7) 中 <span data-tex="inline">V=0</span>。由 (5)、(6) 和<a href="night--limit6.html">无谱约束的极值</a>，</p>
+<div data-tex="display">\mathrm{FDR}=M(q,0)-6Chb+o(hb).</div>
+<p><strong>上界。</strong> 取任一最大化配置序列。最大值可取性由<a href="night--limit6.html">紧性论证</a>及谱约束闭性得到。构造保证 <span data-tex="inline">\mathrm{FDR}\ge q-o(h)</span>，故有 (4)、(5)。还需要 <span data-tex="inline">\eta=O(b)</span>。为此注意</p>
+<div data-tex="display">|I_i-D_i|\le |I_i-I'_i|+|I_iI'_i-D_i|.</div>
+<p>若 <span data-tex="inline">\eta/b</span> 无界，取其趋于无穷的子列，再取子列使 (4) 各偏差除以 <span data-tex="inline">\eta</span> 后收敛。由<a href="advance--critical--six_boundary.html">窄带引理</a>式 (2)，右侧相关差异中至少一项的期望除以 <span data-tex="inline">h\eta</span> 后极限严格为正。因此 <span data-tex="inline">\mathbb E Q\ge c h\eta</span>。因 <span data-tex="inline">\mathbb E\mathrm{FDP}^*\le M(q,0)</span>，(5) 即与构造矛盾。</p>
+<p>现在应用 (6)、(7) 及凸性结论，<span data-tex="inline">\liminf\mathbb E Q/(hb)\ge 6C</span>。构造与 (5) 迫使取等，于是得到 (1)、(2)。具体地，任何极限中都必须有 <span data-tex="inline">V=0</span>，这等价于 <span data-tex="inline">P</span> 的组内三行两两之差均为 <span data-tex="inline">o(\sigma)</span>，故三个相关系数均为 <span data-tex="inline">1-\lambda+o(\lambda)</span>。同时</p>
+<div data-tex="display">\mathbb E|B|=o(hb),\qquad
+ \mathbb E\mathrm{FDP}^*=M(q,0)-o(hb).
+ \tag{8}</div>
+<h2 id="s5">5　最小特征值约束取等，临界值唯一</h2>
+<p>仅有 (1) 还不能排除临界值附近的平台。我们在最大化配置处固定备择映射，将相关阵改为</p>
+<div data-tex="display">R(t)=\frac{R-t\lambda I}{1-t\lambda},\qquad t\ge0</div>
+<p>并求 <span data-tex="inline">t=0</span> 处的右导数。对 <span data-tex="inline">t</span> 充分小，它仍为正定相关阵。在第 3 节的表示中，令 <span data-tex="inline">G,E</span> 的协方差分别变为 <span data-tex="inline">I/(1-t\lambda)</span> 和 <span data-tex="inline">(1-t)I/(1-t\lambda)</span> 即可。因此任意固定有界统计量 <span data-tex="inline">F</span> 的期望对 <span data-tex="inline">t</span> 的导数为 <span data-tex="inline">\mathbb E[S F]</span>，其中 <span data-tex="inline">S</span> 由第 3 节给出。这是直接微分高斯密度的结果，固定 <span data-tex="inline">q,\lambda</span> 时可取 <span data-tex="inline">t</span> 在零的紧邻域，导函数由多项式乘一个可积高斯密度控制。以下对 (5) 求导。</p>
+<ul>
+<li><span data-tex="inline">\mathbb E(L-L^*)</span> 恒为零。<span data-tex="inline">\mathbb E\mathrm{FDP}^*</span> 的导数是 <span data-tex="inline">\lambda\rho E_q'(\rho)</span>，<span data-tex="inline">\rho</span> 为两主元相关，<span data-tex="inline">E_q</span> 是<a href="night--optimal.html">一参数模型</a>的超额。此量为 <span data-tex="inline">o(hb)</span>。事实上其五个矩形概率对 <span data-tex="inline">\rho</span> 的导数均为二元高斯密度。<span data-tex="inline">\rho\ge0</span> 时密度至多 <span data-tex="inline">O(hz/\sqrt{1-\rho^2})</span>，且 <span data-tex="inline">\sigma/\sqrt{1-\rho^2}\to0</span> 由 (4) 得出。<span data-tex="inline">\rho&lt;0</span> 时第二个条件密度带有因子 <span data-tex="inline">\exp[-a_6^2/(2(1-\rho^2))]</span>，吸收分母后密度至多 <span data-tex="inline">O(hz)</span>。</li>
+<li><span data-tex="inline">\mathbb E[S B]\le o(hb)</span>。对 <span data-tex="inline">B_-</span> 用第 2 节的差异支持集和第 3 节二阶矩界，再用 (8) 与 Cauchy 不等式得 <span data-tex="inline">\mathbb E[|S|B_-]=o(hb)</span>。对 <span data-tex="inline">B_+</span> 只需上界 <span data-tex="inline">S\le3+\lambda\|G\|^2/2</span>。由 (8)，常数项给 <span data-tex="inline">o(hb)</span>。其余项至多为 <span data-tex="inline">O(\lambda hz^2)=o(hb)</span>，因为 <span data-tex="inline">B</span> 只在某个标准坐标小于相应的 <span data-tex="inline">a_6</span> 或 <span data-tex="inline">a_{c_i}</span> 时才可能非零，给定该坐标等于 <span data-tex="inline">x</span> 时 <span data-tex="inline">\mathbb E\|G\|^2\le6+x^2</span>。</li>
+<li>对 <span data-tex="inline">Q_i</span> 使用带权的 (6)。此时 <span data-tex="inline">V=0,\ d=-2m_*</span>，于是</li>
+</ul>
+<div data-tex="display">\frac{\mathbb E[S Q_i]}{hb}\longrightarrow
+ \mathbb E\left[S_0\left(\tfrac32|E_2-E_1|+|W-m_*|\right)\right]
+ =-\tfrac32 C .</div>
+<p>这里 <span data-tex="inline">W=\max(E_1,E_2)-E_3</span> 取自该组。最后一个等号可将 <span data-tex="inline">E</span> 的方差变为 <span data-tex="inline">1-t</span> 后对 <span data-tex="inline">t</span> 微分。齐次的第一项导数为负一半期望。第二项导数为 <span data-tex="inline">-\mathbb E[W\,\operatorname{sgn}(W-m_*)]/2</span>，由中位数性质同样为负一半期望。绝对值在零点的不可微性只涉及零测集，且差商由可积的 <span data-tex="inline">|W|</span> 的常数倍控制。</p>
+<p>由此，在任意上述联合极限的最大化配置处，</p>
+<div data-tex="display">\left.\frac{d}{dt}\mathrm{FDR}(R(t))\right|_{t=0+}
+ \ge (C/2-o(1))qb&gt;0 .
+ \tag{9}</div>
+<p>如果 <span data-tex="inline">\lambda_{\min}(R)&gt;\lambda</span>，小的正 <span data-tex="inline">t</span> 仍可行，矛盾。这证明谱约束取等。若 <span data-tex="inline">\lambda'&lt;\lambda</span>，小的正 <span data-tex="inline">t</span> 对 <span data-tex="inline">\lambda'</span> 可行，因此 <span data-tex="inline">M(q,\lambda')&gt;M(q,\lambda)</span>。此严格性只需在被比较的较大水平 <span data-tex="inline">\lambda</span> 上有 (9)。</p>
+<p>对每个固定 <span data-tex="inline">q</span>，<span data-tex="inline">M(q,\lambda)</span> 关于 <span data-tex="inline">\lambda</span> 非增且连续，因为写成 <span data-tex="inline">R=\lambda I+(1-\lambda)R_0</span> 后，紧参数空间与 <span data-tex="inline">\lambda</span> 无关，目标联合连续。记 <span data-tex="inline">r(q)=[(M(q,0)-q)/(Cqz)]^2</span>。由<a href="night--small6.html">无约束超额渐近式</a>，<span data-tex="inline">z\sqrt{r(q)}\to0</span>。固定 <span data-tex="inline">0&lt;\delta&lt;1</span>，(1) 表明在 <span data-tex="inline">(1-\delta)r(q)</span> 与 <span data-tex="inline">(1+\delta)r(q)</span> 处，<span data-tex="inline">M(q,\lambda)-q</span> 分别严格为正与负。故有根，且所有根满足 <span data-tex="inline">\lambda/r(q)\to1</span>。若任意小的 <span data-tex="inline">q</span> 存在两个不同根，沿这样的序列对较大根应用 (9) 即得矛盾，证明唯一性。代入 <span data-tex="inline">M(q,0)-q\sim A_* q^{2p_*}[\log(1/q)]^{p_*-2}</span> 和 <span data-tex="inline">z^2\sim2\log(1/q)</span> 得 (3)。</p>
+<h2 id="s6">6　常数和数值复核</h2>
+<p>令 <span data-tex="inline">\phi,\Phi</span> 为标准正态密度和分布函数。由两个差 <span data-tex="inline">G_1-G_3,G_2-G_3</span> 的方差均为 2、相关为 <span data-tex="inline">1/2</span>，</p>
+<div data-tex="display">f_W(x)=\frac{e^{-x^2/4}}{\sqrt\pi}\Phi(x/\sqrt6),\qquad
+ \Pr(W\le0)=1/3 .</div>
+<p>后式也可直接利用三个连续独立同分布变量的对称性。分部积分得</p>
+<div data-tex="display">\mathbb E|W-m_*|=
+ \frac{1+4e^{-m_*^2/4}\Phi(m_*/\sqrt6)-2\Phi(m_*\sqrt{2/3})}{\sqrt\pi}.</div>
+<p>在 <span data-tex="inline">[0,1]</span> 上将 <span data-tex="inline">e^{-x^2/4}</span> 与 <span data-tex="inline">\Phi(x/\sqrt6)</span> 中的指数各展开到第 32 阶，后者先展开 <span data-tex="inline">e^{-x^2/12}</span> 再积分。交错级数余项给出两者乘积积分的绝对误差至多 <span data-tex="inline">4/(4^{33}33!)</span>。用该积分与 <span data-tex="inline">\sqrt\pi/6</span> 比较，进行 120 次严格二分。系数 <span data-tex="inline">A_*</span> 取自<a href="../night/audit/constant.txt">先前的数值区间</a>并向外放宽。</p>
+<p><a href="../dawn/audit/sixnoise.py">验证程序</a>使用 192 位 Arb 及有理枚举，<a href="../dawn/audit/sixnoise.log">记录</a>含 361 个单组和 484 个双组状态，均通过。在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B sixnoise.py
+</code></pre>
+<p>本结果依赖六维首项分类的计算机辅助证明。连续极限、最大化与方向导数没有在 Lean 中形式化，亦未完成专门的优先权检索或外部同行评审。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

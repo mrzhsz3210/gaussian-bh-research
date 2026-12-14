@@ -1,0 +1,113 @@
+PASS range 0 2400 target 144265
+PASS range 2400 3600 target 144265
+PASS range 3600 12000 target 144265
+PASS range 12000 114000 target 144265
+PASS range 114000 120000 target 144265
+PASS labelled states 588245
+PASS 4999/100000 1/20 mixed < 721469/14400000 all-null >= [0.050109297504267758734 +/- 3.91e-22]
+PASS 1/20 25001/500000 mixed < 144313/2880000 all-null >= [0.050119354040744901323 +/- 2.35e-22]
+truth digest bf5081f5e2d706c291a096a045e64cf5fdef5d7d8f4f82e9209f239929735ad9
+truth row 1 short limit 0 target 17832
+stage 32 boxes 390 children 0
+OK 1 upper 57399231697473 target 57440892616704
+PASS 1 rows denominator 3221225472 boxes 390
+truth row 2 short limit 0 target 26327
+stage 32 boxes 390 children 224
+stage 64 boxes 224 children 10
+stage 128 boxes 10 children 0
+OK 1 upper 84783948759256 target 84805203001344
+PASS 1 rows denominator 3221225472 boxes 624
+truth row 3 short limit 5 target 54775
+stage 32 boxes 318 children 908
+stage 64 boxes 908 children 2222
+stage 128 boxes 2222 children 1298
+stage 256 boxes 1298 children 162
+stage 512 boxes 162 children 0
+OK 1 upper 176439573661435 target 176442625228800
+PASS 1 rows denominator 3221225472 boxes 4908
+truth row 4 short limit 0 target 129921
+stage 32 boxes 390 children 66
+stage 64 boxes 66 children 0
+OK 1 upper 418479051024072 target 418504834547712
+PASS 1 rows denominator 3221225472 boxes 456
+truth row 5 short limit 0 target -239154
+stage 32 boxes 390 children 196
+stage 64 boxes 196 children 34
+stage 128 boxes 34 children 0
+OK 1 upper -770502149005972 target -770368956530688
+PASS 1 rows denominator 3221225472 boxes 620
+truth row 6 short limit 5 target 166229
+stage 32 boxes 318 children 882
+stage 64 boxes 882 children 2354
+stage 128 boxes 2354 children 1700
+stage 256 boxes 1700 children 1532
+stage 512 boxes 1532 children 220
+stage 1024 boxes 220 children 0
+OK 1 upper 535459894898097 target 535461088985088
+PASS 1 rows denominator 3221225472 boxes 7006
+truth row 7 short limit 0 target 150629
+stage 32 boxes 390 children 699
+stage 64 boxes 699 children 16
+stage 128 boxes 16 children 0
+OK 1 upper 485204782350833 target 485209971621888
+PASS 1 rows denominator 3221225472 boxes 1105
+truth row 8 short limit 0 target -239571
+stage 32 boxes 390 children 1450
+stage 64 boxes 1450 children 226
+stage 128 boxes 226 children 0
+OK 1 upper -771729151196397 target -771712207552512
+PASS 1 rows denominator 3221225472 boxes 2066
+truth row 9 short limit 5 target 230395
+stage 32 boxes 318 children 832
+stage 64 boxes 832 children 2224
+stage 128 boxes 2224 children 2190
+stage 256 boxes 2190 children 1926
+stage 512 boxes 1926 children 2602
+stage 1024 boxes 2602 children 320
+stage 2048 boxes 320 children 0
+OK 1 upper 742152794528853 target 742154242621440
+PASS 1 rows denominator 3221225472 boxes 10412
+truth row 10 short limit 0 target 204430
+stage 32 boxes 390 children 106
+stage 64 boxes 106 children 10
+stage 128 boxes 10 children 0
+OK 1 upper 658497210183771 target 658515123240960
+PASS 1 rows denominator 3221225472 boxes 506
+truth row 11 short limit 0 target -205763
+stage 32 boxes 390 children 2275
+stage 64 boxes 2275 children 428
+stage 128 boxes 428 children 10
+stage 256 boxes 10 children 0
+OK 1 upper -662812651087524 target -662809016795136
+PASS 1 rows denominator 3221225472 boxes 3103
+truth row 12 short limit 5 target 172145
+stage 32 boxes 318 children 872
+stage 64 boxes 872 children 2372
+stage 128 boxes 2372 children 3020
+stage 256 boxes 3020 children 2908
+stage 512 boxes 2908 children 3510
+stage 1024 boxes 3510 children 4498
+stage 2048 boxes 4498 children 0
+OK 1 upper 554517572549516 target 554517858877440
+PASS 1 rows denominator 3221225472 boxes 17498
+truth row 13 short limit 0 target 43214
+stage 32 boxes 390 children 42
+stage 64 boxes 42 children 0
+OK 1 upper 139197428979509 target 139202037547008
+PASS 1 rows denominator 3221225472 boxes 432
+truth row 14 short limit 0 target -20935
+stage 32 boxes 390 children 1494
+stage 64 boxes 1494 children 234
+stage 128 boxes 234 children 0
+OK 1 upper -67438585579203 target -67436355256320
+PASS 1 rows denominator 3221225472 boxes 2118
+truth row 15 short limit 5 target 94085
+stage 32 boxes 318 children 772
+stage 64 boxes 772 children 1854
+stage 128 boxes 1854 children 1530
+stage 256 boxes 1530 children 1268
+stage 512 boxes 1268 children 112
+stage 1024 boxes 112 children 0
+OK 1 upper 303068686547562 target 303068998533120
+PASS 1 rows denominator 3221225472 boxes 5854
+PASS truth rows 15

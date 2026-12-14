@@ -1,0 +1,59 @@
+PASS co_D10 states 117649
+PASS co_D4 states 117649
+PASS co_Q10 states 117649
+PASS co_Q4 states 117649
+PASS co_T10 states 117649
+PASS tpieces0 states 117649
+PASS tpieces1 states 117649
+PASS tpieces2 states 117649
+PASS tpieces3 states 117649
+PASS co_M0 states 117649
+PASS co_M1 states 117649
+PASS co_M4 states 117649
+PASS co_M5 states 117649
+PASS extra_5 states 117649
+PASS extra_6 states 117649
+PASS extra_2 states 117649
+PASS extra_3 states 117649
+PASS extra_4 states 117649
+PASS splitP2 states 117649
+PASS splitP3 states 117649
+PASS coverage, states 2352980 bound 1/20
+PASS co_D10 2 0 goal 85506 boxes 3255 depth 512 gap 2721476648
+PASS co_D10 2 1 goal 85506 boxes 161 depth 512 gap 33508530108
+PASS co_D10 2 2 goal 85506 boxes 257 depth 512 gap 25714351317
+PASS co_D4 2 0 goal 147505 boxes 1863 depth 256 gap 4052058081
+PASS co_D4 2 1 goal 147505 boxes 135 depth 512 gap 17892050081
+PASS co_D4 2 2 goal 147505 boxes 265 depth 512 gap 9972830660
+PASS co_Q10 0 0 goal 10669 boxes 785 depth 1024 gap 27294437138
+PASS co_Q4 0 0 goal 144612 boxes 617 depth 1024 gap 27294809213
+PASS co_T10 0 0 goal 119590 boxes 1639 depth 1024 gap 7916623150
+PASS tpieces0 0 0 goal 117173 boxes 96 depth 512 gap 32781069522
+PASS tpieces1 0 0 goal 119789 boxes 44 depth 256 gap 226044749069
+PASS tpieces2 0 0 goal 131825 boxes 293 depth 512 gap 14252207558
+PASS tpieces3 0 0 goal 123204 boxes 59 depth 256 gap 186265275122
+PASS co_M0 2 0 goal 98042 boxes 83752 depth 4096 gap 4492101
+PASS co_M0 2 1 goal 98042 boxes 4379 depth 2048 gap 3947673508
+PASS co_M0 2 2 goal 98042 boxes 4206 depth 2048 gap 2350654100
+PASS co_M1 1 0 goal 90224 boxes 26832 depth 2048 gap 49234066
+PASS co_M1 1 1 goal 90224 boxes 2141 depth 512 gap 5358916172
+PASS co_M1 1 2 goal 90224 boxes 1704 depth 1024 gap 877384177
+PASS co_M4 1 0 goal 92668 boxes 25072 depth 1024 gap 1830786
+PASS co_M4 1 1 goal 92668 boxes 2017 depth 512 gap 6233605115
+PASS co_M4 1 2 goal 92668 boxes 932 depth 512 gap 9986259336
+PASS co_M5 1 0 goal 45606 boxes 9246 depth 256 gap 1981589573
+PASS co_M5 1 1 goal 45606 boxes 1003 depth 512 gap 49929982846
+PASS co_M5 1 2 goal 45606 boxes 736 depth 1024 gap 3404925537
+PASS extra_5 1 0 goal -44870 boxes 29616 depth 512 gap 615153243
+PASS extra_5 1 1 goal -44870 boxes 2025 depth 1024 gap 7264729860
+PASS extra_5 1 2 goal -44870 boxes 706 depth 1024 gap 3705570322
+PASS extra_6 1 0 goal 77082 boxes 32126 depth 512 gap 540675057
+PASS extra_6 1 1 goal 77082 boxes 2137 depth 512 gap 9029153657
+PASS extra_6 1 2 goal 77082 boxes 812 depth 1024 gap 6566152158
+PASS extra_2 2 0 goal 86104 boxes 49938 depth 4096 gap 30999493
+PASS extra_3 2 0 goal 40976 boxes 9433 depth 512 gap 1493681885
+PASS extra_4 2 0 goal 128927 boxes 41425 depth 1024 gap 720521638
+PASS splitP2 0 0 goal 115010 boxes 56492 depth 2048 gap 1989098
+PASS splitP2 2 0 goal 55530 boxes 91243 depth 8192 gap 7597635
+PASS splitP3 2 0 goal 103545 boxes 121775 depth 2048 gap 159474379
+PASS grouped 37 609217 8192 1830786

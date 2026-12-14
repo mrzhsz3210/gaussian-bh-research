@@ -5,45 +5,55 @@ Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang
 
 [English](README.md) · [贡献与 AI 使用说明](CONTRIBUTORS.md) · [复算方法](REPRODUCING.md) · [时间戳核验](record/README.md)
 
-**2026 年 12 月 14 日 · 有限维比较与反例 v1.3.0**
+**2026 年 12 月 14 日 · 有限维比较与反例 v1.4.0**
 
-本项目公开两组研究稿、计算证书、验证代码与部分 Lean 引理，供他人核查。生成式 AI 深度参与了推导、反例构造、写作、编程和核验。各项结论仍待独立专业审查，论文署名另行确认。公开时间只记录本版内容何时可查，不能据此认定学术首创。
+本项目公开研究稿、计算证书、验证代码与部分 Lean 引理，供他人核查。生成式 AI 深度参与了推导、反例构造、写作、编程和核验。各项结论仍待独立专业审查，论文署名另行确认。公开时间只记录本版内容何时可查，不能据此认定学术首创。
 
-## 新增六维的两对同步情形
+[下载中文技术稿](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Technical-Note-zh-CN-v1.4.0.pdf) · [四维英文短文](certificates/dawn/tight/FourTests.pdf) · [英文合订本](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Papers-v1.4.0.pdf) · [完整离线包](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Research-v1.4.0.zip)
 
-四个无效项目分成两对，每对内部检验结果始终相同。只要满足这个条件，无论两对之间的相关性如何、设定水平怎样变化，这一类配置的错误发现率都不超过六项全无效时的最坏值。另两个有效项目允许对各自的高斯变量作非降变换。
+## 先看六项检验的 5%
 
-设定水平为 5% 时，这类配置的错误发现率低于 5.0035%。如果每对内部的相关系数都不低于 0.999999，放宽后的上界为 5.0136%。全零一侧有具体例子超过 5.0144%。这个特殊情形仍不足以完成六维的一般证明。
+**混合情形可以超过 5%，全零情形还可以更高。** 设同时检验六个项目。每次选出一些项目，算出其中其实无效的比例。一个也没选中就记零。重复许多次，这个比例的平均值就是错误发现率，简称 FDR。
 
-[中文补篇](pairs/README.zh-CN.md)　·　[5% 附近和近同步](pairs/pairs.md)　·　[完全同步的全水平证明](pairs/all-levels.md)
+|名义水平设为 5%|本版能给出的数值|
+|---|---|
+|有些项目有效，取一种具体安排|[两对重复的例子](certificates/dawn/n4/lower.md)约 5.00067493%|
+|给六个坐标分别加微量独立噪声，备择改成平滑函数|[正定例子](certificates/smooth.md)仍高于 5.000147%|
+|有些项目有效，所有合法安排一起取最坏值|[不超过 5.005%](certificates/six.md)|
+|所有项目都无效，只选一种相关关系|[超过 5.014534687%](certificates/dawn/audit/hermite.md)|
 
-## v1.2.0 的主要结果
+最后一行已经高过整个混合情形的上界。这就足以说明在这个水平，全局零假设最不利。两边的精确最坏值还没有求出。两边允许各自挑选最不利的相关关系。
 
-- [中文导读](bounds/README.zh-CN.md)从一个入选两项、其中一项无效的例子讲起。解压[本版研究包](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.3.0)后打开 **index.html**，可以离线阅读公式与复核记录。
-- [四维精确值](bounds/four.md)覆盖单侧 $0<q\le10\%$。至少有一项有效时最坏 FDR 恰为 $15q/16$，在 5% 时为 4.6875%。新生成的 875 行权重及其校验程序已收录。解压后打开[四维互动演示](bounds/four-demo.html)，可以拖动滑块看 4.6875% 的来历。
-- [五维区间证明](bounds/five-range.md)覆盖 $0<q\le5.0175\%$。[单独核算 5%](bounds/five.md)时，所有混合配置至多 4.999%，全零有例子超过 5.014617%。
-- 六维在 4.9900% 到 5.0117% 有[全零下界](bounds/six-null.md)和[至多三项真零的上界](bounds/six-three.md)。四个或五个真零的一般上界仍待核验。
-- [双侧 203 项例子](bounds/two-sided-203.md)在 5% 时的 FDR 超过 5.0001%，只需两个非零均值。[双侧四项混合情形](bounds/folded-four.md)受控。双侧四项全零另需证明，最小失控维数在本版只能限定到 4 至 203。
-- [一个均值平移](bounds/small-level.md)给出单侧 27 项、20 项与双侧 43 项的不同构造，适用水平和比较对象各不相同。七维续证与前期勘误保留在[v1.1.0 导读](advances/README.zh-CN.md)。
+## 四到七维的进展
 
-新证书依据研究简报和可读的四维英文预览重建。原始后续研究包未能取得。原稿的 664 行证书、五维全部水平、六维完整的 5% 邻域比较及更强的形式化主张，均未当作本版已核实的结论。[复核边界](bounds/README.md)　·　[版本记录](CHANGELOG.md)
+这里的维数就是同时做几项检验。单侧模型允许任意半正定的高斯相关矩阵。每个备择只能使用自己那一项的高斯变量，输出函数可以是任意非降的 Borel 函数。
 
-## 如何阅读
+|检验数|目前证明稿覆盖的范围|
+|---:|---|
+|4|[全部水平](research/round2/README.md)。名义水平不超过 10% 时，混合最坏值恰为 $15q/16$，代入 5% 得 **4.6875%**。|
+|5|[全部水平](certificates/night/five.md)。低于 $5/6$ 时全零严格更差，从 $5/6$ 起混合可以并列。|
+|6|[4.9879% 至 5.0134%](certificates/wider.md)严格成立。[62.35% 起](certificates/dawn/high/proof.md)成立。另有[充分小水平的证明稿](certificates/night/small6.md)，没有给出明确截止数。一般情形的全水平问题仍有空白。|
+|7|[不超过 0.00012% 的正水平](certificates/seven.md)已有反例，[68% 起](certificates/night/finite6/top/proof.md)成立。5% 仍待解决。|
+|8 及以上|在一般单调备择模型下，[共同反例区间](research/next/general/separate.md)为 $0<q\le1/2500$。|
 
-1. **检验数量可以增长时，误报率如何变化？** [英文研究稿](research/next/manuscript.md)给出三个拟议定理，分别研究全零的高斯 Simes 检验、允许任意备择的模型，以及各备择仅依赖自身高斯坐标的单调模型。后两种模型使用的信息不同。
-2. **固定检验数量时，所有项目都无效是否最容易误报？** [四维主证明](research/round2/README.md)给出全水平肯定结论的计算机辅助证明。[七维英文短证](review/paper/seven-short.md)和[中文技术稿](review/paper/BH-proof.pdf)给出一个秩二反例。严格比较要超过所有全零配置的上界，仅超过预设水平还不够。
+如果名义水平可以自由选，按现有证明稿，出现反例的最小维数是 6 或 7。上一版的[六维两对完全同步情形](pairs/README.zh-CN.md)覆盖所有名义水平，适用范围限于特定结构。
 
-| 检验数 | 本版研究稿提出的结论 | 尚待核查或未覆盖的部分 |
-|---|---|---|
-| 4 | 全水平成立，另有不超过 10% 时的精确混合上界 | 解析证明、误差和程序对应关系仍需人工审查 |
-| 5 | 任意相关下不超过 5.0175% 以及不低于 61.4% 的水平成立 | 中段尚未完整复核 |
-| 6 | 两对完全同步时覆盖所有水平。另有固定真零相关矩阵的小水平结果及不低于 64.5% 的一般结论 | 5% 附近仍缺四真和五真的完整上界 |
-| 7 | 当 $0<q\le3\times10^{-7}$ 时存在反例，另有不低于 69.6% 的成立区间 | 不能据此判断通常的 5% 水平 |
-| 8 及以上 | [共同反例区间](research/next/general/separate.md)为 $0<q\le1/2500$ | 不主张这是最大区间 |
+## 本版新增了哪些检查
 
-两组计算给出的充分范围有交叠。表中列出覆盖更广的范围，每组原始结论仍保留在各自的说明里。五至七维的高水平证书分别见[第一组](research/next/large/proof.md)及[第二组](review/paper/BH-proof.pdf)第 8–9 页。
+- 四维原稿附带的 Lean 表格日志止于 304 行。[本版从头核对全部 664 行](certificates/logs/tables.txt)，对 415,000 个带编号状态进行有限验证。连续参数另有计算。前版的 [875 行证书](bounds/four-certificate.md)是另一条路线。
+- 五维把各段证明连了起来。四个真零的中段覆盖 79 个区间，有单独的[插值误差说明](certificates/night/mid/theory.md)与[带编号复算](certificates/night/audit/middle.txt)。本版[另算了差距的上下界](certificates/five-gap.md)，在 5% 到 61.4% 的整个区间内，混合最坏值至少低 0.003 个百分点。[用滑块看五维并列](certificates/five-demo.html)。
+- 六维沿用[原稿](certificates/dawn/n4/center.md)并[收紧六项计算目标](certificates/six.md)，把 5% 附近的统一比较区间由 4.9900% 至 5.0117% 扩大到 4.9879% 至 5.0134%。
+- [双侧高斯均值平移](certificates/two-sided.md)另行讨论。三项检验到 10%、四项到 5% 有控制结果。203 项有超出 5% 的例子，首次出问题的维数仍在 5 到 203 之间。
 
-### 首版七维两个例子为什么不同
+## 阅读和复算
+
+下载[本版离线包](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Research-v1.4.0.zip)，完整解压后打开 **index.html**。可以先看[中文导读](certificates/README.zh-CN.md)和[六维互动例子](certificates/six-demo.html)，再从[证明目录](certificates/library.html)搜索题目和文件名。离线阅读不需要安装数学软件。
+
+[本版核验范围](certificates/dawn/audit/verification.md) · [运行记录](certificates/logs/replay.txt) · [旧版中文导读](bounds/README.zh-CN.md) · [勘误与扩展](advances/README.md) · [公开记录](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0)
+
+旧稿中的“尚未解决”保留当时的历史进度。核验程序通过不能代替外部同行评议，Lean 也只覆盖了指定命题。
+
+## 首版七维两个例子为什么不同
 
 [第一组](research/next/seven/repeated.md)把五项真零分为两对和一项，给出错误发现率为 $q-6q^2/49$ 的例子。[第二组](review/paper/notes.md)改变了相关关系和阶梯门槛。在 $q=10^{-7}$ 时，第二组具体例子的错误发现率除以 $q$ 约为 1.000187015，所用的全零上界除以 $q$ 为 1.0000021。将该规则代回 5%，得到约 4.60133%。这些例子适用的是允许阶梯备择的模型。
 

@@ -1,0 +1,13 @@
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 69
+PASS coefficients.csv excluded 991 largest upper margin -6184 / 24000000
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 6
+PASS duo.csv excluded 78 largest upper margin -848 / 24000000
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 8
+PASS mu3.csv excluded 83 largest upper margin -5194 / 24000000
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 6
+PASS mu2.csv excluded 9 largest upper margin -30750 / 24000000
+open 1190 grouped by shortest distance [  5   0  40 429 512 204]

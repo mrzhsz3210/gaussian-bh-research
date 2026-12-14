@@ -1,0 +1,2 @@
+PASS labelled states 2449440 including ties and no true rejection
+PASS all directional costs and all 1260 row totals. Maximum 29990667044214 4B83

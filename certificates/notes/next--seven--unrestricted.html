@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>任意方向数下的补充结论 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 按有效分配数计的端点上界</a><a class="subitem" href="#s2">2. 三真零和三个有效分配同簇</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../next/seven/unrestricted.md">Markdown ↗</a></div><div class="source-path">next/seven/unrestricted.md</div></div><section lang="zh-CN" data-source="next/seven/unrestricted.md"><h1>任意方向数下的补充结论</h1>
+<p>这里使用<a href="next--seven--README.html">七维首项定理</a>的记号。以下推导均允许任意多的真零方向。</p>
+<h2 id="s1">1. 按有效分配数计的端点上界</h2>
+<p>设簇中获有效分配的备择数为 <span data-tex="inline">b</span>，共有 <span data-tex="inline">m</span> 个备择。给定残差后，将簇内 <span data-tex="inline">l</span> 个真零的权重按 <span data-tex="inline">w_1\ge\cdots\ge w_l</span> 排序。对 <span data-tex="inline">j=0,\ldots,b</span>，强制所分配的备择中 <span data-tex="inline">j</span> 个通过，其余不通过，保留所有未有效分配者的原通过指示。所得拒绝数 <span data-tex="inline">R_j(t)</span> 非增。真零 <span data-tex="inline">i</span> 的拒绝区间是 <span data-tex="inline">0&lt;t&lt;T_{ij}</span>，在其中 <span data-tex="inline">R_j(t)\ge T_{ij}/w_i</span>。令 <span data-tex="inline">T_{i,-1}=0</span>。实际拒绝数处所分配的备择有 <span data-tex="inline">j</span> 个通过时，确实等价于本次强制方案。强制更多通过时拒绝数只会增加。因此在 <span data-tex="inline">T_{i,j-1}&lt;t\le T_{ij}</span> 中若拒绝了真零 <span data-tex="inline">i</span>，则其 FDP 贡献至多是 <span data-tex="inline">w_i/T_{ij}</span>。</p>
+<p>令 <span data-tex="inline">k</span> 实现 <span data-tex="inline">\max_{r\ge i}(r+m)w_r</span>。由 <span data-tex="inline">T_{i0}\ge k w_k</span>、<span data-tex="inline">T_{ib}\le(k+m)w_k</span>，有 <span data-tex="inline">T_{i0}/T_{ib}\ge i/(i+m)</span>。对 <span data-tex="inline">b\ge1</span>，用算术几何平均不等式得该真零的积分上界</p>
+<div data-tex="display">w_i\left[1+\sum_{j=1}^b\left(1-\frac{T_{i,j-1}}{T_{ij}}\right)\right]
+\le w_i\left[1+b\left(1-\left(\frac{i}{i+m}\right)^{1/b}\right)\right]. \tag{1}</div>
+<p><span data-tex="inline">b=0</span> 时上界为 <span data-tex="inline">w_i</span>。对 <span data-tex="inline">m=3</span>，若每个簇至多获一次有效分配，增益和至多为 <span data-tex="inline">3n/4</span>。<span data-tex="inline">n=4</span> 时只有三个备择，所以要么有真零未获分配，要么有某簇含至少两个真零，式 (1) 对 <span data-tex="inline">i\ge2</span> 给出严格改进。因此 <span data-tex="inline">K\le7</span> 时总增益严格小于 3。若只有一个簇获分配，且该簇有 <span data-tex="inline">b=2</span> 和 <span data-tex="inline">l\le3</span>，式 (1) 的增益因子不超过 1，在 <span data-tex="inline">i\ge2</span> 时严格小于 1，仍得总增益小于 3。</p>
+<h2 id="s2">2. 三真零和三个有效分配同簇</h2>
+<p>以下处理三个任意方向的真零及三个备择同属一个极值簇的情形。令 <span data-tex="inline">I</span> 为固定残差时完整模型的 FDP 径向积分，<span data-tex="inline">I_i</span> 为仅保留第 <span data-tex="inline">i</span> 个真零并将另两个置为 1 后的积分，三者均保留所有备择。下面证明</p>
+<div data-tex="display">\mathbb E I&lt;6. \tag{2}</div>
+<p>若还有其他簇的真零，其余簇均无有效分配，故整个模型的归一化增益小于 3。结合第 1 节和<a href="next--seven--README.html">七维首项定理</a>，得 <span data-tex="inline">K\le6</span> 的一切三备择混合模型均满足 <span data-tex="inline">\limsup\operatorname{FDR}/q&lt;1</span>。这一推论不要求任何方向数限制。</p>
+<h3>2.1 径向积分的成对上界</h3>
+<p>对 <span data-tex="inline">s\le1</span> 写 <span data-tex="inline">B_s(x,y)=\min(\min(x,y),s\max(x,y))</span>。对 <span data-tex="inline">\mu=0,4/5</span>，有两组有理系数 <span data-tex="inline">c_s</span> 使</p>
+<div data-tex="display">I-\mu\sum_{i=1}^3 I_i
+\le (1-\mu)\frac{25}{12}\sum_{i=1}^3 w_i+
+\sum_{i&lt;j}\sum_s c_s B_s(w_i,w_j). \tag{3}</div>
+<p>其中 <span data-tex="inline">s</span> 按所有分子、分母不超过 6 且不大于 1 的正有理数递增排列，精确系数列于 <a href="../next/seven/unrestricted3.py">unrestricted3.py</a> 的 <span data-tex="inline">\mathtt{coeffs}</span>。下面的证明只需要证实这两组给定系数可行。</p>
+<p>首先固定 <span data-tex="inline">w_1\ge w_2\ge w_3</span>。对完整 FDP 减 <span data-tex="inline">\mu</span> 倍各单真零 FDP 之和，用 <a href="next--seven--two.html">two.md</a> 的路径算法求积分最大值，三个备择状态均按最小通过秩非增排列。以 <span data-tex="inline">w_1=1</span> 归一化，分割点为 <span data-tex="inline">r w_i</span>，<span data-tex="inline">1\le r\le6</span>。权重单纯形 <span data-tex="inline">1\ge w_2\ge w_3\ge0</span> 被 <span data-tex="inline">w_2=s,\ w_3=s,\ w_3=s w_2</span> 的直线切分。每块内部，各段次序固定，路径积分的最大值为凸函数，(3) 右端是仿射函数。故在各个顶点验证即可。所有顶点在以下列表中，重复项合并后共 205 个。</p>
+<div data-tex="display">(1,0,0),\quad(1,s,0),\quad(1,s,st),\quad
+(1,s,t),\quad(1,t/s,t).</div>
+<p>最后两类要求 <span data-tex="inline">t\le s</span>，<span data-tex="inline">s,t</span> 均取上述分数。秩的公分母为 60，权重亦为有理数。因此整数动态规划及有理数比较能精确验证 (3)。</p>
+<p>由</p>
+<div data-tex="display">B_s(x,y)=\min(x,sy)+\min(y,sx)-s\min(x,y)</div>
+<p>得 (3) 中每对期望贡献</p>
+<div data-tex="display">g_\mu(d)=\sum_s c_s[2C(s,1;d)-s C(1,1;d)],</div>
+<p>其中 <span data-tex="inline">d</span> 为该对真零之间的极值距离，<a href="next--seven--one.html">one.md</a> 给出 <span data-tex="inline">C</span>。这一步也可在原始概率空间对两坐标的联合分布单独取极限得到，与选用哪个锚点无关。除 <span data-tex="inline">s=1</span> 外两列系数均非正，因此</p>
+<div data-tex="display">\frac{g_\mu'(d)}{C'(1,1;d)}
+=\sum_s c_s\left[2\sqrt s\exp\left(-\frac{(\log s)^2}{2d^2}\right)-s\right]</div>
+<p>随 <span data-tex="inline">d</span> 非增。<span data-tex="inline">C'</span> 表示对距离求导，且为负，故 <span data-tex="inline">g_\mu</span> 先减后增，任意区间的最大值在端点。两列在无穷远均趋于零。脚本用 Arb 验证</p>
+<div data-tex="display">g_0(0)&lt;-1/4,\qquad g_0(5/2)&lt;-1/4,\qquad g_{4/5}(5/2)&lt;0.</div>
+<p>若有任一真零对距离不超过 <span data-tex="inline">5/2</span>，在 (3) 中取 <span data-tex="inline">\mu=0</span>，即得 <span data-tex="inline">\mathbb E I&lt;3\cdot25/12-1/4=6</span>。下文设三个距离都大于 <span data-tex="inline">5/2</span>，此时 (3) 的 <span data-tex="inline">\mu=4/5</span> 列中每对贡献非正。</p>
+<h3>2.2 单真零的两项扣减</h3>
+<p>对单独真零改用该真零为锚点，令 <span data-tex="inline">G</span> 为积分减去 1。三备择切换给出三段三角函数，具体证明与 <a href="next--seven--three.html">three.md</a> 第 4 节相同，这里 <span data-tex="inline">a=1</span>。记 <span data-tex="inline">\phi_{l,r}(t)=\min(t/l,1)-\min(t/r,1)</span>，峰值为 <span data-tex="inline">1-l/r</span>。把相同进入时刻的相邻秩合并后，<span data-tex="inline">G</span> 是从秩 1 至秩 4 的一条递增路径上各段 <span data-tex="inline">\phi_{l,r}</span> 之和，每个段的切点来自某一不同的备择在第 <span data-tex="inline">r</span> 秩的激活时刻，允许 <span data-tex="inline">0,\infty</span>。立刻有</p>
+<div data-tex="display">\mathbb E G \le \min(13/12,1+\eta/s_3),</div>
+<p>其中 <span data-tex="inline">s_1\le s_2\le s_3</span> 是本真零与三个反向备择的距离，<span data-tex="inline">\eta</span> 为 <a href="next--seven--three.html">three.md</a> 式 (1) 的三项版本，峰值 <span data-tex="inline">1/2,1/3,1/4</span>，所扣总额为 1。这是因为只有完整三段路径的峰值和超过 1。</p>
+<p>另指定距离最大的两个备择。给每一个备择定义 <span data-tex="inline">F</span> 为下列五个非负数中的最大值，<span data-tex="inline">X_r</span> 为该备择的第 <span data-tex="inline">r</span> 秩起点。</p>
+<div data-tex="display">[\phi_{1,2}(X_2)-1/4]_+,\quad
+[\phi_{1,3}(X_3)-1/2]_+,\quad
+[\phi_{2,3}(X_3)-1/6]_+,\quad
+[\phi_{2,4}(X_4)-1/4]_+,\quad
+[\phi_{3,4}(X_4)-1/12]_+.</div>
+<p>则 <span data-tex="inline">G\le3/4+F_2+F_3</span>。若只有一段，峰值即为 <span data-tex="inline">3/4</span>。两段若途经秩 2，则两个峰值为 <span data-tex="inline">1/2,1/2</span>，至少一个来自指定备择，扣除 <span data-tex="inline">1/4</span> 即可。若途经秩 3，峰值为 <span data-tex="inline">2/3,1/4</span>，两种可能分别扣 <span data-tex="inline">1/2,1/12</span>。三段时，未指定的那一段峰值加其余两段扣除额，三种组合分别为 <span data-tex="inline">1/2+1/6+1/12,\ 1/3+1/4+1/12,\ 1/4+1/4+1/6</span>，均不超过 <span data-tex="inline">3/4</span>。</p>
+<p>为界定 <span data-tex="inline">\mathbb EF</span>，对 <span data-tex="inline">y&gt;0</span>，<span data-tex="inline">\phi_{l,r}(X_r)&gt;b+y</span> 等价于</p>
+<div data-tex="display">X_r\in\left((b+y)lr/(r-l),\ (1-b-y)r\right).</div>
+<p>同一秩的各区间共用同一随机起点，先取区间并，计算各段上端除以下端所得比值的乘积。三个秩的乘积再相乘，记为 <span data-tex="inline">P(y)</span>。于是 <span data-tex="inline">\{F&gt;y\}</span> 在共同对数权重上的长度至多为 <span data-tex="inline">\log P(y)</span>。由正态密度居中上界，</p>
+<div data-tex="display">\mathbb E G\le 3/4+U(s_2)+U(s_3),\qquad
+U(s)=\int_0^{1/4}\left[2\Phi\left(\frac{\log P(y)}{2s}\right)-1\right]dy .</div>
+<p>令 <span data-tex="inline">U(0)=1/4</span>。程序用 256 等分左和，所有区间端点和比值均为有理数，对数和正态分布函数用 Arb。</p>
+<h3>2.3 距离枚举</h3>
+<p>对每个反向备择，只需知道最近的真零和最近距离 <span data-tex="inline">s</span>。若 <span data-tex="inline">s\ge5/4</span>，则三个距离均取下界 <span data-tex="inline">5/4</span>。否则其余两个距离至少为 <span data-tex="inline">5/2-s</span>，由真零两两距离下界和三角不等式保证。把 <span data-tex="inline">[0,5/4]</span> 等分为 30 份。最近距离取本格下端，其他两距离下界用 <span data-tex="inline">5/2</span> 减本格上端。三个备择各有 31 种格号。按置换对称性，三个最近真零的编号只需取 <span data-tex="inline">(1,1,1),(1,1,2),(1,2,3)</span>。每个真零各自用上节三个上界的最小值，逐一遍历后得到</p>
+<div data-tex="display">\sum_i\mathbb E(I_i-1)\le 2.928164.</div>
+<p>单变量数值上界均向上取整至 <span data-tex="inline">10^{-6}</span> 的整数倍。将此式代回 (3)，得</p>
+<div data-tex="display">\mathbb E I-3\le\frac15\frac{13}4+\frac45(2.928164)&lt;3.</div>
+<p>这完成 (2)。复核命令为在本目录设置与 <a href="next--seven--README.html">README.md</a> 相同的依赖路径后运行 <a href="../next/seven/unrestricted3.py">unrestricted3.py</a>，见<a href="../next/seven/unrestricted3.txt">日志</a>。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,64 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维全局零最不利性，以及严格成立的精确区间 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">定理</a><a class="subitem" href="#s2">1　分支汇合</a><a class="subitem" href="#s3">2　四真一假这一关键分支怎样解决</a><a class="subitem" href="#s4">3　常用 5% 水平的具体含义</a><a class="subitem" href="#s5">4　核验范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../night/five.md">Markdown ↗</a></div><div class="source-path">night/five.md</div></div><section lang="zh-CN" data-source="night/five.md"><h1>五维全局零最不利性，以及严格成立的精确区间</h1>
+<h2 id="s1">定理</h2>
+<p>采用 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang §2.1 的单侧检验</a>。<span data-tex="inline">K</span> 个潜变量联合中心高斯，各边缘方差为 1，相关矩阵可任意半正定。真零输出 <span data-tex="inline">\Phi(X_i)</span>，备择输出 <span data-tex="inline">a_i(X_i)</span>，允许 <span data-tex="inline">a_i</span> 为任意 <span data-tex="inline">[0,1]</span> 值的非降 Borel 函数。模型参数允许随检验水平 <span data-tex="inline">q</span> 改变。令</p>
+<div data-tex="display">R=\max\big(\{0\}\cup\{r:P_{(r)}\le rq/K\}\big),\quad
+ \mathrm{FDR}=\mathbb E\left[\frac{V}{1\vee R}\right],</div>
+<p><span data-tex="inline">V</span> 为被拒真零数。记 <span data-tex="inline">f_{n,K}</span> 为恰有 <span data-tex="inline">n</span> 个真零时的 FDR 上确界，<span data-tex="inline">s_K=f_{K,K}</span>，<span data-tex="inline">f_K=\max_{0\le n\le K} f_{n,K}</span>。我们证明</p>
+<div data-tex="display">\boxed{\ f_5(q)=s_5(q)\qquad(0&lt;q&lt;1)\ }.</div>
+<p>更精确地，全零上确界由某张相关矩阵取到。若 <span data-tex="inline">0&lt;q&lt;5/6</span>，则所有混合真零数都严格较差。若 <span data-tex="inline">5/6\le q&lt;1</span>，恰有四个真零的配置也能取到同一最坏值 1，真零更少时仍严格较差。以上严格比较均指两个上确界之间有严格差距。</p>
+<p>这是一份计算机辅助证明，涉及高斯概率的解析估计、区间算术与整数穷举。部分有限命题经 Lean 4 内核核查。读者无需接受搜索求解器给出的最优性判断。全文尚未经过外部同行评审。</p>
+<h2 id="s2">1　分支汇合</h2>
+<p>固定 <span data-tex="inline">q</span>。所有真零共用同一个标准正态变量即可得到全零拒绝概率 <span data-tex="inline">q</span>。全零最坏值可取到由<a href="night--plateau.html">紧性论证</a>给出。<span data-tex="inline">n=0</span> 时 FDR 为 0。若 <span data-tex="inline">1\le n\le2</span>，每个真零值在 <span data-tex="inline">((i-1)q/5,iq/5]</span> 内且被拒时，总拒绝数至少为 <span data-tex="inline">i</span>。分别按这五档求和即有</p>
+<div data-tex="display">f_{n,5}(q)\le \frac{nq}{5}\sum_{i=1}^5\frac1i\le\frac{137}{150}q&lt;q .</div>
+<p>真零取精确值 0 的概率为零。此步也可由原文的真零数约化得到非严格比较。</p>
+<p>其余只需三真二假和四真一假。以下各行在覆盖的闭端点都有效。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>水平</th>
+<th>三真二假</th>
+<th>四真一假</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">0&lt;q\le1/20</span></td>
+<td><a href="next--five--finite.html">三真小水平</a>，<span data-tex="inline">\le0.9998q</span></td>
+<td><a href="night--low--proof.html">四真小水平</a>，<span data-tex="inline">&lt;0.999689q</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">1/20\le q\le307/500</span></td>
+<td><a href="advance--mid--proof.html">三真连续比较</a>，<span data-tex="inline">&lt;s_5(q)</span></td>
+<td><a href="night--mid--theory.html">四真连续比较</a>，<span data-tex="inline">&lt;s_5(q)</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">61/100\le q\le5/7</span></td>
+<td><a href="night--finite6--top--proof.html">高水平三元比较</a>，<span data-tex="inline">&lt;s_5(q)</span></td>
+<td><a href="night--finite6--top--proof.html">同一证明</a>，<span data-tex="inline">&lt;s_5(q)</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">5/7\le q&lt;1</span></td>
+<td><a href="night--plateau.html">达到 1 的必要条件</a>，<span data-tex="inline">&lt;1=s_5(q)</span></td>
+<td><span data-tex="inline">q&lt;5/6</span> 时 <span data-tex="inline">&lt;1</span>，其余等于 <span data-tex="inline">1=s_5(q)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>三真连续比较的原表述保留了弱不等号，严格性可以从定价方向直接读出。<a href="../advance/mid/tables.py">制表程序</a>的 near 函数对每一项都检查绝对舍入误差严格小于 1，然后再减去 1 才作为 goal 的候选。因此整数目标严格小于按 <span data-tex="inline">P/r</span> 缩放的全零下界，其中 <span data-tex="inline">r</span> 为该段的右端箱宽。对所有候选取有限最大仍然严格。<a href="../advance/mid/verify.cpp">整数验证</a>给出的即使是小于等于此目标，也有相对于全零的严格差距。高水平部分对每个有限盒落在严格小于下界下整的位置，故同样严格。</p>
+<p>在 <span data-tex="inline">5/6\le q&lt;1</span> 时，一个并列最坏的混合模型是</p>
+<div data-tex="display">(U,U,1-U,1-U,1),\qquad U=\Phi(Z).</div>
+<p>前四项为真零，末项为常数备择。由于 <span data-tex="inline">4q/5\ge2/3</span>，前四项单独在该水平必有拒绝，第五项不会被拒。<span data-tex="inline">[5/7,5/6)</span> 内全零错误概率已为 1，但任何混合配置仍达不到 1。该区别来自<a href="night--plateau.html">全零极值的几何证明</a>。</p>
+<p>表的第 2、3 行在 <span data-tex="inline">[0.61,0.614]</span> 上重合。所有行一起覆盖 <span data-tex="inline">(0,1)</span>。全零本身是允许的配置，故比较的另一方向立即成立。</p>
+<h2 id="s3">2　四真一假这一关键分支怎样解决</h2>
+<p><strong>小水平。</strong> 将其他变量对一个真零做高斯回归。把该真零从一个概率箱移动到下一箱，保持回归残差不变，就能同时约束若干箱号的运动方向。通过<a href="night--low--transport.html">整数状态函数</a>，将允许的逆向移动转化为一批二元概率的代价。再用<a href="night--low--order.html">高斯交点比较</a>把接近零的无限水平范围纳入带有极限端点的有限验证。<a href="night--low--integral.html">连续参数的误差分析</a>覆盖相关系数端点和备择切点的无界比值。</p>
+<p><strong>中段。</strong> 固定一个备择秩，通过其反向潜变量限制允许的备择箱。根据四个真零中指定边的夹角，把四真一假分成三个几何分支。先用整数给出所有箱状态的上界，再用三元高斯角度证书取期望。<a href="night--mid--angles.html">三元角度外包</a>控制所有相关结构，<a href="night--mid--theory.html">二阶插值</a>控制相邻端点之间的整个连续水平区间。真实的备择函数无须随水平连续变化。</p>
+<p><a href="../night/mid/audit.log">终验记录</a>覆盖 79 个水平段、80 个端点、3980 行整数证书和 170560273 个角盒，角盒数包括细分前的父盒。比较的是全零具体构造的下界和四真一假的统一上界。两端使用同一权重插值后，差值的绝对下界也可按权重插值。对正的 <span data-tex="inline">q</span> 除以 <span data-tex="inline">q</span>，则相对差值至少为两端相对差值中的较小者。由日志中缩放后的最小间距及其向下取整，保守地写作</p>
+<div data-tex="display">s_5(q)-f_{4,5}(q)\ge\max\{0.000003855870,\ 0.0000584298q\}
+ \quad(0.05\le q\le0.614).</div>
+<p>这些是保证值，没有声称是最佳常数。</p>
+<p><strong>高水平。</strong> 每个真零向量与其分量补向量同分布。上界可先在这两种取值上平均，再用三元计数和全零秩一构造比较。<a href="night--finite6--top--proof.html">五至七维的高水平证明</a>甚至允许备择任意依赖真零。</p>
+<h2 id="s4">3　常用 5% 水平的具体含义</h2>
+<p>此时所有混合真零数统一满足 <span data-tex="inline">\mathrm{FDR}\le0.04999</span>。四真一假还有更强的 <span data-tex="inline">\mathrm{FDR}\le0.04998444507369</span>。另一方面，<a href="advance--strong--proof.html">全零例子</a>的拒绝概率已超过 <span data-tex="inline">0.05014615</span>。两者之间的差严格大于 <span data-tex="inline">0.00015615</span>，全零最坏值本身仍未知。全零最不利性和在名义水平控制 FDR 是两个不同问题。</p>
+<p><a href="advance--five.html">原先的局部证书</a>另用三元方法处理 5% 及邻域。该证明较早给出的四真一假上界更宽，本节的结果不需要它。两套程序可以交叉检查。</p>
+<h2 id="s5">4　核验范围</h2>
+<p><a href="night--audit--README.html">独立复核说明</a>给出所有带编号的中段状态、全部小水平整数汇总与 Lean 4 的核查办法。<a href="night--low--audit.html">小水平第二套实现</a>还包括另一种条件正态积分抽查。中段浮点搜索只用于挑选价格，最终证书由整数及带误差界的高斯核重算。未声称整个定理已经过形式化验证。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

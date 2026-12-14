@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维四真零中的三点簇 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　两个备择同时通过的代价</a><a class="subitem" href="#s2">2　两个二元概率的联合界</a><a class="subitem" href="#s3">3　六套整数价格</a><a class="subitem" href="#s4">4　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/trio/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/trio/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/trio/proof.md"><h1>六维四真零中的三点簇</h1>
+<p><strong>定理。</strong> 在<a href="night--finite6--duoplus--proof.html">两对相关定理</a>的六维单侧高斯模型中，若四个真零中存在三个，重标号后满足</p>
+<div data-tex="display">t_{12},t_{13},t_{23}\le3/32,\qquad
+ t_{ij}=\arccos(\operatorname{corr}(X_i,X_j))/\pi ,</div>
+<p>则 <span data-tex="inline">0.049966\le q\le0.050013</span> 时，该类模型的混合 FDR 上确界严格小于全零上确界 <span data-tex="inline">s_6(q)</span>。第四个真零及两个备择的潜变量不受额外相关限制。备择可取任意 Borel 非降函数，允许奇异高斯相关矩阵。</p>
+<h2 id="s1">1　两个备择同时通过的代价</h2>
+<p>先取中心水平 <span data-tex="inline">q=1/20</span>，<span data-tex="inline">h=1/120</span>。按阈值 <span data-tex="inline">h,2h,\ldots,6h</span> 分七箱，边界归入左箱。前三个真零箱号为 <span data-tex="inline">b_1,b_2,b_3</span>，第四个真零 <span data-tex="inline">U=\Phi(X_4)</span> 的箱号为 <span data-tex="inline">w</span>，均从 1 开始。记</p>
+<div data-tex="display">a_j(w)=\mathbf1_{w=j}-\mathbf1_{w=1}\quad(j=2,3),\qquad
+ L=\sum_{i=1}^3\mathbf1_{b_i\le3}.</div>
+<p>若 <span data-tex="inline">I_{\ell j}</span> 是第 <span data-tex="inline">\ell</span> 个备择通过第 <span data-tex="inline">j</span> 秩的指标，令 <span data-tex="inline">N_j=I_{1j}+I_{2j}</span>。以两个修正项</p>
+<div data-tex="display">Z_2=N_2(a_2(w)-L/9),\qquad
+ Z_3=I_{13}I_{23}a_3(w)-N_3L/9 \tag{1}</div>
+<p>分别控制第二秩的单独通过和第三秩的共同通过。</p>
+<p><strong>条件耦合。</strong> 对每个备择存在 <span data-tex="inline">v_{\ell j}\in[0,1]</span> 使 <span data-tex="inline">I_{\ell j}=\mathbf1_{\{\Phi(-Y_\ell)&gt;v_{\ell j}\}}</span> 几乎处处。令 <span data-tex="inline">r_\ell=\operatorname{corr}(X_4,-Y_\ell)</span>。有</p>
+<div data-tex="display">\mathbb E[I_{13}I_{23}a_3(w)]
+ \le\sum_{\ell:r_\ell&gt;0}\mathbb E[I_{\ell3}a_3(w)]. \tag{2}</div>
+<p>事实上写 <span data-tex="inline">-Y_\ell=r_\ell X_4+\eta_\ell</span>，联合残差向量与 <span data-tex="inline">X_4</span> 独立。固定同一对残差，对 <span data-tex="inline">0&lt;s&lt;h</span> 比较 <span data-tex="inline">U=s</span> 和 <span data-tex="inline">U=s+2h</span>。两个第三秩指标乘积的增加至多为两个指标各自增加量的正部之和。<span data-tex="inline">r_\ell&gt;0</span> 时第 <span data-tex="inline">\ell</span> 项为指标之差，<span data-tex="inline">r_\ell\le0</span> 时为零。按 <span data-tex="inline">s</span> 和残差分布积分即得 (2)。两残差可以任意相关。第二秩若 <span data-tex="inline">r_\ell\le0</span>，同理将 <span data-tex="inline">s+2h</span> 改为 <span data-tex="inline">s+h</span>，可得 <span data-tex="inline">\mathbb E[I_{\ell2}a_2(w)]\le0</span>。</p>
+<h2 id="s2">2　两个二元概率的联合界</h2>
+<p>对 <span data-tex="inline">i\in\{1,2,3\}</span> 和一个备择的门槛 <span data-tex="inline">I=\mathbf1_{\{\Phi(-Y)&gt;v\}}</span>，令 <span data-tex="inline">s,t</span> 为 <span data-tex="inline">-Y</span> 与 <span data-tex="inline">X_4,X_i</span> 的夹角除以 <span data-tex="inline">\pi</span>。记 <span data-tex="inline">C_k(u,v)</span> 为角度 <span data-tex="inline">u</span> 下两标准高斯均匀变换分别不超过 <span data-tex="inline">kh,v</span> 的联合概率。直接作差可得</p>
+<div data-tex="display">\begin{aligned}
+ D_2(s,v)&amp;=120\mathbb E[Ia_2(w)]=120[2C_1(s,v)-C_2(s,v)],\\
+ D_3(s,v)&amp;=120\mathbb E[Ia_3(w)]=120[C_1(s,v)+C_2(s,v)-C_3(s,v)],\\
+ A(t,v)&amp;=-40\mathbb E[I\mathbf1_{b_i\le3}]=40C_3(t,v)-1.
+\end{aligned}</div>
+<p><a href="../night/finite6/trio/costs.py">门槛程序</a>对 <span data-tex="inline">m=0,\ldots,64</span> 给出非负数 <span data-tex="inline">B_j(m)</span>，只要 <span data-tex="inline">t_{i4}\ge m/128</span> 就有</p>
+<div data-tex="display">D_j(s,v)+A(t,v)\le B_j(m),\qquad j=2,3. \tag{3}</div>
+<p>表值为<a href="../night/finite6/trio/costs.txt">核验记录</a>最后 65 行的第二列与第三列各除以 <span data-tex="inline">10^6</span>。写 <span data-tex="inline">m_i=\min(64,\lfloor128t_{i4}\rfloor)</span>。对 (2) 中被舍去的备择，保留的 <span data-tex="inline">A</span> 项仍非正。对每个备择先平均 (3) 的三个 <span data-tex="inline">i</span>，再对两个备择求和，由 (1) 得</p>
+<div data-tex="display">120\mathbb E Z_j\le \tfrac23\sum_{i=1}^3 B_j(m_i). \tag{4}</div>
+<p><strong>连续核验。</strong> 若 <span data-tex="inline">s\ge1/2</span>，有 <span data-tex="inline">D_j\le0</span>。若 <span data-tex="inline">t\ge1/2</span>，由负相关下的条件单调性 <span data-tex="inline">C_3(t,v)\le3hv</span>，故将 <span data-tex="inline">t</span> 换成 <span data-tex="inline">1/2</span> 可以提高上界。由于 <span data-tex="inline">m/128\le1/2</span>，此时仍有 <span data-tex="inline">s+t\ge m/128</span>。其余情形由球面三角不等式得到同一约束。因此只需考虑 <span data-tex="inline">s,t\in[0,1/2]</span> 和 <span data-tex="inline">s+t\ge m/128</span>。</p>
+<p><span data-tex="inline">C_3(s,v)</span> 关于 <span data-tex="inline">v</span> 凹，<span data-tex="inline">C_2</span> 同理。<span data-tex="inline">v\le1/160</span> 时 <span data-tex="inline">D_j+A\le160v-1\le0</span>。令 <span data-tex="inline">K=2^{20}</span>，从 <span data-tex="inline">l=\lfloor K/160\rfloor</span> 开始，取 <span data-tex="inline">k=\min(K,l+\lfloor l/1000\rfloor)</span>，然后更新 <span data-tex="inline">l</span> 为 <span data-tex="inline">k</span>，共 5159 段。对 <span data-tex="inline">l/K\le v\le k/K</span>，将 <span data-tex="inline">v</span> 换成右端，所有正系数项只能增大。唯一负项造成的损失由凹性控制，</p>
+<div data-tex="display">120[C_j(s,k/K)-C_j(s,l/K)]\le j(1-l/k)\le3/1000 .</div>
+<p>右端为 1 时 <span data-tex="inline">D_j=A=0</span>。</p>
+<p>用<a href="night--finite6--duo--proof.html">重合对证明</a>第 2 节的角度中点积分。从独立点 <span data-tex="inline">1/2</span> 反向积分，取 <span data-tex="inline">M=N=8192</span>，定点尺度 <span data-tex="inline">P=2^{24}</span>。<span data-tex="inline">C_1,C_2,C_3</span> 的角度导数绝对值分别小于 <span data-tex="inline">H_1=1/30,H_2=1/18,H_3=1/13</span>。对 <span data-tex="inline">s,t</span> 各取最近的 <span data-tex="inline">1/N</span> 格点，<span data-tex="inline">D_j</span> 的角度导数绝对值至多为 <span data-tex="inline">120(H_1+H_2)</span>，因为三个导数方向一致，且 <span data-tex="inline">2H_1,H_3\le H_1+H_2</span>。单项上界的全部误差不超过</p>
+<div data-tex="display">\frac3{1000}
+ +120\left[\frac{H_1+H_2+H_3}M+\frac3{2P}+\frac{H_1+H_2}{2N}\right]
+ +40\left[\frac{H_3}M+\frac1{2P}+\frac{H_3}{2N}\right]&lt;0.007.</div>
+<p>取整后的格号 <span data-tex="inline">i,k</span> 满足 <span data-tex="inline">i+k\ge\max(0,mN/128-1)</span>。在这条约束下，程序用 <span data-tex="inline">A</span> 的后缀最大值逐个合并 <span data-tex="inline">D_j</span> 的格点值，对全部区间取最大，加 0.007 后向上取整至百万分之一。输入的每个定点误差均经 Arb 检验，累计整数的绝对值小于 <span data-tex="inline">500MP</span>。</p>
+<h2 id="s3">3　六套整数价格</h2>
+<p><a href="../night/finite6/trio/prices.txt">价格表</a>每行前四个整数 <span data-tex="inline">a,b,c,d</span> 表示以下两个闭区间，后面依次为三点簇内部边和向第四点连边的对称价格数组 <span data-tex="inline">P,Q</span>，以及非负系数 <span data-tex="inline">\alpha,\beta</span>。价格与系数除以 <span data-tex="inline">10^6</span>，每个数组按 <span data-tex="inline">1\le i\le j\le7</span> 的字典序给出。每行满足</p>
+<div data-tex="display">128\max_{1\le i&lt;j\le3}t_{ij}\in[a,b],\qquad
+ 128\min_{1\le i\le3}t_{i4}\in[c,d].</div>
+<p><a href="../night/finite6/trio/verify_trio.py">核验程序</a>检查共 <span data-tex="inline">12\cdot128</span> 个单位小格被六个闭矩形覆盖。每行逐点检查</p>
+<div data-tex="display">60\,\mathrm{FDP}\le \tfrac13\sum_{1\le i&lt;j\le3} P_{b_i b_j}
+    +\tfrac13\sum_{i=1}^3 Q_{b_iw}+\alpha Z_2+\beta Z_3. \tag{5}</div>
+<p>前三个箱号可排序，两个备择箱号也可排序，共 <span data-tex="inline">84\cdot7\cdot28=16464</span> 个状态。程序将箱号从零起算，用第 <span data-tex="inline">k</span> 小箱号严格小于 <span data-tex="inline">k</span> 的最大正秩决定拒绝数，空集取零。(5) 两边乘 <span data-tex="inline">9\cdot10^6</span> 后用整数比较。</p>
+<p>设 <span data-tex="inline">H_P(u),H_Q(u)</span> 仍为<a href="night--finite6--duoplus--proof.html">两对证明</a>第 4 节的价格期望乘 120。取期望并由 (4)，</p>
+<div data-tex="display">7200\,\mathrm{FDR}\le \tfrac13\sum_{1\le i&lt;j\le3} H_P(t_{ij})
+ +\tfrac13\sum_{i=1}^3[H_Q(t_{i4})+2\alpha B_2(m_i)+2\beta B_3(m_i)].</div>
+<p>以 <span data-tex="inline">1/128</span> 为单位，按降序排列的三条内部边分别落在 <span data-tex="inline">[a,b],[a/2,b],[0,b]</span>，因为最大边不超过另外两边之和。最短外边落在 <span data-tex="inline">[c,d]</span>，其余两边在 <span data-tex="inline">[c,\min(128,d+b)]</span>。程序直接调用<a href="../night/finite6/duoplus/check.py">两对积分程序</a>逐个区间取上界，使用 21 张二元积分表与 <span data-tex="inline">2^{14}</span> 个角格。门槛表逐项检查非增，跳点用两侧较大值。每条外边的非负门槛预算先用 Python 整数向上取整，再进入有符号 64 位数组，增量至多 <span data-tex="inline">484\cdot10^6\cdot2^{23}</span>，与原积分程序的 <span data-tex="inline">2^{61}</span> 预算相加仍在范围内。</p>
+<p><a href="../night/finite6/trio/verify.txt">最终记录</a>经 98784 个状态核验，得到中心上界</p>
+<div data-tex="display">\mathrm{FDR}\le377684062848017/7549747200000000&lt;0.050026055.</div>
+<p><a href="advance--variation.html">水平变化引理</a>给出的向下、向上单位增量分别为 <span data-tex="inline">11/5,8</span>。由<a href="night--finite6--duoplus--proof.html">三个双副本的全零下界</a>第 5 节，<span data-tex="inline">q=0.049966,0.05</span> 时的全零下界分别大于 <span data-tex="inline">0.05010261,0.05013682</span>，均严格超过对应小段的混合上界。全零下界例子的拒绝概率随水平非降，故定理成立。</p>
+<h2 id="s4">4　复算</h2>
+<p>在本目录使用 Python 3.11、NumPy 和 python-flint，保留断言。第一条 Python 命令重建门槛记录，第二条检查全部价格和上界。非零返回码表示复核失败。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+py -3.11 -B costs.py &gt; costs.txt
+py -3.11 -B verify_trio.py
+</code></pre>
+<p>浮点线性规划只用来寻找满足 (5) 并压低分段期望上界的价格。正式核验直接读取整数表，不使用浮点优化的最优性。这项计算机辅助证明未经 Lean 端到端形式化或外部审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

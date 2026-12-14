@@ -1,0 +1,11 @@
+'BH.Four.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.combine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.leftComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.rightComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.sixEdges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.widePrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.pairedPrices' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.pairedCosts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.qCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Four.margin' does not depend on any axioms

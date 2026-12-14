@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维四真零的三点簇，增加七个角度区间 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">证明</a><a class="subitem" href="#s2">复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/regular/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/regular/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/regular/proof.md"><h1>六维四真零的三点簇，增加七个角度区间</h1>
+<p>沿用<a href="night--finite6--trio--proof.html">三点簇证明</a>的模型与记号。记三个选定真零两两之间的归一化夹角为 <span data-tex="inline">t_{12},t_{13},t_{23}</span>，第四个真零不受额外相关限制。</p>
+<p><strong>定理。</strong> 假如这三条边乘以 128 后<strong>同时位于下列某一个闭区间</strong>，</p>
+<div data-tex="display">[2,13],\quad [3,14],\quad [4,15],\quad [6,16],\quad
+ [8,17],\quad [9,18],\quad [10,19],</div>
+<p>则在 <span data-tex="inline">0.04996\le q\le0.050016</span> 上，混合 FDR 上确界严格小于 <span data-tex="inline">s_6(q)</span>。</p>
+<p><strong>推论。</strong> 在 <span data-tex="inline">0.049966\le q\le0.050013</span> 上，只要三角形满足</p>
+<div data-tex="display">\max t_{ij}\le19/128,\qquad \max t_{ij}-\min t_{ij}\le1/16,</div>
+<p>就有相同结论。若 <span data-tex="inline">128\max t_{ij}\le12</span>，直接用<a href="night--finite6--trio--proof.html">原三点簇证明</a>。否则取上述区间中第一个右端点不小于 <span data-tex="inline">128\max t_{ij}</span> 的区间。三个角的最大差乘以 128 后不超过 8，故所选区间也包含最小角。</p>
+<h2 id="s1">证明</h2>
+<p>直接使用<a href="night--finite6--trio--proof.html">原证明</a>中的两个修正项、同残差条件耦合、门槛表及式 (5) 的离散不等式。这里<a href="../night/finite6/regular/prices.txt">新价格表</a>的前两个数 <span data-tex="inline">a,b</span> 表示三条内部边各自都落在 <span data-tex="inline">[a/128,b/128]</span>。第三、四个数 <span data-tex="inline">c,d</span> 仍表示最短外边落在 <span data-tex="inline">[c/128,d/128]</span>，其余外边因此不超过 <span data-tex="inline">(d+b)/128</span>。价格的顺序、尺度和两个系数与原表相同。</p>
+<p>写 <span data-tex="inline">H_P,H_Q</span> 为相应二元价格期望乘 120，</p>
+<div data-tex="display">F(t)=H_Q(t)+2\alpha B_2(m)+2\beta B_3(m),
+ \qquad m=\min(64,\lfloor128t\rfloor).</div>
+<p>原证明的式 (4)、(5) 给出中心水平的上界</p>
+<div data-tex="display">21600\,\mathrm{FDR}
+ \le 3\sup_{128t\in[a,b]}H_P(t)
+     +\sup_{128t\in[c,d]} F(t)
+     +2\sup_{128t\in[c,\min(128,d+b)]}F(t).</div>
+<p><a href="../night/finite6/regular/audit.py">核验程序</a>调用原整数枚举和<a href="night--finite6--duoplus--proof.html">二元角度插值</a>，重新生成 21 张积分表，核对 29 套整数价格及每个角度区间的外边覆盖。<a href="../night/finite6/regular/audit.txt">核验记录</a>包含 477456 个状态，给出</p>
+<div data-tex="display">\mathrm{FDR}\le589889597509/11796480000000&lt;0.050005561 .</div>
+<p>用<a href="advance--variation.html">水平变化引理</a>的向下、向上单位增量 <span data-tex="inline">11/5,8</span>，再用<a href="night--finite6--duoplus--proof.html">三个双副本的全零下界</a>在 <span data-tex="inline">0.04996,0.05</span> 两点分别大于 <span data-tex="inline">0.05009657,0.05013682</span>，即可严格比较两段。</p>
+<h2 id="s2">复算</h2>
+<p>使用 Python 3.11、NumPy 和 python-flint，保留断言。在本目录重建门槛记录后运行核验程序，非零返回码表示复核失败。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+py -3.11 -B ../trio/costs.py &gt; ../trio/costs.txt
+py -3.11 -B audit.py
+</code></pre>
+<p>浮点线性规划搜索所得价格在复算中直接作整数处理。本段与所引用证明均未经 Lean 端到端形式化或外部独立审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

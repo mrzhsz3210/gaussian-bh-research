@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五真一假在 5% 时严格低于名义水平 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　收紧三真零的目标函数</a><a class="subitem" href="#s2">2　水平扩展</a><a class="subitem" href="#s3">3　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/strict.md">Markdown ↗</a></div><div class="source-path">dawn/n5/strict.md</div></div><section lang="zh-CN" data-source="dawn/n5/strict.md"><h1>五真一假在 5% 时严格低于名义水平</h1>
+<p>在<a href="dawn--n5--proof.html">基准证明</a>的模型中，允许任意半正定高斯相关矩阵和任意非降 Borel 备择。中心值可收紧为</p>
+<div data-tex="display">f_{5,6}(1/20)&lt;1/20 .</div>
+<p>因此在中心附近不必依靠全零的精确最优解。下文的区间扩展使用一个固定负等相关全零构造。</p>
+<h2 id="s1">1　收紧三真零的目标函数</h2>
+<p>保留基准证明中的价格、几何划分、转移等式和全部门槛上界。仅降低若干三真零行的允许上界，行号均从 0 起。标号和函数见基准证明第 2、3 节。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>表名</th>
+<th>降低的行号及金额</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>全部</td>
+<td>第 2 行降低 530</td>
+</tr>
+<tr>
+<td>Q、T</td>
+<td>全部</td>
+<td>第 0 行降低 530</td>
+</tr>
+<tr>
+<td>M</td>
+<td>co_M0</td>
+<td>第 2 行降低 530</td>
+</tr>
+<tr>
+<td>M</td>
+<td>其余</td>
+<td>第 1 行降低 530</td>
+</tr>
+<tr>
+<td>P</td>
+<td>splitP2</td>
+<td>第 0 行降低 210，第 2 行降低 320</td>
+</tr>
+<tr>
+<td>P</td>
+<td>其余</td>
+<td>第 2 行降低 530</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../dawn/n5/strict.py">核验程序</a>的 grouped 部分以更新后的目标重算覆盖、逐点不等式与全部转移等式，检查每套表的总目标至多为 <span data-tex="inline">288000</span>，再对改变的三真零行逐个方向重新扫描。<a href="../dawn/n5/strict_grouped.txt">记录</a>包含 2352980 个逐点状态、37 项连续核验、609217 个角度盒。最深等分数为 8192，最小正余量为 <span data-tex="inline">1830786/2^{30}</span>。因此基准证明中式 (4) 的分子可从 <span data-tex="inline">288530</span> 换成 <span data-tex="inline">288000</span>。</p>
+<p>在真零对角距全部至少 <span data-tex="inline">5\pi/32</span> 时，另取<a href="night--finite6--wide--proof.html">原分离证明</a>的五行价格。其行号从 1 起，对应门槛行分别为 <span data-tex="inline">(1),(2),(3,4),(5,6),(7)</span>。用 <span data-tex="inline">144000</span> 减去该组原门槛目标之和，得到新的三真零目标</p>
+<div data-tex="display">123423,\quad127547,\quad134828,\quad140844,\quad143557.</div>
+<p>核验程序的 separated 部分从原输入读入并计算这些目标，沿用原分离证明的整数核。<a href="../dawn/n5/strict_separated.txt">记录</a>覆盖 1091673 个角度盒，最深等分数为 4096，最小正余量为 <span data-tex="inline">2182140/(3\cdot 2^{30})</span>。</p>
+<p>这两类分支的共同上界是</p>
+<div data-tex="display">\frac{288000}{120\cdot48000}
+ =\frac{144000}{120\cdot24000}
+ =\frac1{20}.</div>
+<p>全部行的有限个闭盒都有严格余量，而且每套表都包含经过收紧的三真零行，对该行的组内平均保留相同的严格余量。因此取全族上确界后仍严格低于 <span data-tex="inline">1/20</span>。</p>
+<h2 id="s2">2　水平扩展</h2>
+<p>令 <span data-tex="inline">q_0=1/20</span>，<span data-tex="inline">B=0.05014534</span>。<a href="dawn--audit--hermite.html">全零中心下界</a>、<a href="dawn--n5--proof.html">基准证明</a>第 5 节的全零向左估计、<a href="dawn--n5--change.html">混合向左变化</a>及<a href="dawn--n5--rate.html">向右变化</a>第 5 节给出在 <span data-tex="inline">0\le\delta\le0.0001</span> 时</p>
+<div data-tex="display">\begin{aligned}
+ s_6(q_0-\delta)-f_{5,6}(q_0-\delta)&amp;&gt;B-q_0-(21/20+9/20)\delta,\\
+ s_6(q_0+\delta)-f_{5,6}(q_0+\delta)&amp;&gt;B-q_0-(1+1.002\cdot187/120-19/20)\delta .
+ \end{aligned}</div>
+<p>代入左右距离 <span data-tex="inline">0.000096</span> 和 <span data-tex="inline">0.000090</span> 分别得到<a href="../dawn/n5/strict_levels.txt">严格正余量</a> <span data-tex="inline">67/50000000</span> 和 <span data-tex="inline">619/2000000000</span>。这已覆盖 <span data-tex="inline">[0.049904,0.050090]</span>。</p>
+<p>采用<a href="dawn--n4--loss.html">双同伴损失界</a>的 <span data-tex="inline">0.3386</span> 和<a href="dawn--audit--slope.html">全零导数</a>的上下界，前式系数降至 <span data-tex="inline">1.00667+0.3386</span>，后式系数降至 <span data-tex="inline">1+1.002\cdot187/120-1.0065</span>。用十进制有理数直接计算</p>
+<div data-tex="display">\begin{aligned}
+ B-q_0-(1.00667+0.3386)\,0.0001&amp;&gt;0,\\
+ B-q_0-(1+1.002\cdot187/120-1.0065)\,0.000093&amp;&gt;0.
+ \end{aligned}</div>
+<p>故在整个 <strong><span data-tex="inline">[0.0499,0.050093]</span></strong> 有 <span data-tex="inline">f_{5,6}(q)&lt;s_6(q)</span>。</p>
+<h2 id="s3">3　复算</h2>
+<p>先按基准证明及各处引用完成原始价格、门槛行和导数的检查。再在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;2&quot;
+py -3.11 -B strict.py grouped separated levels
+py -3.11 -B ../audit/slope.py
+</code></pre>
+<p>本节所有数值核仍使用有符号整数溢出检查和断言，尚未经端到端 Lean 形式化或外部同行评议。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

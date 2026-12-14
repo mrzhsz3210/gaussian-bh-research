@@ -1,0 +1,7 @@
+PASS 4 truths, v = 0 k = 4 mu = 1/3 vertices = 3729
+PASS 4 truths, v = 0 k = 4 mu = 2/3 vertices = 3729
+PASS 4 truths, v = 0 k = 4 mu = 4/5 vertices = 3729
+PASS 4 truths, v = 0 k = 4 mu = 9/10 vertices = 3729
+classes 4675 [('diameter', 438), ('matching', 85), ('mixed', 28), ('near', 886), ('open', 2852), ('paired', 90), ('replicated', 78), ('single', 2), ('triple', 216)]
+largest unresolved upper margin (613658, (4, 4, 5, 7, 8, 8))
+PASS outer cover

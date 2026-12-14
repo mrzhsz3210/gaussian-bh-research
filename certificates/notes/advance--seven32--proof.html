@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维、四个真零、最小真零夹角至少 7\pi/32 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">命题</a><a class="subitem" href="#s2">逐点不等式与合并</a><a class="subitem" href="#s3">连续验证及变动范围</a><a class="subitem" href="#s4">复核指令</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/seven32/proof.md">Markdown ↗</a></div><div class="source-path">advance/seven32/proof.md</div></div><section lang="zh-CN" data-source="advance/seven32/proof.md"><h1>五维、四个真零、最小真零夹角至少 <span data-tex="inline">7\pi/32</span></h1>
+<h2 id="s1">命题</h2>
+<p>令 <span data-tex="inline">K=5,\ q=1/20,\ h=q/5=1/100</span>。四个真零的 <span data-tex="inline">p</span> 值是 <span data-tex="inline">\Phi(X_i)</span>，一个备择的 <span data-tex="inline">p</span> 值是 <span data-tex="inline">a(Y)</span>，其中 <span data-tex="inline">a</span> 为取值于 <span data-tex="inline">[0,1]</span> 的非降 Borel 函数。五个潜变量有标准正态边缘且联合高斯，允许相关矩阵奇异。若对所有 <span data-tex="inline">i&lt;j\le4</span> 均有</p>
+<div data-tex="display">\theta_{ij}=\pi^{-1}\arccos\operatorname{corr}(X_i,X_j)\ge 7/32,</div>
+<p>则</p>
+<div data-tex="display">\operatorname{FDR}&lt;\frac{300581}{6000000}&lt;0.05010&lt;s_5(0.05).</div>
+<p>最后一步只用<a href="../advance/bridge/lower.py">全零下界程序</a>及其<a href="../advance/bridge/lower.txt">输出</a>。该程序用两个分别重复两次、三次的全零高斯坐标给出下界。这里证明的是与全零上确界的比较，单凭这个上界不能推出 <span data-tex="inline">\operatorname{FDR}\le0.05</span>。</p>
+<h2 id="s2">逐点不等式与合并</h2>
+<p>记 <span data-tex="inline">Z=-Y,\ D=\mathbf1_{\{a(Y)&gt;2h\}}</span>。由单调性与标准正态分布的连续性，取 <span data-tex="inline">c=\Pr(D=1)</span>，则 <span data-tex="inline">D=\mathbf1_{\{\Phi(Z)\le c\}}</span> 几乎处处成立，包括 <span data-tex="inline">c=0,1</span>。把每个 <span data-tex="inline">p</span> 值放进箱号 <span data-tex="inline">\min(\{j\in\{1,\dots,5\}:p\le jh\}\cup\{6\})</span>，记真零箱号为 <span data-tex="inline">b_i</span>。取 <span data-tex="inline">B=60000</span>。</p>
+<p>按 <span data-tex="inline">c</span> 所属区间选取<a href="../advance/seven32/prices.txt">三元表</a>与<a href="../advance/seven32/gates.txt">二元表</a>的同一行。表头是行数，三元表每行按非降三元箱号的字典序给出 56 个整数，延拓成对称函数 <span data-tex="inline">C</span>，末尾是 <span data-tex="inline">0,g</span>。二元表每行是两个区间端点乘 <span data-tex="inline">10^6</span> 后的整数和 <span data-tex="inline">S_1,\ldots,S_6,0,R,V</span>，其中 <span data-tex="inline">R\ge0</span>。九个闭区间覆盖 <span data-tex="inline">[0,1]</span>。按<a href="advance--one--proof.html">既有合并方法</a>，直接核对</p>
+<div data-tex="display">4B\,\operatorname{FDP}
+ \ \le\ \sum_{i&lt;j&lt;k\le4} C(b_i,b_j,b_k)+D\sum_{i=1}^4 S_{b_i}.</div>
+<p>每行枚举四个真零的 126 种非降箱号和六个备择箱号，用五个箱号排序后满足第 <span data-tex="inline">j</span> 个值不超过 <span data-tex="inline">j</span> 的最大秩计算 BH 拒绝数。没有该秩时拒绝数为零，FDP 亦为零。备择箱号大于 2 恰好对应 <span data-tex="inline">D=1</span>。<a href="../advance/seven32/join.txt">分数检验</a>通过全部 <span data-tex="inline">9\cdot126\cdot6=6804</span> 个情形，排序只用到了对称性。</p>
+<p><a href="../advance/seven32/certificate.txt">三元检验</a>逐行证明 <span data-tex="inline">100\,\mathbb E C(b_i,b_j,b_k)&lt;g</span>。<a href="../advance/seven32/gate.txt">二元检验</a>逐行证明</p>
+<div data-tex="display">100\,\mathbb E(S_{b_i}D)&lt;V+R\mathbf1_{\{t_i&lt;7/64\}},
+ \qquad t_i=\pi^{-1}\arccos\operatorname{corr}(X_i,Z).</div>
+<p>单位方差相关矩阵可表示为单位向量的 Gram 矩阵。若两个 <span data-tex="inline">t_i</span> 严格小于 <span data-tex="inline">7/64</span>，由球面三角不等式，这两个真零的夹角严格小于 <span data-tex="inline">7\pi/32</span>。因此至多一项可增加 <span data-tex="inline">R</span>。逐点不等式取期望即得</p>
+<div data-tex="display">\operatorname{FDR}&lt;\frac{4g+4V+R}{400B}.</div>
+<p>各行上界的最大值出现在第 4、5 行，两行均有 <span data-tex="inline">g+V=300581</span> 且 <span data-tex="inline">R=0</span>。</p>
+<h2 id="s3">连续验证及变动范围</h2>
+<p><a href="../advance/seven32/check.py">复核脚本</a>读取已有程序，分别替换数据路径、区域端点和最终比较值。三元验证沿用<a href="advance--price--proof.html">条件高斯积分、Abel 求和与导数界</a>，仅将初始 32 等分时最小边格号从 8 调到 7。排序后的严格可行点满足三角不等式和三边和小于 2，格号 <span data-tex="inline">i\le j\le k</span> 满足 <span data-tex="inline">i\ge7,\ k\le i+j+1,\ i+j+k&lt;64</span>，故初始 1553 个闭盒及其子盒覆盖全部严格可行点。边界由闭包覆盖，期望对相关矩阵连续，因为每一条分箱边界都具有零概率。三元程序累计检查 900756 个盒，最深至 2048 等分。九行原始整数系数绝对值不超过 300000，三阶混合差分绝对值之和最大为 7661213，低于原整数范围论证中的 <span data-tex="inline">10^7</span>。最紧的第 4 行仍有 <span data-tex="inline">62833788/3221225472</span> 个输入单位的通过余量，见<a href="../advance/seven32/audit.txt">审计</a>。</p>
+<p>二元验证沿用<a href="advance--gate--proof.html">带余项的 Gauss–Legendre 积分与偏导区间</a>，将 <span data-tex="inline">[0,1]</span> 按角度初分成 64 个闭区间，仅前七个区间可使用 <span data-tex="inline">R</span>。第八个闭区间含 <span data-tex="inline">7/64</span> 且未使用 <span data-tex="inline">R</span>，因此接缝处也满足所需的严格判定。连续验证不依赖<a href="../advance/seven32/search.py">候选搜索</a>的浮点结果。搜索脚本会覆盖两个输入表，仅宜在独立副本用于重新寻优。</p>
+<h2 id="s4">复核指令</h2>
+<p>在本目录运行。需要 Python 3.11、numpy、python-flint 和支持 OpenMP 的 GCC。保留 Python 与 C++ 断言。若已有同一份三元输入表也可以直接复制，SHA-256 应为 d4b3cddae5fa3b60e88aa583a2ccf0a78ca5f328a382415c84cf1a4afcdd964b。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;4&quot;
+py -3.11 -B ../price/tables.py
+py -3.11 -B check.py triple
+g++ -O3 -Wall -Wextra -std=c++17 -fopenmp verify.cpp -o verify.exe
+.\verify.exe &gt; certificate.txt
+py -3.11 -B check.py audit
+py -3.11 -B check.py gate
+py -3.11 -B check.py join
+</code></pre>
+<p><a href="../advance/seven32/prices.txt">三元输入</a> SHA-256 为 5af73ccedb46d6b0f3c6d7a753209962f0fbccdac7e1852c957c8279e4a0af4e。<a href="../advance/seven32/gates.txt">二元输入</a> SHA-256 为 7d18b2f64317c0f1d2bc692d485568d2ee3ebec40a00bb11b55b7e9c9a9f697e。</p>
+<p>另外，以 GCC 的 -ftrapv 选项对有符号整数溢出启用陷阱后重算，<a href="../advance/seven32/trap.txt">复算记录</a>与原记录逐字节相同。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

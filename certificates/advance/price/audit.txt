@@ -1,0 +1,13 @@
+Prices SHA256 9167e07c9764c7420722987b55fa8bac235659bd00d5136b161f4536523ee3f4
+Max L1 norm of mixed third differences 7606471
+Inputs SHA256 d4b3cddae5fa3b60e88aa583a2ccf0a78ca5f328a382415c84cf1a4afcdd964b
+row 1 certified margin in input units >= 5849202477 / 1000000
+row 2 certified margin in input units >= 1721273447 / 1000000
+row 3 certified margin in input units >= 492471018 / 1000000
+row 4 certified margin in input units >= 19592 / 1000000
+row 5 certified margin in input units >= 139955 / 1000000
+row 6 certified margin in input units >= 1575986708 / 1000000
+row 7 certified margin in input units >= 3050286792 / 1000000
+row 8 certified margin in input units >= 4585579263 / 1000000
+row 9 certified margin in input units >= 7412827375 / 1000000
+PASS 9 rows 774927 boxes

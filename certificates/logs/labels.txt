@@ -1,0 +1,4 @@
+PASS wide 705894 labelled checks, tight counts 49 49 49 49 49 49
+PASS paired 705894 labelled checks, tight counts 49 49 49 49 49 49
+PASS grouped 2352980 labelled checks, tight counts 3 4 2 12 2 2 15 3 4 3 6 4 2 4 2 2 5 5 2 2
+PASS 3764768 checks over 32 tables. Finite six-test comparison only.

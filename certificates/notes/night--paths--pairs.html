@@ -1,0 +1,85 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维首项的两对真零联合证书 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　两对分别取价</a><a class="subitem" href="#s2">2　保留两个组的共同信息</a><a class="subitem" href="#s3">3　几何检查与再细分</a><a class="subitem" href="#s4">4　复算与交集</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/paths/pairs.md">Markdown ↗</a></div><div class="source-path">night/paths/pairs.md</div></div><section lang="zh-CN" data-source="night/paths/pairs.md"><h1>六维首项的两对真零联合证书</h1>
+<p>四个真零和两个有效备择仍在<a href="next--seven--README.html">同一个极值簇</a>。将所有距离乘 20。若将真零重标号后，两个组内距离和四个跨组距离满足任意一行，则</p>
+<div data-tex="display">\lim\mathrm{FDR}/q\le 5.9999/6 &lt;1 .</div>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">20d_{12}</span></th>
+<th><span data-tex="inline">20d_{34}</span></th>
+<th><span data-tex="inline">20d_{13},20d_{14},20d_{23},20d_{24}</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 至 6</td>
+<td>12 至 20</td>
+<td>每个至少 90</td>
+</tr>
+<tr>
+<td>0 至 6</td>
+<td>20 至 30</td>
+<td>每个至少 70</td>
+</tr>
+<tr>
+<td>12 至 20</td>
+<td>30 至 44</td>
+<td>每个至少 70</td>
+</tr>
+<tr>
+<td>20 至 30</td>
+<td>30 至 44</td>
+<td>每个至少 55</td>
+</tr>
+<tr>
+<td>20 至 30</td>
+<td>44 至 55</td>
+<td>每个至少 55</td>
+</tr>
+<tr>
+<td>30 至 44</td>
+<td>30 至 44</td>
+<td>每个至少 55</td>
+</tr>
+<tr>
+<td>30 至 44</td>
+<td>44 至 55</td>
+<td>每个至少 55</td>
+</tr>
+</tbody>
+</table></div>
+<p>所有区间均为闭区间。距离网格中仍需证明的最短边因而可限制在 <span data-tex="inline">[1,2.2]</span>，此处已换回实际长度。这个结论说的是小水平的归一化极限。</p>
+<h2 id="s1">1　两对分别取价</h2>
+<p>使用<a href="night--paths--proof.html">单对证明</a>的记号。设原积分为 <span data-tex="inline">I</span>，切点不变时单真零积分为 <span data-tex="inline">I_i</span>，真零复制两份时为 <span data-tex="inline">J_i</span>。在任何固定的共同备择路径上，核验</p>
+<div data-tex="display">I-\sum_i w_i
+ \le P(w)+\sum_{i=1}^4
+ \left\{\frac{a_i}{4}(I_i-w_i)+\frac{b_i}{8}(J_i-2w_i)\right\}.</div>
+<p>其中 <span data-tex="inline">(a_i,b_i)</span> 在 <span data-tex="inline">i=1,2</span> 时同取 <span data-tex="inline">(a,b)</span>，在 <span data-tex="inline">i=3,4</span> 时同取 <span data-tex="inline">(c,d)</span>。每个区域有 36 种系数四元组，每种有自己的 49 个整数描述 <span data-tex="inline">P</span>。<a href="../night/paths/paired.json">价格表</a>第一部分为四元组列表，第二部分每行列出两区间的下上端、共同跨边下端和价格。各个 49 项的次序同单对证明。表列的是某些可行系数，无需证明它们最优。</p>
+<p><a href="../night/paths/pricing.py">路径核验</a>仍按两组内排序的 21157 个有理顶点进行。把各段所有 FDP 乘 60 化为整数，取整个路径最大时的单价为八倍总项，减去组内各项的 <span data-tex="inline">2a,b,2c,d</span> 倍。最大值再扣除 <span data-tex="inline">(8-2a-2b)60D_0(w_1+w_2)+(8-2c-2d)60D_0(w_3+w_4)</span>，其中 <span data-tex="inline">D_0</span> 为权重公分母。程序核查单价绝对值至多 5000，所有系数在 <span data-tex="inline">[0,6]</span>，故预乘 <span data-tex="inline">10^6</span> 的积分与常数合计绝对值不超过 <span data-tex="inline">(5000\cdot6000+16\cdot240000)10^6</span>，仍满足单对证明的 64 位安全界。程序重新对每个有界组内距离的两个端点取上界，跨边取下端与零的较大者。</p>
+<p>记 <span data-tex="inline">M_{abcd}</span> 为 <span data-tex="inline">P</span> 的期望上界，<span data-tex="inline">G_i=\mathbb E I_i-1</span>，<span data-tex="inline">R_i=\mathbb E J_i-2</span>。每个位置及切点组合使用</p>
+<div data-tex="display">\mathbb E I-4\le \min_{a,b,c,d}\left(
+ M_{abcd}+\frac{a(G_1+G_2)+c(G_3+G_4)}4
+ +\frac{b(R_1+R_2)+d(R_3+R_4)}8\right). \tag{1}</div>
+<h2 id="s2">2　保留两个组的共同信息</h2>
+<p><span data-tex="inline">G_i</span> 使用<a href="night--paths--single.html">条件截断和轴积分</a>的各个上界。另取<a href="night--six--radial.html">分段上界</a>的第一、二节及其第二秩切点的三分类。第三秩切点沿用<a href="night--six--proof.html">轴投影证明</a>的十个内断点，所以两个备择共有 <span data-tex="inline">33\cdot34/2=561</span> 个无序类别对。在新的第二秩分类内，不再用要求原二分类的那张表。轴积分上界和式 (2) 的两方向加法上界都不需要第二秩的类别信息。</p>
+<p><span data-tex="inline">R_i</span> 使用<a href="night--six--repeats.html">副本证明</a>第二节并增加一个上界。以当前真零为锚点，置 <span data-tex="inline">Y_j=c_{3j}W_j</span>，<span data-tex="inline">X_j=c_{4j}W_j\le Y_j</span>。令 <span data-tex="inline">v=\max(X_1,X_2),w=\min(v,Y_1,Y_2)</span>，仍有</p>
+<div data-tex="display">R_i=2\mathbb E[\phi_{23}(w)+\phi_{34}(v)].</div>
+<p>其被积函数不超过</p>
+<div data-tex="display">\frac{2\min(w,2)+\min(v,3)}6
+ \le\frac{\min(Y_1,3)+\min(Y_2,3)+\min(Y_1,Y_2,2)}6 .</div>
+<p>第二步用 <span data-tex="inline">w\le\min(Y_1,Y_2)</span> 和 <span data-tex="inline">v\le\max(Y_1,Y_2)</span>。末项期望以两个边际 <span data-tex="inline">\mathbb E\min(Y_j,2)</span> 中较小的一个控制。这里的 <span data-tex="inline">Y_j</span> 是单项证明中用于 <span data-tex="inline">X_j</span> 的同一切点，故可直接用副本表里的第二行之和再加第一行较小值的一半，半整数向上取整。</p>
+<h2 id="s3">3　几何检查与再细分</h2>
+<p><a href="../night/paths/paired.cpp">整数搜索</a>以含有两种分数最大值的二叉树同时搜索四个点。几何必要条件和替换受支配格的论证见<a href="night--paths--proof.html">单对证明</a>。两组都检查轴向间距不能超过组内距离上端。跨边使用统一的下端，因此两组内均可交换。四个乘数非负，故在内部结点用分数最大值代入 (1) 并按价格逐行尝试时，若任意一行不超过目标，整棵子树即已核实。</p>
+<p>第一次按宽 2 的网格，轴面板下端为 <span data-tex="inline">0,2,\ldots,240</span>，末面板无穷长。每个面板、切点类别对、距离区域构成一次比较。如果遍历到一个未能通过的叶子，即将此比较整体转交第二次检查。第二次对该面板用宽 1 的轴坐标和离轴距离格从头计算，有限面板的轴间距区间也分成两个宽 1 的子面板。末面板只细分点的位置，不拆轴间距。每个子面板都要通过。第三秩和第二秩分类断点不变，轴面板的类别变化处都是偶整数。</p>
+<p>用 <a href="../night/paths/hpeak.hpp">hpeak.hpp</a> 制作的轴积分表仍按粗格调用，细格位于相应粗格内。具体地，有限面板的粗格按轴坐标从 <span data-tex="inline">-80</span> 递增、离轴距离上端从 80 递减，粗格索引为</p>
+<div data-tex="display">40\lfloor(x+80)/2\rfloor+\lfloor(80-z)/2\rfloor ,</div>
+<p>这里 <span data-tex="inline">x</span> 为细格轴坐标下端，<span data-tex="inline">z</span> 为细格离轴上端。该上界可直接用于原细格。其它距离、投影、条件标准差、树内必要条件均重新计算。外侧自由项的处理同单对证明。所有表项和乘数的绝对值使用前两节及<a href="night--paths--single.html">非对称证明</a>给出的整数范围。</p>
+<h2 id="s4">4　复算与交集</h2>
+<p>前表第 1、2、3、5 行各一个矩形。其余采用端点 <span data-tex="inline">20,25,30,35,40,44,55</span>，有相同组内范围的两对可将较小的一对放在第一组。总计 <span data-tex="inline">4+6+6+3=19</span> 个矩形。<a href="../night/paths/paired_check.py">复算程序</a>对每一行重新生成全部连续参数表和整数比较。<a href="../night/paths/paired-run.log">记录</a>含 <span data-tex="inline">121\cdot561\cdot19=1\,289\,739</span> 次粗格比较，另有 188 次子面板复核。所有证明的右侧上界均不超过 1999900 个百万分之一，故由 (1) 得定理。</p>
+<p><a href="../night/paths/pair_grid.py">网格核验</a>将两条组内距离的闭区间先切成单位闭区间，再分别按整格检查。重标号后只用完整覆盖的旧格。对<a href="../night/paths/after_single.csv">前一阶段</a>的 551 类，单独排除 103 类，<a href="../night/paths/after_pairs.csv">余下 448 类</a>。最短距离格号 0、1 和 2 均已排除，格号 3 余 166 类，格号 4 余 282 类。详见<a href="../night/paths/pair_grid.txt">计数</a>。与其它同时从 551 类出发的证明有交叠，必须按六列格号求交。</p>
+<pre><code class="language-powershell">py -3.11 -B -u paired_check.py
+py -3.11 -B pair_grid.py
+</code></pre>
+<p><a href="../night/paths/four_price.py">候选系数搜索</a>和<a href="../night/paths/twofit.py">拟合程序</a>另依赖 SciPy，可运行以下命令生成新候选。验收现有证书时无需拟合。</p>
+<pre><code class="language-powershell">py -3.11 -B -u four_price.py trial.json
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

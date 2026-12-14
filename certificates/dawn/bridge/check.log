@@ -1,0 +1,2 @@
+PASS n=1..7 m=1..3 all cutoffs m<L<=n+m, one rational mass vector per cutoff
+Exact matches: 336 gated payoffs and 252 successive differences

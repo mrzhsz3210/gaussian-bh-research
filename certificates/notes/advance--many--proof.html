@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>任意真零数的固定总数随机复制法，有一个精确门槛 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　问题和答案</a><a class="subitem" href="#s2">2　转成有限子集问题</a><a class="subitem" href="#s3">3　为什么出现二次门槛与奇偶差异</a><a class="subitem" href="#s4">4　任意 n\ge32 的显式构造</a><a class="subitem" href="#s5">5　中间有限段和核查方法</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/many/proof.md">Markdown ↗</a></div><div class="source-path">advance/many/proof.md</div></div><section lang="zh-CN" data-source="advance/many/proof.md"><h1>任意真零数的固定总数随机复制法，有一个精确门槛</h1>
+<h2 id="s1">1　问题和答案</h2>
+<p>固定 <span data-tex="inline">0&lt;q&lt;1</span>。设 <span data-tex="inline">n</span> 项真零和 <span data-tex="inline">K-n</span> 项备择，<span data-tex="inline">K&gt;n</span>。在看数据之前随机选一组复制次数 <span data-tex="inline">W_1,\ldots,W_n</span>，总和始终为 <span data-tex="inline">K</span>，每个真零的观测值复制 <span data-tex="inline">W_i</span> 次，丢掉备择。希望对<strong>每一份</strong>输入，复制后的全零 BH 拒绝概率至少等于原来的 FDP。前后显著性水平相同。</p>
+<p><strong>定理。</strong> 这样的方案存在当且仅当 <span data-tex="inline">K\ge K_*(n)</span>。前九个值为</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>真零数 <span data-tex="inline">n</span></th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">K_*(n)</span></td>
+<td>2</td>
+<td>3</td>
+<td>7</td>
+<td>11</td>
+<td>16</td>
+<td>20</td>
+<td>25</td>
+<td>30</td>
+<td>36</td>
+</tr>
+</tbody>
+</table></div>
+<p>对每个 <span data-tex="inline">n\ge10</span>，</p>
+<div data-tex="display">\boxed{K_*(n)=n-1+\left\lfloor (n+1)^2/4\right\rfloor
+      +\begin{cases}1 &amp; n\text{ 为奇数},\\ 2 &amp; n\text{ 为偶数}.\end{cases}}</div>
+<p><strong>统计推论。</strong> 在单侧高斯模型，对每个 <span data-tex="inline">K\ge K_*(n)</span>、所有 <span data-tex="inline">0&lt;q&lt;1</span>，都有 <span data-tex="inline">f_{n,K}(q)\le s_K(q)</span>。甚至允许备择看见全部真零并任意选取。每次固定复制次数产生一个合法的全零高斯模型，逐个模型取期望再平均即可。这把有保证的真零数提高到约 <span data-tex="inline">2\sqrt K</span>。低于门槛时，只能断定这种逐点比较做不到。实际 FDR 的比较可能仍然成立，例如四维三真。</p>
+<p>以下证明由任意维数的解析推导和有限范围的有理证书组成。来源包括<a href="https://arxiv.org/abs/2611.19589v1">原文</a>定理 5.3 的两真零复制、<a href="advance--comparison.html">早期技术稿</a>第 7 页的三真零方案，以及此前<a href="../../research/next/large/records_audit.md">随机总数的独立复制</a>。本节对固定总数和全部输入给出必要条件与匹配构造。没有认定该组合问题在其他学科中从未出现。</p>
+<h2 id="s2">2　转成有限子集问题</h2>
+<p>令 <span data-tex="inline">M=K-n+1</span>。所求等价于对每个大小为 <span data-tex="inline">j</span> 的集合 <span data-tex="inline">J\subseteq\{1,\dots,n\}</span> 和每个 <span data-tex="inline">j\le r\le M+j-1</span> 有</p>
+<div data-tex="display">\Pr\left\{\sum_{i\in J}W_i\ge r\right\}\ge j/r,\qquad 1\le j\le n. \tag{1}</div>
+<p>充分性只需看原来的最大通过秩 <span data-tex="inline">r</span> 和被拒的 <span data-tex="inline">j</span> 项真零。在 (1) 的事件上，复制列表第 <span data-tex="inline">r</span> 秩能通过。反过来，让这 <span data-tex="inline">j</span> 个真零值均为 <span data-tex="inline">rq/K</span>，令 <span data-tex="inline">r-j</span> 个备择取零，其余值全取 1。原 FDP 是 <span data-tex="inline">j/r</span>，复制后只有 (1) 的事件能产生拒绝。因此即使允许零次复制，取 <span data-tex="inline">j=r=1</span> 也强迫每个 <span data-tex="inline">W_i\ge1</span>。随机打乱下标仍满足 (1)，可设可交换。</p>
+<p><strong>向上延拓。</strong> 若从 <span data-tex="inline">K</span> 增至 <span data-tex="inline">K+d</span>，把 <span data-tex="inline">d</span> 次复制全部加在原向量的某个最大坐标上，最后再随机置换。旧门槛的事件只会增大。由 <span data-tex="inline">j=1,r=M</span>，形如 <span data-tex="inline">(M,1,\ldots,1)</span> 的总概率至少 <span data-tex="inline">n/M</span>，因为 <span data-tex="inline">M\ge2</span> 且不能有两个 <span data-tex="inline">M</span>。对新门槛 <span data-tex="inline">M+j\le r\le M+j+d-1</span>，仅这类向量且最大项在 <span data-tex="inline">J</span> 中就贡献至少 <span data-tex="inline">j/M\ge j/r</span>。所以只需检验临界点及其前一个整数。</p>
+<p><strong>小规模。</strong> 仅一个真零时直接取 <span data-tex="inline">W_1=K</span>。两个真零在 <span data-tex="inline">K=3</span> 时打乱 <span data-tex="inline">(1,2)</span>。三个真零在 <span data-tex="inline">K=7</span> 时使用<a href="advance--replicate--proof.html">已由 Lean 核验的方案</a>，在 <span data-tex="inline">K=6</span> 时 <span data-tex="inline">j=1</span> 的尾和强迫 <span data-tex="inline">K\ge3H_4=25/4</span>，矛盾。四至十一个真零见<a href="advance--smallrep--proof.html">有限证书</a>。</p>
+<h2 id="s3">3　为什么出现二次门槛与奇偶差异</h2>
+<p>写 <span data-tex="inline">x=j+1,\ B_x=x(n+1-x),\ B=\lfloor(n+1)^2/4\rfloor</span>。令 <span data-tex="inline">1\le j&lt;n</span>。若 <span data-tex="inline">M&gt;2(n-1-j)+1</span>，对每个 <span data-tex="inline">0\le k\le n-1-j</span>，至多一个坐标达到 <span data-tex="inline">M-k</span>，因为两个这样的坐标加上其余 <span data-tex="inline">n-2</span> 个 1 已超过 <span data-tex="inline">K</span>。由单项条件，</p>
+<div data-tex="display">\Pr\{\max_i W_i\ge M-k\}\ge n/(M-k).</div>
+<p>一旦最大项恰为 <span data-tex="inline">M-k</span>，其他项至多 <span data-tex="inline">k</span> 个不为 1。于是随机 <span data-tex="inline">j</span> 元子集全是 1 的概率至少为 <span data-tex="inline">\binom{n-1-k}j/\binom nj</span>。对 <span data-tex="inline">k</span> 的这个比值非增，故将累积概率取下界仍给出下界。这可将比值写成相邻非负差之和直接看出。</p>
+<p>令 <span data-tex="inline">T_k=\binom{n-1-k}j/\binom{n-1}j</span>，其中 <span data-tex="inline">1\le k\le n-1-j</span>。对 <span data-tex="inline">r=j+1</span>，允许全部是 1 的概率至多 <span data-tex="inline">1/x</span>，由上面下界得必要条件</p>
+<div data-tex="display">\frac{B_x}{M}\left(1+\frac{S_x}{M}\right)\le1,\qquad
+ S_x=\sum_{k=1}^{n-1-j}T_k\frac{M^2}{(M-k)(M-k+1)} . \tag{2}</div>
+<p>这里 <span data-tex="inline">k=0</span> 的质量为 <span data-tex="inline">n/M</span>，其后是 <span data-tex="inline">n/(M-k)-n/(M-k+1)</span>。用二项系数的逐项求和恒等式有</p>
+<div data-tex="display">\sum T_k=\frac{n-x}{x},\qquad
+ \sum kT_k=\frac{n(n-x)}{x(x+1)}. \tag{3}</div>
+<p>第二式把 <span data-tex="inline">k</span> 写作 <span data-tex="inline">k</span> 个 1 再交换求和即可。</p>
+<p>对 <span data-tex="inline">n\ge12</span>，将 <span data-tex="inline">M</span> 取在声称的门槛前一位。若 <span data-tex="inline">n</span> 为奇数，取 <span data-tex="inline">x=(n+1)/2</span>，于是 <span data-tex="inline">M=B=B_x</span> 而 <span data-tex="inline">S_x&gt;0</span>。若 <span data-tex="inline">n</span> 为偶数，取 <span data-tex="inline">x=n/2</span>，于是 <span data-tex="inline">M=B+1,\ B_x=B,\ \sum T_k=1</span>。求和中的乘数在 <span data-tex="inline">k=1</span> 为 <span data-tex="inline">M/(M-1)</span>，在 <span data-tex="inline">k\ge2</span> 严格更大，所以 <span data-tex="inline">S_x&gt;M/B</span>。两种情况都满足唯一大项所需条件，都违反 (2)。这解释了偶数时多出来的一次复制。</p>
+<h2 id="s4">4　任意 <span data-tex="inline">n\ge32</span> 的显式构造</h2>
+<p>以下取 <span data-tex="inline">M=B+1</span> 或 <span data-tex="inline">B+2</span>，依次对应奇数或偶数。按如下概率选择向量，最后均匀打乱。</p>
+<ol>
+<li>对 <span data-tex="inline">k=0,\ldots,n-2</span>，取一个 <span data-tex="inline">M-k</span>，其余为 <span data-tex="inline">k</span> 个 2 和 <span data-tex="inline">n-1-k</span> 个 1。到第 <span data-tex="inline">k</span> 行为止的累计概率恰为 <span data-tex="inline">n/(M-k)</span>。</li>
+<li>将累计概率补至 <span data-tex="inline">1/3</span>，用一个 <span data-tex="inline">M-n+1</span> 和 <span data-tex="inline">n-1</span> 个 2。因 <span data-tex="inline">M-n+2&gt;3n</span>，所需概率为正。</li>
+<li>剩下 <span data-tex="inline">2/3</span> 的概率使用一组固定整数 <span data-tex="inline">b_i</span>，其中</li>
+</ol>
+<div data-tex="display">b_i=\max\{2,\lfloor3n/(2(i-1))\rfloor\}\quad (2\le i\le n),
+ \qquad b_1=K-\sum_{i=2}^n b_i.</div>
+<p>有 <span data-tex="inline">b_1\ge3n</span>。事实上 <span data-tex="inline">H_{31}&lt;4.03</span>，其后每项至多 <span data-tex="inline">1/32</span>，故</p>
+<div data-tex="display">\sum_{i=2}^n b_i \le (3n/2)H_{n-1}+n/4
+ \le (3n/2)(4.03+(n-32)/32)+n/4\le K-3n .</div>
+<p>第一处的 <span data-tex="inline">n/4</span> 来自下取整为 1 的至多 <span data-tex="inline">n/4</span> 项，最后一步用 <span data-tex="inline">K\ge n^2/4+3n/2-1</span>。以下核对所有 <span data-tex="inline">j,r</span>，<span data-tex="inline">j=n</span> 或 <span data-tex="inline">r=j</span> 自动成立。</p>
+<h3>4.1　先处理 <span data-tex="inline">j+1\le r\le2j</span></h3>
+<p>只有第 1 组可能失败。先取 <span data-tex="inline">r=j+1</span>，全部是 1 的概率恰为第 3 节给出的下界，所以只需证 (2)。因 <span data-tex="inline">k/M\le4/n\le1/8</span>，由 <span data-tex="inline">(1-u)^{-2}\le1+3u</span> 得</p>
+<div data-tex="display">S_x\le\frac{n-x}{x}\left(1+\frac{3n}{M(x+1)}\right).</div>
+<p>要证 <span data-tex="inline">(B_x/M)S_x\le M-B_x</span>。若 <span data-tex="inline">x&lt;2n/5</span>，左侧至多 <span data-tex="inline">4(1+4/n)</span>，右侧至少 <span data-tex="inline">n^2/100</span>。若 <span data-tex="inline">x\ge2n/5</span>，则 <span data-tex="inline">S_x\le(3/2)(1+30/n^2)&lt;2</span>。因此只有 <span data-tex="inline">M-B_x=1</span> 需要再看，这要求 <span data-tex="inline">n</span> 为奇数且 <span data-tex="inline">x=(n+1)/2</span>。此时 <span data-tex="inline">S_x\le (n-1)(1+24/n^2)/(n+1)&lt;1</span>。</p>
+<p>再取 <span data-tex="inline">r=j+d,\ 2\le d\le j</span>。若选中了最大坐标一定成功，因为 <span data-tex="inline">M-n+2&gt;3n</span>。失败概率至多</p>
+<div data-tex="display">\frac{n-j}{M-n+2}.</div>
+<p>要它至多 <span data-tex="inline">d/(j+d)</span>，只须 <span data-tex="inline">(n-j)(j+2)\le2(M-n+2)</span>。左侧至多 <span data-tex="inline">(n+2)^2/4</span>，对 <span data-tex="inline">n\ge32</span> 右侧更大。</p>
+<h3>4.2　再处理 <span data-tex="inline">r&gt;2j</span></h3>
+<p>设 <span data-tex="inline">u=r-2(j-1)\ge3</span>。若 <span data-tex="inline">u\le b_1</span>，只看第 3 组。至少 <span data-tex="inline">t\ge 3n/(2u)</span> 个坐标不小于 <span data-tex="inline">u</span>，由 <span data-tex="inline">b_i</span> 的取法可直接计数。命中任一个就成功。随机取 <span data-tex="inline">j</span> 个不同下标，至少命中一次的概率不低于 <span data-tex="inline">1-(1-t/n)^j</span>，后者由二项式不等式至少为 <span data-tex="inline">jt/(n+(j-1)t)</span>。乘 <span data-tex="inline">2/3</span> 后下界为</p>
+<div data-tex="display">\frac{j}{u+(3/2)(j-1)}\ge \frac jr .</div>
+<p>若 <span data-tex="inline">u&gt;b_1</span>，则 <span data-tex="inline">r&gt;3n</span>。令 <span data-tex="inline">a=r-j+1\le M</span>。前两组中最大项至少 <span data-tex="inline">a</span> 的总概率，如果 <span data-tex="inline">a\le M-n+1</span> 就是 <span data-tex="inline">1/3</span>，否则为 <span data-tex="inline">n/a</span>。两者均至少 <span data-tex="inline">n/r</span>，再乘以最大项入选概率 <span data-tex="inline">j/n</span> 即可。至此任意大 <span data-tex="inline">n</span> 的构造已证。</p>
+<h2 id="s5">5　中间有限段和核查方法</h2>
+<p>对 <span data-tex="inline">12\le n\le31</span>，保留第 4 节第 1 组不变。余下的全部概率按<a href="../advance/many/weights.txt">整数表</a>分配。每行第一个数是正整数权重，后面 <span data-tex="inline">n</span> 个数为复制次数。同一 <span data-tex="inline">n</span> 的权重先除以其和，再乘剩余质量。向量均独立于数据打乱。候选表由<a href="../advance/many/find.py">浮点搜索</a>生成，证明只需要<a href="../advance/many/check.py">整数核验</a>与该表。</p>
+<p>对每个向量 <span data-tex="inline">v</span>，计算 <span data-tex="inline">\prod_i(1+xy^{v_i})</span>，其 <span data-tex="inline">x^j y^r</span> 系数正是和为 <span data-tex="inline">r</span> 的 <span data-tex="inline">j</span> 元子集数。使用大整数的位块编码，<span data-tex="inline">y</span> 指数至多为 <span data-tex="inline">K</span>，所有系数小于 <span data-tex="inline">2^n</span>，故没有进位干扰。用公分母乘清概率，按总和倒序累加并对 (1) 交叉相乘。还在前一位逐一验证 (2) 失败。运行以下命令可复核<a href="../advance/many/check.txt">逐行记录</a>。</p>
+<pre><code class="language-powershell">py -3.11 -B check.py
+</code></pre>
+<p>这套验证器只用 Python 标准库。有限记录和解析推导都未做 Lean 形式化。它们与<a href="advance--smallrep--proof.html">小规模证书</a>和<a href="advance--replicate--proof.html">三真 Lean 核验</a>合并，得到第 1 节结论。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

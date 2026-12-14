@@ -1,0 +1,72 @@
+PASS 1 2 1 2 min gap trivial
+PASS 2 3 1 4 min gap 0
+PASS 3 7 2 15 min gap 0
+Cumulative constraints: 21
+PASS 4 11 7 32 min gap 18367/4000000
+PASS 5 16 11 60 min gap 21997/2500000
+PASS 6 20 15 90 min gap 809/750000
+PASS 7 25 18 133 min gap 175027/133000000
+PASS 8 30 22 184 min gap 4997/7000000
+PASS 9 36 27 252 min gap 23887/9000000
+PASS 10 41 30 320 min gap 5543/7500000
+PASS 11 47 30 407 min gap 977/11000000
+Cumulative constraints: 1499
+PASS 12 55 43 528 min gap 0
+PASS 13 62 48 650 min gap 0
+PASS 14 71 56 812 min gap 0
+PASS 15 79 63 975 min gap 0
+PASS 16 89 72 1184 min gap 0
+PASS 17 98 80 1394 min gap 0
+PASS 18 109 91 1656 min gap 0
+PASS 19 119 99 1919 min gap 0
+PASS 20 131 111 2240 min gap 0
+PASS 21 142 121 2562 min gap 0
+PASS 22 155 132 2948 min gap 0
+PASS 23 167 143 3335 min gap 0
+PASS 24 181 156 3792 min gap 0
+PASS 25 194 168 4250 min gap 0
+PASS 26 209 183 4784 min gap 0
+PASS 27 223 196 5319 min gap 0
+PASS 28 239 210 5936 min gap 0
+PASS 29 254 225 6554 min gap 0
+PASS 30 271 241 7260 min gap 0
+PASS 31 287 255 7967 min gap 0
+Cumulative constraints: 67564
+Agrees with check.txt at all 20 thresholds
+PASS 32 305 33 8768 min gap 0
+PASS 33 322 34 9570 min gap 0
+PASS 34 341 35 10472 min gap 0
+PASS 35 359 36 11375 min gap 0
+PASS 36 379 37 12384 min gap 0
+PASS 37 398 38 13394 min gap 0
+PASS 38 419 39 14516 min gap 0
+PASS 39 439 40 15639 min gap 0
+PASS 40 461 41 16880 min gap 0
+PASS 41 482 42 18122 min gap 0
+PASS 42 505 43 19488 min gap 0
+PASS 43 527 44 20855 min gap 0
+PASS 44 551 45 22352 min gap 0
+PASS 45 574 46 23850 min gap 0
+PASS 46 599 47 25484 min gap 0
+PASS 47 623 48 27119 min gap 0
+PASS 48 649 49 28896 min gap 0
+PASS 49 674 50 30674 min gap 0
+PASS 50 701 51 32600 min gap 0
+PASS 51 727 52 34527 min gap 0
+PASS 52 755 53 36608 min gap 0
+PASS 53 782 54 38690 min gap 0
+PASS 54 811 55 40932 min gap 0
+PASS 55 839 56 43175 min gap 0
+PASS 56 869 57 45584 min gap 0
+PASS 57 898 58 47994 min gap 0
+PASS 58 929 59 50576 min gap 0
+PASS 59 959 60 53159 min gap 0
+PASS 60 991 61 55920 min gap 0
+PASS 61 1022 62 58682 min gap 0
+PASS 62 1055 63 61628 min gap 0
+PASS 63 1087 64 64575 min gap 0
+PASS 64 1121 65 67712 min gap 0
+Cumulative constraints: 1129764
+PASS feasibility and preceding-dimension exclusions, n = 1..64
+Explicit large-n law also works for 29..31
+Stress test outside stated range: explicit law fails at n=28, j=1, r=81 by 1/2268

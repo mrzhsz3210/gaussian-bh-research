@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一个单调备择与一个高斯均值平移具有相同的精确超额首项 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　定理</a><a class="subitem" href="#s2">2　正超额与质量分配</a><a class="subitem" href="#s3">3　按权重抽取的两个指标</a><a class="subitem" href="#s4">4　沿着凸函数的下降方向比较</a><a class="subitem" href="#s5">5　同一批近等权重在整个典型区间内保持稳定</a><a class="subitem" href="#s6">6　常数来自同一条门槛</a><a class="subitem" href="#s7">7　求和</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/shift/general.md">Markdown ↗</a></div><div class="source-path">dawn/shift/general.md</div></div><section lang="zh-CN" data-source="dawn/shift/general.md"><h1>一个单调备择与一个高斯均值平移具有相同的精确超额首项</h1>
+<p>本篇使用<a href="dawn--shift--order.html">变分公式</a>第 1 至 5 节，给出适用于全部单调备择的证明。它也提供了<a href="dawn--shift--sharp.html">均值平移首项</a>的另一种证明，毋须引用该篇的结论。</p>
+<h2 id="s1">1　定理</h2>
+<p>在 <span data-tex="inline">n</span> 个真零与一个备择的单侧高斯模型中，记 <span data-tex="inline">B_n</span> 为固定 <span data-tex="inline">n</span> 先令 <span data-tex="inline">q\downarrow0</span> 时，最坏 FDR 与 <span data-tex="inline">q</span> 的比值极限。<span data-tex="inline">A_n</span> 为只允许一个高斯均值平移时的相应极限。详见<a href="dawn--shift--order.html">模型和极限定义</a>。有</p>
+<div data-tex="display">\boxed{\displaystyle
+ \lim_{n\to\infty}\sqrt{4\pi\log n}\,(B_n-1)=
+ \lim_{n\to\infty}\sqrt{4\pi\log n}\,(A_n-1)=\log 2 .}\tag{1}</div>
+<p>即两个模型的首个超额项都是 <span data-tex="inline">\log(2)/\sqrt{4\pi\log n}</span>。由于每个固定维数的全零上确界与 <span data-tex="inline">q</span> 之比趋于 1，把超额的基准换成全零最坏值仍得 (1)。该式没有给出水平和维数同时变化时的二阶结论。均值平移的下界可在完整相关阵正定、真零两两严格正相关的条件下取得相同首项。</p>
+<p>前篇已证明极限存在及所需的下界。以下证明一般单调模型的上界。关键是当某个高斯样本使超过全零基准成为可能时，大部分质量必须落在几乎相等的若干权重上。若这些权重的个数在相关尺度上保持不变，就只需为一条门槛付出代价。</p>
+<h2 id="s2">2　正超额与质量分配</h2>
+<p>写 <span data-tex="inline">\ell=\log n</span>。沿用前篇的记号，<span data-tex="inline">d\le n</span>，<span data-tex="inline">W_i=\exp(H_i-v_i/2)</span>，<span data-tex="inline">v_i=\operatorname{Var}(H_i)</span>，<span data-tex="inline">S=\sum_i W_i</span>。将 <span data-tex="inline">W_i</span> 降序排列为 <span data-tex="inline">w_j</span>。给定 <span data-tex="inline">C_2\ge\ldots\ge C_{d+1}</span>，允许 0 与正无穷。第 <span data-tex="inline">k</span> 秩真零通过条件是 <span data-tex="inline">t\le k W_i</span>，备择通过条件是 <span data-tex="inline">t\ge C_k</span>。<span data-tex="inline">I</span> 是对 <span data-tex="inline">dt</span> 的 FDP 积分。根据变分公式，只须对任意满足 <span data-tex="inline">\mathbb E(I-S)\ge0</span> 且 <span data-tex="inline">d&gt;0</span> 的参数序列证明</p>
+<div data-tex="display">\limsup \frac{\sqrt{4\pi\ell}}n\,\mathbb E G\le\log 2,\qquad G=(I-S)_+ .\tag{2}</div>
+<p>记</p>
+<div data-tex="display">A=\max_j jw_j,\qquad B=\max\big(\{(j+1)w_j:C_{j+1}\le(j+1)w_j\}\cup\{0\}\big).</div>
+<p>若 <span data-tex="inline">B\le A</span>，则 <span data-tex="inline">I\le A</span>。若 <span data-tex="inline">B&gt;A</span>，取实现 <span data-tex="inline">B</span> 的最小下标 <span data-tex="inline">m</span>，写 <span data-tex="inline">b_m=C_{m+1}/(m+1)</span>。前篇第 3 节的积分估计只需 <span data-tex="inline">B&gt;A</span>，给出</p>
+<div data-tex="display">I\le mw_m+b_m+\frac{\sum_{j&gt;m}w_j}{m+1}
+ \le S-\tfrac12(S-A)+b_m,\qquad b_m\le w_m.</div>
+<p>前篇第 4 节将 <span data-tex="inline">b_m</span> 平分给前 <span data-tex="inline">m</span> 项的估计仍适用，<span data-tex="inline">m&gt;\ell</span> 时直接用 <span data-tex="inline">b_m\le S/m</span>。因此</p>
+<div data-tex="display">\mathbb E(S-A)=O(n\log\ell/\sqrt\ell).\tag{3}</div>
+<p>在 <span data-tex="inline">G&gt;0</span> 时必有 <span data-tex="inline">B&gt;S</span>，因此</p>
+<div data-tex="display">0&lt;G\le b_m\le w_m,\qquad S&lt;(m+1)w_m,\qquad w_1&lt;2w_m.\tag{4}</div>
+<p>最后一项由 <span data-tex="inline">S\ge w_1+(m-1)w_m</span> 得到。</p>
+<p>将 <span data-tex="inline">G</span> 平分给前 <span data-tex="inline">m</span> 个指标，并列按预设顺序处理。记 <span data-tex="inline">g_i=G/(mW_i)</span> 若分给 <span data-tex="inline">i</span>，否则为 0。故 <span data-tex="inline">\sum W_i g_i=G</span>。可以忽略 <span data-tex="inline">m&gt;\ell</span> 时的分配，其期望至多 <span data-tex="inline">n/\ell</span>。再固定 <span data-tex="inline">0&lt;\varepsilon&lt;1/2</span>，由前篇第 4 节，可以忽略 <span data-tex="inline">v_i&lt;2(1-\varepsilon)\ell</span> 的分配，其期望为 <span data-tex="inline">o(n/\sqrt\ell)</span>。以下默认 <span data-tex="inline">g_i</span> 在这两种情况取零，且只讨论大方差指标。对每个这样的指标，写 <span data-tex="inline">s=\log W_i</span>，给定其余正交残差后总有</p>
+<div data-tex="display">g_i(s)\le\sum_{\substack{j\le\min(d,\ell)\\0&lt;b_j&lt;\infty}}
+ \frac{b_j}{j e^s}\mathbf1_{\{e^s\ge b_j\}},\qquad
+ \int_{\mathbb R}g_i(s)\,ds\le H_{\lfloor\ell\rfloor}=O(\log\ell), \tag{5}</div>
+<p>这里 <span data-tex="inline">b_j=C_{j+1}/(j+1)</span>，<span data-tex="inline">H_r</span> 为调和数。该粗界用来处理例外集。</p>
+<h2 id="s3">3　按权重抽取的两个指标</h2>
+<p>使用有限测度</p>
+<div data-tex="display">d\nu(i,H)=W_i\,d\Pr(H)/n,\qquad
+ d\nu_2(i,j,H)=\frac{W_i W_j}{nS}\,d\Pr(H).</div>
+<p>两者的总质量都是 <span data-tex="inline">d/n\le1</span>，后者的两个边际都是 <span data-tex="inline">\nu</span>。给定样本后，选取 <span data-tex="inline">j</span> 的概率是 <span data-tex="inline">p_j=W_j/S</span>。对任意 <span data-tex="inline">0&lt;u&lt;1</span>，</p>
+<div data-tex="display">\nu_2\{|\log(W_j/W_i)|&gt;u\}=O\left(\frac{\log\ell}{u\sqrt\ell}\right).\tag{6}</div>
+<p>取 <span data-tex="inline">k</span> 达到 <span data-tex="inline">A</span>。前 <span data-tex="inline">k</span> 个以外的质量至多 <span data-tex="inline">S-A</span>，前 <span data-tex="inline">k</span> 个中大于 <span data-tex="inline">e^u w_k</span> 的质量至多 <span data-tex="inline">(S-A)/(1-e^{-u})</span>。两个抽样指标均在其余集合时，它们的对数比绝对值至多 <span data-tex="inline">u</span>。结合 (3) 即得。</p>
+<p>写 <span data-tex="inline">H_i=\langle a_i,X\rangle</span>，<span data-tex="inline">X</span> 是欧氏空间标准高斯向量。在 <span data-tex="inline">\nu</span> 下给定 <span data-tex="inline">i</span>，<span data-tex="inline">X</span> 服从均值 <span data-tex="inline">a_i</span>、协方差为单位阵的正态。写</p>
+<div data-tex="display">x=\frac{s-v_i/2}{\sqrt{v_i}},\qquad s=\log W_i .</div>
+<p>则 <span data-tex="inline">x</span> 是标准正态，独立于 <span data-tex="inline">X</span> 在 <span data-tex="inline">a_i</span> 正交补上的残差。固定指标及残差，定义</p>
+<div data-tex="display">L_j(x)=\log(W_j/W_i),\qquad \beta_j=L'_j(x),\qquad
+ D(x)=\sum_j e^{L_j(x)},\quad p_j(x)=e^{L_j(x)}/D(x).</div>
+<p>各 <span data-tex="inline">L_j</span> 均仿射，<span data-tex="inline">D</span> 凸，<span data-tex="inline">L_i=0</span>。残差和指标的测度为对 <span data-tex="inline">\nu</span> 积去 <span data-tex="inline">x</span>，即每项的残差概率乘 <span data-tex="inline">1/n</span>。</p>
+<h2 id="s4">4　沿着凸函数的下降方向比较</h2>
+<p>取</p>
+<div data-tex="display">T=\tfrac1{10}\sqrt{\log\ell},\qquad
+ \eta=\ell^{-1/16},\qquad \delta=\ell^{-1/8},\qquad
+ \tau=\ell^{-1/64}.</div>
+<p>下文只取 <span data-tex="inline">n</span> 足够大。我们先证明</p>
+<div data-tex="display">\nu_2\{v_i\ge2(1-\varepsilon)\ell,\ |x|\le T+2,\ |\beta_j|&gt;\eta\}=O(\ell^{-1/16}).\tag{7}</div>
+<p>给定指标 <span data-tex="inline">i</span> 和正交残差，取 <span data-tex="inline">D</span> 在 <span data-tex="inline">[-T-2,T+2]</span> 上的一个最小点 <span data-tex="inline">x_0</span>。去掉 <span data-tex="inline">|x-x_0|\le3\delta/\eta</span> 的区间，所有 <span data-tex="inline">j</span> 的总损失至多 <span data-tex="inline">O(\delta/\eta)</span>，因 <span data-tex="inline">\sum p_j(x)=1</span>。另由 (6) 去掉 <span data-tex="inline">|L_j(x)|&gt;\delta</span> 的部分。剩下每个 <span data-tex="inline">|\beta_j|&gt;\eta</span> 的点，向 <span data-tex="inline">x_0</span> 方向平移 <span data-tex="inline">3\delta/|\beta_j|</span> 到 <span data-tex="inline">x'</span>。于是</p>
+<div data-tex="display">|L_j(x')|\ge2\delta,\qquad D(x')\le D(x),\qquad p_j(x')\ge e^{-3\delta}p_j(x).</div>
+<p>平移前后标准正态密度比受绝对常数控制，因为 <span data-tex="inline">(T+2)\delta/\eta\to0</span>。对每个 <span data-tex="inline">j</span>，在最小点两侧分别是一个固定平移，像集重数至多 2。积分再求和，剩余质量至多是 (6) 在 <span data-tex="inline">u=\delta</span> 时上界的常数倍。因此总质量为
+<span data-tex="inline">O(\delta/\eta+\log\ell/(\delta\sqrt\ell))=O(\ell^{-1/16})</span>，即 (7)。这里使用的是按 <span data-tex="inline">p_j(x)</span> 加权后的总质量，故无须为指标数 <span data-tex="inline">d</span> 再乘系数。</p>
+<h2 id="s5">5　同一批近等权重在整个典型区间内保持稳定</h2>
+<p>好项的标准是 <span data-tex="inline">|\beta_j|\le\eta</span> 且 <span data-tex="inline">|L_j|\le\eta</span>。由 (6)、(7)，在 <span data-tex="inline">|x|\le T+2</span> 内坏项的加权积分为 <span data-tex="inline">O(\ell^{-1/16})</span>。左右两个区间 <span data-tex="inline">[-T-2,-T-1]</span> 和 <span data-tex="inline">[T+1,T+2]</span> 的标准正态质量各至少为 <span data-tex="inline">\ell^{-1/100}</span>，对充分大的 <span data-tex="inline">n</span> 成立。因此，除去指标和残差总质量</p>
+<div data-tex="display">O(\ell^{-1/16+1/100+1/64})=o(1/\log\ell),</div>
+<p>可在左右各选一点 <span data-tex="inline">x_-,x_+</span>，使各自的好项质量至少为 <span data-tex="inline">1-\tau</span>。这是对坏项积分使用 Markov 不等式。</p>
+<p>固定这样一组指标和残差。记左端好项集合为 <span data-tex="inline">J</span>，大小为 <span data-tex="inline">k</span>。其中包括 <span data-tex="inline">i</span>。在 <span data-tex="inline">[x_-,x_+]</span> 上有</p>
+<div data-tex="display">e^{-u}\le e^{L_j(x)}\le e^u\quad(j\in J),\qquad u=(2T+5)\eta=o(1).</div>
+<p>特别地 <span data-tex="inline">D(x_-)\le k e^u/(1-\tau)</span>。用右端好项反向比较两个端点，每个右端好项在左端的质量分子至少是其右端的 <span data-tex="inline">e^{-2u}</span> 倍，故 <span data-tex="inline">D(x_+)\le e^{2u}D(x_-)/(1-\tau)</span>。由凸性及 <span data-tex="inline">J</span> 的下界，对整个 <span data-tex="inline">|x|\le T</span> 有</p>
+<div data-tex="display">D(x)=(1+o(1))k,\qquad \sum_{j\notin J} e^{L_j(x)}=o(k).\tag{8}</div>
+<p>误差只取决于 <span data-tex="inline">n</span>。这里的 <span data-tex="inline">k</span> 与 <span data-tex="inline">J</span> 均不随 <span data-tex="inline">x</span> 改变。</p>
+<h2 id="s6">6　常数来自同一条门槛</h2>
+<p>在典型区间中若 <span data-tex="inline">g_i&gt;0</span>，则由 (4)，<span data-tex="inline">w_m&gt;W_i/2</span>，且 <span data-tex="inline">D(x)=S/W_i&lt;m+1</span>。结合 (8)，</p>
+<div data-tex="display">(1-o(1))k-1\le m\le (1+o(1))k.\tag{9}</div>
+<p>右侧是因为前 <span data-tex="inline">m</span> 项中在 <span data-tex="inline">J</span> 之外的每一项都大于 <span data-tex="inline">W_i/2</span>，而其总和是 <span data-tex="inline">o(kW_i)</span>。</p>
+<p>固定一个大整数 <span data-tex="inline">M</span>。若 <span data-tex="inline">k&gt;M</span>，式 (5) 只需在 (9) 允许的整数上求和。由于每个 <span data-tex="inline">j</span> 的积分至多为 <span data-tex="inline">1/j</span>，在 <span data-tex="inline">|x|\le T</span> 的总积分为 <span data-tex="inline">O(1/M)+o(1)</span>，这里积分变量仍为 <span data-tex="inline">s</span>。</p>
+<p>若 <span data-tex="inline">k\le M</span>，每个能分得正质量的 <span data-tex="inline">s</span> 都必有 <span data-tex="inline">m=k</span>。确实，由 (8)，<span data-tex="inline">J</span> 外全部权重合计 <span data-tex="inline">o(W_i)</span>，较大的 <span data-tex="inline">k</span> 项就是 <span data-tex="inline">J</span>，故 <span data-tex="inline">m\le k</span>。若 <span data-tex="inline">m&lt;k</span>，由于 <span data-tex="inline">C_{k+1}\le C_{m+1}</span> 且 <span data-tex="inline">(k+1)w_k&gt;(m+1)w_m</span>，前者也能构成可行混合区间，并给出更大的右端，矛盾。</p>
+<p>这时在 <span data-tex="inline">t&gt;S</span> 不可能有多于 <span data-tex="inline">m</span> 个真零被拒。若有 <span data-tex="inline">j&gt;m</span> 个，则</p>
+<div data-tex="display">t\le(j+1)w_j\le(m+2)\sum_{l&gt;m}w_l=o(W_i).</div>
+<p>纯真零拒绝也不可能。因此 <span data-tex="inline">t&gt;S</span> 时正 FDP 至多为 <span data-tex="inline">m/(m+1)</span>，且要求 <span data-tex="inline">t\ge C_{m+1}</span>，因为不超过 <span data-tex="inline">m</span> 个真零与一个备择同时被拒。又 <span data-tex="inline">t\le B</span>。于是</p>
+<div data-tex="display">G\le\frac m{m+1}(B-C_{m+1})_+=m(w_m-b_m)_+ .</div>
+<p>合用 (4) 和 <span data-tex="inline">w_m\le W_i</span>，对固定 <span data-tex="inline">m=k</span>，典型区间中的 <span data-tex="inline">g_i</span> 始终至多为</p>
+<div data-tex="display">e^{-s}\min\{b_m/m,(e^s-b_m)_+\}.</div>
+<p>若该 <span data-tex="inline">b_m</span> 为 0 或无穷，没有正分配。否则对 <span data-tex="inline">s</span> 的积分至多</p>
+<div data-tex="display">\int_0^\infty\min\{b_m/m,(w-b_m)_+\}\,\frac{dw}{w^2}
+ =\log(1+1/m)\le\log 2 .\tag{10}</div>
+<p>这里分点为 <span data-tex="inline">b_m</span> 和 <span data-tex="inline">(1+1/m)b_m</span>。同一 <span data-tex="inline">i</span> 和残差下只使用一条门槛，避免了对所有可能门槛累加调和数。</p>
+<h2 id="s7">7　求和</h2>
+<p>在 <span data-tex="inline">\nu</span> 下给定 <span data-tex="inline">i</span> 和残差，<span data-tex="inline">s</span> 的密度为 <span data-tex="inline">\phi(x)/\sqrt{v_i}</span>。大方差项的密度上界是 <span data-tex="inline">1/\sqrt{4\pi(1-\varepsilon)\ell}</span>。在 <span data-tex="inline">|x|&gt;T</span> 还可乘 <span data-tex="inline">e^{-T^2/2}</span>。由 (5)，尾部代价在提取共同密度上界后只有 <span data-tex="inline">O(e^{-T^2/2}\log\ell)=o(1)</span>。第 5 节被删的残差和指标也只损失 <span data-tex="inline">o(1/\log\ell)\cdot O(\log\ell)=o(1)</span>。其余由第 6 节得</p>
+<div data-tex="display">\mathbb E G\le o(n/\sqrt\ell)+
+ \frac n{\sqrt{4\pi(1-\varepsilon)\ell}}\big(\log 2+O(1/M)+o(1)\big).</div>
+<p>先取 <span data-tex="inline">n\to\infty</span>，再取 <span data-tex="inline">M\to\infty,\ \varepsilon\downarrow0</span>，即得 (2) 和 (1)。全证不使用数值最优化或高斯区间积分。解析证明也可能有错误，目前尚无端到端形式化验证。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

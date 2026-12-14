@@ -1,0 +1,30 @@
+third difference norm 434736
+third difference norm 50010
+third difference norm 245762
+upper 29993/600000
+upper 29993/600000
+input SHA256 3fd2bc3e3da8735801d8406c8a76d39edc3dbfa8043c80c5c651e00af139cf32
+mode 1
+stage 32 boxes 69 children 422
+stage 64 boxes 422 children 2876
+stage 128 boxes 2876 children 21048
+stage 256 boxes 21048 children 7070
+stage 512 boxes 7070 children 1634
+stage 1024 boxes 1634 children 28
+stage 2048 boxes 28 children 0
+OK 1 upper 96614139130389 target 96614215581696
+PASS 1 rows denominator 3221225472 boxes 33147
+mode 2
+stage 32 boxes 17 children 66
+stage 64 boxes 66 children 76
+stage 128 boxes 76 children 0
+OK 1 upper 9402649696359 target 9428526956544
+PASS 1 rows denominator 3221225472 boxes 159
+mode 3
+stage 32 boxes 66 children 388
+stage 64 boxes 388 children 2568
+stage 128 boxes 2568 children 18448
+stage 256 boxes 18448 children 25495
+stage 512 boxes 25495 children 0
+OK 1 upper 87185679287358 target 87185688625152
+PASS 1 rows denominator 3221225472 boxes 46965

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维四真零与两个有效备择同簇的外包核算 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　网格及对称性</a><a class="subitem" href="#s2">2　逐盒比较</a><a class="subitem" href="#s3">3　结果</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/scan.md">Markdown ↗</a></div><div class="source-path">advance/critical/scan.md</div></div><section lang="zh-CN" data-source="advance/critical/scan.md"><h1>六维四真零与两个有效备择同簇的外包核算</h1>
+<p><a href="../advance/critical/scan.py">程序</a>把尚未统一证明的距离范围保存在 <a href="../advance/critical/open.csv">open.csv</a>。每行是一类<strong>现有上界仍允许出现反例的距离盒</strong>。它不保证存在该类高斯向量，更不说明存在反例。CSV 也不代表原始六维相关矩阵参数，而是趋于零的水平序列上的极值距离。</p>
+<h2 id="s1">1　网格及对称性</h2>
+<p>按 <span data-tex="inline">12,13,14,23,24,34</span> 的顺序记录六对距离。CSV 前六列为格号，从 0 开始，对应区间依次为</p>
+<div data-tex="display">[0,0.3],\ [0.3,0.6],\ [0.6,1],\ [1,1.5],\ [1.5,2.2],\
+ [2.2,2.75],\ [2.75,3.5],\ [3.5,4.5],\ [4.5,\infty).</div>
+<p>端点可以重复覆盖。最后一列是所用上界对 <span data-tex="inline">\mathbb E I-6</span> 的估计，乘 <span data-tex="inline">10^6</span> 后向上取整。该值为正只反映上界有多松。</p>
+<p>对每一种格号组合，在 24 种真零编号置换下取字典序最小者。最小编号必有 <span data-tex="inline">12</span> 为最小格号，<span data-tex="inline">13</span> 是 <span data-tex="inline">13,14,23,24</span> 四项的最小格号，故可预先过滤。极值距离是欧氏距离，因为在每个有限水平上均可取高斯相关矩阵的 Gram 向量乘 <span data-tex="inline">z</span>，且取极限保留欧氏距离不等式。除三角不等式外还用 Ptolemy 不等式，例如</p>
+<div data-tex="display">d_{12}d_{34}\le d_{13}d_{24}+d_{14}d_{23}.</div>
+<p>左边用下端，右边用上端，只有严格违反时才剔除。程序中无穷作为右端点用 <span data-tex="inline">10^6</span> 代替，所有有限下端在整数单位下至多为 90，最小上端为 6，因此出现这一代替值时不等式必然通过。</p>
+<h2 id="s2">2　逐盒比较</h2>
+<p>先直接使用<a href="advance--critical--README.html">距离范围</a>、<a href="advance--critical--paired4.html">两个近对</a>和<a href="advance--critical--mixed.html">一个近对</a>三项定理，并检查<a href="advance--critical--triple.html">三个近方向</a>的结论和其中第一条逐路径不等式。扫描中保留原格号，末格起点仍为 4.5，实际未决点还应按<a href="advance--critical--wide4.html">远距离改进</a>排除全部距离至少 3.9 的情形。其余比较均采用<a href="advance--critical--split.html">分簇证明</a>第 2 节的期望函数 <span data-tex="inline">g</span>，在距离格的两端取较大值，末格无穷处取零。以下 <span data-tex="inline">H</span> 是相应有理路径证书的成对项期望之和的上界。</p>
+<ul>
+<li><a href="advance--critical--paired4.html">两个近对证明</a>的式 (1) 本身可用于任意距离，故枚举三种配对，若 <span data-tex="inline">4/3+H&lt;0</span> 则排除。</li>
+<li>全部四项按单真零处理时，使用<a href="advance--critical--same3.html">三真零同簇证明</a>式 (1) 的四坐标版本，<span data-tex="inline">\mu=0,1/3,2/3,4/5,9/10,1</span>，选取全部四项。<span data-tex="inline">\mu=0,1</span> 为 <a href="../advance/critical/diameter.py">diameter.py</a> 的系数，其余四组由 <a href="../advance/critical/scan.py">scan.py</a> 逐一检查 3729 个有理顶点。令 <span data-tex="inline">G</span> 为四个单真零增益和的上界，则</li>
+</ul>
+<div data-tex="display">\mathbb E I-6\le(1-\mu)\,4/3+\mu(G-2)+H .</div>
+<ul>
+<li>选取两个真零计算双副本贡献，另两个用单项。对每个格号小于 4 的对都尝试 <a href="advance--critical--mixed.html">mixed.md</a> 式 (2)，<span data-tex="inline">\mu=0,3/5,4/5,1</span>。这里的双副本仅为比较项，原四个真零仍可以是四个不同方向。</li>
+</ul>
+<p>为计算 <span data-tex="inline">G</span> 以及双副本比较中的 <span data-tex="inline">T_\mu</span>，用 <a href="advance--critical--mixed.html">mixed.md</a> 第 2、3 节的单项表。四个单项求和时还使用 <a href="advance--critical--wide4.html">wide4.md</a> 的双小切点约束。给定备择，记录最近真零 <span data-tex="inline">i</span> 以及距离所在的 <span data-tex="inline">[k/20,(k+2)/20]</span>，<span data-tex="inline">k=0,2,\ldots,44</span>。其他真零 <span data-tex="inline">j</span> 的对应下界为 <span data-tex="inline">\max(k,l_{ij}-k-2)/20</span>，其中 <span data-tex="inline">l_{ij}</span> 为真零距离格下端乘 20。若最近距离不小于 <span data-tex="inline">46/20</span>，全部下界用 <span data-tex="inline">46/20</span>。双副本比较额外记录两个秩 3 切点各自的类别。对每个 <span data-tex="inline">T_\mu(i,3,4)</span> 仅就 <span data-tex="inline">i,3,4</span> 三个方向计算最近者。若两个方向此处均能视为最近者，任选其一尚在枚举范围内。</p>
+<p>表内每一项均先用 Arb 计算上界，向上取整至 <span data-tex="inline">10^{-6}</span> 的倍数。NumPy 仅对单项表做整数索引、求和、取较小值和最大值，表值至多 <span data-tex="inline">2\times10^6</span>，涉及最多四项，乘数不超过 10，使用有符号 64 位整数。最终验收只作 Python 整数比较。</p>
+<h2 id="s3">3　结果</h2>
+<p><a href="../advance/critical/scan.txt">运行记录</a>列出每个筛选步骤首次排除的类别数。粗网格经置换约化和几何必要条件过滤后共 4675 类，其中 1823 类已排除，2852 类留在 CSV。这些类别的体积不同并且共享端点，不能把排除比例解释为概率。重复运行时程序会重新计算全部行并与已存 CSV 比较。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

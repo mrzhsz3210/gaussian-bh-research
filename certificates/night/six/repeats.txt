@@ -1,0 +1,36 @@
+PASS 4 truths, v = 0 k = 2 mu = 1 vertices = 21157
+PASS 4 truths, v = 0 k = 3 mu = 1 vertices = 14301
+mesh 1 4 1 5 pad 6008
+mesh 4 20 2 5 pad 888
+mesh 20 80 5 2 pad 1124
+mesh 80 2400 10 1 pad 1180
+T 240 peak 1580504
+T 220 peak 1588316
+T 200 peak 1598734
+T 180 peak 1609856
+T 160 peak 1623710
+T 140 peak 1636447
+T 120 peak 1636447
+T 100 peak 1636447
+T 80 peak 1636447
+T 60 peak 1636447
+T 40 peak 1636447
+T 20 peak 1636447
+T 0 peak 1636447
+PASS multiplicity 2 entries 729 range 1636447 2774041
+T 240 peak 1583118
+T 220 peak 1586007
+T 200 peak 1586007
+T 180 peak 1599922
+T 160 peak 1600175
+T 140 peak 1617566
+T 120 peak 1638569
+T 100 peak 1638569
+T 80 peak 1638569
+T 60 peak 1638569
+T 40 peak 1638569
+T 20 peak 1638569
+T 0 peak 1638569
+PASS multiplicity 3 entries 9 range 1638569 2003137
+grid 2852 {'triple': 9, 'open': 2351, 'double': 429, 'separated': 63} worst repeated upper margin -3686 / 6000000
+PASS remaining.csv

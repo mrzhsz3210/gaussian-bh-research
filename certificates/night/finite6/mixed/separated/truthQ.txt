@@ -1,0 +1,114 @@
+truth digest bf5081f5e2d706c291a096a045e64cf5fdef5d7d8f4f82e9209f239929735ad9
+truth Q 1 kind 2 target 36502
+stage 32 boxes 28 children 150
+stage 64 boxes 150 children 925
+stage 128 boxes 925 children 901
+stage 256 boxes 901 children 44
+stage 512 boxes 44 children 0
+OK 1 upper 117568766191141 target 117581172178944
+PASS 1 rows denominator 3221225472 boxes 2048
+truth Q 2 kind 1 target 66032
+stage 32 boxes 318 children 780
+stage 64 boxes 780 children 1096
+stage 128 boxes 1096 children 228
+stage 256 boxes 228 children 36
+stage 512 boxes 36 children 0
+OK 1 upper 212702929801506 target 212703960367104
+PASS 1 rows denominator 3221225472 boxes 2458
+truth Q 3 kind 2 target 30682
+stage 32 boxes 28 children 150
+stage 64 boxes 150 children 925
+stage 128 boxes 925 children 3045
+stage 256 boxes 3045 children 836
+stage 512 boxes 836 children 0
+OK 1 upper 98831120778014 target 98833639931904
+PASS 1 rows denominator 3221225472 boxes 4984
+truth Q 4 kind 1 target 70895
+stage 32 boxes 318 children 1010
+stage 64 boxes 1010 children 2794
+stage 128 boxes 2794 children 2136
+stage 256 boxes 2136 children 264
+stage 512 boxes 264 children 0
+OK 1 upper 228367607545251 target 228368779837440
+PASS 1 rows denominator 3221225472 boxes 6522
+truth Q 5 kind 2 target 28581
+stage 32 boxes 28 children 150
+stage 64 boxes 150 children 921
+stage 128 boxes 921 children 1503
+stage 256 boxes 1503 children 343
+stage 512 boxes 343 children 269
+stage 1024 boxes 269 children 201
+stage 2048 boxes 201 children 141
+stage 4096 boxes 141 children 16
+stage 8192 boxes 16 children 0
+OK 1 upper 92065379807463 target 92065845215232
+PASS 1 rows denominator 3221225472 boxes 3572
+truth Q 6 kind 1 target 87655
+stage 32 boxes 318 children 840
+stage 64 boxes 840 children 1712
+stage 128 boxes 1712 children 1788
+stage 256 boxes 1788 children 1574
+stage 512 boxes 1574 children 2710
+stage 1024 boxes 2710 children 2444
+stage 2048 boxes 2444 children 1334
+stage 4096 boxes 1334 children 0
+OK 1 upper 282356313960132 target 282356518748160
+PASS 1 rows denominator 3221225472 boxes 12720
+truth Q 7 kind 2 target 26197
+stage 32 boxes 28 children 150
+stage 64 boxes 150 children 909
+stage 128 boxes 909 children 1114
+stage 256 boxes 1114 children 245
+stage 512 boxes 245 children 203
+stage 1024 boxes 203 children 159
+stage 2048 boxes 159 children 99
+stage 4096 boxes 99 children 0
+OK 1 upper 84380237831091 target 84386443689984
+PASS 1 rows denominator 3221225472 boxes 2907
+truth Q 8 kind 1 target 88800
+stage 32 boxes 318 children 970
+stage 64 boxes 970 children 2897
+stage 128 boxes 2897 children 4136
+stage 256 boxes 4136 children 6324
+stage 512 boxes 6324 children 4512
+stage 1024 boxes 4512 children 1048
+stage 2048 boxes 1048 children 0
+OK 1 upper 286044816470199 target 286044821913600
+PASS 1 rows denominator 3221225472 boxes 20205
+truth Q 9 kind 2 target 25408
+stage 32 boxes 28 children 150
+stage 64 boxes 150 children 925
+stage 128 boxes 925 children 2752
+stage 256 boxes 2752 children 176
+stage 512 boxes 176 children 4
+stage 1024 boxes 4 children 0
+OK 1 upper 81837436841343 target 81844896792576
+PASS 1 rows denominator 3221225472 boxes 4035
+truth Q 10 kind 1 target 80162
+stage 32 boxes 318 children 1133
+stage 64 boxes 1133 children 2220
+stage 128 boxes 2220 children 1130
+stage 256 boxes 1130 children 134
+stage 512 boxes 134 children 0
+OK 1 upper 258211473495346 target 258219876286464
+PASS 1 rows denominator 3221225472 boxes 4935
+truth Q 11 kind 2 target 28092
+stage 32 boxes 28 children 150
+stage 64 boxes 150 children 915
+stage 128 boxes 915 children 729
+stage 256 boxes 729 children 103
+stage 512 boxes 103 children 48
+stage 1024 boxes 48 children 14
+stage 2048 boxes 14 children 0
+OK 1 upper 90484427475445 target 90490665959424
+PASS 1 rows denominator 3221225472 boxes 1987
+truth Q 12 kind 1 target 159336
+stage 32 boxes 318 children 946
+stage 64 boxes 946 children 2766
+stage 128 boxes 2766 children 3076
+stage 256 boxes 3076 children 1686
+stage 512 boxes 1686 children 382
+stage 1024 boxes 382 children 0
+OK 1 upper 513256588026846 target 513257181806592
+PASS 1 rows denominator 3221225472 boxes 9174
+PASS truth Q rows 12

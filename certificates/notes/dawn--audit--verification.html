@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>本版复算与文件对应关系 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#records">阅读与复算记录</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">已检查的层次</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　阅读与复算记录</span><a href="../dawn/audit/verification.md">Markdown ↗</a></div><div class="source-path">dawn/audit/verification.md</div></div><section lang="zh-CN" data-source="dawn/audit/verification.md"><h1>本版复算与文件对应关系</h1>
+<p>原稿的总清单和较早一份清单均已逐项对过。<a href="../../record/dawn-input.json">输入摘要</a>保留原始压缩包与清单的哈希，原件未随公开版上传。<a href="../source-files.sha256">公开摘编清单</a>只覆盖从来稿选入的 1,094 个文件。<a href="../origin.tsv">逐路径对照</a>列出原始与公开哈希。根目录另有覆盖整个发布版本的<a href="../../SHA256SUMS.txt">总清单</a>。</p>
+<p>在发行包根目录，保持 Python、C++ 的断言开启。下面的命令按任务分开，耗时差别很大。只有最后一组的形式化表核验和模块核验需要 Lean 4.36.0。</p>
+<pre><code class="language-sh">python -B verify_files.py
+python -m pip install -r certificates/requirements.txt
+python -B certificates/run.py quick fine
+python -B certificates/run.py base records
+python -B certificates/run.py four five-three five-four
+python -B certificates/run.py six-three center sharpen control
+python -B certificates/run.py high small extra
+python -B certificates/run.py two shift
+python -B certificates/run.py tables lean --lean lean
+</code></pre>
+<p>需要支持 C++17、OpenMP 和有符号溢出检查的 g++。本轮复算使用了 64 位 Windows。完整的依赖、组别和交付范围见<a href="../reader.html#audit">复算指南</a>。历史文中的局部命令从 certificates 或对应子目录运行。</p>
+<h2 id="s1">已检查的层次</h2>
+<p>四维表有 664 行。原稿随附的 Lean 批次日志到第 304 行。<a href="../logs/tables.txt">本版日志</a>从头复算至第 664 行，逐行命题由 Lean 内核检查。另有独立的 Python 带编号状态核验以及 C++ 连续包围检查。12 个模块的 88 条公理报告与表格的 664 行分开统计。</p>
+<p>五维的带编号复核覆盖小水平的 2,449,440 个状态和中段的 60,054,048 项不等式。角度盒数包含细分前的父盒。六维四真零、五真零分别使用不同的分支与数值目标。<a href="../reader.html#six">中心上界</a>和<a href="../reader.html#wider">扩大区间</a>明确列出沿用的证明与新增核验。</p>
+<p><a href="../logs/replay.txt">本版记录</a>说明实际执行的计算。重跑同一份核验程序、另写程序和审查连续推导是三件不同的工作。概率模型、区间积分和整篇定理尚未获得端到端形式化证明，也未经过外部同行评审。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#records">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,147 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维三真三假在所有显著性水平的比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　四段耦合</a><a class="subitem" href="#s2">2　有限水平的加权相关预算</a><a class="subitem" href="#s3">3　趋于零的水平</a><a class="subitem" href="#s4">4　复现</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../advance/mid/six/proof.md">Markdown ↗</a></div><div class="source-path">advance/mid/six/proof.md</div></div><section lang="zh-CN" data-source="advance/mid/six/proof.md"><h1>六维三真三假在所有显著性水平的比较</h1>
+<p><strong>定理。</strong> 沿用 <a href="https://arxiv.org/abs/2611.19589v1">Lyu–Wang 的单侧模型</a>。真零为 <span data-tex="inline">\Phi(X_1),\Phi(X_2),\Phi(X_3)</span>，三个备择为 <span data-tex="inline">a_j(Y_j)</span>，其中 <span data-tex="inline">a_j</span> 为任意 Borel 非降函数。六个潜变量联合中心高斯、边缘方差 1，允许奇异相关阵。若 <span data-tex="inline">s_6(q)</span> 表示所有六维全零高斯配置的 BH 拒绝概率上确界，则</p>
+<div data-tex="display">f_{3,6}(q)\le s_6(q)\qquad (0&lt;q&lt;1).</div>
+<p>本文证明 <span data-tex="inline">(0,1/1000]</span> 和 <span data-tex="inline">[1/1000,81/125]</span>。更高水平由<a href="../../research/next/large/proof.md">已有大水平证书</a>给出。该定理只处理恰有三个真零的分支。全零模型和混合模型允许使用不同的相关阵。证明依赖解析推导、Arb、整数程序与编译器，尚未由 Lean 内核检查。</p>
+<p><strong>来源说明。</strong> 本次参阅早期公开技术稿 第 7–14 页。其第 12、13 节已有真零秩一的全水平比较和本分支 <span data-tex="inline">q\ge0.515</span> 的更强大水平起点。第 18–23 节按可拒绝真零数区分孤立区，使用单调备择路径与正部相关的平方预算，在 <span data-tex="inline">q\le0.05</span> 且真零两两相关不超过 <span data-tex="inline">0.020</span> 时已有比较。本文在<a href="advance--mid--proof.html">五维耦合</a>基础上采用四套样本，逐路径求损失，配合按真零加权的平方预算和密切相关项的缩放积分。这里不依赖附件中计算日志的正确性，也不声称单调路径、平方相关约束或二元权重技术为本次首创。</p>
+<h2 id="s1">1　四段耦合</h2>
+<p>写 <span data-tex="inline">h=q/6</span>，在有限水平段 <span data-tex="inline">l\le h\le r</span> 上使 <span data-tex="inline">5r\le6l</span>，尾部则令 <span data-tex="inline">r=h</span>。真零箱号 <span data-tex="inline">b_i</span> 取满足 <span data-tex="inline">P_i\le b_i r</span> 的首个正整数，超过 <span data-tex="inline">6r</span> 记 7。令</p>
+<div data-tex="display">H(b)=\max\bigl(\{0\}\cup\{j/(j+m):1\le j\le 3,\ 0\le m\le3,\ b_{(j)}\le j+m\}\bigr).</div>
+<p>由实际拒绝数可知 <span data-tex="inline">\mathrm{FDP}\le H</span>。对每个真零 <span data-tex="inline">i</span>，令 <span data-tex="inline">C_i=\{b_j,b_k\ge6,\max(b_j,b_k)=7\}</span>，其中 <span data-tex="inline">j,k</span> 是另两个真零。<span data-tex="inline">C_i\cap\{b_i\le4\}</span> 彼此互斥，在此区域第 5、6 秩不可能通过。</p>
+<p>用同一 <span data-tex="inline">U\sim U(0,1)</span> 和同一组独立于 <span data-tex="inline">U</span> 的高斯回归残差，构造四套条件样本，令 <span data-tex="inline">P_i^{(t)}=(t-1+U)r</span>，<span data-tex="inline">t=1,\ldots,4</span>。记 <span data-tex="inline">p_i=\Pr(\bigcap_t C_i^{(t)})</span>。每个备择只记录首次通过实际阈值 <span data-tex="inline">2h,3h,4h</span> 的秩，均不通过记 5。一条备择路径 <span data-tex="inline">x=(x_1,\ldots,x_4)</span> 必非增或非降，因为高斯回归系数固定且备择函数非降。每个备择有 66 种可能的路径。</p>
+<p>在四套都孤立的事件上，对第 <span data-tex="inline">t</span> 套将三个备择的秩排序为 <span data-tex="inline">v_1\le v_2\le v_3</span>，记 <span data-tex="inline">R_t=\max(\{1\}\cup\{j+1:v_j\le j+1\})</span>。该套的实际箱号不小于 <span data-tex="inline">t</span>，故损失至少为 <span data-tex="inline">1/t-\mathbf1_{\{t\le R_t\}}/R_t</span>。直接将 <span data-tex="inline">i</span> 的值置零可得此式。</p>
+<p><strong>切换不等式。</strong> 令 <span data-tex="inline">A_{tk}(x)=\mathbf1\{x_t&gt;k\ge x_{t+1}\}</span>，以下六列按 <span data-tex="inline">12,13,14,23,24,34</span> 的次序表示 <span data-tex="inline">(t,k)</span>。对任意选出的 <span data-tex="inline">m</span> 个备择路径，若 <span data-tex="inline">(T,m,c)</span> 取以下表格的一行，则</p>
+<div data-tex="display">12\sum_{t=1}^4(1/t-\mathbf1_{\{t\le R_t\}}/R_t)
+ \ \ge\ T-\sum_{x\ {\rm selected}}\sum_{tk} c_{tk} A_{tk}(x).</div>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">T</span></th>
+<th><span data-tex="inline">m</span></th>
+<th><span data-tex="inline">c</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3</td>
+<td>0,0,0,0,0,1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>1,0,0,1,0,1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>1,0,0,1,1,1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>2,0,0,0,0,1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3</td>
+<td>0,0,0,0,2,3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>2,0,0,0,1,2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>1,0,0,0,2,3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>0,0,0,1,3,3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3</td>
+<td>0,0,0,2,3,2</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>3,2,0,1,3,3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>0,0,1,2,4,3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>2,0,1,0,2,3</td>
+</tr>
+<tr>
+<td>7</td>
+<td>3</td>
+<td>0,2,3,4,6,3</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../advance/mid/six/audit.py">局部审计</a>以整数验证全部 <span data-tex="inline">66^3=287496</span> 条有序路径组合和每行的所有选法，并复核 753571 组右端真零分箱、真实分箱和备择秩。实际箱号相对右端至多增加一格，末箱不变。</p>
+<p>记 <span data-tex="inline">\alpha_{i\ell}=\arccos(\mathrm{corr}(X_i,-Y_\ell))/\pi</span>，<span data-tex="inline">e_j=\phi(\Phi^{-1}(jr))/r</span>，<span data-tex="inline">e_0=0</span>。由<a href="next--five--k5.html">五维切换概率推导</a>，备择 <span data-tex="inline">\ell</span> 的 <span data-tex="inline">A_{tk}</span> 期望至多为</p>
+<div data-tex="display">g_t(\alpha_{i\ell})=\mathrm{erf}\left(
+ (2e_t-e_{t-1}-e_{t+1})\cot(\pi\alpha_{i\ell})/\sqrt8\right)</div>
+<p>在角 0 取 1，在 <span data-tex="inline">[1/2,1]</span> 取 0。把切换不等式乘以同时孤立的指示函数取期望，切换项用无条件上界。令</p>
+<div data-tex="display">Z_i=\max\left(0,\max_{T,m,c}\left\{T p_i-\sum_{\ell\ {\rm selected}}\sum_{tk} c_{tk}g_t(\alpha_{i\ell})\right\}\right).</div>
+<p>选择角最大的 <span data-tex="inline">m</span> 个备择最有利。各套样本的条件区间宽度均为 <span data-tex="inline">r</span>。因此</p>
+<div data-tex="display">\mathrm{FDR}/r\le \mathbb E H/r-\tfrac1{12}\sum_i Z_i .\tag{1}</div>
+<h2 id="s2">2　有限水平的加权相关预算</h2>
+<p>记 <span data-tex="inline">C^{ij}_{uv}=\Pr(P_i\le ur,P_j\le vr)/r</span>，<span data-tex="inline">\Delta_{ij}=\sum_{v=5,6}(C^{ij}_{4v}-C^{ij}_{3v}-C^{ij}_{1v})</span>。从第一套、第四套分别出发，用邻项跨界的并集界，得到</p>
+<div data-tex="display">p_i\ge\max\left\{0,\ \Pr(b_i=1,C_i)/r-\sum_{j\ne i}(\Delta_{ij})_+,\ 
+ \Pr(b_i=4,C_i)/r-\sum_{j\ne i}(-\Delta_{ij})_+\right\}.</div>
+<p>论证与<a href="advance--mid--proof.html">五维证明第 1 节</a>相同。</p>
+<p>对每个备择取 <span data-tex="inline">d_i=(\cos(\pi\alpha_{i\ell}))_+</span>。令 <span data-tex="inline">R_i=1+\sum_{j\ne i}(\rho_{ij}^{\rm hi})_+</span>，使用当前真零角度盒的相关系数上界，<span data-tex="inline">t_i=d_i/R_i</span>。若 <span data-tex="inline">D=\sum_i d_i^2/R_i</span>，由 Cauchy–Schwarz 和 <span data-tex="inline">2t_it_j\le t_i^2+t_j^2</span>，</p>
+<div data-tex="display">D^2=\mathrm{Cov}(-Y_\ell,\sum_i t_iX_i)^2
+ \le \mathrm{Var}(\sum_i t_i X_i)\le\sum_i R_it_i^2=D.</div>
+<p>故每个备择都有 <span data-tex="inline">D\le1</span>。</p>
+<p>定义 <span data-tex="inline">B(p,s)</span> 为 <span data-tex="inline">Z(p,\alpha)+s\sum_{\ell=1}^3(\cos(\pi\alpha_\ell))_+^2</span> 在三个自由角上的下确界，其中 <span data-tex="inline">Z</span> 使用式 (1) 上方的表。它随 <span data-tex="inline">p</span> 非减，对 <span data-tex="inline">s</span> 为凹函数。于是对任意 <span data-tex="inline">\mu\ge0</span>，</p>
+<div data-tex="display">\sum_i Z_i\ge\sum_i B(p_i,\mu/R_i)-3\mu .\tag{2}</div>
+<p>这消除了对九个备择方向角的逐盒枚举。</p>
+<p><a href="../advance/mid/six/verify.cpp">整数核</a>的 Envelope 将三个角截在 <span data-tex="inline">1/2</span> 并排序，各分成 64 等份，切换项取左端上界，平方相关取右端下界。<span data-tex="inline">p_i</span> 向下取至 <span data-tex="inline">1/96</span> 网格，再向下量化；平方和向下取至 <span data-tex="inline">1/128</span> 网格，按格保留最小损失。程序对 <span data-tex="inline">s=0,1/4,\ldots,12</span> 求下界，初始截断常数 13 仅会降低该界。式 (2) 的 <span data-tex="inline">\mu</span> 取同一网格，<span data-tex="inline">\mu/R_i</span> 处用相邻两值的割线向下取界。因为真实 <span data-tex="inline">B</span> 为凹函数，用两端下界插值仍为下界。最后只有存在某个 <span data-tex="inline">\mu</span> 使 (1) 通过比较才接受该盒。</p>
+<p><strong>连续盒与水平端点。</strong> 使用<a href="advance--mid--proof.html">五维证明第 3、4 节</a>的角度积分、条件混合差分和误差预算，有限阈值数换成 6。评分为 <span data-tex="inline">60H</span> 和 <span data-tex="inline">-60</span> 乘上述六个孤立事件的指示函数。全零取 <span data-tex="inline">(U,U,U,V,V,V)</span>，左端拒绝概率为 <span data-tex="inline">6l+\Pr(U,V\le6l)-2\Pr(U\le3l,V\le6l)</span>。输入和缩放尺度沿用五维程序。<a href="../advance/mid/six/tables.py">表生成器</a>逐项验算 <span data-tex="inline">|z_i|&lt;4.1</span> 及二元积分误差。平面符号保护改用 <span data-tex="inline">32/Q</span>，大于 <span data-tex="inline">3(1+4.1)/Q</span>。按<a href="../../research/next/audit/audit.md">整数误差证明</a>第 3 节的分子与变化量，偏导绝对值之和在新范围分别小于 44、61，输入影响合计小于 <span data-tex="inline">210/Q</span>，截断另计不超过 <span data-tex="inline">16/Q</span>，使用 <span data-tex="inline">512/Q</span> 保护。质量乘条件概率并加取整补偿小于 <span data-tex="inline">7P^2</span>。几何量小于 <span data-tex="inline">64Q^2</span>，<span data-tex="inline">1/r\le6000</span>，即使保留两支平面候选，每项累积量绝对值仍低于 <span data-tex="inline">6100P</span>。三阶差分至多 480、最多 343 项，故绝对值粗界小于 <span data-tex="inline">1.1\cdot10^9P</span>。计算 <span data-tex="inline">p_i</span> 的下界时，评分上界取负后乘 96。此处可直接利用每个孤立评分只有至多 8 个非零累积系数，且当 <span data-tex="inline">1/r&gt;12</span> 时 <span data-tex="inline">6r&lt;1/2</span>，三个分位数全负，平面和为零的退化构型不会选取 <span data-tex="inline">1/r</span> 的大正候选作下界。程序不在该乘法前引入分母放大。式 (2) 插值中相邻下界之差不超过 <span data-tex="inline">3P/4</span>，乘以余数小于 <span data-tex="inline">4Q</span>，操作在有符号 64 位范围内。</p>
+<h2 id="s3">3　趋于零的水平</h2>
+<p>令 <span data-tex="inline">0&lt;q\le0.001</span>，<span data-tex="inline">r=h=q/6</span>。<span data-tex="inline">z=-\Phi^{-1}(h)</span>，<span data-tex="inline">\delta=1/z^2</span>。Arb 验证 <span data-tex="inline">6\bar\Phi(1/\sqrt{0.078})&gt;0.001</span>，故只需 <span data-tex="inline">\delta\in[0,0.078]</span>。结论为</p>
+<div data-tex="display">\mathrm{FDR}\le (59999/60000)q&lt;q\le s_6(q).</div>
+<p><strong>二元权重。</strong> <a href="../advance/mid/six/weights.txt">权重表</a>含十组三个 <span data-tex="inline">6\times6</span> 矩阵，沿 <span data-tex="inline">12,23,31</span> 依次取值，出现 7 时取零。对 343 个有序箱型逐个验证</p>
+<div data-tex="display">120\left(H-\sum_i H(b_i)\right)\le\sum_{ij}W_{ij}(b_i,b_j).</div>
+<p>每项单变量按 120 倍缩放的期望为 <span data-tex="inline">250h</span>。第十一组用<a href="../advance/mid/six/tie.txt">重合情形表</a>，验证 <span data-tex="inline">120H\le\sum_{ij} T(b_i,b_j)</span>。从 <span data-tex="inline">T_{uv}</span> 减去 <span data-tex="inline">T_{u7}+T_{7v}</span> 后末行末列为零，三条边的减项期望合计 <span data-tex="inline">882h</span>，所以该组在基准 750 上另加 132。线性规划只用于寻找矩阵，证书只依赖逐项整数不等式。</p>
+<p>由 <span data-tex="inline">\mathbf1_{C_i^c}\le\frac12\sum_{j\ne i}(\mathbf1_{b_j\le5}+\mathbf1_{b_j\le6})</span>，从第一套出发且每个负相关邻项在第四套的条件下尾概率至多为 <span data-tex="inline">q</span>，得到</p>
+<div data-tex="display">p_i\ge1-0.002-\tfrac12\sum_{j\ne i}(C_{15}^{ij}+C_{16}^{ij}).</div>
+<p>后一概率界使用 <span data-tex="inline">4h&lt;1/2</span>，第四套条件下邻项的潜变量均值非负、方差至多 1。非负相关邻项不可能使孤立事件消失。</p>
+<p><strong>缩放包围。</strong> 写 <span data-tex="inline">z_i=-\Phi^{-1}(ih)</span>，<span data-tex="inline">a_i=z_i/z</span>，<span data-tex="inline">u_i=z(z-z_i)</span>，<span data-tex="inline">m_i=\lambda(z_i)/z</span>，<span data-tex="inline">\lambda=\phi/\bar\Phi</span>。对 <span data-tex="inline">\delta\in[d,D]</span>，令 <span data-tex="inline">w=\log i</span>。由 <span data-tex="inline">\lambda(y)\ge y</span>、单调性和 <span data-tex="inline">\lambda(z)\le z+1/z</span> 得</p>
+<div data-tex="display">\ell=w/(1+D)\le u_i\le w/\sqrt{1-2Dw}=U.</div>
+<p>若 <span data-tex="inline">a_i\in[b,B]=[1-DU,1-d\ell]</span>，在<a href="next--five--tail.html">正项连分式</a>中以 <span data-tex="inline">[b,B+13D/b]</span> 包住第 13 项开始的归一化分母，再由 <span data-tex="inline">j=12,\ldots,1</span> 依次递推 <span data-tex="inline">[v,V]\leftarrow[b+jd/V,B+jD/v]</span> 得 <span data-tex="inline">m_i\in[v,V]</span>。以同法得 <span data-tex="inline">m_1\in[v_1,V_1]</span>。利用精确恒等式</p>
+<div data-tex="display">w=u_i(1-\delta u_i/2)+\log(m_1/m_i)</div>
+<p>可将区间与 <span data-tex="inline">[(w-\log(V_1/v))/(1-d\ell/2),(w-\log(v_1/V))/(1-DU/2)]</span> 相交。代码重复六次，对 <span data-tex="inline">i=1</span> 直接取 <span data-tex="inline">u_1=0</span>。</p>
+<p>置 <span data-tex="inline">x=z\arccos\rho</span>，<span data-tex="inline">T(x,\delta)=\tan(x\sqrt\delta/2)/(\sqrt\delta/2)</span>，在 <span data-tex="inline">\delta=0</span> 取极限 <span data-tex="inline">x</span>。按<a href="next--five--tail.html">缩放 Plackett 公式</a>有</p>
+<div data-tex="display">-C'_{ij}(x)=\sqrt{ijm_i m_j/(2\pi)}
+ \exp\left(-\frac{(a_i+a_j)^2T^2}{32}-\frac{(u_i-u_j)^2}{2T^2}\right).</div>
+<p>程序核对 <span data-tex="inline">11\sqrt D&lt;\pi</span>，由标准化和的尾界得 <span data-tex="inline">C_{ij}(11)\le6\exp[-(a_6^{\rm lo})^2T(11,d)^2/8]</span>。从 11 向左回积，步长 <span data-tex="inline">s=1/1024</span>。导数绝对值单峰，中点法在 <span data-tex="inline">[x,11]</span> 误差至多 <span data-tex="inline">s</span> 乘该段导数的上确界，后者用前置系数上界乘 <span data-tex="inline">\exp[-(a_i^{\rm lo}+a_j^{\rm lo})^2 x^2/32]</span>。<span data-tex="inline">[0,8]</span> 分成 2048 格，取左端上、右端下界，末格延至无穷取下界零。各矩阵先作混合二阶差分，再按系数符号用累积概率的上下界。</p>
+<p>对缩放备择角 <span data-tex="inline">x=z\pi\alpha</span>，<span data-tex="inline">\alpha&lt;1/2</span> 时，从第 <span data-tex="inline">t</span> 箱到第 <span data-tex="inline">t+1</span> 箱的切换界可用</p>
+<div data-tex="display">\mathrm{erf}\left(\frac{w_{t+1}-2w_t+w_{t-1}}
+ {\sqrt8\,m_{t+1}^{\rm lo}\,\tan(x\sqrt d)/\sqrt d}\right),\qquad w_t=t\log t,\quad w_0=0.</div>
+<p>这是因为正态分位数差至多为概率比的对数除以 <span data-tex="inline">\lambda(z_{t+1})</span>，该对数的均值即分子。<span data-tex="inline">d=0</span> 时分母中角度项取 <span data-tex="inline">x</span>，<span data-tex="inline">x=0</span> 用概率 1，<span data-tex="inline">x\sqrt d\ge\pi/2</span> 时取 0。</p>
+<p><strong>方向与整数分枝。</strong> 设 <span data-tex="inline">x_{12}\le x_{23}\le x_{31}</span> 为真零缩放角。对每个备择的反方向枚举最近真零 <span data-tex="inline">i</span>。若最近距离不超过 <span data-tex="inline">x_{12}/4</span>，到另两个真零 <span data-tex="inline">j</span> 的距离至少为 <span data-tex="inline">3x_{ij}/4</span>。否则最近距离至少 <span data-tex="inline">x_{12}/4</span>，另外两个距离至少为 <span data-tex="inline">x_{ij}/2</span>。取真零盒角下界可得六组保守下界向量。三个备择可以交换，故只需检验 56 种组合。每个角上把切换上界从小到大排序，表中一项或两项的选择均可用同一角度排序。按式 (1) 判定，概率整数尺度 <span data-tex="inline">S=10^7</span>，目标为 <span data-tex="inline">120\,\mathrm{FDR}/h\le720-0.012</span>。矩阵绝对值至多 240，差分至多 960，每条边 36 项乘至多 <span data-tex="inline">6S</span>，远低于有符号 64 位上限。真零三边按最长区间二分，排除不满足排序或三角不等式的盒。末格的右端虽然无限，但用格号 2048 做三角筛选不会误删，因为每个下端格号都严格小于 2048。失败则报告最细未决盒。</p>
+<h2 id="s4">4　复现</h2>
+<p>在本目录使用 Python 3.11、numpy、python-flint 和 GCC，保留所有断言。</p>
+<pre><code class="language-powershell">$env:OMP_NUM_THREADS = &quot;4&quot;
+g++ -O3 -Wall -Wextra -std=c++17 -ftrapv tail.cpp -o tail.exe
+py -3.11 -B tail.py &gt; tail.txt
+py -3.11 -B tables.py &gt; inputs.txt
+g++ -O3 -Wall -Wextra -std=c++17 -fopenmp verify.cpp -o verify.exe
+.\verify.exe &gt; certificate.txt
+py -3.11 -B audit.py &gt; audit.txt
+</code></pre>
+<p><a href="../advance/mid/six/tail.py">尾部输入及区间运算</a>、<a href="../advance/mid/six/tail.cpp">整数分枝器</a>与<a href="../advance/mid/six/tail.txt">结果</a>共 156 个缩放参数段、56,786 个真零盒。<a href="../advance/mid/six/certificate.txt">有限水平日志</a>共 436 个有理水平段、4,030,748 个真零盒，均计入父盒。最深分辨率 32、64、128、256 依次有 25、104、224、83 段。<a href="../advance/mid/six/audit.txt">审计结果</a>核对输入单调性、独立与反向端点、全部局部组合及连续水平覆盖。另以 -ftrapv 重新编译有限水平验证器后，<a href="../advance/mid/six/trap.txt">第二份结果</a>按行排序与初次结果完全相同。输入 SHA-256 为 7600ad5061d1846539de48f9abd619bdcfeffe3c81b67d94692d9d835f3f83cb。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

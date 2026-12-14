@@ -1,0 +1,17 @@
+n=4 K=11 types=7 tests=32 min_nontrivial_gap=18367/4000000
+  K=10 impossible, harmonic excess 13/35
+n=5 K=16 types=11 tests=60 min_nontrivial_gap=21997/2500000
+  K=15 impossible, harmonic excess 551/5544
+n=6 K=20 types=15 tests=90 min_nontrivial_gap=809/750000
+  K=19 impossible, harmonic excess 30593/60060
+n=7 K=25 types=18 tests=133 min_nontrivial_gap=175027/133000000
+  K=24 impossible, harmonic excess 271741/583440
+n=8 K=30 types=22 tests=184 min_nontrivial_gap=4997/7000000
+  K=29 impossible, harmonic excess 340463/646646
+n=9 K=36 types=27 tests=252 min_nontrivial_gap=23887/9000000
+  K=35 impossible, harmonic excess 206234003/8923714800
+n=10 K=41 types=30 tests=320 min_nontrivial_gap=5543/7500000
+  K=40 impossible, harmonic excess 1967151510157/7220177644680
+n=11 K=47 types=30 tests=407 min_nontrivial_gap=977/11000000
+  K=46 impossible, j=4 zero-count excess 6751/4637600
+PASS n=4..11, 160 types, 1478 inequalities, 8 strict exclusions

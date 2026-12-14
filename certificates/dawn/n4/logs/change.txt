@@ -1,0 +1,13 @@
+4 true, per peer 16873/50000 2839/60000
+negative peers 0 up 5 down 16873/25000
+negative peers 1 up 21169/5000 down 246731/450000
+negative peers 2 up 8669/2500 down 47437/112500
+negative peers 3 up 13507/5000 down 8851/30000
+5 true, per peer 160159/1200000 167/9600
+negative peers 0 up 5 down 160159/360000
+negative peers 1 up 53507/12000 down 8773/22500
+negative peers 2 up 23507/6000 down 120577/360000
+negative peers 3 up 13507/4000 down 50393/180000
+negative peers 4 up 8507/3000 down 16199/72000
+PASS four-true extension margins 151/22500000000 2413/90000000000
+PASS five-true extension margins 1487/1800000000 181/900000000

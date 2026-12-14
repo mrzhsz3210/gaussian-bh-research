@@ -1,0 +1,56 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>三个真零共用一组系数，第四个单独保留 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　逐路径核验</a><a class="subitem" href="#s2">2　同一组几何参数上的期望界</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/paths/final3.md">Markdown ↗</a></div><div class="source-path">night/paths/final3.md</div></div><section lang="zh-CN" data-source="night/paths/final3.md"><h1>三个真零共用一组系数，第四个单独保留</h1>
+<p><strong>命题。</strong> 在<a href="night--paths--proof.html">同簇首项模型</a>下，按 <span data-tex="inline">12,13,14,23,24,34</span> 排列六条真零边。把 <span data-tex="inline">20d_{ij}</span> 放进端点为 <span data-tex="inline">0,6,12,20,30,44,55,70,90,\infty</span> 的区间，编号从 0 起，允许在公共端点任选一边。若经重标号得到<a href="../night/six/after_state.csv">余下三类</a>之一，便有 <span data-tex="inline">\mathbb E I\le5.9999</span>，即 <span data-tex="inline">\lim\mathrm{FDR}/q\le5.9999/6&lt;1</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>六边格号</th>
+<th>三条内部边</th>
+<th>三条向外边</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">4,4,6,4,6,6</span></td>
+<td><span data-tex="inline">4,4,4</span></td>
+<td><span data-tex="inline">6,6,6</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">4,4,6,5,5,5</span></td>
+<td><span data-tex="inline">4,4,5</span></td>
+<td><span data-tex="inline">6,5,5</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">4,4,6,5,5,6</span></td>
+<td><span data-tex="inline">4,4,5</span></td>
+<td><span data-tex="inline">6,5,6</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>以上内部标签为 <span data-tex="inline">A=\{1,2,3\}</span>。每条边的范围均单独使用，特别是后两行中，不能假定三个内部点的位置可任意互换。</p>
+<h2 id="s1">1　逐路径核验</h2>
+<p>沿用<a href="night--paths--proof.html">单对证明</a>中的 <span data-tex="inline">B_v,D_v</span> 及 12 个结点 <span data-tex="inline">v\in\{k/l:1\le k\le l\le6\}</span>。沿用<a href="night--paths--charged.html">共同第三秩长度</a>中的 <span data-tex="inline">X</span>。对一行证书定义</p>
+<div data-tex="display">\begin{aligned}
+ P(w)={}&amp;\gamma\sum_{i\in A}w_i+\eta w_4+
+ \sum_{i&lt;j,\ i,j\in A}\sum_v c_v B_v(w_i,w_j)\\
+ &amp;+\sum_{i\in A}\left(\sum_v e_v B_v(w_i,w_4)+
+                  \sum_{v&lt;1}t_v D_v(w_i,w_4)\right).
+\end{aligned}</div>
+<p><a href="../night/paths/bridge3.json">系数表</a>每格 36 个三元组 <span data-tex="inline">(a,b,u)</span>，三者均为 <span data-tex="inline">0</span> 到 <span data-tex="inline">16</span> 的整数。每行存储 <span data-tex="inline">\gamma,\eta,c,e,t</span>，各组按结点递增，合计 37 个整数，各除以 <span data-tex="inline">10^6</span>。对 <span data-tex="inline">v&lt;1</span> 有 <span data-tex="inline">c_v,e_v\le0</span>。逐行逐路径验证</p>
+<div data-tex="display">I-\sum_{i=1}^4 w_i\ \le\
+ P(w)+\frac a{12}\sum_{i\in A}(I_i-w_i)
+       +\frac b{12}(I_4-w_4)+\frac u8X. \tag{1}</div>
+<p><a href="../night/paths/triprice.py">整数程序</a>沿用<a href="night--paths--proof.html">单对证明</a>的顶点原理和 21 状态动态规划。把 3729 个排序顶点中的每一个权重依次标成第四个，排序其余三个，去重后有 14301 个。这里的排序只利用式 (1) 两侧对于内部三个标签的对称性。并列分点间的段长为零。权重可以取零，径向真零通过条件写成 <span data-tex="inline">t\le kw_i</span> 即可。</p>
+<p>具体地，在四个真零的七进制箱号编码中，第四个对应最高位。由该位重算单项收益，再从四个单项和中减去它。令 <span data-tex="inline">D_0</span> 为权重公分母，整数段长为实际段长乘 <span data-tex="inline">D_0</span>。每段以 <span data-tex="inline">1440</span> 为公倍数，单价等于总 FDP 的 60 倍乘 24，减去相应的三个内部单项 FDP 的 60 倍之和乘 <span data-tex="inline">2a</span>，再减去外部单项 FDP 的 60 倍乘 <span data-tex="inline">2b</span>，最后在两个备择都未通过第三秩时减 <span data-tex="inline">60u</span>。最后一项来自 <span data-tex="inline">1440/(3\cdot8)</span>，包括尚无任何真零被拒的段。路径最大值再扣除</p>
+<div data-tex="display">(24-2a)\,60D_0\sum_{i\in A}w_i+(24-2b)\,60D_0w_4.</div>
+<p>把结果乘 <span data-tex="inline">10^6</span>，与 24 倍的整数价格点积比较。<span data-tex="inline">D_0\le1000</span>，整数段长总和至多 6000，段单价绝对值至多 12000，价格基函数经 <span data-tex="inline">60D_0</span> 放大后绝对值不超 180000。价格点积乘 24 后绝对值至多 <span data-tex="inline">24\cdot37\cdot180000\cdot3\cdot10^7</span>。两侧作差也在有符号 64 位范围内。</p>
+<h2 id="s2">2　同一组几何参数上的期望界</h2>
+<p>有向项期望为零。按<a href="advance--critical--split.html">端点导数判据</a>，每条边取自己两个端点中较大的期望上界。按六边从零编号，<span data-tex="inline">0,1,3</span> 用 <span data-tex="inline">c</span>，<span data-tex="inline">2,4,5</span> 用 <span data-tex="inline">e</span>。分别用 Arb 向上取整再加 <span data-tex="inline">3\gamma+\eta</span>，得到 <span data-tex="inline">M\ge\mathbb E P</span>。由式 (1)，</p>
+<div data-tex="display">24(\mathbb E I-4)\le24 M+2a(G_1+G_2+G_3)+2bG_4+3uV,</div>
+<p>其中 <span data-tex="inline">G_i</span> 上界与 <span data-tex="inline">V\ge\mathbb E X</span> 使用<a href="night--paths--charged.html">共同第三秩证明</a>相同的表。对每个固定的轴面板、切点对和四点位置，右边可在 36 个选择中取最小。</p>
+<p><a href="../night/paths/bridge3.cpp">几何程序</a>在<a href="night--paths--pairs.html">两对证明</a>的几何外包上保留四个标签。每条边独立核对轴向差及离轴距离的必要条件。零起算的 <span data-tex="inline">i&gt;j</span> 对应六边下标依次为 <span data-tex="inline">i-1</span>（<span data-tex="inline">j=0</span>）、<span data-tex="inline">i+1</span>（<span data-tex="inline">j=1</span>）及 <span data-tex="inline">5</span>（<span data-tex="inline">j=2</span>）。这里取消了同组标签换序剪枝。按百万分之一计，<span data-tex="inline">|M|&lt;10^7</span>，<span data-tex="inline">0\le V\le8\cdot10^6</span>，<span data-tex="inline">G_i</span> 所用非负上界至多 <span data-tex="inline">2\cdot10^6</span>。总分绝对值至多 <span data-tex="inline">24\cdot10^7+2\cdot16\cdot4\cdot2\cdot10^6+3\cdot16\cdot8\cdot10^6</span>，可用带符号 32 位。三角不等式之外的三点行列式计算仍用 64 位。</p>
+<p><a href="../night/paths/final3.py">正式核验</a>重建整数表并编译几何程序。设阈值为 1999900，搜索是否有上界超过它，程序只记录更大的值。按<a href="../night/paths/final3.log">记录</a>，<span data-tex="inline">121\cdot561\cdot3=203643</span> 个组合全部通过，细分次数为零。故 <span data-tex="inline">\mathbb E I-4\le1.9999</span>。无需信任细分分支，也不能把阈值解释成最优值。</p>
+<pre><code class="language-powershell">py -3.11 -B -u final3.py
+py -3.11 -B -u ../audit/grid.py
+</code></pre>
+<p>后一程序从原始六边格重新枚举，核对每份剩余清单的包含关系及最后三行的标签。各步数学不等式仍须分别复核。若要试验浮点重拟合，可在<strong>另一个副本</strong>中依次运行 <a href="../night/paths/trifit.py">trifit.py</a> 和 <a href="../night/paths/bridge3.py">bridge3.py</a>，需要 SciPy，后者会写入同名系数表。正式核验只读取所附整数。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,5 @@
+PASS 576 BH states, absolute remainder <= 5/4 on {V,W <= q}
+PASS z >= 8, normalized loss incl. all-null < [0.0183711771921 +/- 2.46e-15]
+PASS 5.34 <= z <= 8, leaves and depth (79, 11)
+FDR/q > 1.000015 > 1 + 36 q
+q = 1e-7, FDR/q - 1 between [0.000147866763650 +/- 4.96e-16] and [0.000148116856335 +/- 1.74e-16]

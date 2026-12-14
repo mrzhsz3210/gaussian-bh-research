@@ -15,6 +15,33 @@ $env:OPENBLAS_NUM_THREADS = "1"
 $env:PYTHONUTF8 = "1"
 ~~~
 
+## Four through seven tests in v1.4.0
+
+See the [detailed guide](certificates/audit.md) and [run record](certificates/logs/replay.txt). For this group install the specified dependencies in the environment above. Keep assertions enabled. Use g++ with C++17 and OpenMP for continuous rebuilds. Select a Lean 4.36.0 executable for the formal checks.
+
+~~~powershell
+& $py -m pip install -r certificates/requirements.txt
+& $py -B certificates/dawn/recheck.py --only-hash
+& $py -B certificates/run.py quick fine
+~~~
+
+The quick groups check the new calculations against recorded upstream bounds. To regenerate the underlying certificates, follow the groups in [the guide](certificates/audit.md). For example, the six-test center uses the original numerical kernels plus the six revised goals.
+
+~~~powershell
+& $py -B certificates/run.py base records
+& $py -B certificates/run.py four
+& $py -B certificates/run.py tables --lean lean
+& $py -B certificates/run.py five-three five-four
+& $py -B certificates/run.py gaps gaps-fine gaps-three gaps-top
+& $py -B certificates/run.py six-three center sharpen control
+& $py -B certificates/run.py high small extra seven
+& $py -B certificates/run.py seven-lean --lean lean
+& $py -B certificates/run.py two shift
+& $py -B certificates/run.py lean --lean lean
+~~~
+
+Some groups take hours. The extracted source files, kernel inputs and logs are mapped in [origin.tsv](certificates/origin.tsv). The [mathematical derivations](certificates/README.md) specify where the estimates are used. A successful run has the scope of the selected checks only.
+
 ## Two duplicate pairs among six tests
 
 Use the same environment as above. The finite audit requires only Python. The full suite uses NumPy and python-flint through the adjacent bounds modules. Execute the following at the repository root.

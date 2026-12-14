@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Lean 4 形式化的覆盖范围 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#records">阅读与复算记录</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">复验</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　阅读与复算记录</span><a href="../next/lean/README.md">Markdown ↗</a></div><div class="source-path">next/lean/README.md</div></div><section lang="zh-CN" data-source="next/lean/README.md"><h1>Lean 4 形式化的覆盖范围</h1>
+<p><strong>已经通过。</strong> 在 Lean 4.36.0 的全新临时目录内，从 8 个源文件依次编译，逐条检查 19 个定理的公理报告。见<a href="../next/lean/checked.txt">逐条输出</a>。仅导入 Lean 自带的 Init 或这里的其他文件，不调用外部求解器。有限枚举用内核归约，未使用 native_decide。报告中出现的只有 Lean 标准的命题外延、经典选择与商类型公理。证明没有使用 sorry，也没有增加自定义公理。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>Lean 核验的命题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../next/lean/BH.lean">BH.lean</a></td>
+<td>任意维度，末次交叉数等于达到该门槛的数量。强制一项为 0 后，只要恢复值在新的拒绝范围内，拒绝数保持不变。给出留一等价。</td>
+</tr>
+<tr>
+<td><a href="../next/lean/Four.lean">Four.lean</a></td>
+<td>四维真零三项与备择一项，在两套满足包含关系的网格上，实际 FDP 加单、双项损失不超过上界。用公分母 12 精确处理所有可能秩。</td>
+</tr>
+<tr>
+<td><a href="../next/lean/Low.lean">Low.lean</a></td>
+<td>四维小水平论证中两种边界表的逐格不等式，及 <span data-tex="inline">5^3\cdot 2^3</span> 种状态的三元剩余上界。</td>
+</tr>
+<tr>
+<td><a href="../next/lean/High.lean">High.lean</a></td>
+<td>高水平反射对称表对 <span data-tex="inline">10^3</span> 个有序三元组的逐点上界及矩阵对称性。</td>
+</tr>
+<tr>
+<td><a href="../next/lean/Layers.lean">Layers.lean</a></td>
+<td>任意正整数块数，任意层数。只有一个真零块进入相关范围时，第 <span data-tex="inline">j</span> 层的末次交叉为 <span data-tex="inline">n+jr</span>，真拒绝计数为 <span data-tex="inline">n</span>。超过末层时不能拒绝任何真零。</td>
+</tr>
+<tr>
+<td><a href="../next/lean/Partitions.lean">Partitions.lean</a></td>
+<td>熵比较指数化后的 105 条整数不等式，及从 16 维起三元块严格占优的不等式。</td>
+</tr>
+<tr>
+<td><a href="../next/lean/Records.lean">Records.lean</a></td>
+<td>在带线性序及相容加法的整数模上，截断后总和的下降量上界、任意有限个首达高度区间的长度求和。适用于<a href="../../research/next/records2/proof.md">定量稿</a>式 (7) 的代数步骤，输入条件包括每一步的下降量界。</td>
+</tr>
+<tr>
+<td><a href="../next/lean/Copies.lean">Copies.lean</a></td>
+<td><a href="../../research/next/large/records_audit.md">随机复制引理</a>中单个大重数保证全零末次交叉的确定性命题，以及复制成功概率下界的等价整数不等式。</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>尚未形式化的部分。</strong> 从高斯变量到条件耦合、积分及求导、正态尾界、高斯等周、Arb 计算及 C++ 连续区间证书，以及各引理如何共同推出概率定理，仍有人工证明和软件信任环节。此处没有由 Lean 核验的完整四维或全维概率定理。Lean 也不会自动确认所输入的定理正好对应原论文的文字定义。因此目前准确的说法是“部分关键引理已形式化”。</p>
+<h2 id="s1">复验</h2>
+<p>安装 <a href="https://lean-lang.org/install/">Lean</a> 后，使用 <a href="../next/lean/lean-toolchain">lean-toolchain</a> 指定的版本。下列命令在本目录运行。也可以将 Lean 可执行文件的绝对路径作为脚本第一个参数。请指定 Lean 4.36.0 的可执行文件。完整复算方法见<a href="../reader.html#audit">本版说明</a>。</p>
+<pre><code class="language-powershell">py -3.11 check_lean.py
+</code></pre>
+<p><a href="../next/lean/check_lean.py">检查器</a> 只复制源文件与版本标记到全新的临时目录，按依赖顺序重建模块。版本不符、编译错误、警告、报告缺失或公理名单异常都会使检查失败。公理报告可由 Lean 直接重算。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#records">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

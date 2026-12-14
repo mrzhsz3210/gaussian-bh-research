@@ -1,0 +1,12 @@
+PASS finite cells 648 pair differences 12
+Loss table in units of 1/120
+150 50 30 30 10 10 0
+150 50 30 30 10 10 0
+108 48 -2 -2 -2 0 0
+108 48 -2 -2 -2 0 0
+58 -2 -2 -2 -2 0 0
+70 10 10 10 10 10 0
+75 15 15 15 0 0 0
+Analytic integral gain [0.04829624602386254 +/- 5.39e-19] normalized bound [0.006297574341986535 +/- 3.67e-19]
+Real panels gain [0.0483 +/- 3.69e-5] normalized bound [0.00630 +/- 7.17e-6]
+PASS small-level liminf strictly above 0.00629 by both lower bounds

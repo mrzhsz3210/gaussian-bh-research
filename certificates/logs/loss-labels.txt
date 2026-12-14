@@ -1,0 +1,2 @@
+PASS signed labelled residual bins 1728 3024 1764 343 total 6859
+Minimum price minus loss in units of 1/60000000 660 600 540 540

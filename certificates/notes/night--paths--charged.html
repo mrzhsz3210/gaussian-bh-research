@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四个单项和共同第三秩的联合核验 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/paths/charged.md">Markdown ↗</a></div><div class="source-path">night/paths/charged.md</div></div><section lang="zh-CN" data-source="night/paths/charged.md"><h1>四个单项和共同第三秩的联合核验</h1>
+<p>在<a href="night--paths--pairs.html">两对真零证明</a>的同簇模型下，可重标号。以下两行各给出 <span data-tex="inline">\lim\mathrm{FDR}/q\le5.9999/6</span> 的充分条件。距离均先乘 20。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">20d_{12}</span></th>
+<th><span data-tex="inline">20d_{34}</span></th>
+<th>其余四条边</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">[20,30]</span></td>
+<td><span data-tex="inline">[20,30]</span></td>
+<td>各至少 90</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[30,44]</span></td>
+<td><span data-tex="inline">[30,\infty)</span></td>
+<td>各至少 44</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>增加一项共同费用。</strong> 用<a href="night--six--state.html">第三秩区间</a>的 <span data-tex="inline">X</span>，表示两条备择路径都未通过第三秩的长度的三分之一，积分到 <span data-tex="inline">6\max_iw_i</span> 为止。用<a href="night--paths--proof.html">单对证明</a>的 <span data-tex="inline">P</span>。两对内分别使用整数 <span data-tex="inline">a,c</span>。对非负整数 <span data-tex="inline">u</span>，证明的形式为</p>
+<div data-tex="display">I-\sum_i w_i\le P(w)+\frac a4\sum_{i=1,2}(I_i-w_i)
+       +\frac c4\sum_{i=3,4}(I_i-w_i)+\frac u8X.</div>
+<p><a href="../night/paths/xprice.py">整数路径程序</a>使用单对证明的 21157 个顶点。除去乘数为零的双副本项，其余部分逐项沿用两对证明。段收益乘 480 后，在两个最小通过秩都大于 3 时扣除 <span data-tex="inline">20u</span>。包括该状态下没有任何拒绝的情形。程序校验每个段收益绝对值不超 5000。<span data-tex="inline">u=0</span> 时直接使用原核验器。令 <span data-tex="inline">M</span> 为 <span data-tex="inline">P</span> 的期望上界，<span data-tex="inline">V</span> 为 <span data-tex="inline">\mathbb E X</span> 的上界，则</p>
+<div data-tex="display">\mathbb E I-4\le M+\frac a4(G_1+G_2)+\frac c4(G_3+G_4)+\frac u8 V.\tag{1}</div>
+<p><strong>连续参数。</strong> <a href="../night/paths/xcheck.py">制表及验证程序</a>读入<a href="../night/paths/rank3.json">整数价格</a>。每个区域的 24 组乘数按 <span data-tex="inline">a,0,c,0,u</span> 给出，价格仍按 49 项记录。第一行一个区域。第二行视 <span data-tex="inline">20d_{34}</span> 位于 <span data-tex="inline">[44,55],[55,70],[70,\infty)</span> 分成三个区域。若两对均为 <span data-tex="inline">[30,44]</span>，在 37 切开并按较小的一对在前分为三个区域。共七个。最后的无界区间用 1000 编码，程序将这一边的价格全部置零后重算，要求原上界至少与重算值相等，故已覆盖无穷处的极限零。在末面板异侧或有限轴面板上，轴坐标下界都不可能以 1000 为理由排除任何点。</p>
+<p><span data-tex="inline">V</span> 的计算用<a href="night--six--state.html">第三秩区间式 (1)</a>。令实际轴间距下端为 <span data-tex="inline">T</span>，两切点系数上界为 <span data-tex="inline">s,t</span>。若两者有限且 <span data-tex="inline">T&gt;0</span>，则</p>
+<div data-tex="display">V=\min\!\left(8,\frac{s\Phi(\log(t/s)/T-T/2)+t\Phi(\log(s/t)/T-T/2)}3\right).</div>
+<p>若 <span data-tex="inline">T=0</span> 或仅一个有限，用 <span data-tex="inline">\min(8,\min(s,t)/3)</span>，均无穷时用 8。各切点系数可取上界，因为被截断的最小值关于二者非降。对 <span data-tex="inline">T</span> 非增来自同一高斯对的交叠公式。制表采用 Arb 向上取整。这一项不随四个真零位置改变。与按 <span data-tex="inline">V</span> 分档的三单项方法不同，这里保留整个轴面板、切点对和四个真零的位置。</p>
+<p><strong>联合搜索。</strong> <a href="../night/paths/charged.cpp">几何程序</a>沿用<a href="night--paths--pairs.html">两对证明</a>的 121 个轴面板和 561 个类别对的整数外包，不需要求双副本上界。对同一 <span data-tex="inline">a,c</span>，预先比较 <span data-tex="inline">8M+uV</span> 取最小，再用 (1) 的最小值与目标比较。全部分数以百万分之一为单位。<span data-tex="inline">|M|&lt;10^7</span>、<span data-tex="inline">0\le V\le8\cdot10^6</span>，<span data-tex="inline">G_i</span> 的上界至多 <span data-tex="inline">2\cdot10^6</span>，<span data-tex="inline">a,c\le6,u\le8</span>，运算绝对值小于 <span data-tex="inline">3\cdot10^8</span>。<a href="../night/paths/xcheck.log">运行记录</a>给出 <span data-tex="inline">121\cdot561\cdot7=475167</span> 次比较，全部通过，无须调用再次细分。</p>
+<p><a href="../night/paths/xgrid.py">格号程序</a>对<a href="../night/paths/after_pairs.csv">448 类</a>逐项采用全部重标号。按单位区间核对有限距离的整格覆盖，并单独核查末段无界。<a href="../night/paths/xgrid.txt">日志</a>中第一行排除一类，第二行排除 129 类。<a href="../night/paths/after_x.csv">剩余 318 类</a>交给<a href="night--six--state.html">第三秩分档</a>。</p>
+<pre><code class="language-powershell">py -3.11 -B -u xcheck.py
+py -3.11 -B xgrid.py
+</code></pre>
+<p><a href="../night/paths/xfit.py">重拟合</a>可用以下命令，另需 SciPy。验收只读现成的整数。</p>
+<pre><code class="language-powershell">py -3.11 -B -u xfit.py trial.json
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

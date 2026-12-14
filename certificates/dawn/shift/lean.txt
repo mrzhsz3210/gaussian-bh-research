@@ -1,0 +1,6 @@
+'BH.Shift.positiveKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Shift.lastCount' depends on axioms: [propext, Quot.sound]
+'BH.Shift.mergeGate' depends on axioms: [propext, Quot.sound]
+'BH.Shift.liftRank' depends on axioms: [propext, Quot.sound]
+'BH.Shift.padBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Shift.finiteGap' does not depend on any axioms

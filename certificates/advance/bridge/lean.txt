@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BH.rank_equal_count' depends on axioms: [propext, Quot.sound]
+'BH.restore' depends on axioms: [propext, Quot.sound]
+'BH.leave_one_out' depends on axioms: [propext, Quot.sound]
+'BH.Cover.small_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Cover.large_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Cover.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Variation.enter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Variation.order' depends on axioms: [propext, Quot.sound]
+'BH.Variation.slots' depends on axioms: [propext, Quot.sound]
+'BH.Variation.chord' depends on axioms: [propext, Quot.sound]
+'BH.Strong.pointwise' does not depend on any axioms

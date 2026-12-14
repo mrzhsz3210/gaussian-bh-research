@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>高斯单信号的精确超额常数 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　接近最优时，按质量抽出的两项几乎等大</a><a class="subitem" href="#s2">2　条件尺度方向上的斜率</a><a class="subitem" href="#s3">3　任意固定长度的典型区间中，相对权重的有效部分近乎不变</a><a class="subitem" href="#s4">4　两次命中的必要窗口</a><a class="subitem" href="#s5">5　截断到一个固定长度区间</a><a class="subitem" href="#s6">6　合并</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/shift/sharp.md">Markdown ↗</a></div><div class="source-path">dawn/shift/sharp.md</div></div><section lang="zh-CN" data-source="dawn/shift/sharp.md"><h1>高斯单信号的精确超额常数</h1>
+<p>本篇接续<a href="dawn--shift--order.html">变分公式与阶估计</a>，把均值平移的上下界合并为精确等价式。证明为解析推导，未作独立外审。记 <span data-tex="inline">\ell=\log n</span>。在该文的模型和极限次序下，</p>
+<div data-tex="display">\boxed{\displaystyle\lim_{n\to\infty}\sqrt{4\pi\log n}
+ \left(\lim_{q\downarrow0}\frac{U_n(q)}q-1\right)=\log 2 .} \tag{1}</div>
+<p>先固定真零数 <span data-tex="inline">n</span> 并令水平趋于零，再令 <span data-tex="inline">n</span> 趋于无穷。信号的正均值和相关矩阵可依赖于前面两个参数。下界可在全矩阵正定、真零两两严格正相关的子类中达到相同首项。这里没有给出任意联合路径的二阶结论。</p>
+<h2 id="s1">1　接近最优时，按质量抽出的两项几乎等大</h2>
+<p>沿用前篇的 <span data-tex="inline">d\le n</span>、<span data-tex="inline">W_i=\exp(H_i-v_i/2)</span>、<span data-tex="inline">S=\sum W_i</span>、降序权重 <span data-tex="inline">w_j</span>、<span data-tex="inline">I</span> 和 <span data-tex="inline">C_k=c/k</span>。取 <span data-tex="inline">G=(I-S)_+</span>。只需要证明，在 <span data-tex="inline">\mathbb E(I-S)\ge0</span> 的任意序列上</p>
+<div data-tex="display">\limsup \frac{\sqrt{4\pi\ell}}n\mathbb E G\le\log 2 .\tag{2}</div>
+<p>不妨 <span data-tex="inline">d\ge1</span> 且 <span data-tex="inline">0&lt;c&lt;\infty</span>，其余情形由前篇确定性界可知 <span data-tex="inline">G=0</span>。置 <span data-tex="inline">A=\max_j j w_j</span>。若所有可行混合秩的右端最大值 <span data-tex="inline">B\le A</span>，或根本没有混合秩，则 <span data-tex="inline">I\le A</span>。否则令 <span data-tex="inline">m</span> 为达到 <span data-tex="inline">B</span> 的下标。前篇式 (4) 的证明只要 <span data-tex="inline">B&gt;A</span> 就有效，所以</p>
+<div data-tex="display">I\le mw_m+b_m+\frac{\sum_{j&gt;m}w_j}{m+1}
+ \le S-\tfrac12(S-A)+b_m,\qquad
+ b_m=\frac{c}{(m+1)^2}\le w_m.</div>
+<p>在 <span data-tex="inline">B\le A</span> 或无混合秩时末项取 0。将 <span data-tex="inline">b_m</span> 平分给前 <span data-tex="inline">m</span> 个权重，与前篇第 4 节完全相同的求和给 <span data-tex="inline">\mathbb E[b_m\mathbf1_{\{B&gt;A\}}]=O(n/\sqrt\ell)</span>。其中 <span data-tex="inline">m&gt;\ell</span> 时用 <span data-tex="inline">b_m\le S/m</span>。因此</p>
+<div data-tex="display">\mathbb E(S-A)=O(n/\sqrt\ell).\tag{3}</div>
+<p>在指标与样本的乘积空间上使用质量不超过 1 的测度</p>
+<div data-tex="display">d\nu(i,H)=\frac{W_i}n\,d\Pr(H).</div>
+<p>给定样本，另抽 <span data-tex="inline">j</span>，概率 <span data-tex="inline">p_j=W_j/S</span>，得到对称测度 <span data-tex="inline">d\nu_2(i,j,H)=W_iW_j\,d\Pr/(nS)</span>。下文说某事件可忽略，指在相应的测度下其质量趋于零。<strong>对每个固定 <span data-tex="inline">u&gt;0</span>，有</strong></p>
+<div data-tex="display">\nu_2\{|\log W_i-\log W_j|&gt;u\}=o(1).\tag{4}</div>
+<p>确实，取 <span data-tex="inline">k</span> 达到 <span data-tex="inline">A</span>。在前 <span data-tex="inline">k</span> 个权重中各截取 <span data-tex="inline">w_k</span>，这些质量总和为 <span data-tex="inline">A</span>。余下质量为 <span data-tex="inline">S-A</span>。不在前 <span data-tex="inline">k</span> 名的权重总和至多 <span data-tex="inline">S-A</span>，前 <span data-tex="inline">k</span> 名中大于 <span data-tex="inline">e^u w_k</span> 者的总和至多 <span data-tex="inline">(S-A)/(1-e^{-u})</span>。由 (3) 分别控制两个边际即可。</p>
+<h2 id="s2">2　条件尺度方向上的斜率</h2>
+<p>写 <span data-tex="inline">H_i=\langle a_i,X\rangle</span>，<span data-tex="inline">X</span> 为有限维标准高斯，<span data-tex="inline">\|a_i\|^2=v_i</span>。固定 <span data-tex="inline">0&lt;\varepsilon&lt;1/2</span>，只考察</p>
+<div data-tex="display">v_i\ge 2(1-\varepsilon)\ell .</div>
+<p>在测度 <span data-tex="inline">\nu</span> 下，给定指标 <span data-tex="inline">i</span>，<span data-tex="inline">Y_i=\log W_i</span> 服从均值 <span data-tex="inline">v_i/2</span>、方差 <span data-tex="inline">v_i</span> 的正态分布。将 <span data-tex="inline">X</span> 沿 <span data-tex="inline">a_i</span> 分解，正交残差独立于 <span data-tex="inline">Y_i</span>。固定该残差，以 <span data-tex="inline">s=Y_i</span> 为变量。记</p>
+<div data-tex="display">L_j(s)=\log(W_j/W_i),\qquad
+ \lambda_j=L'_j(s)=\langle a_i,a_j\rangle/v_i-1,\qquad
+ D(s)=\sum_j e^{L_j(s)}=S/W_i.</div>
+<p>每个 <span data-tex="inline">L_j</span> 是仿射函数。以下极限仅在上述指标范围上使用。</p>
+<p><strong>斜率引理。</strong> 对任意固定 <span data-tex="inline">\eta&gt;0</span>，</p>
+<div data-tex="display">\nu_2\{v_i\ge2(1-\varepsilon)\ell,\ |\lambda_j|&gt;\eta\}=o(1).\tag{5}</div>
+<p>首先，在 <span data-tex="inline">\nu_2</span> 下两个边际都满足 <span data-tex="inline">|\log W_k-v_k/2|\le M\sqrt{v_k}</span>，例外质量至多 <span data-tex="inline">4\bar\Phi(M)</span>，包括 <span data-tex="inline">v_k=0</span> 的情形。在 (4) 的好事件上，将两式相减并除以 <span data-tex="inline">\sqrt{v_i}+\sqrt{v_j}</span>，得到 <span data-tex="inline">|\sqrt{v_i}-\sqrt{v_j}|\le 2M+o(1)</span>。先令 <span data-tex="inline">n</span> 大再令 <span data-tex="inline">M</span> 大，知 <span data-tex="inline">v_j/v_i\to1</span> 依测度成立。于是 <span data-tex="inline">|\lambda_j|&gt;3</span> 的质量可忽略。</p>
+<p>在给定 <span data-tex="inline">i</span> 和残差后，令 <span data-tex="inline">p_j(s)=e^{L_j(s)}/D(s)</span>。在 <span data-tex="inline">s</span> 和 <span data-tex="inline">s+1</span> 处，按 <span data-tex="inline">p_j</span> 抽取时 <span data-tex="inline">|\lambda_j|&gt;3</span> 或 <span data-tex="inline">|L_j|&gt;\eta/3</span> 的平均质量均为 <span data-tex="inline">o(1)</span>。对 <span data-tex="inline">s</span> 已证，对 <span data-tex="inline">s+1</span> 则利用方差 <span data-tex="inline">v_i</span> 的正态分布平移 1 后全变差为 <span data-tex="inline">O(1/\sqrt{v_i})</span>。除去可忽略的 <span data-tex="inline">(i,H)</span> 集合，<span data-tex="inline">s+1</span> 处至少一半质量满足 <span data-tex="inline">|\lambda_j|\le3</span>，故</p>
+<div data-tex="display">D(s+1)\le2e^3D(s).</div>
+<p>于是当 <span data-tex="inline">|\lambda_j|\le3</span> 时，<span data-tex="inline">p_j(s+1)\ge e^{-6}p_j(s)/2</span>。若再有 <span data-tex="inline">|\lambda_j|&gt;\eta</span> 和 <span data-tex="inline">|L_j(s)|\le\eta/3</span>，则 <span data-tex="inline">|L_j(s+1)|&gt;\eta/3</span>。比较这两处的质量即得 (5)。</p>
+<h2 id="s3">3　任意固定长度的典型区间中，相对权重的有效部分近乎不变</h2>
+<p>对给定 <span data-tex="inline">i</span>，设 <span data-tex="inline">J_i</span> 为确定区间，长度至多固定 <span data-tex="inline">H_0</span>，且整个区间到 <span data-tex="inline">v_i/2</span> 的距离至多 <span data-tex="inline">T\sqrt{v_i}</span>，其中 <span data-tex="inline">T</span> 固定。空区间可忽略。固定 <span data-tex="inline">D_0&lt;\infty</span>、<span data-tex="inline">0&lt;\eta&lt;1</span>。称 <span data-tex="inline">s\in J_i</span> 有效若 <span data-tex="inline">D(s)\le D_0</span>。我们证明，对除去总质量 <span data-tex="inline">o(1)</span> 的指标和正交残差之外的每一组，所有有效 <span data-tex="inline">s</span> 均满足</p>
+<div data-tex="display">e^{L_j(s)}\ge\eta\quad\Longrightarrow\quad|\lambda_j|\le\eta .\tag{6}</div>
+<p>这里指标和残差使用 <span data-tex="inline">\nu</span> 在二者上的边际，不再随机抽 <span data-tex="inline">s</span>。</p>
+<p>取左右区间</p>
+<div data-tex="display">[v_i/2-(T+2)\sqrt{v_i},\,v_i/2-(T+1)\sqrt{v_i}],
+ \quad
+ [v_i/2+(T+1)\sqrt{v_i},\,v_i/2+(T+2)\sqrt{v_i}].</div>
+<p>按条件正态测度，每段质量是与 <span data-tex="inline">i,n</span> 无关的正常数。由 (5) 和 Markov 不等式，对除去可忽略部分的指标及残差，左右各能选取一点，使得该点至少一半后验质量满足 <span data-tex="inline">|\lambda_j|\le\eta/2</span>。任取有效 <span data-tex="inline">s</span>，对 <span data-tex="inline">\lambda_j&gt;\eta</span> 用右点 <span data-tex="inline">s'</span>，对 <span data-tex="inline">\lambda_j&lt;-\eta</span> 用左点，记 <span data-tex="inline">l=|s'-s|\ge\sqrt{v_i}</span>。有</p>
+<div data-tex="display">e^{L_j(s)}e^{\eta l}\le D(s')\le2e^{\eta l/2}D(s)\le2e^{\eta l/2}D_0.</div>
+<p>故该项在 <span data-tex="inline">s</span> 的相对权重小于 <span data-tex="inline">\eta</span>，得到 (6)。两点可同时用于整个区间。</p>
+<h2 id="s4">4　两次命中的必要窗口</h2>
+<p>固定一组正权重。对任意 <span data-tex="inline">y&gt;0</span> 写 <span data-tex="inline">N(y)=\#\{i:W_i\ge y\}</span>。分别在末秩为 <span data-tex="inline">r</span> 的区间换元 <span data-tex="inline">t=ry</span>，每次命中的积分密度恰为 <span data-tex="inline">N(y)</span>。若 <span data-tex="inline">N(y)=k&gt;0</span>，可命中的秩只有 <span data-tex="inline">k</span> 或 <span data-tex="inline">k+1</span>。两者同时命中要求</p>
+<div data-tex="display">\frac{C_{k+1}}{k+1}\le y&lt;\frac{C_{k+1}}k .\tag{7}</div>
+<p>因为 <span data-tex="inline">t=(k+1)y</span> 必有备择通过，而在 <span data-tex="inline">t=ky</span> 若备择过第 <span data-tex="inline">k+1</span> 道门槛，秩 <span data-tex="inline">k+1</span> 也可行，产生矛盾。以 <span data-tex="inline">E(y)</span> 表示 <span data-tex="inline">N(y)&gt;0</span> 且满足 (7)。因此</p>
+<div data-tex="display">(I-S)_+\le\int_0^\infty N(y)\mathbf1_{E(y)}\,dy .\tag{8}</div>
+<p>关键是 <span data-tex="inline">k</span> 固定时，(7) 在 <span data-tex="inline">\log y</span> 轴上的长度为 <span data-tex="inline">\log(1+1/k)\le\log 2</span>。为防止随尺度任意切换 <span data-tex="inline">k</span>，还需下述截断。</p>
+<h2 id="s5">5　截断到一个固定长度区间</h2>
+<p>只在 <span data-tex="inline">I&gt;S</span> 上取第 1 节选定的 <span data-tex="inline">m</span>。固定整数 <span data-tex="inline">M\ge2</span> 和实数 <span data-tex="inline">R&gt;1</span>。除去 <span data-tex="inline">m&gt;M</span> 和 <span data-tex="inline">w_1&gt;Rc</span>，损失的 <span data-tex="inline">\mathbb E G</span> 至多</p>
+<div data-tex="display">O\left(\frac n{\sqrt\ell}\left(\frac1M+\frac1R\right)\right)+o(n/\sqrt\ell).\tag{9}</div>
+<p>对 <span data-tex="inline">m&gt;M</span>，前篇上界中只取 <span data-tex="inline">j&gt;M</span> 的包络，其积分不超过
+<span data-tex="inline">1/(M+1)+\sum_{j&gt;M+1}(2j+1)/(j(j+1)^2)=O(1/M)</span>。<span data-tex="inline">m&gt;\ell</span> 及小方差项仍按前篇处理。</p>
+<p>对任何固定 <span data-tex="inline">r&gt;0</span>，还有</p>
+<div data-tex="display">c\Pr(w_1\ge rc)\le \frac1r\left[\frac n{\sqrt{4\pi(1-\varepsilon)\ell}}+o(n/\sqrt\ell)\right].\tag{10}</div>
+<p>对大方差项用前篇式 (5) 和并集界，对小方差项用其最大值的期望至多 <span data-tex="inline">n^{1-\varepsilon/2}+n e^{-\varepsilon^2\ell/16}</span>。取 <span data-tex="inline">r=R</span> 并用 <span data-tex="inline">G\le b_m\le c</span> 即得 (9) 另一部分。</p>
+<p>保留事件记作 <span data-tex="inline">\mathcal A</span>。其上 <span data-tex="inline">w_1\ge c/(M+1)^2</span> 且 <span data-tex="inline">S&lt;B\le (M+1)Rc=:D_*c</span>。固定 <span data-tex="inline">\delta&gt;0</span>，置 <span data-tex="inline">a_0=\exp(-(D_*+2)/\delta)</span>。能选 <span data-tex="inline">a\in[a_0c,c]</span> 使 <span data-tex="inline">a(N(a)+1)\le\delta c</span>。否则对 <span data-tex="inline">da/a</span> 积分即与 <span data-tex="inline">\int_0^c(N(a)+1)\,da\le S+c</span> 矛盾。</p>
+<p>仅保留 <span data-tex="inline">p=N(a)</span> 个最大真零及同一个备择，保留原门槛序号，记相应量为 <span data-tex="inline">I_p,S_p</span>。如果完整和缩短程序的 FDP 不同，完整程序必有一个被删真零通过末秩。此时若拒绝 <span data-tex="inline">j&gt;p</span> 个真零，必有</p>
+<div data-tex="display">t\le(j+1)w_j\le (p+1)a+(S-S_p).</div>
+<p>所以 <span data-tex="inline">I\le I_p+(p+1)a+S-S_p</span>。将 (8) 用于缩短程序，在 <span data-tex="inline">y&lt;a</span> 至多损失 <span data-tex="inline">pa</span>，在 <span data-tex="inline">y\ge a</span> 的计数等于原计数。得到</p>
+<div data-tex="display">G\le 2\delta c+\int_{a_0c}^\infty N(y)\mathbf1_{E(y)}\,dy\quad\text{在 }\mathcal A\text{ 上}.\tag{11}</div>
+<p>首项乘 <span data-tex="inline">\Pr(\mathcal A)</span> 后由 (10) 控制为 <span data-tex="inline">O_M(\delta n/\sqrt\ell)</span>。</p>
+<h2 id="s6">6　合并</h2>
+<p>将 (11) 的积分按 <span data-tex="inline">i</span> 拆开并令 <span data-tex="inline">y=uW_i</span>。参与者满足 <span data-tex="inline">a_0 c\le W_i\le D_*c</span> 及 <span data-tex="inline">S/W_i\le D_*/a_0=:D_0</span>。在 <span data-tex="inline">\mathcal A</span> 上参与者至多 <span data-tex="inline">D_0</span> 个，所以小方差者贡献至多 <span data-tex="inline">D_0 n^{1-\varepsilon/2}+n e^{-\varepsilon^2\ell/16}=o(n/\sqrt\ell)</span>。大方差者的贡献至多</p>
+<div data-tex="display">\sum_i\mathbb E\left[W_i\mathbf1_{\{Y_i\in J,\ D(Y_i)\le D_0\}}
+ \int_0^1\mathbf1_{E(uW_i)}\,du\right],
+ \qquad J=[\log(a_0 c),\log(D_*c)] .</div>
+<p>此处及下文求和限于大方差项，解释为 <span data-tex="inline">D(Y_i)=S/W_i</span>。将 <span data-tex="inline">J</span> 与 <span data-tex="inline">[v_i/2-T\sqrt{v_i},v_i/2+T\sqrt{v_i}]</span> 相交得到 <span data-tex="inline">J_i</span>。利用倾斜正态密度，损失至多 <span data-tex="inline">|J|e^{-T^2/2} n/\sqrt{4\pi(1-\varepsilon)\ell}</span>。其余部分去掉密度后，付出系数 <span data-tex="inline">1/\sqrt{4\pi(1-\varepsilon)\ell}</span>。第 3 节去掉的残差和指标所对应的未加密度积分至多 <span data-tex="inline">o(n)|J|</span>。</p>
+<p>最后固定一组好的指标和残差。在有效点 <span data-tex="inline">s</span> 上，<span data-tex="inline">N(ue^s)</span> 正是满足 <span data-tex="inline">e^{L_j(s)}\ge u</span> 的项数。若无有效点则无需处理。否则选一个有效点 <span data-tex="inline">s_*</span>。当 <span data-tex="inline">u\ge\eta</span> 时，每个能在有效点越过 <span data-tex="inline">u</span> 的相对权重由 (6) 知斜率绝对值至多 <span data-tex="inline">\eta</span>。故除了长度之和至多</p>
+<div data-tex="display">\eta+(e^{\eta |J|}-e^{-\eta |J|})\sum_j e^{L_j(s_*)}
+ \le\eta+2D_0\sinh(\eta |J|)</div>
+<p>的 <span data-tex="inline">u</span> 集合之外，计数在所有有效点都相同。具体例外集可取 <span data-tex="inline">[0,\eta]</span> 与各 <span data-tex="inline">e^{L_j(s_*)}[e^{-\eta|J|},e^{\eta|J|}]</span> 的并。对其余 <span data-tex="inline">u</span>，式 (7) 在 <span data-tex="inline">s</span> 上至多覆盖长度 <span data-tex="inline">\log 2</span>。所以此组指标和残差的二重积分至多</p>
+<div data-tex="display">\log 2+|J|(\eta+2D_0\sinh(\eta |J|)).</div>
+<p>先令 <span data-tex="inline">n\to\infty</span>，再令 <span data-tex="inline">\eta\downarrow0,\ T\to\infty</span>，此时 <span data-tex="inline">M,R,\delta</span> 固定。随后令 <span data-tex="inline">\delta\downarrow0</span>，再令 <span data-tex="inline">M,R\to\infty</span> 和 <span data-tex="inline">\varepsilon\downarrow0</span>。由 (9)–(11) 得 (2)。与<a href="dawn--shift--order.html">独立残差下界</a>合用，完成 (1) 的证明。</p>
+<p>这里的一步实质限制是平移模型的 <span data-tex="inline">b_j=c/(j+1)^2</span>。该式既使大 <span data-tex="inline">m</span> 的贡献可求和，又使保留的尺度都落在相对于 <span data-tex="inline">c</span> 的固定长度对数区间内。任意单调备择不能直接引用 (1)。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

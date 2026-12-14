@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>高水平下的三元比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">结论和适用范围</a><a class="subitem" href="#s2">1　下界与小真零数</a><a class="subitem" href="#s3">2　反射与秩</a><a class="subitem" href="#s4">3　三元下矩形计数</a><a class="subitem" href="#s5">4　连续角度域</a><a class="subitem" href="#s6">5　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/top/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/top/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/top/proof.md"><h1>高水平下的三元比较</h1>
+<h2 id="s1">结论和适用范围</h2>
+<p>设真零 <span data-tex="inline">p</span> 值是均值为零、方差为一的联合高斯向量经标准正态分布函数 <span data-tex="inline">\Phi</span> 逐坐标变换的结果，允许相关矩阵奇异。备择可以任意依赖真零。若 <span data-tex="inline">s_K(q)</span> 表示 <span data-tex="inline">K</span> 项全零时 BH 的最坏 FDR，则下表给出的范围内，每种混合配置的 FDR 都不超过 <span data-tex="inline">s_K(q)</span>。因而允许全部配置和仅允许全零配置时的两个上确界相等。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">维数 <span data-tex="inline">K</span></th>
+<th style="text-align:right">证明范围</th>
+<th>真零数组</th>
+<th style="text-align:right">分段合计</th>
+<th style="text-align:right">角度盒合计</th>
+<th>复算记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span data-tex="inline">[0.61,1)</span></td>
+<td>3 和 4 分开</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">247484</td>
+<td><a href="../night/finite6/top/proof5.txt">五维</a></td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right"><span data-tex="inline">[0.63,1)</span></td>
+<td>3、4 共用一组，5 单独</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">599219</td>
+<td><a href="../night/finite6/top/proof6.txt">六维</a></td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right"><span data-tex="inline">[0.68,1)</span></td>
+<td>3 至 6 共用一组</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">279001</td>
+<td><a href="../night/finite6/top/proof7.txt">七维</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>角度盒数包含细分前的父盒。<a href="../night/finite6/top/audit.txt">独立整数复核</a>按全部非空箱的非降序列计算，在五、六、七维分别覆盖 16640、45263、224454 种状态，计入各段的重复检查。</p>
+<p>此前的<a href="../../research/high.md">四维高水平证明</a>使用逐点上界、中心反射与二元比较。另有<a href="../../review/paper/notes.md">早期公开技术稿</a>，其结果见该稿高水平章节。本节改用三元下矩形计数及连续三元正态核验，所需整数价格由本节的线性规划独立搜索，复算只需本目录的材料及其依赖。以下均为充分区间，没有声称端点最优或完成文献优先权认定。</p>
+<h2 id="s2">1　下界与小真零数</h2>
+<p>令 <span data-tex="inline">a=\lfloor K/2\rfloor</span>。全零时取 <span data-tex="inline">a</span> 个 <span data-tex="inline">U=\Phi(Z)</span> 和 <span data-tex="inline">K-a</span> 个 <span data-tex="inline">1-U</span>。对 <span data-tex="inline">q\ge1/2</span>，拒绝事件是</p>
+<div data-tex="display">[0,aq/K]\cup[1-q,q]\cup[1-(K-a)q/K,1].</div>
+<p>计算两个空隙的长度得</p>
+<div data-tex="display">s_K(q)\ge L_K(q)=\min(3q-1,(1+a/K)q,1).</div>
+<p>从 <span data-tex="inline">q_*=K/(K+a)</span> 起右边为 1。因此只需验证至 <span data-tex="inline">q_*</span>。若真零数 <span data-tex="inline">n\le2</span>，每个真零落在 <span data-tex="inline">((i-1)q/K,iq/K]</span> 且被拒时总拒绝数至少为 <span data-tex="inline">i</span>，故</p>
+<div data-tex="display">\operatorname{FDR}\le \frac{2q}{K}\sum_{i=1}^K\frac1i.</div>
+<p>程序在每个左端 <span data-tex="inline">l</span> 直接核对右边除以 <span data-tex="inline">q</span> 后严格小于 <span data-tex="inline">L_K(l)/l</span>。在 <span data-tex="inline">l\le q\le q_*</span> 上 <span data-tex="inline">L_K(q)/q</span> 非降，故这些配置已获覆盖。</p>
+<h2 id="s3">2　反射与秩</h2>
+<p>在一个闭区间 <span data-tex="inline">[l,r]\subset(1/2,q_*]</span> 上，令 <span data-tex="inline">u_{(j)}</span> 为第 <span data-tex="inline">j</span> 小的真零 <span data-tex="inline">p</span> 值。若总共拒绝 <span data-tex="inline">s</span> 项，其中有 <span data-tex="inline">j&gt;0</span> 个真零，则 <span data-tex="inline">j\le s\le j+K-n</span> 且 <span data-tex="inline">u_{(j)}\le rs/K</span>。于是区间内的 FDP 都不超过</p>
+<div data-tex="display">H_r(u)=\max\left(\{j/s:1\le j\le n,\ j\le s\le j+K-n,\ u_{(j)}\le rs/K\}\cup\{0\}\right).</div>
+<p>真零向量与其补向量同分布，因此可在期望中将上界替换为 <span data-tex="inline">[H_r(u)+H_r(1-u)]/2</span>。</p>
+<p>将 <span data-tex="inline">0,1</span> 以及 <span data-tex="inline">jr/K,1-jr/K</span>（<span data-tex="inline">1\le j\le K</span>）排序为 <span data-tex="inline">e_0,\ldots,e_d</span>，其中 <span data-tex="inline">d=2K+1</span>。保留重复分点。用箱号 <span data-tex="inline">b\in\{0,\ldots,d-1\}</span> 表示 <span data-tex="inline">e_b&lt;u&lt;e_{b+1}</span>。有限分界点对每个真零都是零概率，且 <span data-tex="inline">b(1-u)=d-1-b(u)</span>。若无重合分点，第 <span data-tex="inline">j</span> 个候选的最小可行秩为 <span data-tex="inline">\max(j,1+\lfloor K e_{b(u_{(j)})}/r\rfloor)</span>，超过 <span data-tex="inline">j+K-n</span> 即忽略。若 <span data-tex="inline">K/r</span> 为整数，则用代表值 <span data-tex="inline">r'=K/(K/r+1/2)</span> 计算箱号对应的秩。因为不同分点相遇只可能满足 <span data-tex="inline">(i+j)r=K</span>，在 <span data-tex="inline">(r',r)</span> 中无其他相遇点，取右极限只会使若干箱变空。非空箱的比较均保持不变。</p>
+<h2 id="s4">3　三元下矩形计数</h2>
+<p>在 <span data-tex="inline">1\le b\le c\le d'\le d</span> 的三元组中，保留按字典序不大于自身反射的那些组。反射把每个 <span data-tex="inline">t&lt;d</span> 换成 <span data-tex="inline">d-t</span>，保持 <span data-tex="inline">d</span> 不变，随后排序。此筛选仅限制候选价格的数量，逐点比较仍由穷举保证。对每个保留组 <span data-tex="inline">g=(b,c,d')</span> 定义</p>
+<div data-tex="display">N_t(u)=\#\{i:u_i&lt;e_t\},\qquad
+ M_g(u)=N_b(u)(N_c(u)-1)(N_{d'}(u)-2).</div>
+<p>这正是满足 <span data-tex="inline">u_i&lt;e_b,u_j&lt;e_c,u_k&lt;e_{d'}</span> 的有序互异三元组 <span data-tex="inline">(i,j,k)</span> 的个数。阈值嵌套，依次选择尚未使用的下标即可。若某步无可选下标，乘积为零。</p>
+<p>取 <span data-tex="inline">B=\binom n3</span>、<span data-tex="inline">S=10^6</span>。对相应的真零个数，整数价格 <span data-tex="inline">p_g</span> 满足</p>
+<div data-tex="display">\frac{H_r(u)+H_r(1-u)}2
+ \le\frac1{12BS}\sum_g p_g\{M_g(u)+M_g(1-u)\}. \tag{1}</div>
+<p><a href="../night/finite6/top/multi.py">逐点核验</a>枚举非降箱号序列中首末两项和至多 <span data-tex="inline">d-1</span> 的部分，其余通过反射化归。令 <span data-tex="inline">J</span> 为 <span data-tex="inline">1,\ldots,K</span> 的最小公倍数，把 (1) 乘以 <span data-tex="inline">2JB S</span>，两侧都成为整数。右边的计数不超过 <span data-tex="inline">2\cdot6\cdot5\cdot4=240</span>，价格绝对值总和不超过 <span data-tex="inline">200S</span>，乘以 <span data-tex="inline">J/6\le70</span> 后仍低于 <span data-tex="inline">4\cdot10^{12}</span>，64 位整数能容纳全部比较。</p>
+<p>对于任一个固定的真零三元边际，令 <span data-tex="inline">T_{bcd'}</span> 为其在分界值 <span data-tex="inline">(e_b,e_c,e_{d'})</span> 下的联合下矩形概率。由反射同分布，(1) 右边两组和的期望相同。因此只需对所有三元相关矩阵证明</p>
+<div data-tex="display">\sum_g p_g\sum_{\sigma\in S_3}T_{g_{\sigma(1)}g_{\sigma(2)}g_{\sigma(3)}} &lt;6S L_K(l). \tag{2}</div>
+<p>此处 <span data-tex="inline">S_3</span> 遍历六个排列，重复指标按重数计。逐个三元组应用 (2) 后求和，即得混合 FDR 小于 <span data-tex="inline">L_K(l)\le L_K(q)</span>。各三元边际分别使用自己的相关结构，无需可交换性。</p>
+<h2 id="s5">4　连续角度域</h2>
+<p>证明 (2) 采用<a href="night--finite6--proof.html">六维单备择证明</a>的三真零扫描及<a href="night--finite6--wide--proof.html">中心展开</a>。此处直接输入下矩形的系数，按六个排列累加。重复阈值合并到相同下标。角度取相关系数的反余弦除以 <span data-tex="inline">\pi</span>，按对称性将三条角排序。初层 32 等分，最小格号为 0，允许任意半正定结构。每个未通过的盒同时二分三个角。若当前网格为 <span data-tex="inline">m</span> 等分，保留 <span data-tex="inline">i\le j\le k,\ k\le i+j+1,\ i+j+k&lt;2m</span> 的盒。全部严格可行点的向下取整格必满足这些条件。通过的有限个闭盒由闭性覆盖边界。</p>
+<p><a href="../night/finite6/top/bank.py">Arb 制表程序</a>取 <span data-tex="inline">Q=2^{27}</span>、<span data-tex="inline">P=2^{30}</span>、<span data-tex="inline">N=65536</span>。角度微格数 <span data-tex="inline">A</span> 见逐区间记录。概率直接取原尺度，即旧公式中令 <span data-tex="inline">h=1</span>。每个有限阈值 <span data-tex="inline">z_i=\Phi^{-1}(e_i)</span> 都满足 <span data-tex="inline">|z_i|&lt;1.6</span>。二元角导数的绝对值为</p>
+<div data-tex="display">\frac12\exp\left[-\frac{(z_i+z_j)^2}{4(1+\cos\pi t)}
+                  -\frac{(z_i-z_j)^2}{4(1-\cos\pi t)}\right].</div>
+<p>两个相同或互补的分位数使某个分子严格为零，由有理端点的相等关系判定。若两阈值都为零，该权重恒为 <span data-tex="inline">1/2</span>。每对阈值的二元积分误差加 2 都核对小于 <span data-tex="inline">E=1024</span>，误差单位为 <span data-tex="inline">1/P</span>。单边概率输入 <span data-tex="inline">e_i</span> 的误差小于 <span data-tex="inline">1/P</span>。三元累积量的平面初值最多涉及三个二元量及三个单边量，再加上 <a href="advance--price--proof.html">Abel 求和</a>的扫描预算 <span data-tex="inline">E+8</span>，总预算用 <span data-tex="inline">4E+16</span>。扫描中保留每段上的条件累积概率区间，按系数符号对乘积逐段向外取整。</p>
+<p><a href="../night/finite6/top/high.cpp">整数程序</a>把只涉及一个有限阈值及以下的项计入常数，把恰好有两个有限阈值的项分别计入三条边，其余项从平面边界开始扫描。对每条角的导数，固定该边的两个有限阈值，先把二元系数与各三元系数乘条件概率相加，再按所得区间符号乘上二元角导数权重。若同一对有限阈值下的二元系数为 <span data-tex="inline">b</span>，第三坐标各阈值的系数依次为 <span data-tex="inline">c_j</span>，则条件系数是 <span data-tex="inline">b+\sum_{j\ge k}c_j</span> 对第三坐标箱号 <span data-tex="inline">k</span> 的条件平均，末箱对应空和。程序把前述区间再与所有这类后缀和的最小值至最大值相交。各阈值对求和后，按朝较小和较大角的最大可移动距离外推。盒不必完全正定，导数只用于连接基点至可行内点的开线段。所有接受盒的整数上界均严格小于 <span data-tex="inline">6PS L_K(l)</span> 的下取整。</p>
+<h2 id="s6">5　复算</h2>
+<p><a href="../night/finite6/top/certify.py">主程序</a>从现有六维角度核 <a href="../night/finite6/gate.cpp">gate.cpp</a> 及<a href="../night/finite6/wide/tight.hpp">条件区间</a>读取定义，和 <a href="../night/finite6/top/high.cpp">high.cpp</a> 合并后用 GCC 编译，启用有符号整数溢出陷阱。逐段用临时目录生成二元表及系数。输入按维数及真零数分组，真零数目录名的每位数字代表一个允许的真零数。每份输入第一行是三个整数 <span data-tex="inline">a,b,N'</span>，代表 <span data-tex="inline">[a/N',b/N']</span>，第二行按第 3 节的字典序给出整数价格。主程序检查每组区间相邻端点相等、起点相同并延伸至 <span data-tex="inline">q_*</span>，且各组恰好覆盖 <span data-tex="inline">3,\ldots,K-1</span>。另有<a href="../night/finite6/top/audit.py">不依赖 NumPy 的整数复核</a>。它用三维后缀和还原每种箱号的价格，跳过空箱，枚举所有非降真零箱号，不按反射减半。各候选秩直接按箱中点有理数计算。它也逐段核对运行记录的网格层数、父子盒计数和严格余量，连续域的不等式仍需主程序复算。<a href="../night/finite6/top/candidates.py">可选价格搜索</a>调用<a href="../night/finite6/top/sparse.py">浮点线性规划</a>生成候选整数，不参与证明。本节是计算机辅助证明，未作 Lean 全程形式化。</p>
+<p>在当前目录使用 Python 3.11、NumPy、python-flint 和带 OpenMP 的 GCC，可运行以下命令。最后一条只核对已有记录和价格，不会重新积分。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;2&quot;
+py -3.11 -B certify.py 5
+py -3.11 -B certify.py 6
+py -3.11 -B certify.py 7
+py -3.11 -B audit.py 5 6 7
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

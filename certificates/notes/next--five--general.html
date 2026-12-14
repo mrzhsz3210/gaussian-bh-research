@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>任意维数的小水平混合上界与尖锐极限 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 删去其他真零的误差</a><a class="subitem" href="#s2">2. 用严格递增子序列控制单个真零</a><a class="subitem" href="#s3">3. 一个备择对多个真零的切换总量</a><a class="subitem" href="#s4">4. 达到主项</a><a class="subitem" href="#s5">5. 放宽到任意固定间距</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../next/five/general.md">Markdown ↗</a></div><div class="source-path">next/five/general.md</div></div><section lang="zh-CN" data-source="next/five/general.md"><h1>任意维数的小水平混合上界与尖锐极限</h1>
+<p>考虑 Lyu 与 Wang 的单侧高斯模型，<span data-tex="inline">n\ge1</span> 个真零，<span data-tex="inline">m\ge1</span> 个任意 Borel 非降备择，<span data-tex="inline">K=n+m</span>，<span data-tex="inline">h=q/K</span>。只限制真零之间的相关，不限制备择方向。设 <span data-tex="inline">F_{n,K}^-(q)</span> 为真零两两非正相关时的混合 FDR 上确界。写 <span data-tex="inline">M=m+1</span>、<span data-tex="inline">H_K=\sum_{j=1}^K1/j</span>、<span data-tex="inline">t=-\Phi^{-1}(q)</span>。</p>
+<p><strong>定理。</strong> 对 <span data-tex="inline">0&lt;q&lt;1/2</span> 有解析界</p>
+<div data-tex="display">\boxed{\quad
+\frac{F_{n,K}^-(q)}h
+\le K-\frac m{m+1}
++\frac{m^2\log(m+1)}t\sqrt{\frac{n-1}{\pi}}
++n(n-1)qH_K .\quad}\tag{1}</div>
+<p>因此对每个固定 <span data-tex="inline">K\ge2</span>，</p>
+<div data-tex="display">\lim_{q\downarrow0}\frac{\max_{1\le n&lt;K}F_{n,K}^-(q)}q
+=1-\frac1{2K}.</div>
+<p>具体地，固定 <span data-tex="inline">n\ge m</span> 时左侧仅取该 <span data-tex="inline">n</span> 的极限为 <span data-tex="inline">1-m/[K(m+1)]</span>。式 (1) 已给出一个不依赖矩阵的可计算充分条件，只要误差两项之和在每种混合配置下都不超过 <span data-tex="inline">m/(m+1)</span>，混合 FDR 就不超过独立全零达到的 <span data-tex="inline">q</span>，从而在此相关类中全局零最不利。五维在整个 <span data-tex="inline">q\le0.11</span> 上的较强有限水平结果见<a href="next--five--four.html">五维证明</a>。</p>
+<h2 id="s1">1. 删去其他真零的误差</h2>
+<p>对第 <span data-tex="inline">i</span> 个真零 <span data-tex="inline">P_i=\Phi(X_i)</span>，其 FDP 贡献为 <span data-tex="inline">J_i=\mathbf1\{i\text{ 被拒}\}/(R\vee1)</span>。其余真零全部改为 1，保持 <span data-tex="inline">K</span>、阈值和备择值不变，记新贡献为 <span data-tex="inline">J_i^0</span>。若其他真零全大于 <span data-tex="inline">q</span>，则两者相同。若 <span data-tex="inline">P_i</span> 落在第 <span data-tex="inline">b</span> 箱 <span data-tex="inline">((b-1)h,bh]</span>，<span data-tex="inline">1\le b\le K</span>，两者都在 <span data-tex="inline">[0,1/b]</span> 内。若 <span data-tex="inline">P_i&gt;q</span> 则都为 0。</p>
+<p>当真零两两非正相关时，给定 <span data-tex="inline">X_i\le-t</span> 的任意具体值，<span data-tex="inline">X_j</span> 条件均值非负、方差至多 1。所以 <span data-tex="inline">P_j\le q</span> 条件概率至多 <span data-tex="inline">q</span>。得</p>
+<div data-tex="display">\sum_i\mathbb E|J_i-J_i^0|/h\le n(n-1)qH_K.\tag{2}</div>
+<h2 id="s2">2. 用严格递增子序列控制单个真零</h2>
+<p>对固定 <span data-tex="inline">i</span>，用同一 <span data-tex="inline">U\sim\mathrm{Unif}(0,1)</span> 和同一组独立于 <span data-tex="inline">U</span> 的高斯回归残差，同时构造 <span data-tex="inline">M</span> 个条件样本</p>
+<div data-tex="display">P_i^{(b)}=(b-1+U)h,\quad
+Y_\ell^{(b)}=\rho_{i\ell}\Phi^{-1}(P_i^{(b)})+\epsilon_\ell,
+\quad b=1,\ldots,M ,</div>
+<p>其中 <span data-tex="inline">\rho_{i\ell}=\operatorname{corr}(X_i,Y_\ell)</span>，<span data-tex="inline">Y_\ell</span> 是第 <span data-tex="inline">\ell</span> 个备择的潜变量。设 <span data-tex="inline">r_b</span> 为在第 <span data-tex="inline">b</span> 套样本里再将第 <span data-tex="inline">i</span> 个真零强制置 0 后的拒绝数。此时 <span data-tex="inline">1\le r_b\le M</span>，其余真零依然为 1。恢复该真零，若 <span data-tex="inline">b\le r_b</span>，仍能达到第 <span data-tex="inline">r_b</span> 秩且不会超过它。若 <span data-tex="inline">b&gt;r_b</span>，则不可能拒绝该真零。更高的真零箱号也不贡献。故</p>
+<div data-tex="display">\mathbb E J_i^0/h=\mathbb E\sum_{b\, :\, b\le r_b}\frac1{r_b}.</div>
+<p>固定 <span data-tex="inline">U</span> 与残差，只保留 <span data-tex="inline">b\le r_b</span> 的下标。记其 <span data-tex="inline">r_b</span> 序列的最长严格递增子序列长度为 <span data-tex="inline">L</span>。给每个下标标记以它结尾的最长严格递增子序列长度。相同标记内，按 <span data-tex="inline">b</span> 从小到大排列，<span data-tex="inline">r_b</span> 必非增。若某一标记内的最大下标为 <span data-tex="inline">v</span>，则该标记内的每一项均有 <span data-tex="inline">r_b\ge r_v\ge v</span>，故该层之和至多为 1。除了含 <span data-tex="inline">b=1</span> 的一层，其余每层至多有 <span data-tex="inline">v-1</span> 项，所以至多贡献 <span data-tex="inline">(v-1)/v\le m/M</span>。于是</p>
+<div data-tex="display">\sum_{b\, :\, b\le r_b}1/r_b\le1+\frac mM(L-1).\tag{3}</div>
+<p>下面把 <span data-tex="inline">L-1</span> 次上升分别归给不同的备择。设 <span data-tex="inline">p_\ell^{(b)}=a_\ell(Y_\ell^{(b)})</span>，定义</p>
+<div data-tex="display">D_{i\ell}=\bigcup_{s=2}^M
+\{p_\ell^{(1)}&gt;sh,\ p_\ell^{(s)}\le sh\}.</div>
+<p>取一条最长严格递增子序列，考虑其中相邻的两个下标 <span data-tex="inline">b&lt;c</span>，令 <span data-tex="inline">s=r_c&gt;r_b</span>。在第 <span data-tex="inline">c</span> 套中至少有 <span data-tex="inline">s-1</span> 个备择通过 <span data-tex="inline">sh</span>，而第 <span data-tex="inline">b</span> 套中不足 <span data-tex="inline">s-1</span> 个。选一个此前不通过、现在通过的备择。它与第 <span data-tex="inline">i</span> 个真零必须负相关，否则 <span data-tex="inline">p_\ell^{(b)}</span> 随 <span data-tex="inline">b</span> 非减，不可能发生此变化。由于选中者随 <span data-tex="inline">b</span> 非增且 <span data-tex="inline">c\le s</span>，事件 <span data-tex="inline">D_{i\ell}</span> 成立。它不能在更晚一次上升中再次被选，因为已通过的备择在后续更高阈值处仍通过。由此</p>
+<div data-tex="display">L-1\le\sum_{\ell=1}^m\mathbf1_{D_{i\ell}}.\tag{4}</div>
+<p>即使不同备择的潜变量相同，这个论证也成立。</p>
+<h2 id="s3">3. 一个备择对多个真零的切换总量</h2>
+<p>对固定备择 <span data-tex="inline">\ell</span>，设 <span data-tex="inline">d_i=(-\rho_{i\ell})_+</span>。若 <span data-tex="inline">0&lt;d_i&lt;1</span>，给定 <span data-tex="inline">U</span>，每次切换要求标准化残差落入长度为</p>
+<div data-tex="display">\frac{d_i}{\sqrt{1-d_i^2}}
+  \left(\Phi^{-1}((s-1+U)h)-\Phi^{-1}(Uh)\right)</div>
+<p>的区间内。因 <span data-tex="inline">sh\le q</span>，正态下尾的对数导数 <span data-tex="inline">\phi(x)/\Phi(x)</span> 在所用区间内至少为 <span data-tex="inline">t</span>，括号至多为 <span data-tex="inline">\log((s-1+U)/U)/t</span>。用标准正态最大密度，积分并对 <span data-tex="inline">s</span> 求和时</p>
+<div data-tex="display">\int_0^1\log\frac{s-1+u}{u}\,du=s\log s-(s-1)\log(s-1),</div>
+<p>所以</p>
+<div data-tex="display">\Pr(D_{i\ell})\le
+\min\left(1,\frac{M\log M}{\sqrt{2\pi}\,t}
+      \frac{d_i}{\sqrt{1-d_i^2}}\right).</div>
+<p>在 0 和 1 处分别使用 0 和 1。</p>
+<p>真零两两非正相关保证 <span data-tex="inline">\sum_i d_i^2\le1</span>，因为</p>
+<div data-tex="display">(\sum_i d_i^2)^2=\operatorname{Cov}(-Y_\ell,\sum_i d_iX_i)^2
+\le\operatorname{Var}(\sum_i d_iX_i)\le\sum_i d_i^2.</div>
+<p>把最大一个 <span data-tex="inline">d_i</span> 的切换概率直接按 1 计算。其余 <span data-tex="inline">d_i\le1/\sqrt2</span>，且其和至多 <span data-tex="inline">\sqrt{n-1}</span>，故</p>
+<div data-tex="display">\sum_i\Pr(D_{i\ell})\le1+\frac{M\log M}{t}\sqrt{\frac{n-1}{\pi}}.</div>
+<p>代回 (2)–(4)，并用 <span data-tex="inline">n+m^2/M=K-m/M</span>，得到 (1)。</p>
+<h2 id="s4">4. 达到主项</h2>
+<p>当 <span data-tex="inline">n\ge m</span> 时取独立真零 <span data-tex="inline">U_1,\ldots,U_n</span>，令第 <span data-tex="inline">\ell</span> 个备择潜变量为 <span data-tex="inline">-\Phi^{-1}(U_\ell)</span>，在 <span data-tex="inline">U_\ell&gt;h</span> 时取 <span data-tex="inline">(M-1/2)h</span>，否则取 1。它是自身潜变量的非降函数，故合法。</p>
+<p>在恰有一个真零 <span data-tex="inline">U_i\le q</span>、其余真零均大于 <span data-tex="inline">q</span> 的事件上，若 <span data-tex="inline">i\le m</span> 且 <span data-tex="inline">U_i\le h</span>，则绑定它的备择未激活，其他备择都无法通过低于 <span data-tex="inline">M</span> 的阈值，FDP 为 1。若 <span data-tex="inline">i\le m</span> 且 <span data-tex="inline">h&lt;U_i\le Mh</span>，全部备择激活，FDP 为 <span data-tex="inline">1/M</span>。若 <span data-tex="inline">i&gt;m</span>，全部备择总是激活，<span data-tex="inline">U_i\le Mh</span> 时 FDP 为 <span data-tex="inline">1/M</span>。这些互斥区域的总贡献为</p>
+<div data-tex="display">(1-q)^{n-1}h\left[m(1+m/M)+(n-m)\right]
+=(1-q)^{n-1}h(K-m/M).</div>
+<p>上下夹逼得到固定 <span data-tex="inline">n\ge m</span> 的主项。对固定 <span data-tex="inline">K</span>，混合中的上界以 <span data-tex="inline">m=1</span> 最大，而此时构造总可用，因此混合总体极限为 <span data-tex="inline">1-1/(2K)</span>。对于 <span data-tex="inline">n&lt;m</span> 未声称逐个配置的极限也达到 (1) 主项。</p>
+<h2 id="s5">5. 放宽到任意固定间距</h2>
+<p>同一主项也适用于 <span data-tex="inline">\rho_{ij}\le c</span> 的模型类，其中 <span data-tex="inline">0\le c&lt;1</span> 固定。此时 (2) 可将右端换成</p>
+<div data-tex="display">\frac{n(n-1)}h\bar\Phi\left(t\sqrt{\frac2{1+c}}\right)=o(1).</div>
+<p>这是因为两项同时满足 <span data-tex="inline">P_i,P_j\le q</span> 要求高斯和落入相应尾部，完全反向时该事件概率为零。第 3 节中，真零方向两两至少相隔 <span data-tex="inline">\theta=\arccos c&gt;0</span>。每个备择反方向至多与一个真零夹角小于 <span data-tex="inline">\theta/2</span>。其余各项的 <span data-tex="inline">d_i/\sqrt{1-d_i^2}</span> 至多为 <span data-tex="inline">\cot(\theta/2)</span>。故角度误差项可换成</p>
+<div data-tex="display">\frac{m^2(n-1)\log M}{\sqrt{2\pi}\,t}\cot(\theta/2)=o(1).</div>
+<p>独立构造仍属于该类。更一般地，若 <span data-tex="inline">c=c(q)\in[0,1)</span> 且 <span data-tex="inline">(1-c)t^2\to\infty</span>，两项误差仍同时趋零。角度项由 <span data-tex="inline">\cot(\theta/2)=\sqrt{(1+c)/(1-c)}</span> 直接得到。正态尾比用 <span data-tex="inline">\phi(x)/\bar\Phi(x)\ge x</span> 积分，上界为 <span data-tex="inline">\exp[-(1-c)t^2/(2(1+c))]</span>。这个条件只约束真零之间，可以允许备择和个别真零完全反向。它未覆盖真零在 <span data-tex="inline">1/t</span> 角度尺度内聚集的情形。</p>
+<p><strong>附加回归检查。</strong> <a href="../next/five/general.py">独立脚本</a>对 <span data-tex="inline">M=2,\ldots,7</span> 的全部 873611 条拒绝数序列核对式 (3)，并在 <span data-tex="inline">K\le32,n\ge m</span> 上用 BH 直接计算第 4 节孤立事件的主项。见<a href="../next/five/general.txt">运行记录</a>。解析证明不依赖这些有限样例。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

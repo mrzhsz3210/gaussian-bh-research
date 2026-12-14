@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维四真零，真零分成两对 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　重合对子和两个门槛</a><a class="subitem" href="#s2">2　角度积分的统一误差</a><a class="subitem" href="#s3">3　同时控制两个真零和一个备择</a><a class="subitem" href="#s4">4　组装和推广</a><a class="subitem" href="#s5">5　复算及一参数族</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/duo/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/duo/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/duo/proof.md"><h1>六维四真零，真零分成两对</h1>
+<p><strong>定理。</strong> 令 <span data-tex="inline">t_{ij}=\arccos(\rho_{ij})/\pi</span>，其中 <span data-tex="inline">\rho_{ij}</span> 是标准高斯真零潜变量相关系数。四个真零值均为相应标准高斯的 <span data-tex="inline">\Phi</span> 值，另外两个备择值是各自标准高斯潜变量的任意 Borel 非降函数。六个高斯联合分布允许奇异。若重标号后 <span data-tex="inline">t_{12}+t_{34}\le10^{-5}</span>，则在 <span data-tex="inline">0.049999\le q\le0.050001</span>，混合 FDR 上确界严格小于六维全零上确界 <span data-tex="inline">s_6(q)</span>。组间相关和所有涉及备择的相关均不受额外限制。</p>
+<h2 id="s1">1　重合对子和两个门槛</h2>
+<p>先设每对完全重合，代表元为 <span data-tex="inline">U_i=\Phi(X_i)</span>，<span data-tex="inline">i=1,2</span>。令 <span data-tex="inline">q=1/20</span>，<span data-tex="inline">h=1/120</span>。按阈值 <span data-tex="inline">h,2h,\ldots,6h</span> 分七箱，边界归入左箱，箱号从 1 开始。记两个代表元的箱号为 <span data-tex="inline">i,j</span>，两个备择箱号为 <span data-tex="inline">x,y</span>。令 <span data-tex="inline">f</span> 为对应状态的 <span data-tex="inline">30\mathrm{FDP}</span>。由整数秩规则，若 <span data-tex="inline">k</span> 为排序后第 <span data-tex="inline">k</span> 个箱号不大于 <span data-tex="inline">k</span> 的最大秩，空集取零，则</p>
+<div data-tex="display">f=60(\mathbf1_{i\le k}+\mathbf1_{j\le k})/(1\vee k).</div>
+<p>设 <span data-tex="inline">g=(30,30,15,15,0,0,0)</span>，<span data-tex="inline">a=(-5,-5,5,0,0,0,0)</span>，</p>
+<div data-tex="display">T_{ij}=\max_{x,y}f,\qquad
+ W_{ij}=\max_{x,y}\{f-g_i-g_j-(a_i+a_j)(\mathbf1_{x\le3}+\mathbf1_{y\le3})\}.</div>
+<p><a href="../night/finite6/duo/verify.py">逐点程序</a>检查 <span data-tex="inline">7^4</span> 个带标号状态。基线 <span data-tex="inline">\mathbb E(g_i+g_j)=30q</span>。对任一备择 <span data-tex="inline">A(Y)</span>，存在 <span data-tex="inline">v\in[0,1]</span> 使通过第三秩事件几乎处处为 <span data-tex="inline">\{V&gt;v\}</span>，<span data-tex="inline">V=\Phi(-Y)</span>。</p>
+<p>令 <span data-tex="inline">C_k(t,v)=\Pr(U\le kh,V\le v)</span>，两个潜变量夹角为 <span data-tex="inline">\pi t</span>，定义</p>
+<div data-tex="display">D(t,v)=120[2C_2(t,v)-C_3(t,v)]-1.</div>
+<p>则 <span data-tex="inline">\mathbb E[a_i\mathbf1_{\{V&gt;v\}}]=5hD(t,v)</span>。令 <span data-tex="inline">u</span> 为两代表元夹角除以 <span data-tex="inline">\pi</span>。若 <span data-tex="inline">B</span> 同时上界任意 <span data-tex="inline">v</span> 及对应两角 <span data-tex="inline">t_1,t_2</span> 的 <span data-tex="inline">D(t_1,v)+D(t_2,v)</span>，则</p>
+<div data-tex="display">3600(\mathrm{FDR}-q)\le \min\{120\mathbb E T-180,\ 120\mathbb E W+10B\}. \tag{1}</div>
+<p>两项门槛各自取上界，无须独立性。</p>
+<h2 id="s2">2　角度积分的统一误差</h2>
+<p>记 <span data-tex="inline">z=\Phi^{-1}(kh),\,y=\Phi^{-1}(v)</span>。由 <a href="night--optimal.html">Plackett 公式</a>，</p>
+<div data-tex="display">-\partial_t C_k(t,v)=w(t)=\tfrac12\exp\{-\tfrac{(z+y)^2}{4(1+\cos\pi t)}-\tfrac{(z-y)^2}{4(1-\cos\pi t)}\}.</div>
+<p>该函数非负且至多 <span data-tex="inline">H=e^{-z^2/2}/2</span>，由指数中两项的 Cauchy 不等式得到。指数的负值关于 <span data-tex="inline">\cos\pi t</span> 为凸函数，故 <span data-tex="inline">w</span> 单峰，总变差不超过 <span data-tex="inline">2H</span>。在任意若干相邻的 <span data-tex="inline">1/M</span> 格上，中点积分误差至多 <span data-tex="inline">H/M</span>。事实上每个半格的误差至多其长度乘该半格的变差。端点用连续极限，奇异相关亦然。每个中点值乘 <span data-tex="inline">P</span> 后用 Arb 核实与所取整数相差小于 1，额外误差至多 <span data-tex="inline">1/P</span>。</p>
+<h2 id="s3">3　同时控制两个真零和一个备择</h2>
+<p><a href="../night/finite6/duo/gates.py">门槛程序</a>对 <span data-tex="inline">b=4,\ldots,44</span>，假设 <span data-tex="inline">u\ge b/64</span>，只使用必要条件 <span data-tex="inline">t_1+t_2\ge b/64</span>。</p>
+<p>恒有 <span data-tex="inline">D\le1</span>，因为 <span data-tex="inline">hD</span> 是第三箱与事件 <span data-tex="inline">\{V&gt;v\}</span> 的交概率减去前两箱与同一事件的交概率。若 <span data-tex="inline">v\le h</span>，还有 <span data-tex="inline">D\le120v-1\le0</span>。若 <span data-tex="inline">t\ge1/2</span>，给定 <span data-tex="inline">U</span> 后 <span data-tex="inline">\{V&gt;v\}</span> 的条件概率随 <span data-tex="inline">U</span> 非增。前两箱的平均概率至少为第三箱平均值，也至少为总体均值，故 <span data-tex="inline">D\le-(1-v)</span>。</p>
+<p>对 <span data-tex="inline">0\le t\le1/2</span>，<span data-tex="inline">C_3(t,v)</span> 关于 <span data-tex="inline">v</span> 凹。以 <span data-tex="inline">L=2^{20}</span>，从 <span data-tex="inline">l=\lfloor L/120\rfloor</span> 开始，取 <span data-tex="inline">k=\min(L,l+\lfloor l/1000\rfloor)</span>，再将 <span data-tex="inline">l</span> 更新为 <span data-tex="inline">k</span>。对 <span data-tex="inline">l/L\le v\le k/L</span>，</p>
+<div data-tex="display">D(t,v)\le D(t,k/L)+120[C_3(t,k/L)-C_3(t,l/L)]
+ \le D(t,k/L)+3/1000 .</div>
+<p>这里用了 <span data-tex="inline">C_3(t,l/L)\ge(l/k)C_3(t,k/L)</span>，<span data-tex="inline">C_3\le3h</span>。</p>
+<p>角度取最近的 <span data-tex="inline">i/N</span>，<span data-tex="inline">N=4096</span>。由第 2 节，<span data-tex="inline">k=2,3</span> 两个真零阈值的 <span data-tex="inline">H</span> 分别小于 <span data-tex="inline">1/18,1/13</span>，故 <span data-tex="inline">|\partial_t D|\le120/9</span>。程序从独立点 <span data-tex="inline">t=1/2</span> 反向积分，取 <span data-tex="inline">M=8192,P=2^{24}</span>。网格值记为 <span data-tex="inline">d_i</span>，代码中放大 <span data-tex="inline">J=MP</span> 倍。包含切点、角度和积分的单项总误差上界为</p>
+<div data-tex="display">\tfrac3{1000}+120\left[\tfrac1{18N}
+  +\tfrac{2/18+1/13}{M}+\tfrac3{2P}\right]&lt;\tfrac8{1000}=\epsilon .</div>
+<p>在 <span data-tex="inline">k=L</span> 时网格值直接取零。</p>
+<p>若有一角至少为 <span data-tex="inline">1/2</span>，可取零与 <span data-tex="inline">\min(1,\max_i d_i+\epsilon)-(1-k/L)</span> 的较大值。若两角都不超过 <span data-tex="inline">1/2</span>，取整后 <span data-tex="inline">i+j\ge bN/64-1</span>，在该范围取 <span data-tex="inline">d_i+d_j</span> 的最大值，加 <span data-tex="inline">2\epsilon</span> 后与 2 取小。代码对第二个指标使用后缀最大值。最终在 4850 个切点区间上取最大并向上取整至百万分之一，见<a href="../night/finite6/duo/gates.txt">门槛记录</a>。</p>
+<h2 id="s4">4　组装和推广</h2>
+<p>对 <span data-tex="inline">A=T,W</span>，均有 <span data-tex="inline">A_{77}=0</span>，由差分求和</p>
+<div data-tex="display">120\mathbb E A=2\sum_{i=1}^6 i(A_{i7}-A_{i+1,7})+
+ \sum_{i,j=1}^6(A_{ij}-A_{i,j+1}-A_{i+1,j}+A_{i+1,j+1})120C_i(u,jh).</div>
+<p><a href="../night/finite6/duo/verify.py">核验程序</a>从 <span data-tex="inline">u=0</span> 的精确值积分，取 <span data-tex="inline">M=2^{18},P=2^{29},H\le1/7</span>。在每个角度格，对正系数取左端加误差，对负系数取右端减误差。初始项和差分绝对值之和的数值检查、单个积分不超过 <span data-tex="inline">1/2</span> 以及 <span data-tex="inline">MP=2^{47}</span>，保证两程序的有符号 64 位数组运算不会溢出。把 <span data-tex="inline">[0,1]</span> 按 <span data-tex="inline">b/64</span> 切段，<span data-tex="inline">b=0,\ldots,44</span>，最后一段延伸至 1。前四段只用 (1) 第一项，其余使用两项。由<a href="../night/finite6/duo/verify.txt">核验记录</a>，</p>
+<div data-tex="display">\mathrm{FDR}-q\le \frac{22292671801375}{17592186044416}h^2&lt;0.0000881 .</div>
+<p>由<a href="advance--variation.html">水平变化引理</a>，中心左、右的上界增量至多分别为 <span data-tex="inline">2.2\cdot10^{-6},8\cdot10^{-6}</span>。再把两对分别恢复为原坐标。只有某对箱号不同才会改变 FDP。每个阈值的两侧差异概率至多为 <span data-tex="inline">2Ht_{ij}\le t_{ij}</span>。更精确地，六个阈值都不超过 <span data-tex="inline">0.050001</span>，故每个 <span data-tex="inline">2H&lt;0.27</span>，两对总损失小于 <span data-tex="inline">1.62\cdot10^{-5}</span>。于是上界小于 <span data-tex="inline">0.0501123</span>。同一水平的全零下界由<a href="night--finite6--wide--proof.html">三加三例子</a>给出，在左端 <span data-tex="inline">0.049999</span> 已超过 <span data-tex="inline">0.05011834</span>，随后非降。</p>
+<h2 id="s5">5　复算及一参数族</h2>
+<p>在本目录使用 Python 3.11、NumPy、python-flint，保留断言。下列第一条 Python 命令重建门槛记录供第二条读取。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+py -3.11 -B gates.py &gt; gates.txt
+py -3.11 -B verify.py
+py -3.11 -B optimal.py
+</code></pre>
+<p>最后的<a href="../night/finite6/duo/optimal.py">一参数程序</a>独立使用<a href="night--optimal.html">一参数定理</a>的式 (5) 对 <span data-tex="inline">p</span> 二分 120 次，用 Arb 对式 (2) 的五个二元概率从独立点积分。<a href="../night/finite6/duo/optimal.txt">数值记录</a>给出 <span data-tex="inline">q=0.05</span> 时该族唯一最优相关系数约 <span data-tex="inline">-0.465724564989443</span>，最大 FDR 约 <span data-tex="inline">0.05000674928594085</span>。此处没有证明一参数族在这个水平对全部混合模型最优。以上核验未经 Lean 端到端形式化或外部独立审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

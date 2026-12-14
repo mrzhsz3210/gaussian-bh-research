@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>两个重合真零对的全水平比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　分区和估计目标</a><a class="subitem" href="#s2">2　0\le p\le7/5，直接对备择取最大</a><a class="subitem" href="#s3">3　p\ge7/5 的真零价格</a><a class="subitem" href="#s4">4　两个角和一个门槛</a><a class="subitem" href="#s5">5　7/5\le p\le20 的有限计算</a><a class="subitem" href="#s6">6　p\ge20 的解析尾界</a><a class="subitem" href="#s7">7　复算及推广范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/audit/duotiny.md">Markdown ↗</a></div><div class="source-path">dawn/audit/duotiny.md</div></div><section lang="zh-CN" data-source="dawn/audit/duotiny.md"><h1>两个重合真零对的全水平比较</h1>
+<p><a href="dawn--audit--duorange.html">前一节</a>处理 <span data-tex="inline">q\ge 1/1000</span>。本节把同一个六维子问题补至全部水平，不限制备择相关的符号或大小。方法是在正态尾部选择一个缩放角度，使 <span data-tex="inline">q\downarrow0</span> 的极限可以一起验证。</p>
+<p><strong>定理。</strong> 设 <span data-tex="inline">X,Y,Z_1,Z_2</span> 联合中心高斯，边缘方差一，允许任意奇异相关。真零为 <span data-tex="inline">U,U,V,V</span>，其中 <span data-tex="inline">U=\Phi(X),V=\Phi(Y)</span>。其余两个 <span data-tex="inline">p</span> 值为各自 <span data-tex="inline">Z_\ell</span> 的非降 Borel 函数。记 <span data-tex="inline">s_6(q)</span> 为六项全零的高斯单侧 BH 拒绝概率上确界。对所有 <span data-tex="inline">0&lt;q&lt;1</span>，混合 FDR 的上确界不超过 <span data-tex="inline">s_6(q)</span>，且在 <span data-tex="inline">q\le2/3</span> 时严格小于它。更具体地，若 <span data-tex="inline">0&lt;q\le1/1000</span>，记 <span data-tex="inline">\rho=\operatorname{corr}(X,Y)</span> 和</p>
+<div data-tex="display">T=\Pr(U,V\le q),\qquad S=T-2\Pr(U\le q/2,V\le q).</div>
+<p>则</p>
+<div data-tex="display">\mathrm{FDR}\le
+ \begin{cases}
+ q &amp; \rho\ge0,\\
+ q+\tfrac{11}{15}S &amp;\rho\le0.
+ \end{cases}\tag{1}</div>
+<p>这并未确定该子族混合 FDR 的精确上确界。<a href="night--optimal.html">固定门槛的下界构造</a>在负相关时可超过 <span data-tex="inline">q</span>，这与 (1) 一致。</p>
+<h2 id="s1">1　分区和估计目标</h2>
+<p>以下设 <span data-tex="inline">q\le1/1000</span>。写 <span data-tex="inline">\Psi=\bar\Phi</span>，<span data-tex="inline">z(u)=\Psi^{-1}(u)</span>，</p>
+<div data-tex="display">h=q/6,\quad x=z(2h)&gt;3.4,\quad z_i=z(ih),\quad
+ \beta=\tfrac12\arccos\rho,\quad p=x\tan\beta,\quad L=\log(3/2).</div>
+<p>本节的 <span data-tex="inline">p</span> 是角度参数。先假设相关阵正定。记 <span data-tex="inline">H(v)=\phi(v)/\Psi(v)</span>。用到的性质为</p>
+<div data-tex="display">H'&gt;0,\quad H'=H(H-v)&lt;1,\quad
+ v+\frac{v}{v^2+2}&lt;H(v)&lt;v+\frac1v\quad(v&gt;0). \tag{2}</div>
+<p>前两式来自截断正态的条件均值和方差。最后两界可用 <span data-tex="inline">I_j=\int_0^\infty t^j e^{-vt-t^2/2}\,dt</span> 得到。<span data-tex="inline">I_0=1/H(v)</span>，分部积分给出 <span data-tex="inline">I_1=1-v I_0&gt;0</span>，<span data-tex="inline">I_2=(1+v^2)I_0-v&gt;0</span> 及 <span data-tex="inline">I_3=v^2+2-(v^3+3v)I_0&gt;0</span>。</p>
+<p>有 <span data-tex="inline">z_1\le x+(\log2)/x</span>。对 <span data-tex="inline">1\le a\le3</span> 有</p>
+<div data-tex="display">x-z(2ah)\le(\log a)/x. \tag{3}</div>
+<p>前式由 <span data-tex="inline">H(v)\ge v</span> 积分。后一式令 <span data-tex="inline">y=z(2ah)</span>，先由 <span data-tex="inline">\log a\ge(x^2-y^2)/2</span> 得 <span data-tex="inline">y&gt;0.89x</span>、<span data-tex="inline">x-y&lt;1.17/x</span>。再用 (2) 在 <span data-tex="inline">[y,x]</span> 上积分，得 <span data-tex="inline">\log a\ge(x-y)[(x+y)/2+x/(x^2+2)]\ge x(x-y)</span>，即 (3)。这些估计在 <span data-tex="inline">x\ge10/3</span> 也成立。</p>
+<h3>1.1　离散项</h3>
+<p>沿用<a href="dawn--audit--duorange.html">前一节</a>第 1 节的 <span data-tex="inline">60</span> 倍 FDP 定义。为避免与本节的 <span data-tex="inline">T</span> 混淆，将该节的两张价格分别记为 <span data-tex="inline">O,W_k</span>。<span data-tex="inline">O</span> 为直接对备择箱号取最大，<span data-tex="inline">W_k</span> 将原单箱价格 <span data-tex="inline">(-12,-12,10,0,0,0,0)</span> 换成</p>
+<div data-tex="display">(-10a,-10a,10,0,0,0,0),\qquad a=k/20,
+ \qquad
+ k=\begin{cases}
+ 23&amp;7/5\le p\le3,\\
+ 24&amp;3\le p\le4,\\
+ 25&amp;p\ge4.
+ \end{cases}</div>
+<p>共用端点任选一侧。取 <span data-tex="inline">P_{ij}=\Pr(U\text{ 在箱 }i,V\text{ 在箱 }j)</span>，<span data-tex="inline">\widehat W_k=h^{-1}\sum_{i,j\le6}(W_k)_{ij}P_{ij}</span>。<span data-tex="inline">O_0</span> 为 <span data-tex="inline">O</span> 减去自身第七行和第七列，按相同方式定义 <span data-tex="inline">\widehat O_0</span>。对一个备择令 <span data-tex="inline">F</span> 表示通过第 3 秩，取</p>
+<div data-tex="display">D_U=h^{-1}\{\Pr(2h&lt;U\le3h,F)-a\Pr(U\le2h,F)\},</div>
+<p>同理取 <span data-tex="inline">D_V</span>。若每个备择均满足 <span data-tex="inline">D_U+D_V\le B</span>，前一节的点态推导给出</p>
+<div data-tex="display">60(\mathrm{FDR}-q)/h
+ \le\min\{20+\widehat O_0,\quad\widehat W_k+20B\}. \tag{4}</div>
+<p>当 <span data-tex="inline">p\le7/5</span> 只用第一项，见第 2 节。此时 <span data-tex="inline">\rho&gt;0</span>。<span data-tex="inline">p\ge7/5</span> 时只用第二项。第 3 节证明</p>
+<div data-tex="display">\widehat W_k\le
+ 44\mathbf1_{\rho\le0}\,S/h-\frac59(26-k)T/h .\tag{5}</div>
+<p>第 4 至 6 节证明可取</p>
+<div data-tex="display">B=\frac{26-k}{3}\Psi(p). \tag{6}</div>
+<h3>1.2　合并</h3>
+<p>对固定 <span data-tex="inline">\rho</span>，把 <span data-tex="inline">\Pr(U,V\le u)</span> 对 <span data-tex="inline">u</span> 求导，两条边的贡献均为 <span data-tex="inline">\Psi(z(u)\tan\beta)</span>。因此</p>
+<div data-tex="display">T/q=\frac2q\int_0^q\Psi(z(u)\tan\beta)\,du
+ \ge 2\Psi(H(z_6)\tan\beta)\ge 2\Psi(p).</div>
+<p>第一步是 Jensen 不等式，因 <span data-tex="inline">z(u)&gt;0</span> 且平均等于 <span data-tex="inline">H(z_6)</span>。第二步用 <span data-tex="inline">H(z_6)&lt;x</span>，这是因为</p>
+<div data-tex="display">\int_{z_6}^{H(z_6)}H(v)\,dv\le H(z_6)(H(z_6)-z_6)&lt;1&lt;\log3.</div>
+<p>所以 (6) 给出的 <span data-tex="inline">20B</span> 不超过 (5) 中扣除的量。由 (4) 得 (1)。相关阵奇异时，混入趋零的单位阵逼近。真零门槛和每个备择在各秩的原始高斯截点均有零边界概率，可取极限。</p>
+<p>三个 <span data-tex="inline">U</span> 和三个 <span data-tex="inline">V</span> 的全零例子给出 <span data-tex="inline">s_6(q)\ge q+S</span>。对 <span data-tex="inline">\rho&lt;0</span>，<span data-tex="inline">S\ge0</span>，且任选 <span data-tex="inline">-1&lt;\rho&lt;0</span> 即严格为正，因给定 <span data-tex="inline">U</span> 时 <span data-tex="inline">V\le q</span> 的条件概率严格递增。故 (1) 也给出统一上界 <span data-tex="inline">q+\tfrac{11}{15}(s_6(q)-q)&lt;s_6(q)</span>。</p>
+<h2 id="s2">2　<span data-tex="inline">0\le p\le7/5</span>，直接对备择取最大</h2>
+<p>令 <span data-tex="inline">\mu=1/x^2</span>。对 <span data-tex="inline">0&lt;u\le3</span>，定义</p>
+<div data-tex="display">R_\mu(u)=x\{z(u\Psi(x))-x\},\qquad R_0(u)=-\log u.</div>
+<p>在 <span data-tex="inline">0\le\mu\le9/100</span> 内，对于 <span data-tex="inline">u\le1</span>，<span data-tex="inline">R_\mu</span> 随 <span data-tex="inline">\mu</span> 非增，对于 <span data-tex="inline">u\ge1</span> 则非降。为证这一点，将分位数等式写成</p>
+<div data-tex="display">u=\frac{\int_{R_\mu(u)}^\infty e^{-v-\mu v^2/2}\,dv}
+          {\int_0^\infty e^{-v-\mu v^2/2}\,dv}.</div>
+<p>这也给出 <span data-tex="inline">\mu=0</span> 处的极限。对固定的非负下端，右边随 <span data-tex="inline">\mu</span> 非增，因为在正半轴上增大 <span data-tex="inline">\mu</span> 使大值权重相对减小。对负的下端，由 (3) 只涉及 <span data-tex="inline">[-\log3,0]</span>。该段上 <span data-tex="inline">v^2&lt;1.21</span>，而正半轴归一后的二阶矩大于 <span data-tex="inline">1.21</span>。此矩随 <span data-tex="inline">\mu</span> 非增，其在 <span data-tex="inline">\mu=0.09</span> 的值为 <span data-tex="inline">x^2(1+x^2-xH(x))</span>，此处 <span data-tex="inline">x=10/3</span>，已在程序中核对。将负段积分除以正半轴积分，对 <span data-tex="inline">\mu</span> 求对数导数便知比值非降。这证明两种单调性。</p>
+<p>对 <span data-tex="inline">i\le j</span>，令 <span data-tex="inline">r_i=R_\mu(it/2),r_j=R_\mu(j/2)</span>，其中 <span data-tex="inline">0&lt;t\le1</span>。对第一个真零条件化，并用 <span data-tex="inline">\rho=(1-\mu p^2)/(1+\mu p^2)</span>，得</p>
+<div data-tex="display">C_{ij}:=\frac{\Pr(U\le ih,V\le jh)}h
+ =i\int_0^1\Phi\!\left(-p+\frac{r_i-r_j}{2p}
+                -\frac{\mu p}2(r_i+r_j)\right)\,dt . \tag{7}</div>
+<p>按 <span data-tex="inline">p</span> 每格 <span data-tex="inline">1/200</span>、<span data-tex="inline">\mu</span> 每格 <span data-tex="inline">3/1000</span>，得 8400 个闭盒。<span data-tex="inline">t</span> 等分 256 段，原被积函数对 <span data-tex="inline">t</span> 非增，上界用左端、下界用右端，<span data-tex="inline">t=0</span> 处上界用 1。在每个端点由前述单调性包围 <span data-tex="inline">r_i,r_j</span>。式 (7) 括号内中间一项的分子非负，对其下界可与零取大。最后一项用 <span data-tex="inline">r_i+r_j</span> 的区间和 <span data-tex="inline">\mu p</span> 的两个端值。第一列 <span data-tex="inline">p</span> 格用最粗上界 <span data-tex="inline">C_{ij}\le i</span>，下界仍只需正的 <span data-tex="inline">p</span> 上端点。<span data-tex="inline">p=0</span> 用连续性。</p>
+<p>程序用 <span data-tex="inline">2^{20}</span> 为尺度包围 <span data-tex="inline">R_\mu</span> 及 <span data-tex="inline">\Phi</span>。取整后放宽两个单位，并对 (7) 中两个整数除法分别向下取整，上界总体加二。<span data-tex="inline">\Phi</span> 在 <span data-tex="inline">[-10,10]</span> 用 <span data-tex="inline">1/4096</span> 的格，向下取自变量得下界，负尾用零，正尾用 10 的下界，取补得上界。两次差分后按价格符号选 <span data-tex="inline">C_{ij}</span> 的相应方向。价格先乘二以消去半整数。程序还核对 <span data-tex="inline">R_\mu</span> 取整值的绝对值小于 <span data-tex="inline">8\cdot2^{20}</span>，(7) 中各整数乘积和总价格的绝对值均小于 <span data-tex="inline">2^{50}</span>。计算结果为</p>
+<div data-tex="display">20+\widehat O_0\le-287342408/536870912&lt;0.</div>
+<h2 id="s3">3　<span data-tex="inline">p\ge7/5</span> 的真零价格</h2>
+<p>若 <span data-tex="inline">\rho\le0</span>，<span data-tex="inline">P_{ij}</span> 在 <span data-tex="inline">i,j\le6</span> 中随每个下标非降。事实上，<span data-tex="inline">U,V\le q</span> 对应两个负正态值，此时高斯 copula 密度在两个方向均非降，直接对其对数求导即可。</p>
+<p>若 <span data-tex="inline">\rho\ge0</span>，现证这些格概率随每个下标非增。对固定 <span data-tex="inline">V\le q</span>，记 <span data-tex="inline">\xi=z(V)\ge z_6</span>。以 <span data-tex="inline">v=z(U)</span> 为自变量，copula 密度的对数导数为 <span data-tex="inline">\rho(\xi-\rho v)/(1-\rho^2)</span>。由 <span data-tex="inline">x^2(1-\rho)=2p^2/(1+p^2/x^2)\ge p^2&gt;\log6</span> 及 (3)，<span data-tex="inline">z_6\ge \rho z_1</span>。所以从第 2 箱起已得所需结论。</p>
+<p>为比较第 1、2 箱，只需对 <span data-tex="inline">x\le v\le z_1</span> 证明</p>
+<div data-tex="display">H(w)\le \sigma H(v),\qquad
+ w=(v-\rho z_6)/\sigma,\qquad\sigma=\sqrt{1-\rho^2}.
+ \tag{8}</div>
+<p>事实上，这使 <span data-tex="inline">\Psi((v-\rho\xi)/\sigma)/\Psi(v)</span> 随 <span data-tex="inline">v</span> 非降，故给定 <span data-tex="inline">V</span> 后前一箱的概率至少是前两箱总概率的一半。</p>
+<p>若 <span data-tex="inline">0\le\rho\le1/2</span>，则 <span data-tex="inline">w\ge p\ge x/\sqrt3&gt;\sqrt2</span>。又 <span data-tex="inline">z_6/v\ge(x^2-1.1)/(x^2+0.7)&gt;0.85</span>。因此</p>
+<div data-tex="display">\rho(z_6-\rho v)\ge0.35\rho v\ge\sigma(1-\sigma)(v+2/v),</div>
+<p>最后一步用 <span data-tex="inline">\sigma(1-\sigma)=\rho^2\sigma/(1+\sigma)\le\rho/4</span>。所以 <span data-tex="inline">v-w\ge2(1-\sigma)(v+1/v)</span>。由 (2)，<span data-tex="inline">H'(t)&gt;t^2/(t^2+2)\ge1/2</span> 对 <span data-tex="inline">t\ge\sqrt2</span> 成立，积分得到 (8)。</p>
+<p>若 <span data-tex="inline">\rho&gt;1/2</span>，则</p>
+<div data-tex="display">w\le p+\frac{\log2+\rho\log3}{\sigma x}
+ \le p+\frac{0.9}{p}.</div>
+<p>第二步用 <span data-tex="inline">\sigma x=(1+\rho)p=2p/(1+p^2/x^2)</span>，所以
+<span data-tex="inline">(\log2+\rho\log3)/(1+\rho)\le(\log6)/2&lt;0.9</span>。
+<span data-tex="inline">p\ge2</span> 时，<span data-tex="inline">H(w)\le p+1.9/p\le1.5p\le\sigma x</span>。在 <span data-tex="inline">1.4\le p\le2</span>，由 (2) 只需</p>
+<div data-tex="display">1+\frac{0.9}{p^2}+\frac{1}{p^2+0.9}
+ &lt;2\frac{1+1/(x^2+2)}{1+p^2/x^2}.</div>
+<p>右侧随 <span data-tex="inline">x^2</span> 非降，代入 <span data-tex="inline">x=3.4</span>。程序逐个 <span data-tex="inline">1/100</span> 小区间用左边的左端值与右边的右端值作有理比较。</p>
+<p>令 <span data-tex="inline">d_{ij}=1-\mathbf1_{i\le3}-\mathbf1_{j\le3}</span>。当 <span data-tex="inline">P</span> 两方向均非降时，对每个非负等高集，它各行的 1 是行尾连续的一段，段长非降，共有 <span data-tex="inline">\binom{12}6=924</span> 个可能的零一矩阵。两方向均非增时用相反的排列。程序枚举这些矩阵 <span data-tex="inline">M</span>，检查</p>
+<div data-tex="display">\sum_{i,j\le6}M_{ij}\big\{9(2W_k)_{ij}
+    +10(26-k)-792\mathbf1_{\rho\le0}d_{ij}\big\}\le0 .</div>
+<p>非负单调矩阵是这些等高集的非负线性组合。因此可将 <span data-tex="inline">M</span> 换成 <span data-tex="inline">P</span>。用 <span data-tex="inline">\sum P_{ij}=T</span> 和 <span data-tex="inline">\sum d_{ij}P_{ij}=S</span> 即得 (5)。</p>
+<h2 id="s4">4　两个角和一个门槛</h2>
+<p>仍只研究任意一个备择，记 <span data-tex="inline">G=-Z</span>，<span data-tex="inline">F=\{G&gt;y\}</span> 几乎处处。设 <span data-tex="inline">\theta_1\le\theta_2</span> 是两个真零方向与 <span data-tex="inline">G</span> 的夹角，必要时交换真零方向。若有一角至少为 <span data-tex="inline">\pi/2</span>，按<a href="dawn--audit--duorange.html">前一节</a>第 2 节，两个 <span data-tex="inline">D</span> 中该项至多 <span data-tex="inline">(1-2a)\Pr(F)</span>，另一项至多 <span data-tex="inline">\Pr(F)/(1-2h)</span>，合计非正。常事件同样可直接处理。</p>
+<p>其余情形设 <span data-tex="inline">v_i=x\tan\theta_i</span>，<span data-tex="inline">w_i=(y+x\cos\theta_i)/\sin\theta_i</span>。由前一节的割线估计和 (3)，割线斜率的绝对值不超过 <span data-tex="inline">1/x</span>。记</p>
+<div data-tex="display">\mathcal F_v(w)=
+ 2\int_0^L e^s\Psi(w-s/v)\,ds
+ -2a\int_{-\infty}^0 e^s\Psi(w-s/v)\,ds.</div>
+<p>它随 <span data-tex="inline">v</span> 非增。故两个 <span data-tex="inline">D</span> 的相应项各自不超过</p>
+<div data-tex="display">\min\{\mathcal F_{v_i}(w_i),\ \Psi(w_i-L/v_i),\ 1\}. \tag{9}</div>
+<p><strong>几何约束。</strong> 令 <span data-tex="inline">r=\min(v_1/p,1)</span>，<span data-tex="inline">k_0=2\cos^2\beta=2x^2/(x^2+p^2)</span>。我们将用</p>
+<div data-tex="display">v_1\ge rp,\quad v_2\ge(2-r)p,\qquad
+ w_1\ge w_2+k_0(p+w_2)(1-r)/r\quad(w_2\ge-p). \tag{10}</div>
+<p>确实，<span data-tex="inline">\theta_1+\theta_2\ge2\beta</span>。若 <span data-tex="inline">\theta_1\le\beta</span>，则 <span data-tex="inline">\theta_2\ge2\beta-\theta_1</span>，由正切函数的凸性得第二个不等式。又</p>
+<div data-tex="display">w_1\sin\theta_1=w_2\sin\theta_2+x(\cos\theta_1-\cos\theta_2).</div>
+<p>右边视作 <span data-tex="inline">\theta_2</span> 的函数，导数在 <span data-tex="inline">\theta_2\ge\beta,\ w_2\ge-p</span> 时非负，故可代入 <span data-tex="inline">2\beta-\theta_1</span>。再用</p>
+<div data-tex="display">\frac{\sin(2\beta-\theta_1)-\sin\theta_1}{\sin\theta_1}
+ =2\cos^2\beta\,\frac{1-r}{r}</div>
+<p>即得 (10)。若 <span data-tex="inline">\theta_1\ge\beta</span>，则 <span data-tex="inline">r=1</span>，导数比较直接代入 <span data-tex="inline">\theta_2=\theta_1</span> 即可。</p>
+<h2 id="s5">5　<span data-tex="inline">7/5\le p\le20</span> 的有限计算</h2>
+<p>用</p>
+<div data-tex="display">I_v(t)=\Phi(t)-e^{-vt+v^2/2}\Phi(t-v),\qquad
+ \mathcal F_v(w)=3I_v(L/v-w)-2(1+a)I_v(-w).</div>
+<p>同前一节，其关于 <span data-tex="inline">w</span> 的导数符号为
+<span data-tex="inline">2(1+a)\Psi(w+v)-2\Psi(w+v-L/v)</span> 的符号，至多一次由正变负。程序将 <span data-tex="inline">v</span> 向下取至 <span data-tex="inline">1/200</span> 格，零格直接用 1。对其余实际使用的格点，核对导数在 <span data-tex="inline">-5,50</span> 两端一正一负，再作 30 步二分包围峰值位置。若所需区间在此短段之外则使用单调端点，否则用短段左端的第一项和右端的第二项作差。</p>
+<p>对 <span data-tex="inline">p</span> 的每个起始段 <span data-tex="inline">[P_0,P_1]</span>，只需检查 <span data-tex="inline">-5\le w_2\le P_1+2</span>。若 <span data-tex="inline">w_2&lt;-5</span>，则</p>
+<div data-tex="display">D_2\le1-2a I_{v_2}(5)\le1-2.3 I_{1.4}(5)&lt;-1</div>
+<p>而 <span data-tex="inline">D_1\le1</span>。这里和下文按角度顺序记 <span data-tex="inline">D_1,D_2</span>。若 <span data-tex="inline">w_2&gt;P_1+2</span>，因 <span data-tex="inline">k_0 p^2&gt;L</span>，由 (10) 得两个 <span data-tex="inline">w_i-L/v_i</span> 都至少为 <span data-tex="inline">w_2-L/p&gt;p+1.7</span>。故 <span data-tex="inline">D_1+D_2\le2e^{-1.7p}\Psi(p)&lt;\Psi(p)/3</span>。</p>
+<p>在盒 <span data-tex="inline">p\in[l,u],r\in[a_0,b_0],w_2\in[c,d]</span> 上，第二项取 <span data-tex="inline">\mathcal F_{l(2-b_0)}</span> 在 <span data-tex="inline">[c,d]</span> 的最大值上界，第一项取 <span data-tex="inline">\mathcal F_{la_0}</span> 的最大值上界。当 <span data-tex="inline">c\ge-l</span> 时，令</p>
+<div data-tex="display">J=\frac{2\cdot3.4^2}{3.4^2+u^2}(l+c)(1-b_0).</div>
+<p>此时 <span data-tex="inline">w_1\ge c+J/b_0</span>，故第一项最大值只需在这一范围取。若 <span data-tex="inline">J&gt;L/l</span>，另有 <span data-tex="inline">w_1-L/v_1\ge c+(J-L/l)/b_0</span>，可再用 (9) 的第二个上界。两项之和与 <span data-tex="inline">(26-k)\Psi(u)/3</span> 严格比较，失败则二分一个变量。盒的分割和所有代入参数使用有理数，正态函数和严格不等式使用 144 位 Arb。所有起始段均已通过。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">[P_0,P_1]</span></th>
+<th style="text-align:right"><span data-tex="inline">k</span></th>
+<th style="text-align:right">检查盒数，含父盒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">[7/5,3]</span></td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">1803</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[3,4]</span></td>
+<td style="text-align:right">24</td>
+<td style="text-align:right">353</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[4,6]</span></td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">441</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[6,10]</span></td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">1541</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[10,14]</span></td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">5131</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[14,20]</span></td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">26629</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s6">6　<span data-tex="inline">p\ge20</span> 的解析尾界</h2>
+<p>本节 <span data-tex="inline">a=5/4</span>，只须证 <span data-tex="inline">D_1+D_2\le\Psi(p)/3</span>。先给出不依赖角关系的估计。令</p>
+<div data-tex="display">\lambda=1+H(w)/v,\qquad C=\tfrac94 L,\qquad 0.91&lt;C&lt;0.913 .</div>
+<p>当 <span data-tex="inline">\lambda\le4</span> 时</p>
+<div data-tex="display">\frac{\mathcal F_v(w)}{\Psi(w)}
+ \le \frac{2(e^{\lambda L}-9/4)}{\lambda}
+     +\frac{5}{2v^2\lambda^3}
+ \le C(\lambda-2)+\frac{5}{2v^2\lambda^3}. \tag{11}</div>
+<p>第一步由 <span data-tex="inline">0&lt;H'&lt;1</span>。在正半段用 <span data-tex="inline">\Psi(w-s/v)/\Psi(w)\le e^{sH(w)/v}</span>，负半段用下界 <span data-tex="inline">e^{sH(w)/v}(1-s^2/(2v^2))</span>，分别积分。第二步用 <span data-tex="inline">e^{Lt}\le1+Lt(t+2)/2</span> 对 <span data-tex="inline">-1\le t=\lambda-2\le2</span> 成立。右边减左边在零点函数值与导数均为零，二阶导数非负，因为 <span data-tex="inline">Le^{2L}&lt;1</span>。</p>
+<h3>6.1　单项与分离很大的两角</h3>
+<p>对 <span data-tex="inline">v\ge p</span> 有 <span data-tex="inline">\mathcal F_v(w)\le0.03\Psi(p)</span>。只需考虑 <span data-tex="inline">v=p</span>。若 <span data-tex="inline">w\ge p+4/p</span>，由 (9) 的尾界或直接取正积分，得上界 <span data-tex="inline">e^{-(4-L)}\Psi(p)</span>。若 <span data-tex="inline">w\le0.9p</span>，由 <span data-tex="inline">H(w)\le0.9p+1/(0.9p)</span> 及 (11) 得负上界。中间段 <span data-tex="inline">0.9p\le w\le p+4/p</span> 用 (2)、(11)，得到</p>
+<div data-tex="display">\mathcal F_p(w)/\Psi(w)\le C(w/p-1)+1.4/p^2.</div>
+<p><span data-tex="inline">w\ge p</span> 时直接得结论。<span data-tex="inline">w&lt;p</span> 且右侧为正时 <span data-tex="inline">p(p-w)&lt;1.54</span>，故 <span data-tex="inline">\Psi(w)/\Psi(p)\le\exp(1.54 H(p)/p)&lt;5</span>，也得结论。因此 <span data-tex="inline">r=1</span> 已证。</p>
+<p>下设 <span data-tex="inline">r&lt;1</span>。若 <span data-tex="inline">w_2\le-1</span>，由 <span data-tex="inline">I_{v_2}(1)\ge\Phi(1)-\phi(0)/v_2&gt;0.82</span> 得 <span data-tex="inline">D_2\le1-2.5 I_{v_2}(1)&lt;-1</span>。此后只考虑 <span data-tex="inline">w_2&gt;-1</span>。</p>
+<p>若 <span data-tex="inline">r\le0.4</span>，则 <span data-tex="inline">\theta_1\ge2\beta-\pi/2</span>，所以 <span data-tex="inline">k_0\ge(1-2r)/(1-r)</span>。这一点也可由 <span data-tex="inline">0\le\cos(2\beta-\theta_1)</span> 展开得到。由 (10) 可知</p>
+<div data-tex="display">w_1-L/v_1\ge w_2+\frac{(1-2r)(p+w_2)-L/p}{r}
+ \ge w_2+0.45p.</div>
+<p>当 <span data-tex="inline">w_2\le1.1p</span>，用 <span data-tex="inline">v_2\ge1.6p</span> 和 (11) 得 <span data-tex="inline">D_2\le-0.27\Psi(w_2)</span>。由 <span data-tex="inline">H</span> 递增，<span data-tex="inline">D_1/\Psi(w_2)\le\Psi(8)/\Psi(-1)&lt;0.001</span>。当 <span data-tex="inline">w_2&gt;1.1p</span>，有 <span data-tex="inline">D_1\le\Psi(1.55p)</span>，配合 <span data-tex="inline">D_2\le0.03\Psi(p)</span> 即可。</p>
+<p>以下 <span data-tex="inline">0.4&lt;r&lt;1</span>。若 <span data-tex="inline">w_2\le p/4</span>，由 (11) 有 <span data-tex="inline">D_2\le-0.6\Psi(w_2)</span>。若 <span data-tex="inline">w_1\le p/3</span>，则 <span data-tex="inline">v_1\ge0.4p</span>，用 <span data-tex="inline">H(w_1)\le p/3+3/p</span> 代入 (11) 可知 <span data-tex="inline">D_1\le0</span>。否则由 (9) 有</p>
+<div data-tex="display">\frac{D_1}{\Psi(w_2)}\le
+ \frac{\Psi(p/3-1.02/p)}{\Psi(p/4)}
+ \le e^{-p^2/48+1.02/4}&lt;0.001.</div>
+<p>若 <span data-tex="inline">w_1\ge p+4/p</span>，单独用 (9) 得 <span data-tex="inline">D_1\le e^{-(4-1.02)}\Psi(p)</span>，配合单项估计也足够。</p>
+<h3>6.2　接近的两角</h3>
+<p>剩下 <span data-tex="inline">p/4&lt;w_2\le w_1&lt;p+4/p</span>。设</p>
+<div data-tex="display">A=w_2/p,\quad t=(w_1-w_2)/p,\quad b=1/r-1,\quad
+ B(A)=C/A+\frac{5}{2(1+A)^3}.</div>
+<p>有 <span data-tex="inline">0&lt;b&lt;1.5</span>，<span data-tex="inline">1/4&lt;A\le1.01</span>。由 <span data-tex="inline">x&gt;3.4</span> 知 <span data-tex="inline">k_0\ge22/p^2</span>，从而 <span data-tex="inline">t\ge27.5b/p^2</span>。因此</p>
+<div data-tex="display">\frac{\Psi(w_1)}{\Psi(w_2)}
+ \le e^{-A p^2 t}\le e^{-6.875b}
+ \le\min((1+b)^{-2},(1+2b)^{-1}).</div>
+<p>对第一项取 <span data-tex="inline">v=p/(1+b)</span>，第二项取 <span data-tex="inline">v=p(1+2b)/(1+b)</span>，都不超过相应的 <span data-tex="inline">v_i</span>，故仍可用 <span data-tex="inline">\mathcal F_v</span> 作上界。此时 <span data-tex="inline">1&lt;\lambda&lt;4</span>，因为 <span data-tex="inline">H(w_i)\le w_i+1/(Ap)</span> 且 <span data-tex="inline">v\ge0.4p</span>。用 (11) 得</p>
+<div data-tex="display">\begin{aligned}
+ D_1/\Psi(w_1)&amp;\le C[(A+t)(1+b)-1]+B(A)(1+b)^2/p^2,\\
+ D_2/\Psi(w_2)&amp;\le C[A-1-Ab/(1+2b)]+B(A)/p^2 .
+ \end{aligned}</div>
+<p>第二行的误差界用到 <span data-tex="inline">z/(z+A)^3</span> 对 <span data-tex="inline">z\ge1</span> 非增。第一行右侧中 <span data-tex="inline">C(A-1)</span> 可先取正部，随后乘以正态尾比。<span data-tex="inline">CAb</span> 的贡献被第二行负项抵消，且 <span data-tex="inline">te^{-Ap^2t}\le1/(Ap^2 e)</span>。所以</p>
+<div data-tex="display">\frac{D_1+D_2}{\Psi(w_2)}\le
+ C[(A-1)+(A-1)_+]+\frac{2B(A)+2.5 C/(Ae)}{p^2}. \tag{12}</div>
+<p>分式分子对 <span data-tex="inline">A\ge1/4</span> 小于 14，对 <span data-tex="inline">A\ge0.9</span> 小于 4。故 <span data-tex="inline">A\le0.9</span> 时右侧为负，<span data-tex="inline">A\ge1</span> 时用 <span data-tex="inline">A\le1+4/p^2</span> 即得目标。若 <span data-tex="inline">0.9&lt;A&lt;1</span>，令 <span data-tex="inline">u=p^2(1-A)</span>，则 <span data-tex="inline">\Psi(w_2)/\Psi(p)\le e^{1.003u}</span>。右侧非负时，由 (12) 得</p>
+<div data-tex="display">\frac{D_1+D_2}{\Psi(p)}\le
+ (4-0.91u)e^{1.003u}/p^2&lt;30/p^2&lt;1/3,</div>
+<p>其中函数最大值代入 <span data-tex="inline">u=4/0.91-1/1.003</span> 即可。至此完成 (6)，亦完成定理。</p>
+<h2 id="s7">7　复算及推广范围</h2>
+<p><a href="../dawn/audit/duotiny.py">独立程序</a>按排序计算点态 FDP，重新生成整数价格，用 5544 次单调矩阵比较核对 (5)。其余有限计算覆盖 8400 个真零积分盒和 35898 个备择盒。保留断言并在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+$env:OPENBLAS_NUM_THREADS=&quot;1&quot;
+py -3.11 -B duotiny.py
+</code></pre>
+<p>本节不读取前一节的数值表。<a href="../dawn/audit/duotiny.log">运行结果</a>仅作复算对照。使用全部水平的结论时还应重放<a href="dawn--audit--duorange.html">千分之一以上的程序</a>。</p>
+<p>依照<a href="dawn--audit--duo.html">近似重合对的离散比较</a>第 4 节，对 <span data-tex="inline">0&lt;q\le1/1000</span>，若两对内夹角除以 <span data-tex="inline">\pi</span> 后之和为 <span data-tex="inline">t</span>，则</p>
+<div data-tex="display">\mathrm{FDR}\le q+\tfrac{11}{15}(s_6(q)-q)+L(q)t,</div>
+<p>其中 <span data-tex="inline">L(q)</span> 是该处的角度费用。它给出每个小水平的严格正容许角度。所证定理针对两对重合的混合模型，并未包含所有四真两备择的相关矩阵。证明包括数学推导和有界误差计算，尚无完整的 Lean 概率形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

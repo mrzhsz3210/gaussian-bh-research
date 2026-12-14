@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维两对真零在全部水平下的两种充分条件 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　离散比较</a><a class="subitem" href="#s2">2　联合真零概率之间的线性约束</a><a class="subitem" href="#s3">3　整数核验</a><a class="subitem" href="#s4">4　允许每对有偏差</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/audit/duo.md">Markdown ↗</a></div><div class="source-path">dawn/audit/duo.md</div></div><section lang="zh-CN" data-source="dawn/audit/duo.md"><h1>六维两对真零在全部水平下的两种充分条件</h1>
+<p>令 <span data-tex="inline">h=q/6</span>，<span data-tex="inline">0&lt;q&lt;1</span>。取标准正态变量 <span data-tex="inline">X,Y</span>，相关为 <span data-tex="inline">\rho</span>，记 <span data-tex="inline">U=\Phi(X),V=\Phi(Y)</span>。考虑真零为 <span data-tex="inline">U,U,V,V</span>，两个备择为 <span data-tex="inline">A_1,A_2</span> 的单侧模型。用 <span data-tex="inline">s_6(q)</span> 表示六项单侧高斯全零 BH 拒绝概率的上确界。备择只要满足以下任一条件，便有 <span data-tex="inline">\mathrm{FDR}\le s_6(q)</span>。</p>
+<ol>
+<li>对 <span data-tex="inline">U,V</span> 各指定一个备择。允许两次指定同一项。要求被指定备择通过第 3 秩的条件概率随该真零值非增，且不通过第 4 秩的条件概率随该真零值非降。在单侧高斯模型中，只要所指定备择的原始高斯潜变量与对应真零方向相关非负，即满足此条件。其他相关不受限制。</li>
+<li>几乎处处不出现一个备择通过第 3 秩、另一个备择却未通过第 4 秩的情形。例如两个备择几乎处处均大于 <span data-tex="inline">q/2</span>，或两项均不超过 <span data-tex="inline">2q/3</span>。本条件下允许备择任意依赖真零。</li>
+</ol>
+<p>记 <span data-tex="inline">C(s,t)=\Pr(U\le s,V\le t)</span> 并令 <span data-tex="inline">T=C(q,q)</span>，<span data-tex="inline">S=T-2C(q/2,q)</span>。把同一对 <span data-tex="inline">U,V</span> 分别复制三次形成六项全零样本，其拒绝概率为 <span data-tex="inline">q+S</span>。这是由矩形并集直接得到的公式。对上述两种条件，有更强的比较</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">\rho\ge0</span></td>
+<td><span data-tex="inline">\mathrm{FDR}\le q-T/15</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">\rho\le0</span>，<span data-tex="inline">0&lt;q\le1/2</span></td>
+<td><span data-tex="inline">\mathrm{FDR}\le q+7S/10</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">\rho\le0</span>，<span data-tex="inline">1/2&lt;q\le2/3</span></td>
+<td><span data-tex="inline">\mathrm{FDR}\le q+4S/5</span>，在条件 2 下可改为 <span data-tex="inline">q+11S/15</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>在 <span data-tex="inline">\rho\le0</span> 时 <span data-tex="inline">S\ge0</span>，所以表内上界均不超过 <span data-tex="inline">s_6(q)</span>。在 <span data-tex="inline">q\ge2/3</span> 时，全零取 <span data-tex="inline">V=1-U</span> 的三加三配置便使拒绝概率等于 1。</p>
+<h2 id="s1">1　离散比较</h2>
+<p>把 <span data-tex="inline">p</span> 值按 <span data-tex="inline">h,2h,\ldots,6h</span> 分成七箱，等于门槛时算通过，箱号从 1 起。记 <span data-tex="inline">U,V,A_1,A_2</span> 的箱号分别为 <span data-tex="inline">i,j,x,y</span>。设 <span data-tex="inline">f(i,j,x,y)</span> 为 <span data-tex="inline">60</span> 倍 FDP，按四个箱号的重数 <span data-tex="inline">2,2,1,1</span> 直接计算。令</p>
+<div data-tex="display">g=(60,60,30,30,0,0,0),\quad
+ d(i,x)=5\big[(2\mathbf1_{i=3}-\mathbf1_{i\le2})\mathbf1_{x\le3}
+ +2(\mathbf1_{i=3}-\mathbf1_{i=4})\mathbf1_{x\ge5}\big].</div>
+<p>有 <span data-tex="inline">\mathbb E(g_i+g_j)=60q</span>。在条件 1 下，按指定规则把对应于 <span data-tex="inline">i,j</span> 的两个备择箱号记为 <span data-tex="inline">u,v</span>。由条件概率的单调性及真零每个有效箱概率为 <span data-tex="inline">h</span>，有 <span data-tex="inline">\mathbb E d(i,u),\mathbb E d(j,v)\le0</span>。高斯模型中由对相应真零潜变量的回归和备择函数的非降性可知非负相关足够。这一步允许退化相关。</p>
+<p>在条件 1 下，令 <span data-tex="inline">W_{ij}</span> 为</p>
+<div data-tex="display">f(i,j,x,y)-g_i-g_j-d(i,u)-d(j,v)</div>
+<p>对所有 <span data-tex="inline">x,y</span> 和所有指定方式的最大值。交换备择名称后可固定 <span data-tex="inline">u=x</span>，再取 <span data-tex="inline">v=x</span> 或 <span data-tex="inline">y</span>。条件 2 下不计 <span data-tex="inline">d</span>，取满足 <span data-tex="inline">\min(x,y)&gt;3</span> 或 <span data-tex="inline">\max(x,y)\le4</span> 的所有状态求最大。两种表均对称，且第 7 行和第 7 列全部为零。直观上，若仅一个真零块可能被拒，其处于第 3 箱时超过基准的收益必须由一个备择通过第 3 秩、另一个未通过第 4 秩来实现。第 2 条件排除了这种机会，第 1 条件则在第 1、2、4 箱支付代价。</p>
+<p>记 <span data-tex="inline">P_{ij}</span> 为 <span data-tex="inline">U,V</span> 分居箱 <span data-tex="inline">i,j</span> 的概率。对两种情形分别有</p>
+<div data-tex="display">60(\mathrm{FDR}-q)\le\sum_{i,j=1}^6 W_{ij}P_{ij}.</div>
+<p>更一般地，若对两个真零分别取使 <span data-tex="inline">\mathbb E d</span> 最小的备择，两个最小值之和非正就足以沿用条件 1 的比较。</p>
+<h2 id="s2">2　联合真零概率之间的线性约束</h2>
+<p>对 <span data-tex="inline">1\le i\le5, 1\le j\le6</span> 定义</p>
+<div data-tex="display">L_{ij}=\sum_{k=1}^j(P_{ik}-P_{i+1,k}),\qquad
+ H_{ij}=P_{i+1,j}-P_{ij}.</div>
+<p>若 <span data-tex="inline">\rho\ge0</span>，则 <span data-tex="inline">L_{ij}\ge0</span>，因为 <span data-tex="inline">\Pr(V\le jh\mid U=u)</span> 随 <span data-tex="inline">u</span> 非增。若 <span data-tex="inline">\rho\le0</span> 则 <span data-tex="inline">-L_{ij}\ge0</span>，同理立即得到 <span data-tex="inline">S\ge0</span>。</p>
+<p>若 <span data-tex="inline">-1&lt;\rho\le0</span>，设 <span data-tex="inline">r=-\rho</span>。用 <span data-tex="inline">a=\Phi^{-1}(u), b=\Phi^{-1}(v)</span>。高斯 copula 密度的对数关于 <span data-tex="inline">a</span> 的偏导为</p>
+<div data-tex="display">-r(b+ra)/(1-r^2).</div>
+<p>在 <span data-tex="inline">v\le1/2,\ u+v\le1</span> 时有 <span data-tex="inline">b\le0,\ a\le-b</span>，故偏导非负。于是 <span data-tex="inline">q\le1/2</span> 时全表 <span data-tex="inline">H_{ij}\ge0</span>。对 <span data-tex="inline">q\le2/3</span>，只要 <span data-tex="inline">j\le4</span> 且 <span data-tex="inline">i+1+j\le9</span>，两个相邻箱的整个矩形均满足上述约束，仍有 <span data-tex="inline">H_{ij}\ge0</span>。所有概率约束均由边缘连续性延至奇异相关。</p>
+<h2 id="s3">3　整数核验</h2>
+<p><a href="../dawn/audit/duo.py">duo.py</a> 从定义枚举 <span data-tex="inline">W</span>，并对每张表读取三行非负整数系数。每行的前 3 项是尺度 <span data-tex="inline">m</span>、常数 <span data-tex="inline">b,c</span>，后两组列表按 <span data-tex="inline">(i,j,k)</span> 记给 <span data-tex="inline">L_{ij}</span> 和 <span data-tex="inline">H_{ij}</span> 的乘数 <span data-tex="inline">k</span>，其中在负相关时将 <span data-tex="inline">L_{ij}</span> 换成 <span data-tex="inline">-L_{ij}</span>。记这些非负线性组合按 <span data-tex="inline">P_{ij}</span> 展开的系数为 <span data-tex="inline">d_{ij}</span>，程序逐格检验</p>
+<div data-tex="display">d_{ij}+d_{ji}\le m\left[2b(1-\mathbf1_{i\le3}-\mathbf1_{j\le3})-2c-W_{ij}\right].</div>
+<p>因为 <span data-tex="inline">P_{ij}=P_{ji}</span>，乘 <span data-tex="inline">P_{ij}</span> 求和后左侧非负，所以</p>
+<div data-tex="display">60(\mathrm{FDR}-q)\le 2b S-2c T .</div>
+<p>非负相关时两张表均取 <span data-tex="inline">(b,c)=(0,2)</span>。非正相关时，小水平段均取 <span data-tex="inline">(21,0)</span>，另一段分别取 <span data-tex="inline">(24,0),(22,0)</span>。代入即得所述上界。线性规划仅用于寻找这些整数，验证不调用优化器或任何数值积分。复算只需在本目录运行 <code>py -3.11 -B duo.py</code> 并保留断言。</p>
+<h2 id="s4">4　允许每对有偏差</h2>
+<p>取任意四个真零，重新编号成两对。假设条件 1 分别适用于四个真零，或条件 2 仍成立。对 <span data-tex="inline">0&lt;q\le2/3</span> 令</p>
+<div data-tex="display">t_{ij}=\arccos(\rho_{ij})/\pi,\qquad
+ w=(120,0,60,60,24,40),\qquad
+ L(q)=\sum_{k=1}^6 \frac{w_k}{240}
+       \exp\!\left[-\frac{\Phi^{-1}(kh)^2}{2}\right].</div>
+<p>每对中各选一个真零并复制一次，备择值保持不动，对四种选择均匀平均。程序最后从秩定义核验 <span data-tex="inline">28^3=21952</span> 个状态。对每个样本，原 FDP 至多为复制后四种 FDP 的平均，加上每对中两成员在第 <span data-tex="inline">k</span> 秩的通过状态不同时的费用 <span data-tex="inline">w_k/240</span>，对两对及六个秩求和。两成员箱号和两备择箱号各自排序不影响比较。</p>
+<p>夹角为 <span data-tex="inline">\pi t</span> 的两个真零，在任一门槛 <span data-tex="inline">p</span> 上的通过状态不一致的概率至多为 <span data-tex="inline">t\exp(-\Phi^{-1}(p)^2/2)</span>。这是由 <a href="night--finite6--duo--proof.html">Plackett 角度积分</a>从相同的两个坐标积到该夹角，取两种不同状态的和得到的。故</p>
+<div data-tex="display">\mathrm{FDR}\le q+\gamma(s_6(q)-q)+L(q)(t_{12}+t_{34}),</div>
+<p>其中 <span data-tex="inline">q\le1/2</span> 时取 <span data-tex="inline">\gamma=7/10</span>，其余取 <span data-tex="inline">4/5</span>。每种复制样本都满足前述条件，故上式对跨对相关没有任何额外要求。</p>
+<p>任取 <span data-tex="inline">0&lt;a&lt;1</span>，写 <span data-tex="inline">F(u)=\Phi((\Phi^{-1}(q)+a\Phi^{-1}(u))/\sqrt{1-a^2})</span>。取全零三加三模型的相关为 <span data-tex="inline">-a</span>，有</p>
+<div data-tex="display">s_6(q)-q\ge\int_0^{q/2}(F(u+q/2)-F(u))\,du
+ \ \ge\ \frac q4[F(3q/4)-F(q/4)]&gt;0 .</div>
+<p>第二步在 <span data-tex="inline">q/4</span> 处分开积分，分别用两端的单调界。因此若</p>
+<div data-tex="display">t_{12}+t_{34}\ \le\
+ \frac{(1-\gamma)q}{4L(q)}\,[F(3q/4)-F(q/4)],</div>
+<p>则 <span data-tex="inline">\mathrm{FDR}\le s_6(q)</span>。这个条件给出了每个水平的显式正容许角度。</p>
+<p>特别地，当 <span data-tex="inline">q\downarrow0</span>，取 <span data-tex="inline">z=-\Phi^{-1}(q)</span> 和 <span data-tex="inline">a=z^{-2}</span>。对固定 <span data-tex="inline">\alpha&gt;0</span> 有 <span data-tex="inline">\Phi^{-1}(\alpha q)=-z+(\log\alpha)/z+o(1/z)</span>，由 Mills 比或对正态分位数积分可得。在上述 <span data-tex="inline">F</span> 的两个正态分布函数之间使用中值定理，密度取值点为 <span data-tex="inline">-z-1/z+o(1/z)</span>，因而</p>
+<div data-tex="display">F(3q/4)-F(q/4)\sim\frac{q\log3}{e z^2},\qquad
+ L(q)\sim\frac58\sqrt{2\pi}\,qz .</div>
+<p>这里 <span data-tex="inline">\sum k w_k=900</span>。上式允许的角度和因而等价于 <span data-tex="inline">3(\log3)q/(25e\sqrt{2\pi}\,z^3)</span>。本结果仍需要对备择施加额外条件，未给出一般六维全水平比较。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

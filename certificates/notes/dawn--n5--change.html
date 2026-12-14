@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六项检验中四真或五真时的水平变化 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　用一个共同残差向量比较所有秩</a><a class="subitem" href="#s2">2　向上变化</a><a class="subitem" href="#s3">3　向下变化</a><a class="subitem" href="#s4">4　奇异相关、取上确界和六维推论</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/change.md">Markdown ↗</a></div><div class="source-path">dawn/n5/change.md</div></div><section lang="zh-CN" data-source="dawn/n5/change.md"><h1>六项检验中四真或五真时的水平变化</h1>
+<p>沿用<a href="advance--variation.html">水平变化引理</a>的模型，取 <span data-tex="inline">K=6</span>，真零数 <span data-tex="inline">n=4</span> 或 <span data-tex="inline">5</span>，备择数 <span data-tex="inline">m=6-n</span>。允许任意半正定相关矩阵和非降 Borel 备择。下面证明，对 <span data-tex="inline">0.0499\le l&lt;u\le0.0501</span>，</p>
+<div data-tex="display">f_{n,6}(l)-f_{n,6}(u)\le D_n(u-l),\qquad
+ f_{n,6}(u)-f_{n,6}(l)\le5(u-l),
+ \quad D_4=0.68,\quad D_5=0.45. \tag{1}</div>
+<p>若 <span data-tex="inline">n=4</span> 且将最坏值限制在四个真零的六条夹角排序后逐项至少为</p>
+<div data-tex="display">(0,2,2,3,3,4)\frac{\pi}{32}, \tag{2}</div>
+<p>则第二个系数可取 <span data-tex="inline">4.56</span>。这里仅用到一维正态分位数和有理运算。<a href="../dawn/n5/change.py">检查程序</a>从本目录运行，命令为 <code>py -3.11 -B change.py</code>，需 python-flint。</p>
+<h2 id="s1">1　用一个共同残差向量比较所有秩</h2>
+<p>固定水平段内任一端点 <span data-tex="inline">q_*</span> 及一个模型。在其他水平 <span data-tex="inline">q</span> 使用相同潜变量，把每个备择函数 <span data-tex="inline">a</span> 改为 <span data-tex="inline">\min(1,qa/q_*)</span>。由于 <span data-tex="inline">q&lt;1</span>，备择在每个秩上的通过状态都保持不变。先固定正定相关矩阵，记这一族的 FDR 为 <span data-tex="inline">F(q)</span>，并写 <span data-tex="inline">h=q/6</span>。</p>
+<p>令真零 <span data-tex="inline">i</span> 的 <span data-tex="inline">p_i</span> 取值 <span data-tex="inline">kh</span>。保留其余五项，只把这一项在第 <span data-tex="inline">k</span> 秩上的状态从未通过改为通过，低于 <span data-tex="inline">k</span> 的秩仍未通过，高于 <span data-tex="inline">k</span> 的秩仍通过。记新旧 FDP 之差为 <span data-tex="inline">\Delta_{ik}</span>。在固定 <span data-tex="inline">q,i</span> 的条件下，令同一个高斯回归残差向量用于 <span data-tex="inline">k=1,\dots,6</span>。即其他任何潜变量在第 <span data-tex="inline">k</span> 个样本里都取</p>
+<div data-tex="display">\rho\,\Phi^{-1}(kh)+\varepsilon,</div>
+<p>其中 <span data-tex="inline">\rho</span> 为该项与 <span data-tex="inline">X_i</span> 的相关，残差边缘方差为 <span data-tex="inline">1-\rho^2</span>。则</p>
+<div data-tex="display">F'(q)=\frac16\sum_{i=1}^n\mathbb E\sum_{k=1}^6 k\Delta_{ik}. \tag{3}</div>
+<p>实际上，固定备择的各秩状态等于固定潜变量的有限个区间分界，常数通过或不通过也允许。对有限个箱概率逐个移动真零边界 <span data-tex="inline">kh</span> 求导，相邻箱在该面给出 FDP 之差，均匀边缘密度为一，边界速度为 <span data-tex="inline">k/6</span>。条件概率由正定高斯的平移得到，对内点连续，故链式求导合法。</p>
+<p>若这次移动提高了秩，则新秩必为 <span data-tex="inline">k</span>，旧秩严格小于 <span data-tex="inline">k</span>。称这样的 <span data-tex="inline">k</span> 为有效。其余情形拒绝名单不变。对每个有效 <span data-tex="inline">k</span>，新秩恰好通过 <span data-tex="inline">k</span> 项，其中包括 <span data-tex="inline">i</span>。把 <span data-tex="inline">N</span> 个与 <span data-tex="inline">i</span> 负相关的其他真零和全部备择合为一组，记第 <span data-tex="inline">k</span> 个样本新秩通过这组中的项数为 <span data-tex="inline">b_k</span>。</p>
+<p><strong>有效秩上的 <span data-tex="inline">b_k</span> 严格递增。</strong> 若 <span data-tex="inline">k&lt;j</span> 均有效，第 <span data-tex="inline">j</span> 个样本里在第 <span data-tex="inline">j</span> 秩通过的 <span data-tex="inline">j-1-b_j</span> 个非负相关真零同伴，到了第 <span data-tex="inline">k</span> 个样本只会更小，在第 <span data-tex="inline">j</span> 秩也通过。加上 <span data-tex="inline">i</span> 和第 <span data-tex="inline">k</span> 个样本在秩 <span data-tex="inline">k</span> 通过的组内 <span data-tex="inline">b_k</span> 项，若 <span data-tex="inline">b_k\ge b_j</span>，第 <span data-tex="inline">k</span> 个样本就能达到秩 <span data-tex="inline">j</span>，矛盾。</p>
+<p>记第六个样本里能通过第 6 秩的负相关真零同伴数为 <span data-tex="inline">M</span>。每个在有效秩通过的负相关真零都计入 <span data-tex="inline">M</span>，因为其取值随样本编号增加而减小。故 <span data-tex="inline">0\le b_k\le M+m</span>。对负相关同伴，在第六个样本中的条件均值非负且方差不超过 1，所以 <span data-tex="inline">\mathbb E M\le Nq</span>。</p>
+<h2 id="s2">2　向上变化</h2>
+<p>记 <span data-tex="inline">z_j(q)=-\Phi^{-1}(jq/6)&gt;0</span>。对一个非负相关真零同伴，令其标准化残差为 <span data-tex="inline">T=\varepsilon/\sqrt{1-\rho^2}</span>。若它在某一有效 <span data-tex="inline">k</span> 通过，则</p>
+<div data-tex="display">T\le -z_k(q)\sqrt{(1-\rho)/(1+\rho)}
+ \le -z_6(q)\tan(\theta/2),\qquad\theta=\arccos\rho.</div>
+<p>记符合最后一项条件的非负相关同伴数为 <span data-tex="inline">P</span>，则 <span data-tex="inline">\mathbb EP\le(n-1-N)/2</span>。每个有效 <span data-tex="inline">k</span> 的 <span data-tex="inline">k(\Delta_{ik})_+</span> 不超过新拒绝真零数，因而</p>
+<div data-tex="display">\sum_k k(\Delta_{ik})_+
+ \le(1+m+M)(1+P+M)\le(1+m)(1+P)+7M,</div>
+<p>其中用到 <span data-tex="inline">P+M\le n-1</span>。每个锚点右边期望不超过 <span data-tex="inline">(1+m)(1+(n-1-N)/2)+7Nq\le30/n</span>。由 (3) 得 <span data-tex="inline">F'(q)\le5</span>。</p>
+<p>在 <span data-tex="inline">n=4</span> 时，若满足 (2)，对上式在所有锚点上求和，单个非负相关的有向边在 <span data-tex="inline">3P</span> 中的期望贡献至多为 <span data-tex="inline">3\Phi(-z_6(q)\tan(\theta/2))</span>。当 <span data-tex="inline">\theta\ge t\pi/32</span> 且 <span data-tex="inline">t=2,3,4</span> 时，该正态概率的上界依次为 <span data-tex="inline">0.436,0.404,0.373</span>。负相关的有向边贡献至多 <span data-tex="inline">7q</span>，也不超过这些数的 3 倍。每个无向边计两次，故</p>
+<div data-tex="display">F'(q)\le 2+(0.5+2\cdot0.436+2\cdot0.404+0.373)
+ =4.553&lt;4.56 .</div>
+<h2 id="s3">3　向下变化</h2>
+<p>固定有效 <span data-tex="inline">k</span>，记新秩通过 <span data-tex="inline">g</span> 项备择，旧秩通过 <span data-tex="inline">s</span> 个真零及 <span data-tex="inline">a</span> 项备择。若有损失，必有 <span data-tex="inline">s\ge1,\ g\ge1</span>。旧秩 <span data-tex="inline">r=s+a</span>，旧名单包含在新名单中，因而</p>
+<div data-tex="display">1\le s\le n-1,\quad 0\le a\le g\le m,\quad
+ s+1+g\le k\le n+g,\quad g\le b_k&lt;k.</div>
+<p>并且</p>
+<div data-tex="display">k(-\Delta_{ik})=g-\frac{ka}{r}.</div>
+<p>把正损失在旧名单的 <span data-tex="inline">s</span> 个真零间均分，每个真零承担 <span data-tex="inline">(g-ka/r)/s</span>。这一步使用旧秩与新秩的具体差别。</p>
+<p>对于旧名单里的任一真零同伴，必有</p>
+<div data-tex="display">T\le\frac{-z_r(q)+\rho z_k(q)}{\sqrt{1-\rho^2}} .</div>
+<p>右侧至多 <span data-tex="inline">-\sqrt{z_r(q)^2-z_k(q)^2}</span>，这是由
+<span data-tex="inline">(z_r-\rho z_k)^2-(1-\rho^2)(z_r^2-z_k^2)=(\rho z_r-z_k)^2</span> 得到的。若 <span data-tex="inline">\rho&lt;0</span>，还可直接使用 <span data-tex="inline">-z_r(q)</span>。以 <span data-tex="inline">V=\Phi(T)</span> 记该同伴在所有样本共用的均匀变量，故它承担损失只能在 <span data-tex="inline">V\le p_{kr}</span> 时发生，可取</p>
+<div data-tex="display">p_{kr}^+=\Phi\big(-\sqrt{z_r(0.0501)^2-z_k(0.0499)^2}\big)
+ \quad(\rho\ge0),\qquad
+ p_{kr}^-=\frac{0.0501r}{6}\quad(\rho&lt;0).</div>
+<p>根号下严格为正。程序将前者用 Arb 向上取至 <span data-tex="inline">10^{-5}</span> 的整数倍。</p>
+<p>由严格递增性，每个 <span data-tex="inline">d=1,\ldots,m</span> 至多对应一个 <span data-tex="inline">b_k=d</span> 的有效秩。对每个同伴分别取上界</p>
+<div data-tex="display">H_d^\pm(v)=\max\left(\{0\}\cup
+ \left\{(g-ka/r)/s:
+ \text{上述整数条件成立},\ b_k=d,\ v\le p_{kr}^\pm\right\}\right).</div>
+<p><span data-tex="inline">H_d^\pm</span> 是有限阶梯函数。枚举所有允许的 <span data-tex="inline">k,s,a,g</span>，在全部右端点间取相应权重的最大值，用确切分数相加。<a href="../dawn/n5/change.py">程序</a>给出以下上界，已计入向上取整。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">n</span></th>
+<th><span data-tex="inline">A_n^+=\sum_{d=1}^m\int_0^1 H_d^+(v)\,dv</span></th>
+<th><span data-tex="inline">A_n^-=\sum_{d=1}^m\int_0^1 H_d^-(v)\,dv</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td><span data-tex="inline">16873/50000</span></td>
+<td><span data-tex="inline">2839/60000</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td><span data-tex="inline">160159/1200000</span></td>
+<td><span data-tex="inline">167/9600</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>其余 <span data-tex="inline">b_k\ge m+1</span> 的有效秩至多 <span data-tex="inline">M</span> 个，各损失不超过 <span data-tex="inline">m</span>。<span data-tex="inline">b_k=0</span> 没有损失。于是每个锚点的期望损失满足</p>
+<div data-tex="display">\mathbb E\sum_k k(-\Delta_{ik})_+\le
+ (n-1-N)A_n^+ +N(A_n^-+mq).</div>
+<p>乘 <span data-tex="inline">n/6</span> 并在 <span data-tex="inline">0\le N\le n-1</span> 中取最大，得到 <span data-tex="inline">-F'(q)\le D_n</span>。</p>
+<h2 id="s4">4　奇异相关、取上确界和六维推论</h2>
+<p>积分上述导数界。对奇异矩阵 <span data-tex="inline">\Sigma</span>，以 <span data-tex="inline">(1-\epsilon)\Sigma+\epsilon I</span> 逼近。任一真零临界值及备择状态的有限分界都落在概率为零的超平面上，所以各端点的箱概率收敛，保留相同不等式。角度的下界若不大于 <span data-tex="inline">\pi/2</span>，这种逼近保留该下界，故 (2) 也可沿用。由任一端点的模型出发，另一端点使用前述缩放模型。两端分别取上确界即得 (1) 和加强式。</p>
+<p><a href="dawn--n4--proof.html">四真两备择中心证明</a>的无标号分支所有角距至少为 <span data-tex="inline">4\pi/32</span>。分对分支有四条交叉边至少为 <span data-tex="inline">2\pi/32</span>，其中两条分别对应第二对两个顶点且至少为 <span data-tex="inline">3\pi/32</span>。另有第二对内边至少为 <span data-tex="inline">4\pi/32</span>。故这两个分支均满足 (2)。其余几个已处理的分支原有证明均覆盖 <span data-tex="inline">[0.04999772,0.05000103]</span>。也可直接对这些分支应用一般界 (1) 及各自更低的中心上界。</p>
+<p>取 <span data-tex="inline">B_*=180509/3600000</span>。由<a href="dawn--n5--proof.html">全零拒绝概率变化的估计</a>第 5 节，在 <span data-tex="inline">q_0=1/20</span> 处固定负等相关配置有严格下界 <span data-tex="inline">0.05014534</span>，向左损失系数至多 <span data-tex="inline">21/20</span>，向右增长系数至少 <span data-tex="inline">3/4</span>。<a href="../dawn/n5/levels.py">常数程序</a>以 <span data-tex="inline">0.0499</span> 代替原左端点重算左损失上界，右增长证明只用到 <span data-tex="inline">q_0</span> 固定且移动后第 1 秩阈值仍小于 <span data-tex="inline">q_0</span>。因此</p>
+<div data-tex="display">\begin{aligned}
+ 0.05014534-B_*-(0.68+21/20)\cdot0.00000228&amp;&gt;0,\\
+ 0.05014534-B_*-(4.56-3/4)\cdot0.00000103&amp;&gt;0 .
+ \end{aligned}</div>
+<p>从而 <strong><span data-tex="inline">0.04999772\le q\le0.05000103</span> 时 <span data-tex="inline">f_{4,6}(q)&lt;s_6(q)</span></strong>。此处对全零的比较只用到了一个合法构造。</p>
+<p>对五真一假，使用<a href="dawn--n5--proof.html">中心上界</a> <span data-tex="inline">U=28853/576000</span>，直接得到</p>
+<div data-tex="display">\begin{aligned}
+ 0.05014534-U-(0.45+21/20)\cdot0.000035&amp;&gt;0,\\
+ 0.05014534-U-(5-3/4)\cdot0.0000125&amp;&gt;0 .
+ \end{aligned}</div>
+<p>故 <strong><span data-tex="inline">0.049965\le q\le0.0500125</span> 时 <span data-tex="inline">f_{5,6}(q)&lt;s_6(q)</span></strong>。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

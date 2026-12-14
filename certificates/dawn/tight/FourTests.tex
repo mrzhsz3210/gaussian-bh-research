@@ -1,0 +1,677 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amsthm,amssymb,geometry,booktabs,xcolor,hyperref}
+\geometry{top=25mm,bottom=26mm,left=28mm,right=28mm,headheight=14pt,headsep=11pt}
+\definecolor{pine}{HTML}{0B5A54}
+\definecolor{slate}{HTML}{465965}
+\hypersetup{colorlinks=true,linkcolor=pine,citecolor=pine,urlcolor=pine,
+pdftitle={The sharp mixed-null false discovery rate for four one-sided Gaussian tests},
+pdfsubject={AI-assisted working proof, 14 December 2026, Gaussian BH Research v1.4.0}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\FDR}{\mathrm{FDR}}
+\newcommand{\FDP}{\mathrm{FDP}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\sect}[1]{\section{\textcolor{pine}{#1}}}
+\setlength{\parskip}{2.5pt}
+\setlength{\parindent}{13pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.15}
+\pagestyle{myheadings}
+\markright{\small\textcolor{slate}{Gaussian multiple testing \quad / \quad Four tests \hfill Research draft \quad}}
+\begin{document}
+\thispagestyle{plain}
+\noindent{\small\textcolor{pine}{\textbf{MULTIPLE TESTING}\quad / \quad RESEARCH DRAFT \hfill 14 DECEMBER 2026}}\par
+\vspace{5pt}\hrule\vspace{12pt}
+\noindent{\fontsize{21}{25}\selectfont\bfseries
+The sharp mixed-null false discovery rate\\
+for four one-sided Gaussian tests\par}
+\vspace{9pt}
+\begin{abstract}
+For the Benjamini--Hochberg procedure with four tests we determine the largest
+false discovery rate over all configurations with at least one false null.
+The true $p$-values are Gaussian probability transforms. Each false null
+reports an arbitrary nondecreasing Borel function of its own Gaussian coordinate.
+The joint correlation matrix is unrestricted. At every level $0<q\le 0.10$
+the sharp value is $15q/16$. Equality requires three identical true
+$p$-values and a specific decision at the final threshold by a perfectly
+anticorrelated fourth coordinate. Lyu and Wang obtained the value in the
+rank-one setting. We prove strict inequality for every noncoincident triple,
+with a quantitative loss near equality. The proof uses two coupled
+decisions of the same alternative and a finite certificate involving only
+bivariate Gaussian probabilities. We state the numerical assumptions of the
+certificate and provide a reproducible verifier.
+\end{abstract}
+
+\sect{Statement and scope}
+Let $X=(X_1,\ldots,X_4)$ be a centered Gaussian vector with unit variances.
+We allow singular laws. The first $n$ hypotheses are true nulls and give
+$P_i=\Phi(X_i)$, with $\Phi$ the standard normal distribution function.
+The remaining hypotheses give $P_i=a_i(X_i)$ for nondecreasing Borel maps
+to $[0,1]$. This is the model of Lyu and Wang \cite{LW}.
+Set $h=q/4$. The Benjamini--Hochberg (BH) rule \cite{BH} uses
+\[
+ R=\max\big(\{0\}\cup\{r:P_{(r)}\le rh\}\big),\qquad
+ \FDP=\frac{\#\{i\le n:P_i\le Rh\}}{1\vee R},\qquad \FDR=\E\FDP .
+\]
+Use zero for the fraction if $R=0$. Write $f_{n,4}(q)$ for the supremum
+over all allowed correlations and maps, and $s_4(q)=f_{4,4}(q)$.
+
+\begin{theorem}\label{main}
+For every $0<q\le 1/10$,
+\[
+ \max_{0\le n<4} f_{n,4}(q)=f_{3,4}(q)=\frac{15}{16}q.
+\]
+Equality among mixed configurations holds precisely when, after relabeling,
+there are three true nulls with common $p$-value $U=\Phi(X_1)$,
+$X_4=-X_1$, and $\{P_4\le q\}=\{U>3h\}$ almost surely.
+The same supremum holds with positive definite correlations and
+alternatives of the form $\Phi(X_i-\mu_i)$, $\mu_i>0$. There is no
+maximizer under that positive definiteness restriction.
+\end{theorem}
+
+The global null is consequently least favourable on this interval, with
+a gap of at least $q/16$, since $s_4(q)\ge q$ by taking all coordinates
+equal. The two suprema allow separate choices of the correlation matrix.
+This comparison alone gives no upper bound of $q$ on $s_4(q)$.
+At $q=0.05$ the exact mixed value is $0.046875$.
+
+Lyu and Wang \cite[Sections 5--6]{LW} prove the comparison with the global
+null for up to two true nulls and analyze rank-one models. Their rank-one
+bound and construction give the candidate $15q/16$. A separate analysis in
+the accompanying research archive treats the comparison at larger levels.
+All claims proved in this paper are restricted to $0<q\le0.10$.
+The computed part is a finite set of inequalities covering continuous
+parameters. Neither parameter optimization nor simulation is used to
+certify an inequality.
+
+\sect{Attainment and elementary reductions}
+For any $p$ write $b(p)=\min(\{k\in\{0,1,2,3\}:p\le(k+1)h\}\cup\{4\})$.
+The true $p$-values have probability $h$ in each of bins $0,1,2,3$.
+The bin convention includes equality at a critical value, important for
+alternatives with atoms.
+
+\paragraph{Three equal true nulls.}
+Let $P_1=P_2=P_3=U$ and $D=\{P_4\le q\}$. Directly,
+\[
+ \FDR=\frac{15q}{16}
+ -\tfrac14\Pr(U\le 3h,D)-\tfrac34\Pr(3h<U\le4h,D^c).
+\]
+The event $D$ is a Gaussian lower half-line up to a null set.
+Vanishing of both losses requires $0<\Pr(D)<1$. A nonsingular bivariate
+normal density is positive everywhere, and a perfectly positively
+correlated fourth coordinate also gives a positive first loss. With
+$X_4=-X_1$ the event is an upper interval in $U$, so both losses vanish
+exactly at the cut $3h$. One can take $P_4=\ind_{\{U\le3h\}}$ or
+$P_4=\Phi(X_4-\mu)$ with $\mu=-\Phi^{-1}(3h)-\Phi^{-1}(q)>0$.
+Replacing each coordinate $X_i$ by
+$\sqrt{1-\epsilon}X_i+\sqrt\epsilon E_i$ with independent standard normal
+noises gives positive definite approximants. For the mean shift all
+threshold comparisons converge almost surely, proving the assertion on
+suprema once the upper bound is known.
+
+\paragraph{One or two true nulls.}
+With one true null its contribution on bin $k<4$ is at most $1/(k+1)$,
+so $\FDR\le25q/48$. With two true nulls let $p_{ij}$ be their joint bin
+probabilities. If $a=1,2$ true nulls are rejected then $a\le R\le a+2$
+and the $a$th smallest true bin is below $R$. Maximizing $a/R$ under
+these constraints gives the following matrix for six times the upper
+bound, in bin order:
+\[
+ \begin{pmatrix}
+ 6&6&6&6&6\\6&6&4&3&3\\6&4&4&3&2\\6&3&3&3&0\\6&3&2&0&0
+ \end{pmatrix}.
+\]
+Subtract $(6,3,2,0,0)$ in each coordinate, discard all negative entries
+except the first diagonal one, and take expectations. Thus
+\[
+ 6\FDR\le22h-6p_{00}+2p_{23}+3p_{33}.
+\]
+For correlation $\rho\ge0$, the probability of both uniforms lying in
+$(u,u+h]$ decreases as $u$ increases to $1/2-h$. Indeed, put
+$a=\Phi^{-1}(u)$, $b=\Phi^{-1}(u+h)$, $c=(a+b)/2$. The derivative for
+$0\le\rho<1$ is twice the difference of two normal probabilities of
+$[a,b]$, with means $\rho b$ and $\rho a$ and common variance $1-\rho^2$.
+It is nonpositive since
+$(\rho b-c)^2-(\rho a-c)^2=\rho(b-a)(\rho-1)(a+b)\ge0$.
+The endpoints follow by continuity. Conditional independence in the
+representation $X_i=\sqrt\rho Z+\sqrt{1-\rho}Z_i$ with independent standard
+normals yields $p_{23}\le\sqrt{p_{22}p_{33}}\le p_{00}$.
+For $-1<\rho<0$, conditioning on one coordinate below $-1$ gives the
+other a nonnegative mean and standard deviation $s\le1$. At $y\le-1$
+its density is at most $\phi(y/s)/s\le\phi(y)$, where $\phi=\Phi'$.
+The inequality follows by differentiating in $s$. As $q<\Phi(-1)$ this
+gives $p_{23},p_{33}\le h^2$, also true at $\rho=-1$. Consequently
+\[
+ f_{2,4}(q)\le11q/12+5q^2/96\le59q/64<15q/16 .
+\]
+
+\sect{A bivariate comparison}
+For a standard Gaussian pair $(X,Z)$ of correlation $\rho$ define
+\[
+ C_{h,\rho}(x,t)=\frac{\Pr(\Phi(X)\le hx,\Phi(Z)\le ht)}h .
+\]
+Extend the first argument beyond $1/h$ by the constant $t$.
+Write $z(p)=-\Phi^{-1}(p)$, $m(z)=\Phi(-z)/\phi(z)$, $M(p)=1/m(z(p))$.
+
+\begin{lemma}[Matching one crossing]\label{cross}
+Suppose $h_1\le h_2$, $t_1\le t_2$, $\rho_i\ge0$, and put
+$C_i(x)=C_{h_i,\rho_i}(x,t_i)$. If at $0<r<1/h_2$ the two values agree,
+then $C_2\le C_1$ to the left of $r$ and $C_2\ge C_1$ to its right
+within their common support.
+\end{lemma}
+\begin{proof}
+First assume interior thresholds and $\rho_i<1$. Their derivatives are
+\[
+ D_i(x)=\Phi\left(\frac{\Phi^{-1}(h_i t_i)-\rho_i\Phi^{-1}(h_i x)}
+                          {\sqrt{1-\rho_i^2}}\right).
+\]
+With $u=\Phi^{-1}(h_2x)$, the difference
+$\Phi^{-1}(D_2)-\Phi^{-1}(D_1)$ is affine in $u$ plus a nonnegative
+multiple of $f(u)=\Phi^{-1}((h_1/h_2)\Phi(u))$, a concave function.
+Indeed $f'=L(f)/L(u)$ for $L(u)=\Phi(u)/\phi(u)$, and
+$f''=f'(ff'-u)\le0$ since $uL(u)$ is increasing. The latter follows
+from $1+uL(u)=L'(u)$ and $L''(u)>0$ by the integral formula for $L$.
+Thus the positive set of $D_2-D_1$ is an interval. Beyond the common
+support $D_2=0$. The difference $C_2-C_1$ starts at zero and ends
+nonnegative, so it can only cross zero from below. In the interior,
+analyticity excludes a nontrivial flat interval unless the derivatives
+agree identically.
+
+For the endpoints use $r h_i t_i\le C_i(r)\le\min(r,t_i)$ and
+$C_{h,1}(x,t)=\min(x,t)$. If the common value is $r$, both curves
+equal $x$ up to $r$ and the second stays at least as large on the right
+by the cut ordering. If the first curve has already reached $t_1<r$
+at $r$, it is the upper envelope on the left and constant to the right.
+If the second has reached $t_2<r$, this forces $t_1=t_2$.
+Zero and full cuts follow from the same inequalities.
+\end{proof}
+
+The matched curve is nondecreasing in its prescribed value $g=C(r,t)$
+by the positive correlation derivative of the Gaussian rectangle
+\cite{Plackett}. For $g<rht$ extend it by $xg/r$ and for $g>t$ by
+$\min(x,g)$, using $0\le g\le r$. The extensions join at independence
+and equality of the variates. At fixed $g$ the same monotonicity in
+$h,t$ holds as in Lemma~\ref{cross}. For two true thresholds we match
+$g=C(1,1)$: every $C(x,y)$ with $x,y\ge1$ in use increases with $h$
+at fixed $g$. Apply the lemma first with $t=1$ and then interchange
+coordinates and match at $1$ with the now ordered values $C(x,1)$.
+For $g<h$ use $xyg$.
+
+Here is the lower endpoint of the comparison. With
+$z=z(h)$, $m=m(z)$, $\theta=\arccos\rho$, put $w=2\tan(\theta/2)/m$,
+$u_i=(z-z(ih))/m$, $v_i=m z(ih)$ and $a_i=\phi(z(ih))/\phi(z)$.
+Integrating the bivariate density formula for the correlation derivative
+from $\theta=0$ and making the half-angle substitution gives
+\begin{equation}\label{angular}
+ C_{h,\rho}(i,j)=\min(i,j)-\phi(0)\sqrt{a_i a_j}
+ \int_0^w \frac{\exp(-(v_i+v_j)^2y^2/32-(u_i-u_j)^2/(2y^2))}
+                  {1+m^2y^2/4}\,dy .
+\end{equation}
+As $h\downarrow0$, $(u_i,v_i,a_i)\to(\log i,1,i)$ by the normal tail
+ratio and $zm\to1$. For fixed $w$ the limit, obtained by differentiation
+in $w$ and the value at zero, is
+\[
+ B_w(i,j)=i\Phi(\log(j/i)/w-w/2)+j\Phi(\log(i/j)/w-w/2).
+\]
+This decreases continuously from $\min(i,j)$ to zero. Its strict
+decrease gives convergence of the inverse at an interior match.
+Endpoint matches follow using monotonicity and continuity. This justifies
+using the limiting curve in the comparison, even for correlations varying
+with $h$.
+
+\sect{A strict bound near the diagonal}
+It remains to consider three true nulls. Set
+$d_{ij}=1-C_{h,\rho_{ij}}(1,1)$. These numbers are symmetric difference
+probabilities of the first-bin events divided by $2h$. They obey the
+triangle inequality. Suppose all three are at most $1/50$.
+
+Assign the five bins prices $(8,8,8,6,0)$. Sum over the three true nulls,
+subtract 3 for each unordered pair of bins $\{3,4\}$ and add 24 for
+each pair whose bins differ by at least two. This bounds $24\FDP$
+pointwise, as verified in \code{analytic.py} on $5^4$ cells and in
+\code{Tight.lean} directly from the BH rank. The unadjusted price has
+expectation $24\cdot 15h/4$.
+
+On a pair with $d>0$ the angular formula reads
+\[
+ d=\frac{\phi(0)}m\int_0^\theta e^{-z^2\tan^2(v/2)/2}\,dv .
+\]
+Since $z>1.9$ and $zm<1$, substituting $m/16$ for $\theta$ gives
+at least $\phi(0)e^{-1/512}/16>1/50$. Thus $\theta<m/16$.
+Also $4-C(4,4)\ge d$ by comparing the angular integrands, with both
+probabilities divided by $h$. Write $B$ for the probability of a bin gap
+of at least two. For $1\le i<j=i+1\le4$ the angular integrand for
+$i-C(i,j)$, in the original angle $v$, is
+\[
+ \frac{\phi(0)}m\sqrt{a_i a_j}\,
+ \exp\left(-\frac{(z(ih)+z(jh))^2\tan^2(v/2)}8
+           -\frac{(z(ih)-z(jh))^2\cot^2(v/2)}8\right).
+\]
+Now $a_i\le i$ by monotonicity of $M$, $\cot(v/2)\ge1.99/v$ on this
+range, and $z(ih)-z(jh)\ge m\log(4/3)$. The last bound follows from
+$-dz(p)/d\log p=m(z(p))$. Using $0.995\log(4/3)>0.28$,
+\[
+ B\le 2h\sum_{i=1}^3(i-C(i,i+1))
+ \le 2hd\cdot12\exp(1/512-(16\cdot0.28)^2/2)<2hd/10.
+\]
+The pair $\{3,4\}$ has probability at least $2hd-B$, giving expected
+adjustment at most $27B-6hd<0$. A zero-distance pair contributes zero.
+This proves strictness unless all three true nulls coincide.
+
+\sect{A joint restriction on two decisions}\label{gates}
+Write $A=P_4$, $Z=-X_4$, $D_j=\ind_{\{A>jh\}}$. Nondecreasing
+Borel maps imply $D_j=\ind_{\{\Phi(Z)\le t_j h\}}$ almost surely
+with $0\le t_3\le t_2\le1/h$. The orientation makes failure of a BH
+threshold a lower-tail event. If $t_2\ge3$, select one true $p$-value $P$
+and put
+\begin{equation}\label{J}
+ J=\tfrac12D_2(\ind_{\{b(P)=0\}}-\ind_{\{b(P)=1\}})
+      -\mu D_3\ind_{\{b(P)=0\}} .
+\end{equation}
+Let $\rho$ be the correlation of $\Phi^{-1}(P)$ and $Z$. Then
+\[
+ \E J/h=C(1,t_2)-\tfrac12 C(2,t_2)-\mu C(1,t_3).
+\]
+With $\mu\ge0$ this is nonpositive if $\rho\le0$, by monotonicity
+of the conditional failure probability in $P$. The same holds at
+$\rho=1$ because both initial bins fail the second threshold.
+
+\begin{lemma}\label{cut}
+For $t_2\ge3$ choose a row in Table~\ref{tab} according to $t_3$.
+Then $1000\E J/h\le p$, where $p$ is the entry in the applicable
+level column. Either adjacent bound applies at a shared endpoint.
+\end{lemma}
+\begin{table}[ht]
+\centering\small
+\caption{Costs for the same alternative at two ranks.}\label{tab}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+$t_3$ & $1000\mu$ & $(0,.02]$ & $[.02,.05]$ & $[.05,.10]$\\
+\midrule
+$[0,1.4]\cup[2.5,\infty)$&0&161&161&161\\
+$[1.4,1.7]$&230&58&50&41\\
+$[1.7,1.9]$&230&56&39&29\\
+$[1.9,2.0]$&230&56&33&22\\
+$[2.0,2.1]$&210&57&41&31\\
+$[2.1,2.2]$&200&57&44&35\\
+$[2.2,2.5]$&170&68&60&51\\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{proof}
+Consider $0<\rho<1$. Match $B_v(1,3)=C(1,t_2)$. Lemma~\ref{cross}
+gives $C(2,t_2)\ge B_v(2,3)$, so
+\[
+ C(1,t_2)-\tfrac12 C(2,t_2)
+ \le\max_{v\ge0}\{B_v(1,3)-B_v(2,3)/2\}<0.161.
+\]
+In fact $\partial_v B_v(x,t)=-\sqrt{xt}\phi(0)
+\exp(-v^2/8-\log^2(t/x)/(2v^2))$. The maximum occurs at
+$v=\sqrt{\log(9/2)}$ and lies between $0.16051079843715$ and
+$0.16051079843716$. This proves the first row.
+
+For the remaining rows let $t$ be the left endpoint of the $t_3$
+interval. Make a second match $C(1,1)=2\Phi(-w/2)$. It gives
+$C(1,t_3)\ge B_w(1,t)$ by the same lemma with coordinates interchanged.
+Use the same uniform quantile in the first two bins of $P$ and compare
+the conditional probabilities of $D_2$. Their normal arguments differ
+by $\cot\theta$ times the difference of the latent coordinates.
+The mean difference of the coordinates is $2(M(h)-M(2h))$, by
+direct integration. Thus
+\begin{equation}\label{lip}
+ C(1,t_2)-\tfrac12 C(2,t_2)\le\phi(0)\cot\theta\{M(h)-M(2h)\}.
+\end{equation}
+
+For $q\le0.02$ we use the inequalities
+\begin{equation}\label{mills}
+ w\le\tan\theta/m,\qquad M(h)-M(2h)\le m\log2 .
+\end{equation}
+For the first, compare $1-C(1,1)$ with $2\Phi(\tan\theta/(2m))-1$.
+With $u=\tan(\theta/2)$ the logarithm of the ratio of the two angular
+derivatives is
+\[
+ 2\log(1-u^2)-2\log(1+u^2)
+ +\frac{u^2}{2}\left(\frac{1}{m^2(1-u^2)^2}-z^2\right).
+\]
+As a series in $u^2$ the first coefficient is negative since
+$1/m<z+1/z$, the usual Mills bound from integration by parts.
+For $k\ge2$ the coefficient $k/(2m^2)-4\cdot\ind_{\{k\text{ odd}\}}/k$
+is positive since $1/m>z>1.9$. Dividing by $u^2$ shows there is
+only one change of derivative ordering. The difference of the functions
+first decreases and then increases, with endpoints $0$ and $-h$.
+This proves the first inequality.
+
+For the second inequality write $a(x)=1/m(x)-x$. The inverse Mills
+derivative is $a(x)/m(x)<1$ by positivity of the truncated normal
+variance, so $a$ is decreasing. Also $m'=-ma$ and $m$ is convex.
+For $x\ge1.9$ one has
+\begin{equation}\label{cf}
+ a(x)\le m(x)/(1+0.7m(x)^2).
+\end{equation}
+To see this, let $I_k=\int_0^\infty v^k e^{-xv-v^2/2}dv$. Integration
+by parts gives $m(x)=I_0=1/(x+I_1/I_0)$ and
+$I_k/I_{k-1}=k/(x+I_{k+1}/I_k)$. Truncate after ten reciprocal steps
+by replacing the positive remainder with zero. Starting from $(A,B)=(0,1)$,
+update $(A,B)\gets(10B,10xB+10kA)$ for $k=10,\ldots,1$.
+The even number of decreasing steps gives $m(x)\ge A/B$.
+With $10x=19+v$, the polynomial
+\[
+ 100BA^2-(10B-10xA)(10B^2+7A^2)
+\]
+has degree 26 and all its coefficients are positive, as checked by
+integer multiplication in \code{analytic.py}. The function
+$y^2/(1+0.7y^2)+xy-1$ increases for $y>0$, proving \eqref{cf}.
+For $x=z(2h)>1.9$ we have $z-x\le m(x)\log2$. Convexity yields
+$m(z)\ge m(x)-m(x)^2a(x)\log2\ge a(x)$. Now integrate
+$a(z(hs))\,ds/s$ from 1 to 2 to get the second part of \eqref{mills}.
+
+Combining these estimates gives
+\[
+ 1000\,\E J/h\le \min(161,277/w)-1000\mu B_w(1,t).
+\]
+For $w\ge6$ the first term suffices. On each of 6000 equal intervals
+from 0 to 6 take the first term at the left endpoint, using 161 at zero,
+and the subtracted term at the right endpoint.
+
+For the higher levels use the intervals $[.02,.05]$, $[.05,.075]$,
+$[.075,.10]$, writing $l,u$ for the associated endpoints of $h$.
+The difference in \eqref{lip} increases with $h$ by the integral
+representation just given. On each of 384 equal correlation intervals
+$[\alpha,\beta]$ bound $\cot\theta$ by $\beta/\sqrt{1-\beta^2}$,
+using just 161 as the first bound in the last cell. On the other hand
+\[
+ C(1,t)\ge\frac1{256}\sum_{j=1}^{256}
+ \Phi\left(\frac{\alpha z(lj/256)-z(lt)}{\sqrt{1-\alpha^2}}\right).
+\]
+The rectangle increases with $\rho$. For $0<s\le1$ the derivative
+of $\alpha z(hs)-z(ht)$ with respect to $\log h$ is
+$m(z(ht))-\alpha m(z(hs))\ge0$, and the conditional probability
+decreases with $s$, giving the lower right sum. Subtract its cost from
+the smaller of the two first-term bounds. The ball arithmetic checks
+of these inequalities are \code{analytic.py} and \code{finite.py},
+at 128 and 96 bits, respectively.
+\end{proof}
+
+\sect{A certificate on the remaining configurations}\label{cert}
+Order the three numbers $100d_{ij}$ as $x\le y\le z'$. The case
+$z'\le2$ has been proved. For $2\le z'\le48$ mark the longest edge.
+For $z'\ge48$ and $x\ge60$ use the symmetric case B. Otherwise mark
+the shortest edge. If its length belongs to $[a,b]$, the other edges
+have length at least $\max(a,48-b)$ by the triangle inequality.
+This gives Table~\ref{reg}. No joint exchangeability is assumed.
+\begin{table}[ht]
+\centering\small
+\caption{Geometry in units of $100d_{ij}$.}\label{reg}
+\begin{tabular}{@{}clll@{}}
+\toprule
+Case&Marked edge&Other edges&Retained decision\\
+\midrule
+A&$[2,48]$&$[0,48]$&none\\
+B&none&all in $[60,100]$&$D_2$\\
+C&$[6,15]$&$[33,100]$&$D_2$\\
+D&$[15,30]$&$[18,100]$&$D_2$\\
+E&$[30,44]$&$[30,100]$&$D_2$\\
+F&$[0,6]$&$[42,100]$&$D_2$ if $t_2\le3$, else $D_3$\\
+G&$[44,60]$&$[44,100]$&$D_2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only when retaining $D_3$ in F, take $P$ in \eqref{J} to be the unmarked
+vertex and set $L=\FDP-J$. Elsewhere use $L=\FDP$. Denote the retained
+indicator by $D$ with cut $t$. In A all its final coefficients vanish.
+
+\subsection{Pointwise prices}
+Group the marked endpoints together and leave the third point alone.
+In B take a single group. Let each true null in turn be the anchor.
+If it is in group $i$ and bin $k<4$, its state $c$ comprises the two
+remaining true bins, sorted within each group, and $D$. Let $n_{jl}(c)$
+count remaining true nulls in group $j$ with bin at most $l$.
+The score for this anchor is
+\[
+ W_{i,k,0}+\sum_{j,l}W_{i,k,j,l}n_{jl}(c)+W^D_{i,k}D
+       +U_{i,k-1}(c)-U_{i,k}(c),
+\]
+where $l=0,\ldots,3$, $U_{i,-1}=U_{i,3}=0$, and empty groups are
+omitted. A bin-4 anchor has score zero. Set $S=600000$.
+The supplied integer arrays $W,U,\nu$ satisfy
+\begin{equation}\label{cell}
+ SL\le\sum_{\rm anchors}\mathrm{score}+
+ \ind_E D\sum_i\nu_i,\qquad \nu_i\ge0,
+\end{equation}
+where $E$ is the event that at least one true $p$-value is at most $4h$.
+The checker enumerates all alternative bins consistent with $D$.
+The ungrouped verifier also computes \eqref{cell} on all $5^4$ labelled
+states for every row. On $E^c$ both sides vanish.
+
+\subsection{From conditional moves to bivariate tables}
+For the anchor in bin $k$ use latent value $\Phi^{-1}((k+V)h)$ with a
+common uniform $V$. Regress all other coordinates, including $Z$, on
+the anchor and use one residual vector for all four bins, independent
+of $V$. This coupling is valid for singular matrices. A companion with
+nonnegative correlation moves forward: a true bin can only increase,
+and $D$ can only decrease. For negative correlation the moves are reversed.
+
+An elementary forward move increases one true bin by one, sorting its
+group again, or changes $D$ from one to zero. For each $i,k$ the checks
+require $U_{i,k}$ to be nonincreasing along every forward move. For a
+move type $e$, determined by group and threshold or by $D$, let
+$B_{i,k,e}$ be the largest decrease. Consequently the increase of the
+potential under any path of moves is bounded by the sum of these costs
+on reverse steps. This comparison still holds if several coordinates
+change simultaneously, since they can be processed in any order.
+
+The anchor's four bins have equal probability $h$. Summing the potential
+terms in expectation and dividing by $h$ gives
+\[
+ \sum_{k=0}^2 \E[U_{i,k}(c^{(k+1)})-U_{i,k}(c^{(k)})],
+\]
+where $c^{(k)}$ is the state under the coupling. Each companion crosses a
+given threshold at most once in a single transition. For a true threshold
+$v=l+1$ or the retained cut $v=t$, put
+$c_k=C(k+1,v)-C(k,v)$. These are exactly the conditional probabilities of
+being below the threshold. On a negatively correlated companion the reverse
+crossing probability equals $c_{k+1}-c_k$. Hence its total price in units
+of $h$ for this threshold is bounded by
+\[
+ \sum_{k=0}^3 W_k c_k+
+ \ind_{\{\rho<0\}}\sum_{k=0}^2 B_{i,k,e}(c_{k+1}-c_k).
+\]
+The extra price in \eqref{cell} uses $\Pr(E,D=1)/h\le\min(t,12)$.
+
+Sum over the two orientations of a true pair using the symmetry of its
+bivariate table. For each group type take separate suprema, including
+the multiplicity of that type. For each retained decision price add
+$\nu_i\min(t,12)$ before taking the supremum. Add the constant scores,
+and add $Sp/1000$ in the case using Lemma~\ref{cut}. Divide by $S$.
+This is an upper bound on $\FDR/h$. The separate maximizers need not
+be consistent with each other.
+
+
+\subsection{The continuous inequalities}
+The certificate in \code{dawn/tight} has 664 rows. In each row $q$
+ranges over a closed interval, using the limiting table at zero.
+Use the six endpoints
+\[
+ 0,\quad 10^{-6},\quad 10^{-3},\quad .02,\quad .05,\quad .10 .
+\]
+Each of the five intervals is divided into 64 parts in the coordinate
+$1/z(h)^2$, with value zero at zero. A row covers one or several whole
+parts. For each case and cut range, \code{review.py} checks that the
+parts exactly tile the required range and that the correction is valid
+throughout. The cut ranges in \code{rules.py} are in tenths of $h$
+for the unscaled probability. Their final marker denotes infinity.
+The numerical units for the rectangles are $1/P_0$, $P_0=10^7$.
+
+\paragraph{True pairs.}
+For $\rho\ge0$ the value $g=C(1,1)$ ranges over the interval specified
+by the edge distance. Use Lemma~\ref{cross} and the endpoint extension
+with $g$ fixed. For $\rho\le0$, $C_{h,\rho}(x,y)$ increases in $h$ and
+in $\cot(\theta/2)\in[0,1]$. To verify the first assertion, put
+$F(h)=hC_{h,\rho}(x,y)$, $a=\Phi^{-1}(hx)$, $b=\Phi^{-1}(hy)$,
+$v=x/\phi(a)$ and $w=y/\phi(b)$. Differentiation gives
+\[
+ F''(h)=\phi_2(a,b;\rho)\{2vw-\rho(v^2+w^2)\}\ge0.
+\]
+Use $F(0)=0$ and continuity at singular endpoints. This branch can
+only arise for $100d\ge100(1-h)\ge97.5$ and is checked whenever the
+integer upper endpoint is at least 98. The whole nonpositive branch
+is then included.
+
+\paragraph{Alternative decisions.}
+Within finite cut ranges subdivide $[0,10]$ into steps of $0.01$
+and $[10,20]$ into steps of $0.02$. Match at the integer $r$ nearest
+the cut midpoint after restriction to $[1,4]$.
+For positive correlation use $g=C(r,t)$ and the monotonicity on both
+sides of $r$ from Lemma~\ref{cross}, so only opposite corner values of
+$(h,t)$ are needed. For negative correlation the four bin probabilities
+of $D=1$ are nondecreasing and at most $\min(1,ht/(1-4h))$, by integrating
+the conditional probability also over the remaining mass beyond $4h$.
+Any such vector is a nonnegative combination of suffix indicators with
+sum of coefficients bounded by that cap. For the unbounded interval
+$t\ge t_0$, the positive-branch coefficients on the cumulative quantities
+$C(j,t)$ for $j>1$ are verified to be nonpositive. Match at $r=1$.
+At fixed $g$ the lower endpoint $h=0,t=t_0$ bounds these terms in the
+required direction by Lemma~\ref{cross}. Use the full suffix cap one
+on the other branch. In A all retained-decision coefficients and
+surcharges are checked to vanish.
+
+\paragraph{Subdivision and inversion.}
+After choosing the endpoints of each cell only one monotone parameter
+remains, either a matched value or a cotangent. Start with its full
+range. On each interval evaluate positive prices at upper bounds and
+negative prices at lower bounds. The program keeps a running maximum
+of upper evaluations. It can discard a node if its bound is within
+$SP_0/25000$ of that maximum or below it. Otherwise bisect down to
+integer width one and include the whole terminal bound in the maximum.
+The tolerance is added back once per price type. Inverting a decreasing
+angular table uses only comparisons separated from the target by
+$10^{-6}$. If no bracket endpoint can be certified, use zero or the
+trivial upper rectangle value on the missing side. This does not
+require monotonicity of rounded approximations.
+
+\paragraph{Arithmetic assumptions and error budget.}
+The verifier reuses \code{night/low/copula.hpp}. Here are the details
+needed to interpret its output. The integrand including its constant
+in \eqref{angular} has form
+\[
+ f(y)=c\exp(-Ay^2-B/y^2)/(1+\lambda y^2),\qquad
+ 0<c<10,\quad 0\le A<1,\quad 0\le B<200 .
+\]
+The coefficient bounds are checked with 128-bit Arb ball arithmetic
+\cite{Arb}, including the limiting row. Omit $[0,2^{-28}]$, with cost
+at most $10\cdot2^{-28}$. On each dyadic interval $[D,2D]$ through
+32 use $N=128$ equal cells, Simpson integration for full cells and
+the integrated quadratic interpolant on the last partial cell.
+If $D\le y\le2D$ and $|\xi-y|\le D/2$, then $|\arg\xi|\le\pi/6$ and
+$|f(\xi)|\le c$. Cauchy's estimate gives
+$|f^{(k)}(y)|\le k!c(2/D)^k$. The sum of Simpson errors is bounded by
+$32(2/15)c/N^4$ and the single partial-cell error by $8c/N^4$,
+using $|s(s-1/2)(s-1)|\le1/16$ on $[0,1]$. These three errors sum
+to less than $5\cdot10^{-7}$. Beyond 32 we use monotonicity and the
+trivial lower bound zero.
+
+Assume IEEE 754 binary64 round-to-nearest and the indicated compilation
+flags. Nonzero binary constants are individually checked within relative
+error $2^{-46}$ and magnitude between $10^{-30}$ and $10^6$.
+A level $h\le10^{-20}$ may be replaced by zero in support tests only,
+with outward integer padding. Nodes and their squares are exact dyadics.
+For an exponential argument $v\ge40$ return zero. Otherwise look up
+$e^{-\lfloor32v\rfloor/32}$ and evaluate the residual through degree
+eight, with truncation error at most $32^{-9}/9!$.
+The relative error in forming $v$ is below $3\cdot10^{-14}$ for
+positive $v$, so its absolute error below the cutoff is less than
+$1.3\cdot10^{-12}$. With $10^{-14}$ per Horner operation the
+exponential error is less than $2\cdot10^{-12}$, the node error less
+than $3\cdot10^{-11}$. At most 4224 cell updates are made with
+running values below 357 in absolute value. Allowing $10^{-12}$ per
+update and $10^{-9}$ for a partial cell keeps the additional absolute
+error below $10^{-8}$. Outward padding by 15 units of $1/P_0$ covers
+both integration and conversion in the price tables. For the negative
+branch the cotangent conversion is bracketed by factors $1\pm10^{-12}$.
+
+Integer multiplication uses signed 64-bit arithmetic with overflow
+traps. The absolute coefficient sum per sign and price type is below
+$2\cdot10^9$, every rectangle is bounded by $5P_0$, each $\nu_i<10^8$
+and the constant is less than $10^9$ in magnitude. There are at most
+four price types. These limits keep all final sums below $10^{18}$
+in absolute value. The fifth threshold slots of the reused verifier
+have zero coefficients.
+
+\subsection{Outcome and reproducibility}
+In units of $1/(SP_0)$, the maximal certified upper bounds on $\FDR/h$
+in cases A through G are as follows.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Case & Rows & Largest integer bound\\
+\midrule
+A&5&22\,288\,784\,028\,054\\
+B&259&22\,479\,186\,003\,241\\
+C&60&22\,155\,074\,336\,260\\
+D&60&21\,850\,491\,700\,608\\
+E&60&21\,957\,738\,755\,421\\
+F&100&22\,449\,099\,636\,764\\
+G&120&22\,323\,476\,170\,874\\
+\bottomrule
+\end{tabular}
+\end{center}
+Every entry is strictly below $15SP_0/4=22\,500\,000\,000\,000$.
+Together with the strict comparison near the diagonal and the equality
+calculation this proves Theorem~\ref{main}.\hfill$\square$
+
+\clearpage
+\section*{\textcolor{pine}{Reproducing the calculation}}
+In the public release, change to the \code{certificates} directory.
+Install the dependencies in
+\code{requirements.txt} and put a C++17 compiler named \code{g++}
+on the executable search path. From \code{dawn/tight} run the following
+commands with assertions enabled.
+\begin{verbatim}
+python -B analytic.py
+python -B finite.py
+python -B independent.py
+python -B review.py --full
+\end{verbatim}
+The first two commands check the analytic estimates for close pairs and
+for the joint cost of two decisions. The third reconstructs the score
+tables independently of the grouped state enumeration. The last command
+rebuilds the continuous tables and checks all
+per-row results against \code{bounds.txt}. Without \code{--full}
+it only checks the certificate structure, integer conditions and
+reported totals. The independent labelled-bin check reconstructs all
+exported prices by mixed finite differences and covers 415,000 states.
+It shares the price data and case definitions with the first checker.
+The file \code{Tight.lean} proves several finite statements using
+Lean 4.36.0 and the discrete BH rank in \code{next/lean/BH.lean}.
+For a separate kernel check of the 664 integer rows, use
+\code{python -B tables.py lean} in the same directory. All 415,000 labelled
+states and the corresponding potential edges were checked. The probability
+arguments, numerical software, import of constants and full theorem remain
+outside this formalization.
+\par\smallskip
+\noindent\textcolor{slate}{\small Gaussian BH Research, v1.4.0.
+The project contributors are Zhehan Tan, Di Wu, Xizhi Yang and Jialuo Zhang.
+AI tools assisted with mathematics, computation and writing.
+This working proof awaits independent peer review.}
+
+\begin{thebibliography}{9}
+\bibitem{BH} Y. Benjamini and Y. Hochberg (1995).
+Controlling the false discovery rate: a practical and powerful approach
+to multiple testing. \emph{Journal of the Royal Statistical Society,
+Series B} \textbf{57}, 289--300.
+\bibitem{Arb} F. Johansson (2017).
+Arb: efficient arbitrary-precision midpoint-radius interval arithmetic.
+\emph{IEEE Transactions on Computers} \textbf{66}, 1281--1292.
+\bibitem{LW} C. Lyu and R. Wang (2026).
+On the false discovery rate of one-sided $p$-values under Gaussian dependence.
+\href{https://arxiv.org/abs/2611.19589v1}{arXiv:2611.19589v1}.
+\bibitem{Plackett} R. L. Plackett (1954).
+A reduction formula for normal multivariate integrals.
+\emph{Biometrika} \textbf{41}, 351--360.
+\end{thebibliography}
+\end{document}

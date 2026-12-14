@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>同簇双备择及两个大小均为 2 的真零方向 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 两方向的交互项</a><a class="subitem" href="#s2">2. 若两组的增益和达到 2，备择必须一近一远</a><a class="subitem" href="#s3">3. 通过切点必须分离</a><a class="subitem" href="#s4">4. 单组期望增益至多为 1</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../next/seven/equal.md">Markdown ↗</a></div><div class="source-path">next/seven/equal.md</div></div><section lang="zh-CN" data-source="next/seven/equal.md"><h1>同簇双备择及两个大小均为 2 的真零方向</h1>
+<p>本节补齐 <a href="next--seven--same.html">same.md</a> 的最后一项，沿用其中 <span data-tex="inline">\phi_{L,J},\psi_i,G_a</span> 的定义。取 <span data-tex="inline">a=b=2</span>，两方向距离为 <span data-tex="inline">0&lt;d&lt;\infty</span>。目标是极限中整个簇的积分减去 4 后严格小于 2。全部有限数值比较见 <a href="../next/seven/equal.py">equal.py</a> 和<a href="../next/seven/equal.txt">运行记录</a>。</p>
+<h2 id="s1">1. 两方向的交互项</h2>
+<p>在 <span data-tex="inline">0&lt;d&lt;3</span> 时，<a href="../next/seven/two.py">two.py</a> 中两个最小通过秩均非增的径向最大化已给出严格总增益界 <span data-tex="inline">&lt;2</span>。在 <span data-tex="inline">d\ge3</span> 时只需证明两组各自单独的期望增益之和至多为 2。事实上同一程序给出的交互项弦积分为</p>
+<div data-tex="display">J(d)=\sum_x c_x C(x,1;d),\qquad
+\begin{array}{c|rrrrr}
+x&amp;2/5&amp;1/2&amp;1&amp;2&amp;5/2\\ \hline
+c_x&amp;-7/3&amp;-32/15&amp;82/15&amp;-16/15&amp;-14/15 .
+\end{array}</div>
+<p>由 <a href="next--seven--one.html">one.md</a> 的导数公式从 <span data-tex="inline">d</span> 积分至无穷，得</p>
+<div data-tex="display">C(x,1;d)\ge\sqrt x\exp[-(\log x)^2/18]C(1,1;d).</div>
+<p>因为积分核的比值在 <span data-tex="inline">u\ge d</span> 时为 <span data-tex="inline">\sqrt x\exp[-(\log x)^2/(2u^2)]</span>。正系数只对应 <span data-tex="inline">x=1</span>，故</p>
+<div data-tex="display">J(d)\le C(1,1;d)\sum_x c_x\sqrt x\exp[-(\log x)^2/18]&lt;0.</div>
+<h2 id="s2">2. 若两组的增益和达到 2，备择必须一近一远</h2>
+<p>单独看任一组，记两个反向备择距离为 <span data-tex="inline">s_1,s_2</span>，积分增益记为 <span data-tex="inline">G</span>，于是</p>
+<div data-tex="display">G=\phi_{2,3}(w)+\phi_{3,4}(v),\qquad
+G\le \min(7/6,\psi_1+\psi_2).</div>
+<p>先给出两个只用距离的界。</p>
+<p><strong>水平集界。</strong> 对每个 <span data-tex="inline">i</span>，将 <span data-tex="inline">\psi_i</span> 看作 <span data-tex="inline">\log W_i</span> 的函数。对 <span data-tex="inline">0&lt;y&lt;1</span>，<span data-tex="inline">\{\psi_i&gt;y\}</span> 是至多两个区间的并，长度至多为</p>
+<div data-tex="display">\ell(y)=\sum_{j=1,2}\left[\log\frac{j(2-y)}{2y}\right]_+ .</div>
+<p>这是由两个三角函数的两端解出。正态密度以均值为中心对称递减，因此同长度居中区间概率最大。按水平集积分得</p>
+<div data-tex="display">\mathbb E\psi_i\le F(s_i)=\int_0^1\{2\Phi(\ell(y)/(2s_i))-1\}\,dy,\qquad F(0)=1.</div>
+<p>被积函数非增，程序用 256 等分的左和作上界。</p>
+<p><strong>超过 1 的部分。</strong> 若 <span data-tex="inline">w=v</span>，则 <span data-tex="inline">G\le1</span>。若 <span data-tex="inline">w&lt;v</span>，给出 <span data-tex="inline">w,v</span> 的是不同备择。固定任一备择 <span data-tex="inline">i</span>。若它给出 <span data-tex="inline">w</span>，则第二项至多为 <span data-tex="inline">1/2</span>。若它给出 <span data-tex="inline">v</span>，则第一项至多为 <span data-tex="inline">2/3</span>。因此对每个 <span data-tex="inline">i</span> 都有</p>
+<div data-tex="display">G\le1+[\phi_{2,3}(X'_i)-1/2]_+
+       +[\phi_{3,4}(X_i)-1/3]_+.</div>
+<p>对峰值为 <span data-tex="inline">h</span> 的函数 <span data-tex="inline">\phi_{L,J}</span>，直接分段积分可得</p>
+<div data-tex="display">\int_0^\infty [\phi_{L,J}(x)-b]_+\frac{dx}x
+=(2-b)\log\frac{2-b}{2-h}-b\log\frac hb,\qquad 0&lt;b&lt;h.</div>
+<p>代入 <span data-tex="inline">(h,b)=(2/3,1/2),(1/2,1/3)</span>，相加再除以 <span data-tex="inline">\sqrt{2\pi}</span>，结果小于 <span data-tex="inline">0.030</span>。由对数密度上界得</p>
+<div data-tex="display">\mathbb EG\le\min\left\{7/6,\ F(s_1)+F(s_2),\ 1+\frac{0.030}{\max(s_1,s_2)}\right\}. \tag{1}</div>
+<p>零分母时忽略最后一项。</p>
+<p>另一组相应的距离至少为 <span data-tex="inline">(3-s_i)_+</span>。设 <span data-tex="inline">s_1\le s_2</span>，将 <span data-tex="inline">s_i</span> 以 <span data-tex="inline">0.01</span> 为宽度分格，最后一格为 <span data-tex="inline">[3,\infty)</span>。在本组用各格下端点，在另一组用 <span data-tex="inline">3</span> 减各格上端点后取正部，均给出 (1) 的上界。函数 <span data-tex="inline">\mathtt{near\_far}</span> 检查了全部组合。如果两组期望增益之和至少为 2，则必有 <span data-tex="inline">s_1&lt;0.6,s_2\ge2.4</span>。同样的结论也适用于另一组。两组的近备择必为不同坐标，且每一组都满足</p>
+<div data-tex="display">\mathbb E G\ge 2-(1+0.030/2.4)=0.9875. \tag{2}</div>
+<h2 id="s3">3. 通过切点必须分离</h2>
+<p>以下只看其中一组。记近备择距离为 <span data-tex="inline">s\le0.6</span>，远备择距离为 <span data-tex="inline">t\ge2.4</span>，它们在第 4 秩的通过起点为 <span data-tex="inline">X=cW_s,Y=eW_t</span>，在第 3 秩为 <span data-tex="inline">X'=c'W_s,Y'=e'W_t</span>。不同权重可以相关。记 <span data-tex="inline">Z\sim N(0,1)</span>，<span data-tex="inline">W_s=\exp(sZ-s^2/2)</span>。</p>
+<p>首先 <span data-tex="inline">c\le6</span>。否则由 <span data-tex="inline">v=\max(X,Y)</span>，</p>
+<div data-tex="display">\mathbb E G\le \frac23+\frac12\Pr(X\le4)+\mathbb E\phi_{3,4}(Y)
+\le\frac23+\frac12\Phi\left(\frac{\log(4/6)}{0.6}+0.3\right)
++\frac{2\log(4/3)}{2.4\sqrt{2\pi}}&lt;0.9875 .</div>
+<p>最后一项来自 <span data-tex="inline">\phi_{3,4}</span> 的对数积分。另一方面 <span data-tex="inline">c'\ge50</span>。否则在另一组，这一备择距离至少为 <span data-tex="inline">2.4</span>，秩 3 切点系数仍为 <span data-tex="inline">c'</span>。由 <span data-tex="inline">w</span> 不超过该起点及 (2)，产生矛盾</p>
+<div data-tex="display">\mathbb EG_{\rm other}\le\frac12+\frac13\mathbb E\min(2,50W_{2.4})&lt;0.9875.</div>
+<p>交换两组得到 <span data-tex="inline">e\le6,e'\ge50</span>。故</p>
+<div data-tex="display">\Pr(Y&gt;1)\le\Phi\left(\frac{\log6}{2.4}-1.2\right)&lt;\Phi(-0.4),\qquad
+\Pr(X'\le2.5)\le0.001s. \tag{3}</div>
+<p>第二式在 <span data-tex="inline">s=0</span> 时显然。若 <span data-tex="inline">s&gt;0</span>，用标准正态上尾小于密度除以自变量，取 <span data-tex="inline">b=\log20-0.6^2/2</span>，上界为 <span data-tex="inline">s\phi(b/0.6)/b</span>。式 (2) 还排除 <span data-tex="inline">c=0</span>，因为此时 <span data-tex="inline">\mathbb EG\le2/3+2\log(4/3)/(2.4\sqrt{2\pi})</span>。</p>
+<h2 id="s4">4. 单组期望增益至多为 1</h2>
+<p>定义</p>
+<div data-tex="display">D_+=\min(1,(X-2)_+),\quad D_-=\min(1,(2-X)_+),\quad
+m(y)=2/3-\phi_{2,3}(y).</div>
+<p>逐点有下式。</p>
+<div data-tex="display">G-1\le -D_+/3 +D_+[1/2-m(Y')]_+
+-\tfrac12 D_-\mathbf1_{\{Y\le1\}}+\mathbf1_{\{X'\le2.5\}}. \tag{4}</div>
+<p>验证如下。</p>
+<ul>
+<li><span data-tex="inline">X\ge2</span> 时，<span data-tex="inline">X'\ge 50X/6&gt;4</span>。若 <span data-tex="inline">v\ge4</span>，则 <span data-tex="inline">G\le2/3</span>。若 <span data-tex="inline">v&lt;4</span> 且 <span data-tex="inline">w=v</span>，则 <span data-tex="inline">G=2-v/2</span>。其余情况必有 <span data-tex="inline">w=Y'&lt;v=X</span>，于是 <span data-tex="inline">G-1\le D_+/6-m(Y')</span>。用 <span data-tex="inline">0\le D_+\le1</span> 即得 (4)。</li>
+<li><span data-tex="inline">X&lt;2,Y\le1</span> 时，<span data-tex="inline">v\le2</span> 且 <span data-tex="inline">G\le v/2\le1-D_-/2</span>。若 <span data-tex="inline">X&lt;2,Y&gt;1</span>，只有 <span data-tex="inline">v&gt;2,w&lt;v</span> 才可能有正增益超过 1。这时 <span data-tex="inline">v=Y</span>，故 <span data-tex="inline">w=X'</span>。要超过 1，须 <span data-tex="inline">\phi_{2,3}(X')&gt;1/2</span>，这要求 <span data-tex="inline">X'&lt;2.5</span>。</li>
+</ul>
+<p>在 <span data-tex="inline">0&lt;r\le1/2</span> 时，<span data-tex="inline">m(Y')&lt;r</span> 要求 <span data-tex="inline">2-3r&lt;Y'&lt;2+1.5r</span>。于是</p>
+<div data-tex="display">\Pr(m(Y')&lt;r)\le\frac{\log((2+1.5r)/(2-3r))}{2.4\sqrt{2\pi}} .</div>
+<p>取 <span data-tex="inline">r=1/8,2/8,3/8,4/8</span>，四项上界分别小于标准正态在 <span data-tex="inline">1.65,1.24,0.92,0.57</span> 以上的尾概率。将 <span data-tex="inline">[1/2-m(Y')]_+</span> 写成 <span data-tex="inline">0&lt;r\le1/2</span> 上对应指标的积分，并用四等分右和上界它。对任一给定概率的事件，随 <span data-tex="inline">Z</span> 非减的 <span data-tex="inline">D_+</span> 在上尾积得最多，随 <span data-tex="inline">Z</span> 非增的 <span data-tex="inline">D_-</span> 在下尾积得最多。因此无须假定两权重独立，(3)、(4) 给出</p>
+<div data-tex="display">\mathbb E(G-1)\le
+\mathbb E\big[k(Z)D_+-\tfrac12 D_-\mathbf1_{\{Z\ge-0.4\}}\big]+0.001s,
+\quad k(z)=-\frac13+\frac18\sum_{x\in\{0.57,0.92,1.24,1.65\}}\mathbf1_{\{z\ge x\}}.
+\tag{5}</div>
+<p>若 <span data-tex="inline">s=0</span>，则 <span data-tex="inline">D_+,D_-</span> 为常数，<span data-tex="inline">\mathbb E k(Z)&lt;0</span>，结论成立。以下设 <span data-tex="inline">s&gt;0</span>，写 <span data-tex="inline">X=2\exp(s(Z+\lambda))</span>。令 <span data-tex="inline">p=z+\lambda</span>。用指数函数在区间上的切线和弦及 <span data-tex="inline">s\le0.6</span>，得</p>
+<div data-tex="display">\min(5/3,2p_+)\le D_+/s\le 2.5p_+,\qquad
+D_-/s\ge\min(5/3,1.4(-p)_+).</div>
+<p>其中上升段的端点为 <span data-tex="inline">\log(3/2)</span>，下降段的端点为 <span data-tex="inline">-\log2</span>。以下验证 (5) 中的期望小于 <span data-tex="inline">-0.01s</span>。</p>
+<ul>
+<li><span data-tex="inline">\lambda\le-2</span> 时，正项至多为 <span data-tex="inline">(5s/12)\mathbb E(Z-2)_+</span>。在 <span data-tex="inline">-0.4\le Z\le0</span> 上，负项的绝对值至少为 <span data-tex="inline">5s/6</span>。两者相减小于 <span data-tex="inline">-0.01s</span>。</li>
+<li><span data-tex="inline">\lambda\ge2</span> 时，取 <span data-tex="inline">B=\min(1,s\lambda)\ge s</span>。在 <span data-tex="inline">-1\le Z\le0.5</span> 上，<span data-tex="inline">D_+\ge B</span>，<span data-tex="inline">k=-1/3</span>。正项只可能在 <span data-tex="inline">Z\ge1.24</span>，那里 <span data-tex="inline">D_+\le2.5B(1+Z/2)</span>。故期望至多为 <span data-tex="inline">B\{(5/12)\mathbb E[(1+Z/2)\mathbf1_{Z\ge1.24}]-\Pr(-1\le Z\le0.5)/3\}&lt;-0.01s</span>。</li>
+<li>在 <span data-tex="inline">[-2,2]</span> 内将 <span data-tex="inline">\lambda</span> 按 <span data-tex="inline">0.1</span> 等分。每格 <span data-tex="inline">[l,h]</span> 中，<span data-tex="inline">k&lt;0</span> 的项用 <span data-tex="inline">p=z+l</span> 的 <span data-tex="inline">D_+</span> 下界，<span data-tex="inline">k&gt;0</span> 的项用 <span data-tex="inline">p=z+h</span> 的上界，<span data-tex="inline">D_-</span> 用 <span data-tex="inline">p=z+h</span> 的下界。所得分段仿射函数在每段 <span data-tex="inline">[L,H]</span> 的积分为 <span data-tex="inline">A\{\phi(L)-\phi(H)\}+B\{\Phi(H)-\Phi(L)\}</span>，其中 <span data-tex="inline">A,B</span> 为斜率与截距。程序逐格以 Arb 验证。</li>
+</ul>
+<p>由 (5)，每组均有 <span data-tex="inline">\mathbb E G\le1</span>。因此两组增益和若达到 2，就不能超过 2。加上第 1 节严格负的交互项，得到所需严格不等式。运行方式与 <a href="next--seven--same.html">same.md</a> 一致，将脚本名改为 <a href="../next/seven/equal.py">equal.py</a>。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

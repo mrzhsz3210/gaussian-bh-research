@@ -1,0 +1,185 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>只投影到备择方向的单侧 BH 界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　六维中的范围</a><a class="subitem" href="#s2">2　任意维数的投影界</a><a class="subitem" href="#s3">3　把连续水平和相关系数压到一维网格</a><a class="subitem" href="#s4">4　端点的积分上界</a><a class="subitem" href="#s5">5　核验范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/projected.md">Markdown ↗</a></div><div class="source-path">dawn/n5/projected.md</div></div><section lang="zh-CN" data-source="dawn/n5/projected.md"><h1>只投影到备择方向的单侧 BH 界</h1>
+<p>沿用<a href="dawn--n5--cone.html">条件秩证明</a>的高斯单侧模型，任意半正定相关矩阵和非降 Borel 备择均可。记 <span data-tex="inline">K</span> 为总项数，<span data-tex="inline">n</span> 为真零数，<span data-tex="inline">m=K-n</span> 为备择数。以下各段假设 <span data-tex="inline">1\le n&lt;K</span>。将所有备择方向的非负线性组合组成的闭凸锥记作 <span data-tex="inline">C</span>，令</p>
+<div data-tex="display">w_i=\max_{\xi\in C,\ \|\xi\|\le1}(-\langle v_i,\xi\rangle),
+ \qquad w=\max_{i\ \mathrm{真零}}w_i.</div>
+<p>即任一真零与任一非零非负备择组合的相关系数都至少为 <span data-tex="inline">-w</span>。只有一个备择时，这就是逐对相关系数的条件。</p>
+<h2 id="s1">1　六维中的范围</h2>
+<p>下表各列给出 <span data-tex="inline">w</span> 的允许上限。在整段 <span data-tex="inline">0&lt;q\le q_{\max}</span> 都有 <strong><span data-tex="inline">\mathrm{FDR}&lt;q\le s_6(q)</span></strong>。真零之间的相关结构任意。第四列在两个备择相互非负相关时，可直接用作逐对条件的上限，即每个真零与每个备择的相关系数都至少为该数的相反数。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">q_{\max}</span></th>
+<th style="text-align:right">五真一假</th>
+<th style="text-align:right">四真两假</th>
+<th style="text-align:right">四真两假逐对，备择间非负</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.001</td>
+<td style="text-align:right">0.635</td>
+<td style="text-align:right">0.795</td>
+<td style="text-align:right">0.562</td>
+</tr>
+<tr>
+<td style="text-align:right">0.005</td>
+<td style="text-align:right">0.556</td>
+<td style="text-align:right">0.741</td>
+<td style="text-align:right">0.523</td>
+</tr>
+<tr>
+<td style="text-align:right">0.010</td>
+<td style="text-align:right">0.509</td>
+<td style="text-align:right">0.708</td>
+<td style="text-align:right">0.500</td>
+</tr>
+<tr>
+<td style="text-align:right">0.020</td>
+<td style="text-align:right">0.447</td>
+<td style="text-align:right">0.665</td>
+<td style="text-align:right">0.470</td>
+</tr>
+<tr>
+<td style="text-align:right">0.025</td>
+<td style="text-align:right">0.422</td>
+<td style="text-align:right">0.648</td>
+<td style="text-align:right">0.458</td>
+</tr>
+<tr>
+<td style="text-align:right">0.040</td>
+<td style="text-align:right">0.360</td>
+<td style="text-align:right">0.606</td>
+<td style="text-align:right">0.428</td>
+</tr>
+<tr>
+<td style="text-align:right">0.050</td>
+<td style="text-align:right">0.323</td>
+<td style="text-align:right">0.582</td>
+<td style="text-align:right">0.411</td>
+</tr>
+<tr>
+<td style="text-align:right">0.075</td>
+<td style="text-align:right">0.237</td>
+<td style="text-align:right">0.529</td>
+<td style="text-align:right">0.374</td>
+</tr>
+<tr>
+<td style="text-align:right">0.100</td>
+<td style="text-align:right">0.148</td>
+<td style="text-align:right">0.481</td>
+<td style="text-align:right">0.340</td>
+</tr>
+<tr>
+<td style="text-align:right">0.125</td>
+<td style="text-align:right">0.035</td>
+<td style="text-align:right">0.434</td>
+<td style="text-align:right">0.306</td>
+</tr>
+<tr>
+<td style="text-align:right">0.129</td>
+<td style="text-align:right">0.010</td>
+<td style="text-align:right">0.427</td>
+<td style="text-align:right">0.301</td>
+</tr>
+<tr>
+<td style="text-align:right">0.130</td>
+<td style="text-align:right">0.003</td>
+<td style="text-align:right">0.425</td>
+<td style="text-align:right">0.300</td>
+</tr>
+<tr>
+<td style="text-align:right">0.150</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.388</td>
+<td style="text-align:right">0.274</td>
+</tr>
+<tr>
+<td style="text-align:right">0.200</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.290</td>
+<td style="text-align:right">0.205</td>
+</tr>
+<tr>
+<td style="text-align:right">0.250</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.169</td>
+<td style="text-align:right">0.119</td>
+</tr>
+<tr>
+<td style="text-align:right">0.287</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.025</td>
+<td style="text-align:right">0.017</td>
+</tr>
+</tbody>
+</table></div>
+<p>若两个备择的相关系数为 <span data-tex="inline">a&gt;-1</span>，而真零与备择间的每个相关系数都至少为 <span data-tex="inline">-b</span>，则 <span data-tex="inline">w\le b\sqrt{2/(1+a)}</span>。这由系数 <span data-tex="inline">\lambda,\mu\ge0</span> 时组合向量的平方范数</p>
+<div data-tex="display">\lambda^2+2a\lambda\mu+\mu^2
+ =\tfrac{1+a}2(\lambda+\mu)^2+\tfrac{1-a}2(\lambda-\mu)^2</div>
+<p>直接得到。第四列使用 <span data-tex="inline">a\ge0</span> 和第三列除以 <span data-tex="inline">\sqrt2</span> 后向下取整到千分位。若备择之间的相关系数不受限制，<a href="dawn--n5--cone.html">条件秩证明</a>中另一个逐对界仍可单独使用。</p>
+<h2 id="s2">2　任意维数的投影界</h2>
+<p>以下假设 <span data-tex="inline">w&lt;1</span>。令 <span data-tex="inline">c_i</span> 为 <span data-tex="inline">-v_i</span> 在 <span data-tex="inline">C</span> 上的欧氏投影，<span data-tex="inline">y_i=(v_i+c_i)/(1-w_i^2)</span>，<span data-tex="inline">u_i=y_i-v_i</span>。由<a href="dawn--n5--cone.html">条件秩证明第 3 节</a>，</p>
+<div data-tex="display">\|c_i\|=w_i,\quad u_i\perp v_i,\quad
+ \|u_i\|=\frac{w_i}{\sqrt{1-w_i^2}},\quad
+ \langle y_i,v_j\rangle\ge0\quad(j\ \mathrm{备择}).</div>
+<p>对其余真零 <span data-tex="inline">j</span>，由 <span data-tex="inline">c_i\in C</span> 得</p>
+<div data-tex="display">\beta_{ij}:=(-\langle y_i,v_j\rangle)_+
+ \le \frac{(w_iw_j-\rho_{ij})_+}{1-w_i^2}
+ \le\frac{(w^2-\rho_{ij})_+}{1-w^2}. \tag{1}</div>
+<p>仍记 <span data-tex="inline">h=q/K,\ x_k(u)=\Phi^{-1}(khu),\ z_l=-\Phi^{-1}(lh)</span>，以及
+<span data-tex="inline">D_l=\int_0^1(x_l-x_1)\,du,\ A=\phi(0)D_K</span>。对 <span data-tex="inline">-1&lt;\rho&lt;1</span> 令</p>
+<div data-tex="display">H(\rho,q)=\sum_{l=2}^K\int_0^1\int_{x_1(u)}^{x_l(u)}
+ \frac{\phi((z_l+\rho x)/\sqrt{1-\rho^2})}{\sqrt{1-\rho^2}}\,dx\,du.</div>
+<p>当 <span data-tex="inline">0&lt;q&lt;1/2</span>，有</p>
+<div data-tex="display">\frac{\mathrm{FDR}}q
+ \le\frac1K\left(n+
+ \sum_{i\ \mathrm{真零}}\left[A\|u_i\|+
+ \sum_{j\ \mathrm{其他真零},\ |\rho_{ij}|&lt;1}\beta_{ij}H(\rho_{ij},q)\right]\right).
+ \tag{2}</div>
+<p>特别地，令</p>
+<div data-tex="display">P(w,q)=\sup_{-1&lt;\rho&lt;w^2}
+ \frac{w^2-\rho}{1-w^2} H(\rho,q).</div>
+<p>则</p>
+<div data-tex="display">\boxed{\displaystyle
+ \frac{\mathrm{FDR}}q\le\frac nK\left(1+
+ A\frac w{\sqrt{1-w^2}}+(n-1)P(w,q)\right).} \tag{3}</div>
+<p><strong>证明 (2)。</strong> 取真零锚点 <span data-tex="inline">i</span>，使用<a href="dawn--n5--cone.html">条件秩证明式 (1)</a>。固定 <span data-tex="inline">0&lt;u&lt;1</span> 和 <span data-tex="inline">2\le k\le K</span>。将 <span data-tex="inline">x_{k-1}(u)</span> 到 <span data-tex="inline">x_k(u)</span> 等分，步长为 <span data-tex="inline">\delta</span>。在任一步 <span data-tex="inline">x\to x+\delta</span>，对右端样本的独立正交残差 <span data-tex="inline">Z</span> 作平移 <span data-tex="inline">Z\to Z+\delta u_i</span>。改变后的右端样本和左端样本相差 <span data-tex="inline">\delta y_i</span>。原右端和改变后的右端在任何事件上的概率差不超过 <span data-tex="inline">\phi(0)\delta\|u_i\|</span>。</p>
+<p>记 <span data-tex="inline">R_i</span> 为强制第 <span data-tex="inline">i</span> 个 <span data-tex="inline">P</span> 值为零后的最大通过秩。若平移后的右端满足 <span data-tex="inline">R_i\ge k</span> 而左端没有，则右端通过的某秩 <span data-tex="inline">l\ge k</span> 在左端没有通过。因此某个同伴新通过了第 <span data-tex="inline">l</span> 秩。备择的潜变量未减，故该同伴只能是另一真零 <span data-tex="inline">j</span>。若 <span data-tex="inline">\rho_{ij}=1</span>，其潜变量非降。若 <span data-tex="inline">\rho_{ij}=-1</span>，它始终等于锚点的相反数，大于零，无法通过任何秩。其余情形有 <span data-tex="inline">|\rho_{ij}|&lt;1</span>，左端该同伴潜变量服从 <span data-tex="inline">N(\rho_{ij}x,1-\rho_{ij}^2)</span>，新通过的必要条件是该变量落入</p>
+<div data-tex="display">(-z_l,-z_l+\delta\beta_{ij}].</div>
+<p>按 <span data-tex="inline">j,l</span> 取并集上界，对全部小步相加，再让步长趋零。正态密度在所涉紧区间连续，故每一项收敛到对应的黎曼积分。总平移代价为 <span data-tex="inline">\phi(0)(x_k-x_{k-1})\|u_i\|</span>，其余各项为</p>
+<div data-tex="display">\beta_{ij}\int_{x_{k-1}}^{x_k}
+ \frac{\phi((z_l+\rho_{ij}x)/\sqrt{1-\rho_{ij}^2})}
+ {\sqrt{1-\rho_{ij}^2}}\,dx .</div>
+<p>固定 <span data-tex="inline">l</span>，对 <span data-tex="inline">k=2,\ldots,l</span> 求和后积分区间正好拼成 <span data-tex="inline">[x_1,x_l]</span>。最后对 <span data-tex="inline">u</span> 积分，对真零锚点求和即得 (2)。证明中只需给定锚点后单个真零同伴有一维密度。</p>
+<h2 id="s3">3　把连续水平和相关系数压到一维网格</h2>
+<p>设 <span data-tex="inline">Q=q_{\max}</span> 且 <span data-tex="inline">z_K(Q)&gt;\sqrt2-1</span>。以 <span data-tex="inline">s=-x</span> 为变量，将 <span data-tex="inline">H</span> 中的密度替换为</p>
+<div data-tex="display">g(\rho,s,z)=\frac1{\sqrt{1-\rho^2}}
+ \phi\left(\frac{(z-\rho s)_+}{\sqrt{1-\rho^2}}\right).</div>
+<p>记替换后为 <span data-tex="inline">\bar H</span>。在 <span data-tex="inline">s\ge z=z_l\ge z_K(Q)</span> 上有下列性质。</p>
+<ol>
+<li><span data-tex="inline">H\le\bar H</span>，且 <span data-tex="inline">\rho\le0</span> 时相等。</li>
+<li>固定 <span data-tex="inline">\rho</span> 时，<span data-tex="inline">\bar H(\rho,q)</span> 随 <span data-tex="inline">q</span> 非降。确实，按固定比例取 <span data-tex="inline">s</span> 为 <span data-tex="inline">-x_l,-x_1</span> 的凸组合。这段长度随 <span data-tex="inline">q</span> 非降。对 <span data-tex="inline">\log q</span> 求导，<span data-tex="inline">z</span> 的导数是 <span data-tex="inline">-m(z)</span>，<span data-tex="inline">s</span> 的导数是 <span data-tex="inline">-m(-x_l),-m(-x_1)</span> 的相同凸组合，其中 <span data-tex="inline">m(z)=\Phi(-z)/\phi(z)</span> 递减。于是 <span data-tex="inline">z-\rho s</span> 的导数非正。</li>
+<li>固定 <span data-tex="inline">s,z</span> 时 <span data-tex="inline">g</span> 随 <span data-tex="inline">\rho</span> 非降。在 <span data-tex="inline">z-\rho s&gt;0</span> 上，<span data-tex="inline">\partial_\rho \log g</span> 乘以 <span data-tex="inline">(1-\rho^2)^2</span> 等于</li>
+</ol>
+<div data-tex="display">\rho(1-\rho^2)+(s-\rho z)(z-\rho s).</div>
+<p>当 <span data-tex="inline">\rho\ge0</span> 时两项非负。当 <span data-tex="inline">\rho=-r&lt;0</span> 时，该式至少为 <span data-tex="inline">(1+r)^2 z^2-r(1-r^2)&gt;0</span>，因为 <span data-tex="inline">r(1-r)/(1+r)\le(\sqrt2-1)^2</span>。在 <span data-tex="inline">z-\rho s\le0</span> 上必有 <span data-tex="inline">\rho&gt;0</span>，此时直接求导亦得非降。</p>
+<p>故每个相关系数格 <span data-tex="inline">[a,b]</span> 只需用 <span data-tex="inline">(w^2-a)_+\bar H(b,Q)/(1-w^2)</span>。对最左格只须控制开端点 <span data-tex="inline">-1</span> 右侧，完全反向的情况已在第 2 节处理。</p>
+<h2 id="s4">4　端点的积分上界</h2>
+<p>本节所有分位数与 <span data-tex="inline">h</span> 均在 <span data-tex="inline">Q</span> 处。若 <span data-tex="inline">b=0</span>，则 <span data-tex="inline">\bar H(0,Q)=\sum_{l=2}^K D_l\phi(z_l)</span>。若 <span data-tex="inline">b&gt;0</span>，截断改变被积函数时必有 <span data-tex="inline">-x_1(u)&gt;z_K/b</span>，即 <span data-tex="inline">u&lt;\Phi(-z_K/b)/h</span>。又因 <span data-tex="inline">x_l(u)-x_1(u)\le z_1-z_l</span>，得</p>
+<div data-tex="display">0\le\bar H(b,Q)-H(b,Q)\le
+ \frac{\phi(0)\Phi(-z_K/b)}{h\sqrt{1-b^2}}\sum_{l=2}^K(z_1-z_l).</div>
+<p>对 <span data-tex="inline">b\ne0</span>，记 <span data-tex="inline">\sigma=\operatorname{sign}(b)</span>。令 <span data-tex="inline">C_b</span> 为二元高斯 copula，先对 <span data-tex="inline">x</span> 积分，再用 Plackett 公式，可得</p>
+<div data-tex="display">\begin{aligned}
+ H(b,Q)
+ &amp;=\sum_{l=2}^K\frac{C_b(h,lh)/h-C_b(lh,lh)/(lh)}b\\
+ &amp;=\frac1{h|b|}\int_0^{\arcsin|b|}
+ \sum_{l=2}^K\left[
+ \phi(z_1)\phi\left(\frac{z_l-\sigma z_1\sin\theta}{\cos\theta}\right)
+ -\frac{\phi(z_l)}l\phi\left(\frac{z_l(1-\sigma\sin\theta)}{\cos\theta}\right)
+ \right]d\theta .
+ \end{aligned}</div>
+<p>在负半轴，方括号中两项各自随角度非增。正半轴只计算到 <span data-tex="inline">z_1 b&lt;z_K</span> 的结点，故两项各自非降。每一小段分别用第一项的较大端点与第二项的较小端点求上界。</p>
+<h2 id="s5">5　核验范围</h2>
+<p><a href="../dawn/n5/projected.py">核验程序</a>使用 <a href="../dawn/n5/cone.py">cone.py</a> 中的分位数与均值公式，以 96 位 Arb 球算术把角度 <span data-tex="inline">[0,\pi/2]</span> 等分成 32768 格。相关系数结点是这些角度的正弦及其相反数。负半轴从零一直覆盖至 <span data-tex="inline">-1</span>，正半轴到第一个严格超过所需 <span data-tex="inline">w^2</span> 的结点为止。程序核对上述分位数条件，以及式 (3) 括号外乘 <span data-tex="inline">n</span> 后与 <span data-tex="inline">K</span> 之间有严格正余量。第 3 节的估计与 <span data-tex="inline">A</span> 的单调性确保这些余量对整个水平段成立。</p>
+<p>从本目录运行 py -3.11 -B projected.py 即可复算<a href="../dawn/n5/projected.txt">记录</a>，需要 python-flint 和断言。记录中 q 是表中水平上端的千倍，pair 是 <span data-tex="inline">P</span> 的上界，margin 是乘 <span data-tex="inline">K</span> 后的余量。上述条件只保证表内范围，未得到六维任意相关矩阵全水平的结论。投影、概率界及区间积分尚未作 Lean 形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

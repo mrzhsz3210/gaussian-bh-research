@@ -1,0 +1,5 @@
+'BH5.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH5.path_bound' depends on axioms: [propext, Quot.sound]
+'BH5.telescope' depends on axioms: [propext, Quot.sound]
+'BH5.crossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH5.disagreement' depends on axioms: [propext, Quot.sound]

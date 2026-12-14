@@ -1,0 +1,20 @@
+PASS d12 in [12,44], other edges in [55,infinity), scale 20
+PASS 108 path inequalities on 21157 marked vertices each
+mesh 1 4 1 5 pad 6008
+mesh 4 20 2 5 pad 888
+mesh 20 80 5 2 pad 1124
+mesh 80 2400 10 1 pad 1180
+T 0 18 upper 1999000
+T 20 38 upper 1999000
+T 40 58 upper 1999000
+T 60 78 upper 1999000
+T 80 98 upper 1999000
+T 100 118 upper 1999000
+T 120 138 upper 1999000
+T 140 158 upper 1999000
+T 160 178 upper 1999000
+T 180 198 upper 1999000
+T 200 218 upper 1999000
+T 220 238 upper 1999000
+T 240 240 upper 1999000
+PASS 121 panels x 253 gate pairs. Upper on E I - 6: -1000 / 1000000

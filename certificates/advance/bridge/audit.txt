@@ -1,0 +1,27 @@
+ordered close rows 2 max 29993/600000
+ordered mixed rows 5 max 39997/800000
+ordered dual rows 6 max 59963/1200000
+ordered bridgeA rows 8 max 15029/300000
+ordered bridgeB rows 8 max 240461/4800000
+ordered bridgeC rows 8 max 240449/4800000
+ordered bridgeD rows 8 max 80151/1600000
+ordered thin rows 12 max 20039/400000
+ordered seven32 rows 9 max 300581/6000000
+ordered star2 rows 10 max 80139/1600000
+main cover 590976 comparisons, max 20039/400000
+ordered star1 rows 10 max 80157/1600000
+including optional star1 668736 comparisons
+trivariate close/log 3 rows 80271 boxes
+trivariate close/mixed/log 10 rows 754491 boxes
+trivariate close/dual/log 12 rows 49336 boxes
+trivariate thin/v00 12 rows 230761 boxes
+trivariate thin/v10 12 rows 61002 boxes
+trivariate thin/v11 12 rows 59708 boxes
+trivariate thin/v12 12 rows 62833 boxes
+trivariate bridge/all 64 rows 3416603 boxes
+trivariate star/log2 20 rows 594243 boxes
+trivariate seven32/certificate 9 rows 900756 boxes
+main cover 166 rows 6210004 boxes
+trivariate star/log1 20 rows 976114 boxes
+including optional star1 186 rows 7186118 boxes
+PASS

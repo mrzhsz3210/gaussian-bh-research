@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维在 5% 时的一大类相关矩阵 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">结论</a><a class="subitem" href="#s2">1　按备择经过第二个门槛的概率分类</a><a class="subitem" href="#s3">2　从低维边际回到五维</a><a class="subitem" href="#s4">3　如何复核</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../advance/one/proof.md">Markdown ↗</a></div><div class="source-path">advance/one/proof.md</div></div><section lang="zh-CN" data-source="advance/one/proof.md"><h1>五维在 5% 时的一大类相关矩阵</h1>
+<h2 id="s1">结论</h2>
+<p>在<a href="https://arxiv.org/abs/2611.19589v1">原文模型</a>下，令 <span data-tex="inline">K=5,q=0.05,h=0.01</span>。有四个真零 <span data-tex="inline">P_i=\Phi(X_i)</span>、一个备择 <span data-tex="inline">a(Y)</span>，潜坐标均为联合高斯的标准正态边缘，允许奇异矩阵。若六个真零相关系数均满足</p>
+<div data-tex="display">\rho_{ij}\le\cos(\pi/4)=1/\sqrt2,</div>
+<p>则对任意备择方向及任意 Borel 非降备择函数，</p>
+<div data-tex="display">\mathrm{FDR}\le299983/6000000&lt;0.05.</div>
+<p>对真零两两相关的下界没有额外要求。三真二假已由<a href="advance--mid--proof.html">另一证明</a>处理，一、二真情形由原文处理。因此对五维混合配置只施加上述真零相关限制时，均不超过不限制相关的全零上确界。本节只证明上述子域。更多区域见<a href="../../research/next/five4/README.md">早期的一个补充区域</a>与<a href="advance--five.html">五维总证明</a>。</p>
+<h2 id="s2">1　按备择经过第二个门槛的概率分类</h2>
+<p>令 <span data-tex="inline">Z=-Y</span>，记 <span data-tex="inline">D=\mathbf1_{\{a(Y)&gt;2h\}}</span>。存在 <span data-tex="inline">c\in[0,1]</span>，使 <span data-tex="inline">D=\mathbf1_{\{\Phi(Z)\le c\}}</span> 几乎处处成立，因为 <span data-tex="inline">a</span> 非降、单点概率为零。真零箱号 <span data-tex="inline">b_i</span> 取 <span data-tex="inline">1,\dots,6</span>，即最早能通过的秩，超过 <span data-tex="inline">5h</span> 记 6。备择也按同样规则分箱，若等于零则落入第 1 箱。</p>
+<p><a href="../advance/one/prices.txt">真零三元表</a>与<a href="../advance/one/gates.txt">备择二元表</a>各有九行，按行号配对使用。首行记录行数。二元表每行前两个整数除以 <span data-tex="inline">10^6</span> 得到 <span data-tex="inline">c</span> 的取值区间，闭区间合起来覆盖 <span data-tex="inline">[0,1]</span>。固定该行。三元表前 56 个数按字典序给出 <span data-tex="inline">1\le i\le j\le k\le6</span> 的整数 <span data-tex="inline">C(i,j,k)</span>，延拓为对称函数。末两整数为零和 <span data-tex="inline">g</span>。二元表在两个端点之后是 <span data-tex="inline">S_1,\ldots,S_6,0,R,V</span>，其中 <span data-tex="inline">R\ge0</span>。这些符号仅为本节系数，拒绝数另记作 <span data-tex="inline">r</span>。取 <span data-tex="inline">B=60000</span>。</p>
+<p>对任意箱号有逐点不等式</p>
+<div data-tex="display">4B\,\mathrm{FDP}\le
+ \sum_{i&lt;j&lt;k} C(b_i,b_j,b_k)+D\sum_{i=1}^4 S_{b_i}. \tag{1}</div>
+<p><a href="../advance/one/join.py">分数程序</a>枚举 <span data-tex="inline">126</span> 个排序真零箱型与备择的全部 6 个箱号。按五个箱号重新排序，取通过临界值的最大秩 <span data-tex="inline">r</span>，再数 <span data-tex="inline">b_i\le r</span> 的真零个数并除以 <span data-tex="inline">\max(1,r)</span>。当且仅当备择箱号大于 2 时加上右端的第二项。九行共核对 6804 种情形，含重数和门槛处的相等，不依赖交换性假设。</p>
+<h2 id="s3">2　从低维边际回到五维</h2>
+<p>第一项的每个三元子集都满足</p>
+<div data-tex="display">100\,\mathbb E C(b_i,b_j,b_k)&lt;g.</div>
+<p>这是<a href="advance--price--proof.html">三元角度证书</a>的结论。每一组三元角度分别验证，无须把四个真零互换，也没有假定四元相关矩阵的六条边可以任意独立选择。</p>
+<p>写 <span data-tex="inline">t_i=\arccos(\operatorname{corr}(X_i,Z))/\pi</span>。<a href="advance--gate--proof.html">二元证书</a>给出</p>
+<div data-tex="display">100\,\mathbb E(S_{b_i}D)&lt;V+R\,\mathbf1_{\{t_i&lt;1/8\}} .</div>
+<p>将联合高斯相关矩阵实现为单位向量的 Gram 矩阵。若有两个 <span data-tex="inline">t_i,t_j</span> 均小于 <span data-tex="inline">1/8</span>，则球面三角不等式给出两真零方向夹角严格小于 <span data-tex="inline">\pi/4</span>，矛盾。因此四项中至多一项需要支付 <span data-tex="inline">R</span>。</p>
+<p>对 (1) 取期望得到 <span data-tex="inline">\mathrm{FDR}&lt;(4g+4V+R)/(400B)</span>。所有行的有理数上界见<a href="../advance/one/join.txt">合并日志</a>，最大值即所述分数。此处还利用了二元证书中每个方向一律采用同一个 <span data-tex="inline">c</span> 区间。若允许备择根据全部数据任意变化，就没有这样的共同区间。</p>
+<h2 id="s4">3　如何复核</h2>
+<p>本目录只需执行下式以核对所有逐点不等式、接缝及最终分数。还要分别依照<a href="advance--price--proof.html">三元程序</a>和<a href="advance--gate--proof.html">二元程序</a>生成连续参数的证明。三者缺一不可。</p>
+<pre><code class="language-powershell">py -3.11 -B join.py
+</code></pre>
+<p><a href="../advance/one/derive.py">候选系数搜索</a>以三元、二元正态概率的浮点近似建立线性规划，调用 <a href="../advance/one/probe.py">probe.py</a> 和 <a href="../advance/one/fit.py">fit.py</a>。目标包括鼓励混合差分较小的惩罚项，以减小积分误差。优化器未作为证明的一部分，改变版本可能得到不同系数。若试验搜索，应在独立副本运行，以免改写证书输入。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,13 @@
+PASS row 1 boxes 6627 depth 512 strict slack 4031333417/536870912
+PASS row 2 boxes 1503 depth 256 strict slack 287527015/805306368
+PASS row 3 boxes 12822 depth 512 strict slack 56563577/100663296
+PASS row 4 boxes 20338 depth 4096 strict slack 82534783/402653184
+PASS row 5 boxes 14255 depth 512 strict slack 445171447/1073741824
+PASS row 6 boxes 1410 depth 512 strict slack 911622843/268435456
+PASS row 7 boxes 2960 depth 1024 strict slack 1387004533/3221225472
+PASS row 8 boxes 717 depth 2048 strict slack 6845714445/1073741824
+PASS row 9 boxes 46749 depth 2048 strict slack 84976607/3221225472
+PASS row 10 boxes 5808 depth 4096 strict slack 4621396789/3221225472
+PASS row 11 boxes 332 depth 1024 strict slack 2009565571/805306368
+PASS row 12 boxes 6908 depth 2048 strict slack 1065387621/1073741824
+PASS 5 cases, labelled states 588245 rows 12 boxes 120429 maximum depth 4096

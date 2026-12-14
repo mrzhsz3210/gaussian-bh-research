@@ -1,0 +1,6 @@
+PASS shifted truth and helper bins 753571
+PASS monotone switch triples 287496 facets 13
+PASS 343 truth states and 11 pairwise majorants
+PASS q = [1/1000,81/125], levels 436 truth boxes 4030748
+Depth counts [(32, 25), (64, 104), (128, 224), (256, 83)]
+inputs.bin SHA256 7600ad5061d1846539de48f9abd619bdcfeffe3c81b67d94692d9d835f3f83cb

@@ -1,0 +1,10 @@
+row 1 boxes 234 upper x1000 42115595 target x1000 42608000
+row 2 boxes 124 upper x1000 45077639 target x1000 45419000
+row 3 boxes 104 upper x1000 46305364 target x1000 46411000
+row 4 boxes 174 upper x1000 15484965 target x1000 15493000
+row 5 boxes 266 upper x1000 11621296 target x1000 11622000
+row 6 boxes 176 upper x1000 5726733 target x1000 5822000
+row 7 boxes 258 upper x1000 5007604 target x1000 5037000
+row 8 boxes 798 upper x1000 3875737 target x1000 3877000
+row 9 boxes 6688 upper x1000 3880548 target x1000 3884000
+PASS 9 rows

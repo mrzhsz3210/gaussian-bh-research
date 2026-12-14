@@ -1,0 +1,5 @@
+PASS isolated sum 1938707 interaction 24733 upper gain 1963440 / 1000000
+PASS 4 truths, v = 0 k = 2 mu = 1 vertices = 21157
+PASS 4 truths, v = 0 k = 2 mu = 0 vertices = 21157
+PASS 4 truths, v = 0 k = 2 mu = 3/5 vertices = 21157
+PASS 4 truths, v = 0 k = 2 mu = 4/5 vertices = 21157

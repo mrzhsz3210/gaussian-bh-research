@@ -1,0 +1,117 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四维精确上界的复算说明 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#four">四维精确值与等号</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　如何复算</a><a class="subitem" href="#s2">2　整数层的接口</a><a class="subitem" href="#s3">3　连续层怎样覆盖每一点</a><a class="subitem" href="#s4">4　如何核对最终不等式</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　四维精确值与等号</span><a href="../dawn/tight/verify.md">Markdown ↗</a></div><div class="source-path">dawn/tight/verify.md</div></div><section lang="zh-CN" data-source="dawn/tight/verify.md"><h1>四维精确上界的复算说明</h1>
+<p>本文配合<a href="dawn--tight--proof.html">证明</a>及<a href="../dawn/tight/FourTests.pdf">英文稿</a>阅读。精确值来自可达到的下界、近重合时的解析界、其余情形的严格不等式。下方的 664 行只负责最后一项。这里的 <span data-tex="inline">q</span> 取原题的名义水平，<span data-tex="inline">h=q/4</span>，<span data-tex="inline">S=600000</span>，<span data-tex="inline">P=10^7</span>。</p>
+<h2 id="s1">1　如何复算</h2>
+<p>从完整解压后的 certificates 目录出发，按<a href="dawn--audit--verification.html">总复算说明</a>安装 Python、python-flint 和 g++。在 PowerShell 中可单独运行以下各项。不要关闭 Python 或 C++ 断言。</p>
+<pre><code class="language-powershell">Push-Location dawn/tight
+py -3.11 -B analytic.py
+py -3.11 -B finite.py
+py -3.11 -B independent.py
+py -3.11 -B review.py --full
+Pop-Location
+</code></pre>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>程序</th>
+<th>要核查的对象</th>
+<th>对照</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../dawn/tight/analytic.py">analytic.py</a></td>
+<td>近重合时的 625 个箱状态、连分式多项式、交点极值和小水平的 6000 段</td>
+<td><a href="../dawn/tight/analytic.log">128 位 Arb 输出</a></td>
+</tr>
+<tr>
+<td><a href="../dawn/tight/finite.py">finite.py</a></td>
+<td>两道门槛的代价，3 个水平区间各 384 个相关格，右端和各 256 项</td>
+<td><a href="../dawn/tight/finite.log">96 位 Arb 输出</a></td>
+</tr>
+<tr>
+<td><a href="../dawn/tight/independent.py">independent.py</a></td>
+<td>保留所有标号的 415000 个状态、离散差分重建的全部整数价格</td>
+<td><a href="../dawn/tight/independent.log">独立枚举输出</a></td>
+</tr>
+<tr>
+<td><a href="../dawn/tight/review.py">review.py</a></td>
+<td>7 类几何、664 行、77552 个分组状态及整数合计。加上 --full 时另从零构造角积分表，编译运行 C++ 并比对逐行结果</td>
+<td><a href="../dawn/tight/bounds.txt">分项原始输出</a>、<a href="../dawn/tight/review.log">分组合计</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>只有最后一个命令带上 --full 才从头重算二元积分上界。不带该参数运行很快，能发现整数条件、分段覆盖和存档合计的错误，不能发现某个积分的原始上界给低了。总入口 <a href="../dawn/recheck.py">recheck.py</a> 会先核对哈希，基础组运行上表四项的轻量版本，--tight 单独运行完整的最后一项。</p>
+<h2 id="s2">2　整数层的接口</h2>
+<p><a href="../dawn/tight/prices.json">prices.json</a> 只含整数。名称如 B08_48750_50000，依次表示几何类型、该类内从 0 起算的切点段号、水平左端与右端索引。每 10000 个索引单位为一个大段。索引按 <span data-tex="inline">64/10000</span> 转回细分编号，必须为整数。每一类、每个切点段都从 0 无缝覆盖至 50000，每段内主文第 4 节的附加代价相同。相邻行在右端点可以共用有效的界。</p>
+<p><a href="../dawn/tight/cells.py">cells.py</a> 对每个状态检查第一层整数不等式，并在同伴箱号增加一格或指示从 1 变到 0 的每条边检查势函数非增。负向步的最大代价先并入各箱的条件概率系数。具体说，若某同伴门槛在四箱中的价格为 <span data-tex="inline">W_k</span>，逆向移动上界为 <span data-tex="inline">B_0,B_1,B_2</span>，负相关分支的价格变成 <span data-tex="inline">W_k+B_{k-1}-B_k</span>，约定 <span data-tex="inline">B_{-1}=B_3=0</span>。再将四个条件概率写成矩形的前后差，乘以相应同伴数和锚点数。<a href="../dawn/tight/rules.py">rules.py</a> 仅对真零对合并对称项。第五个门槛和所有涉及它的乘积均补零，因而能直接调用五维积分核。独立枚举不用组内对称性来压缩真零状态，通过另一种差分计算核对导出的正负支价格。两套程序共用输入表和几何分段，未独立实现两套高斯概率运算。</p>
+<h2 id="s3">3　连续层怎样覆盖每一点</h2>
+<p>本次 <a href="../dawn/tight/check.cpp">check.cpp</a> 直接包含 <a href="../night/low/copula.hpp">copula.hpp</a>。共用的公式与误差论证见<a href="night--low--order.html">交点比较</a>、<a href="night--low--transport.html">条件移动</a>和<a href="night--low--integral.html">连续参数误差第 2 至 4 节</a>。下面列出移植到四维时需专门核对的条件。</p>
+<ul>
+<li><a href="../dawn/tight/grid.py">grid.py</a> 向 <a href="../night/low/kernel.py">kernel.py</a> 传递原水平的 <span data-tex="inline">5/4</span> 倍，抵消其内部除以 5 的约定。原水平端点为 <span data-tex="inline">0,10^{-6},0.001,0.02,0.05,0.10</span>。按 <span data-tex="inline">1/z(h)^2</span> 在每大段等分 64 份，零端取极限。合计 320 个闭区间。保留门槛 <span data-tex="inline">t\le20</span>，在 0 至 10 每 0.01 设点，10 至 20 每 0.02 设点。<span data-tex="inline">ht\le1/2</span>，真零门槛编号至多 5，且 <span data-tex="inline">1/h\ge40</span>。以前的交点引理只要求所用共同支持内部含锚点与比较点，不需要原五维示例中的 <span data-tex="inline">1/h\ge100</span>。</li>
+<li>在每个实际端点，128 位 Arb 重新检查角积分的系数范围 <span data-tex="inline">0&lt;n&lt;10,\,0\le a&lt;1,\,0\le b&lt;200</span>，非零浮点系数相对误差小于 <span data-tex="inline">2^{-46}</span>。<span data-tex="inline">h\le10^{-20}</span> 时仅允许在边界判断中以零替代 <span data-tex="inline">h</span>，真实积分系数仍按端点计算。保留旧核每一倍增段 128 小格的 Simpson 公式和末小格的二次插值。解析截断和插值误差小于 <span data-tex="inline">5\cdot10^{-7}</span>，另留 <span data-tex="inline">10^{-8}</span> 数值误差，反查以 <span data-tex="inline">10^{-6}</span> 保护，矩形最终向两侧各留 15 个 <span data-tex="inline">1/P</span> 单位。参见上述误差论证。要求 IEEE 754 binary64 最近舍入、无重排，编译关闭 fast-math 和乘加缩并，并启用有符号溢出陷阱。</li>
+<li>正相关真零对匹配 <span data-tex="inline">C(1,1)</span>，负相关真零对按 <span data-tex="inline">\cot(\arccos(\rho)/2)</span> 分段。由于 <span data-tex="inline">\rho\le0</span> 时 <span data-tex="inline">d\ge1-h\ge0.975</span>，百分整数上端至少 98 的行全部核查负支。其余行不可能含负相关。</li>
+<li>备择指示在非负相关下匹配 <span data-tex="inline">C(r,t)</span>，锚点 <span data-tex="inline">r</span> 选接近小格中点的整数，截到 1 至 4。对 <span data-tex="inline">x&gt;r</span>，固定交点时 <span data-tex="inline">C(x,t)</span> 随 <span data-tex="inline">h,t</span> 非降，<span data-tex="inline">x&lt;r</span> 时反向，故取对角端点即可。负相关的四个箱条件概率非降，各不超过 <span data-tex="inline">\min(1,ht/(1-4h))</span>。计算所有后缀的最大价及零，再乘此界，上取时加两个 <span data-tex="inline">1/P</span> 单位。第五列的零系数不影响后缀最大值。额外非负价格乘以 <span data-tex="inline">\min(t,12)</span>。</li>
+<li>最后一段 <span data-tex="inline">t\ge t_0</span> 不作有限截断。对正支检查 <span data-tex="inline">C(2,t),\ldots,C(5,t)</span> 系数非正，固定 <span data-tex="inline">C(1,t)</span> 后用 <span data-tex="inline">h=0,t=t_0</span> 的极限表取其下界。负支条件概率上界用 1，额外价格因子用 12。A 类不观察任何门槛，程序要求两支的相关价格全部为零。</li>
+<li>剩下一维参数时，各矩形随该参数非降。每个递归盒对正系数取右端上界，对负系数取左端下界。若合计不超过当前记录加 <span data-tex="inline">SP/25000</span>，终止该盒。否则继续对分，在整数宽度至多 1 时直接把整个盒的上界纳入记录。每项返回记录加 <span data-tex="inline">SP/25000</span>，因此这个早停量已经计入总价。它不能从报出的整数中再次扣除。</li>
+</ul>
+<p>价格的绝对值和每项小于 <span data-tex="inline">2\cdot10^9</span>，矩形单位至多 <span data-tex="inline">5P</span>，非负价格小于 <span data-tex="inline">10^8</span>，常数项绝对值小于 <span data-tex="inline">10^9</span>。至多两个真零边类型和两组指示。价格累加使用有符号 64 位整数，裕量充分。程序不依赖生成价格时所用的优化算法或求解器的正确性。</p>
+<h2 id="s4">4　如何核对最终不等式</h2>
+<p>每一行输出若干“整数上界@位置”，随后给出总整数和便于阅读的小数。位置只标记程序更新记录的区间。分项各自最大化，再加上行常数乘以 <span data-tex="inline">P</span>，作整数比较。各类最大的总整数如下。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>类</th>
+<th style="text-align:right">行数</th>
+<th>最大行</th>
+<th style="text-align:right">总整数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">5</td>
+<td>A00_40000_50000</td>
+<td style="text-align:right">22288784028054</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">259</td>
+<td>B08_48750_50000</td>
+<td style="text-align:right">22479186003241</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">60</td>
+<td>C11_40000_50000</td>
+<td style="text-align:right">22155074336260</td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">60</td>
+<td>D05_40000_50000</td>
+<td style="text-align:right">21850491700608</td>
+</tr>
+<tr>
+<td>E</td>
+<td style="text-align:right">60</td>
+<td>E05_40000_50000</td>
+<td style="text-align:right">21957738755421</td>
+</tr>
+<tr>
+<td>F</td>
+<td style="text-align:right">100</td>
+<td>F07_47500_50000</td>
+<td style="text-align:right">22449099636764</td>
+</tr>
+<tr>
+<td>G</td>
+<td style="text-align:right">120</td>
+<td>G05_47500_50000</td>
+<td style="text-align:right">22323476170874</td>
+</tr>
+</tbody>
+</table></div>
+<p>最大整数 <span data-tex="inline">22479186003241</span> 严格小于 <span data-tex="inline">15SP/4=22500000000000</span>。它除以 <span data-tex="inline">SP</span> 得 <span data-tex="inline">3.74653100054\ldots</span>，是远离三项真零完全重合时 <span data-tex="inline">\mathrm{FDR}/h</span> 的统一上界。近重合部分另用解析损失。整数表无法独自处理取等构型。</p>
+<p><a href="../dawn/tight/Tight.lean">Tight.lean</a> 直接使用 <a href="../next/lean/BH.lean">BH.lean</a> 的秩定义，复核近重合逐点界、三项重合的得分、一真与两真逐点界、有理距离分支覆盖、三个势函数增量相加的恒等推论。<a href="../dawn/tight/Tight.log">公理输出</a>可核对。上述连续概率比较、积分误差和全部价格数据的正确性仍需人工与程序共同审查。</p>
+<p><strong>附加的 Lean 表检查。</strong> <a href="../dawn/tight/Prices.lean">Prices.lean</a> 以四个带标号的箱号为输入，直接从 BH 末秩、势函数、同伴计数和两门槛修正定义逐点命题，并检查所有正向边及反向费用上限。<a href="../dawn/tight/tables.py">tables.py</a> 依键排序生成每行的整数常量和内核证明，每批 16 行，使用 decide +kernel。原稿封卷时<a href="../dawn/tight/tables-partial.log">完成前 304 行</a>。本版从首行重新运行至第 664 行，见<a href="../logs/tables.txt">完整记录</a>。两份输出的前 304 行一致。该程序可从 certificates 目录用 python -B dawn/recheck.py --tables lean 重算。这一步不证明积分界或从数据文件到 Lean 常量的翻译正确性。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#four">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

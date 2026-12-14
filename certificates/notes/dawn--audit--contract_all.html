@@ -1,0 +1,73 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Near-copy comparison for every level up to 0.05 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">Statement</a><a class="subitem" href="#s2">Three monotonicity facts</a><a class="subitem" href="#s3">Loss per ordered pair</a><a class="subitem" href="#s4">Gain per ordered pair</a><a class="subitem" href="#s5">Certificate</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/audit/contract_all.md">Markdown ↗</a></div><div class="source-path">dawn/audit/contract_all.md</div></div><section lang="en" data-source="dawn/audit/contract_all.md"><h1>Near-copy comparison for every level up to 0.05</h1>
+<p>This extends the contraction in <a href="dawn--twoside--paper.html">Section 6 of the four-test paper</a>. It is one part of a proof. The result below does not require positive definiteness.</p>
+<h2 id="s1">Statement</h2>
+<p>Write <span data-tex="inline">z_0=\bar\Phi^{-1}(0.025)</span>, <span data-tex="inline">z=\bar\Phi^{-1}(q/2)</span>, <span data-tex="inline">z_j=\bar\Phi^{-1}(j q/8)</span> and <span data-tex="inline">z_j^0=z_j|_{q=0.05}</span> for <span data-tex="inline">1\le j\le4</span>. Thus <span data-tex="inline">z=z_4\ge z_0</span> when <span data-tex="inline">0&lt;q\le0.05</span>. Define</p>
+<div data-tex="display">\delta=\sqrt{3/1000},\qquad
+ D=\delta z_0/z,\qquad \rho_*(z)=1-D^2/2 .</div>
+<p>Let <span data-tex="inline">C</span> be a set of <span data-tex="inline">c\ge2</span> coordinates of a centered Gaussian four-vector with unit variances. Assume all internal correlations have magnitude at least <span data-tex="inline">\rho_*(z)</span>, and those from <span data-tex="inline">C</span> to its complement have magnitude at most <span data-tex="inline">5/8</span>. Let <span data-tex="inline">J</span> be the indicator of at least one rejection at level <span data-tex="inline">q</span> for two-sided Gaussian <span data-tex="inline">p</span>-values. Let <span data-tex="inline">J^*</span> be the average of the corresponding indicators after replacing the whole class by copies of one member, averaging uniformly over the <span data-tex="inline">c</span> choices. Then</p>
+<div data-tex="display">c\,\mathbb E(J^*-J)
+ \ \ge\ \frac{2\phi(z_c)}{1000}
+ \sum_{i\ne j\in C}\sqrt{2(1-|\rho_{ij}|)}.</div>
+<p>In particular the comparison is strict unless the absolute values in the class are already identical. If all absolute correlations lie in <span data-tex="inline">[0,5/8]\cup[\rho_*(z),1]</span>, proximity at the upper threshold is an equivalence relation. Indeed orient both vectors towards a common close unit vector. Their inner product is at least <span data-tex="inline">2\rho_*^2-1&gt;5/8</span>. Thus classes are well-defined and their internal correlations can be made positive simultaneously.</p>
+<h2 id="s2">Three monotonicity facts</h2>
+<p>Let <span data-tex="inline">M(x)=\bar\Phi(x)/\phi(x)</span>. For <span data-tex="inline">x&gt;0</span>, <span data-tex="inline">M(x)</span> decreases and <span data-tex="inline">xM(x)</span> increases. The first assertion follows by integrating <span data-tex="inline">\exp(-xt-t^2/2)</span> in <span data-tex="inline">t</span> over <span data-tex="inline">(0,\infty)</span>, the second by the substitution <span data-tex="inline">s=xt</span>. For <span data-tex="inline">v\ge0</span> let <span data-tex="inline">y_v=\bar\Phi^{-1}(e^{-v}\bar\Phi(z))</span>. Then <span data-tex="inline">y_v\ge z</span>, <span data-tex="inline">\partial_z y_v=M(y_v)/M(z)\in(0,1]</span>, and <span data-tex="inline">\partial_v y_v=M(y_v)</span>. In particular <span data-tex="inline">y_v/z</span> is nonincreasing, so <span data-tex="inline">z M(y_v)=(z/y_v)y_v M(y_v)</span> is nondecreasing. Apply this at <span data-tex="inline">v_j=\log(4/j)</span>. As <span data-tex="inline">z</span> grows,</p>
+<ol>
+<li><span data-tex="inline">z_j D</span> is nonincreasing.</li>
+<li><span data-tex="inline">(z_j-z_{j+1})/D</span> is nondecreasing, since it equals <span data-tex="inline">(\delta z_0)^{-1}\int_{v_{j+1}}^{v_j}zM(y_v)\,dv</span>.</li>
+<li>For <span data-tex="inline">j\le c</span> the ratio <span data-tex="inline">\phi(z_j)/\phi(z_c)</span> is nonincreasing. The derivative of its logarithm is <span data-tex="inline">[z_c M(z_c)-z_j M(z_j)]/M(z)\le0</span>. For <span data-tex="inline">j&gt;c</span> use <span data-tex="inline">\phi(z_j)/\phi(z_c)=(j/c) M(z_c)/M(z_j)\le j/c</span>. This last case matters for <span data-tex="inline">j=3,c=2</span>.</li>
+</ol>
+<h2 id="s3">Loss per ordered pair</h2>
+<p>Orient the class positively and write <span data-tex="inline">d=\sqrt{2(1-\rho_{ij})}\le D</span>. The deterministic comparison (6) in the paper holds unchanged since it uses only threshold order. Its discrete verification is in <a href="../dawn/audit/TwoSided.lean">TwoSided.lean</a>. For <span data-tex="inline">d=0</span> both events <span data-tex="inline">A_{ij},B_{ij,l}</span> there are null. Otherwise <span data-tex="inline">H=(X_i+X_j)/(2s)</span> and <span data-tex="inline">U=(X_i-X_j)/d</span> are independent standard normals with <span data-tex="inline">s=\sqrt{1-d^2/4}\ge s_0=\sqrt{1-\delta^2/4}</span>.</p>
+<p>For <span data-tex="inline">B_{ij,l}</span>, take <span data-tex="inline">X_i\ge z_l</span>, <span data-tex="inline">|X_j|&lt;z_{l+1}</span> and double by symmetry. Given <span data-tex="inline">U=u</span>, the possible interval for <span data-tex="inline">sH</span> has length at most <span data-tex="inline">d(u-v_l)_+</span> with <span data-tex="inline">v_l=(z_l-z_{l+1})/D</span>. Its density is at most <span data-tex="inline">\phi(z_l)e^{b_l u}/s_0</span> where <span data-tex="inline">b_l=z_l D/2</span>. Indeed the lower endpoint is at least <span data-tex="inline">z_l-du/2</span> and <span data-tex="inline">u&gt;0</span>. Therefore</p>
+<div data-tex="display">\frac{\sum_{l=1}^3\Pr(B_{ij,l})}{2d\phi(z_c)}
+ \le \sum_{l=1}^3\frac{\phi(z_l)}{s_0\phi(z_c)}
+ \int_0^\infty (u-v_l)_+ e^{b_l u}\phi(u)\,du .</div>
+<p>The integral is nonincreasing with <span data-tex="inline">z</span> by facts 1 and 2. Evaluate it at the endpoint as <span data-tex="inline">e^{b^2/2}[\phi(v-b)-(v-b)\bar\Phi(v-b)]</span>, with <span data-tex="inline">b=z_l^0\delta/2</span> and <span data-tex="inline">v=(z_l^0-z_{l+1}^0)/\delta</span>. For its coefficient use fact 3. Denote the resulting upper bound by <span data-tex="inline">L_c</span>.</p>
+<h2 id="s4">Gain per ordered pair</h2>
+<p>Retain <span data-tex="inline">U\in[u,w]\subset[0,2]</span> and <span data-tex="inline">|sH-z_c|\le dU/2</span>. Up to null endpoints this entails <span data-tex="inline">X_i\ge z_c&gt;X_j&gt;0</span>. Use the dependence on <span data-tex="inline">D</span> in both numerator and denominator to obtain</p>
+<div data-tex="display">0&lt;H\le x(z)=\frac{z_c+Dw/2}{\sqrt{1-D^2/4}} .</div>
+<p>The density of <span data-tex="inline">sH</span> divided by <span data-tex="inline">\phi(z_c)</span> is at least <span data-tex="inline">\phi(x(z))/\phi(z_c)</span>, and</p>
+<div data-tex="display">x(z)^2-z_c^2=
+ \frac{z_c D w + D^2 w^2/4 + (z_c D)^2/4}{1-D^2/4}</div>
+<p>is nonincreasing by fact 1. Thus the density ratio is bounded below by <span data-tex="inline">\phi(x(z_0))/\phi(z_c^0)</span>.</p>
+<p>For each external Gaussian, choose its sign so its coefficient on <span data-tex="inline">H</span> is nonnegative. It has the form <span data-tex="inline">a'H+b'U+\sqrt{1-(a')^2-(b')^2}E</span> with <span data-tex="inline">E</span> independent of <span data-tex="inline">H,U</span> and <span data-tex="inline">0\le a'\le a=5/(8s_0)&lt;1</span>. Since <span data-tex="inline">x(z)/z</span> is nonincreasing, we have</p>
+<div data-tex="display">t(z)=\frac{z-a x(z)}{\sqrt{1-a^2}}\ \ge\
+ (z/z_0)t(z_0).</div>
+<p>Use only cells with <span data-tex="inline">t(z_0)&gt;w</span> and <span data-tex="inline">z_0&gt;w</span> when there are external coordinates. The probability of exceeding <span data-tex="inline">z</span> on the positive side is then at most <span data-tex="inline">\bar\Phi(\sqrt{t(z_0)^2-w^2})</span>. In fact <span data-tex="inline">(z-a'x(z))/\sqrt{1-(a')^2}</span> decreases with <span data-tex="inline">a'</span> since <span data-tex="inline">x(z)\ge z</span>, and for <span data-tex="inline">\lambda=|b'|/\sqrt{1-(a')^2}&lt;1</span> we have <span data-tex="inline">(t-\lambda w)/\sqrt{1-\lambda^2}\ge\sqrt{t^2-w^2}</span>. For <span data-tex="inline">\lambda=1</span> the positive event is impossible. On the negative side the bound is <span data-tex="inline">\bar\Phi(z_0-w)</span> since <span data-tex="inline">a'H\ge0</span>, <span data-tex="inline">|b'U|\le w</span> and the residual standard deviation is at most one.</p>
+<p>Let <span data-tex="inline">p</span> be one minus <span data-tex="inline">4-c</span> times the sum of those two tail bounds, taking <span data-tex="inline">p=1</span> directly for <span data-tex="inline">c=4</span>. Keep only cells with <span data-tex="inline">p&gt;0</span>. Given <span data-tex="inline">U</span>, the selected interval for <span data-tex="inline">sH</span> has length <span data-tex="inline">dU</span>. Integrating its density lower bound and using the reflected event proves</p>
+<div data-tex="display">\frac{\Pr(A_{ij})}{2d(c-1)\phi(z_c)}
+ \ge G_c=\sum_{[u,w]}\frac{(\phi(u)-\phi(w))\phi(x(z_0))p}{(c-1)\phi(z_c^0)} .</div>
+<h2 id="s5">Certificate</h2>
+<p><a href="../dawn/audit/contract_all.py">contract_all.py</a> uses cells of width <span data-tex="inline">1/100</span> and 128-bit Arb arithmetic at <span data-tex="inline">z_0</span> only. The bounds are rounded outward.</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">c</span></th>
+<th style="text-align:right">Retained cells</th>
+<th style="text-align:right"><span data-tex="inline">G_c</span> exceeds</th>
+<th style="text-align:right"><span data-tex="inline">2L_c</span> is below</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">65</td>
+<td style="text-align:right">0.01973034</td>
+<td style="text-align:right">0.01857725</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">82</td>
+<td style="text-align:right">0.03502710</td>
+<td style="text-align:right">0.01243053</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">0.10835332</td>
+<td style="text-align:right">0.00974842</td>
+</tr>
+</tbody>
+</table></div>
+<p>Thus <span data-tex="inline">G_c-2L_c&gt;1/1000</span> throughout. Insert these constants in (6) and sum over ordered pairs to obtain the claimed inequality. The computation uses Python 3.11 and python-flint 0.9.0. Run <code>py -3.11 -B contract_all.py</code> in this directory with assertions enabled.</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

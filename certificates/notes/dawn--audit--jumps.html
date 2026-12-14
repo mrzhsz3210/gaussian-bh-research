@@ -1,0 +1,164 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>任意维数的单锚点路径不等式 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论及六维实例</a><a class="subitem" href="#s2">2　确定性路径证明</a><a class="subitem" href="#s3">3　备择的期望界</a><a class="subitem" href="#s4">4　真零同伴的区间并集</a><a class="subitem" href="#s5">5　六维上界复算</a><a class="subitem" href="#s6">6　Lean 4 形式化的范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/audit/jumps.md">Markdown ↗</a></div><div class="source-path">dawn/audit/jumps.md</div></div><section lang="zh-CN" data-source="dawn/audit/jumps.md"><h1>任意维数的单锚点路径不等式</h1>
+<p>设 <span data-tex="inline">K</span> 项单侧检验含 <span data-tex="inline">d</span> 个真零、<span data-tex="inline">k=K-d</span> 个备择，<span data-tex="inline">h=q/K</span>。所有潜变量联合高斯，每个边际标准正态，允许奇异。真零取 <span data-tex="inline">\Phi(X_i)</span>，备择取其潜变量的任意非降 Borel 函数。下面将每个负相关同伴在各秩上的费用从求和改为取最大。这使少数几条接近完全负相关的边也有可用上界。</p>
+<h2 id="s1">1　结论及六维实例</h2>
+<p>以真零 <span data-tex="inline">i</span> 为锚点，将其潜变量设为 <span data-tex="inline">\Phi^{-1}(ht)</span>，其余潜变量由对该锚点的高斯回归及一组固定的独立于锚点的残差确定。称其余任一坐标为同伴。令 <span data-tex="inline">J_i</span> 为与锚点负相关的同伴集合，既可含真零也可含备择。每个 <span data-tex="inline">j\in J_i</span> 通过第 <span data-tex="inline">l</span> 秩的状态随 <span data-tex="inline">t</span> 非降，记进入位置为 <span data-tex="inline">u_{jl}</span>。恒过取 0，永不过取 <span data-tex="inline">+\infty</span>。定义</p>
+<div data-tex="display">f_l(u)=\min(1,u)-\min(1,u/l),\qquad
+ a_j=\max_{2\le l\le K} f_l(u_{jl}),\qquad f_l(+\infty)=0.</div>
+<p><strong>定理。</strong> 对任意维数 <span data-tex="inline">K\ge2</span> 和 <span data-tex="inline">0&lt;q&lt;1</span> 有</p>
+<div data-tex="display">\boxed{\displaystyle
+ \frac{\mathrm{FDR}}h\le d+\sum_{i\text{ 真零}}\sum_{j\in J_i}\mathbb E a_j.} \tag{1}</div>
+<p>各项 <span data-tex="inline">a_j</span> 均在相应锚点下定义，至多为 <span data-tex="inline">1-1/K</span>。证明只用同伴各自通过状态的单调性。门槛有并列以及备择分布有原子均允许。</p>
+<p><strong>六维推论。</strong> 真零之间及备择之间相关任意。真零与备择之间的 <span data-tex="inline">dk</span> 条边中，可有 <span data-tex="inline">p</span> 条相关任意，剩余边的相关只需不低于 <span data-tex="inline">-w</span>。表中每格给出一个 <span data-tex="inline">1000w</span>，适用从零到左列水平 <span data-tex="inline">Q</span> 的整个区间，零端除外。满足表格条件就有严格比较 <span data-tex="inline">\mathrm{FDR}&lt;q\le s_6(q)</span>，后者为同模型的全零上确界。空白格未作结论。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">Q</span></th>
+<th style="text-align:right">五真 <span data-tex="inline">p=0</span></th>
+<th style="text-align:right">五真 <span data-tex="inline">p=1</span></th>
+<th style="text-align:right">四真 <span data-tex="inline">p=0</span></th>
+<th style="text-align:right">四真 <span data-tex="inline">p=1</span></th>
+<th style="text-align:right">四真 <span data-tex="inline">p=2</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.020</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">273</td>
+<td style="text-align:right">183</td>
+<td style="text-align:right">55</td>
+</tr>
+<tr>
+<td style="text-align:right">0.035</td>
+<td style="text-align:right">183</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">253</td>
+<td style="text-align:right">166</td>
+<td style="text-align:right">44</td>
+</tr>
+<tr>
+<td style="text-align:right">0.050</td>
+<td style="text-align:right">159</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">237</td>
+<td style="text-align:right">152</td>
+<td style="text-align:right">33</td>
+</tr>
+<tr>
+<td style="text-align:right">0.100</td>
+<td style="text-align:right">87</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">196</td>
+<td style="text-align:right">114</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">0.160</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">154</td>
+<td style="text-align:right">72</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td style="text-align:right">0.200</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">127</td>
+<td style="text-align:right">45</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td style="text-align:right">0.260</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">87</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td style="text-align:right">0.300</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">60</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td style="text-align:right">0.380</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+</tbody>
+</table></div>
+<p>例如四真两备择时，只要至多一条真零与备择之间的相关为负，<span data-tex="inline">q\le0.26</span> 就能使用。该负相关可以是 <span data-tex="inline">-1</span>。即便所有真零互相都存在负相关，结论也适用。</p>
+<h2 id="s2">2　确定性路径证明</h2>
+<p>固定锚点和残差，把锚点的 <span data-tex="inline">P</span> 值强制改为零，但保留同伴对 <span data-tex="inline">t</span> 的依赖。记此时 BH 最大可行秩为 <span data-tex="inline">R(t)</span>。同伴各秩的状态只改变有限次，故只需讨论开区间上的常值，忽略有限个端点。原样本拒绝锚点恰在 <span data-tex="inline">t\le R(t)</span> 时发生，且此时秩不变。这是因为强制置零只能增加通过数，而 <span data-tex="inline">t\le R(t)</span> 时在最大可行秩本身的通过数不变。因 <span data-tex="inline">\Phi(X_i)</span> 独立于残差且均匀，锚点对 FDR 的贡献除以 <span data-tex="inline">h</span> 后是</p>
+<div data-tex="display">I(R)=\int_0^K\frac{\mathbf1_{t\le R(t)}}{R(t)}\,dt</div>
+<p>对残差的期望。下证逐条路径上</p>
+<div data-tex="display">I(R)\le1+\sum_{j\in J_i}a_j. \tag{2}</div>
+<p>将 <span data-tex="inline">j\in J_i</span> 各秩的通过状态分为早、晚两类，进入位置 <span data-tex="inline">u_{jl}\le1</span> 的称早，<span data-tex="inline">u_{jl}&gt;1</span> 的称晚。各秩满足 <span data-tex="inline">u_{j,l+1}\le u_{jl}</span>，故将同伴 <span data-tex="inline">j</span> 的全部晚状态改为恒不通过，仍符合秩间的嵌套性。其余同伴中的非负相关者通过状态非增，全程保留。</p>
+<p><strong>基线。</strong> 将所有 <span data-tex="inline">j\in J_i</span> 的晚状态都删去，所得秩记为 <span data-tex="inline">R_0(t)</span>。称 <span data-tex="inline">t\le R_0(t)</span> 为接受。<span data-tex="inline">0&lt;t&lt;1</span> 必接受，此后 <span data-tex="inline">R_0</span> 非增，故接受区间是 <span data-tex="inline">(0,T_0)</span>，其中 <span data-tex="inline">T_0\ge1</span>。设最后一个接受小区间上的秩为 <span data-tex="inline">b</span>，则 <span data-tex="inline">T_0\le b</span>。在该小区间过 <span data-tex="inline">b</span> 的所有 <span data-tex="inline">j\in J_i</span> 中，取进入位置最大者 <span data-tex="inline">j_*</span>，记其位置为 <span data-tex="inline">u_*</span>，若没有则取 <span data-tex="inline">u_*=0</span>。在 <span data-tex="inline">u_*&lt;t&lt;T_0</span> 上同一批同伴都过 <span data-tex="inline">b</span>，故</p>
+<div data-tex="display">I(R_0)\le u_*+(T_0-u_*)/b
+ \le T_0/b+a_{j_*}. \tag{3}</div>
+<p>没有 <span data-tex="inline">j_*</span> 时末项取零。若 <span data-tex="inline">b=1</span>，强制锚点单独即可使该秩可行，费用也取零。</p>
+<p><strong>逐次删除晚状态。</strong> 当前秩仍记为 <span data-tex="inline">R</span>，它逐点不低于 <span data-tex="inline">R_0</span>。设最后一个接受小区间的右端为 <span data-tex="inline">T</span>，对应秩为 <span data-tex="inline">r</span>，故 <span data-tex="inline">T\le r</span>。若 <span data-tex="inline">T\le T_0</span>，当前积分不超过 <span data-tex="inline">I(R_0)</span>，因为在 <span data-tex="inline">(0,T_0)</span> 上基线处处接受且分母较小。若 <span data-tex="inline">T&gt;T_0</span>，在最后一个接受小区间过 <span data-tex="inline">r</span> 的同伴中必有晚状态。否则基线在该处也会接受。在这些晚状态中选进入位置 <span data-tex="inline">u=u_{jr}</span> 最大者 <span data-tex="inline">j</span>。这批通过者在 <span data-tex="inline">u&lt;t&lt;T</span> 上都过 <span data-tex="inline">r</span>，从而 <span data-tex="inline">R(t)\ge r</span>。</p>
+<p>只删除 <span data-tex="inline">j</span> 的全部晚状态，令新秩为 <span data-tex="inline">R'</span>。若某处被积函数严格降低，则</p>
+<ol>
+<li><span data-tex="inline">T_0&lt;t\le T</span>，因为 <span data-tex="inline">R'\ge R_0</span>，而基线在 <span data-tex="inline">T_0</span> 前都接受。</li>
+<li>旧秩 <span data-tex="inline">l=R(t)</span> 必须用到 <span data-tex="inline">j</span> 在第 <span data-tex="inline">l</span> 秩的晚状态，否则该秩仍可行。故 <span data-tex="inline">1&lt;u_{jl}\le t</span>。</li>
+<li>必有 <span data-tex="inline">l\ge r</span>。在 <span data-tex="inline">t&gt;u</span> 时已经证明。若 <span data-tex="inline">t&lt;u</span>，则 <span data-tex="inline">j</span> 在 <span data-tex="inline">r</span> 及更小的秩都尚未通过，故此时只能有 <span data-tex="inline">l&gt;r</span>。</li>
+</ol>
+<p>这里 <span data-tex="inline">t\le l</span>，于是 <span data-tex="inline">a_j\ge 1-u_{jl}/l</span>，故 <span data-tex="inline">t\ge(1-a_j)r</span>。正损失的高度至多 <span data-tex="inline">1/r</span>，所得积分差满足</p>
+<div data-tex="display">I(R)-I(R')\le
+ \frac{r-\max(T_0,(1-a_j)r)}r
+ =\min(a_j,1-T_0/r). \tag{4}</div>
+<p>继续这个过程，每个 <span data-tex="inline">j</span> 最多被选一次。若 (3) 的 <span data-tex="inline">j_*</span> 从未被选，按 <span data-tex="inline">T_0/b\le1</span> 即得 (2)。若它曾被选，因其在 <span data-tex="inline">b</span> 上是早状态，此次所用晚状态的秩必有 <span data-tex="inline">r&lt;b</span>。在这一步使用 (4) 的第二个界 <span data-tex="inline">1-T_0/r\le1-T_0/b</span>，与 (3) 中的 <span data-tex="inline">T_0/b</span> 合计至多为 1。这样 <span data-tex="inline">a_{j_*}</span> 仍只用了一次。由 (2) 取期望后对锚点求和，得到 (1)。</p>
+<h2 id="s3">3　备择的期望界</h2>
+<p>写 <span data-tex="inline">x(p)=\Phi^{-1}(p)</span>，<span data-tex="inline">\phi</span> 为标准正态密度。设负相关同伴的潜变量为 <span data-tex="inline">-rX_i+\sqrt{1-r^2}E</span>，其中 <span data-tex="inline">E</span> 是标准正态且独立于 <span data-tex="inline">X_i</span>。先取 <span data-tex="inline">0&lt;r&lt;1</span>。同伴过第 <span data-tex="inline">l</span> 秩的条件几乎处处是该潜变量不超过某个 <span data-tex="inline">y_l</span>。对 <span data-tex="inline">0&lt;s&lt;(l-1)/l</span>，<span data-tex="inline">f_l(u_{jl})&gt;s</span> 等价于 <span data-tex="inline">ls/(l-1)&lt;u_{jl}&lt;l(1-s)</span>，对应 <span data-tex="inline">E</span> 的区间</p>
+<div data-tex="display">\left(
+ \frac{y_l+r x(lhs/(l-1))}{\sqrt{1-r^2}},
+ \frac{y_l+r x(lh(1-s))}{\sqrt{1-r^2}}
+ \right). \tag{5}</div>
+<p>常过或永不过时取空。将各区间长度乘以 <span data-tex="inline">\phi(0)</span> 再求和、对 <span data-tex="inline">s</span> 积分，得到</p>
+<div data-tex="display">\mathbb E a_j\le \min\left(1-\frac1K,\frac{rB}{\sqrt{1-r^2}}\right),\quad
+ B=\phi(0)\sum_{l=2}^K\{M(h)-M(lh)\},\qquad M(p)=\phi(x(p))/p.</div>
+<p>积分用到 <span data-tex="inline">\int_0^p x(t)\,dt=-\phi(x(p))</span>。<span data-tex="inline">r=1</span> 直接取第一个界。</p>
+<h2 id="s4">4　真零同伴的区间并集</h2>
+<p>这里 <span data-tex="inline">q&lt;1/2</span>，此时 <span data-tex="inline">r=1</span> 的反向真零不能同时进入，费用零。对 <span data-tex="inline">0&lt;r&lt;1</span>，式 (5) 中 <span data-tex="inline">y_l=x(lh)</span>。记端点为 <span data-tex="inline">A_l,B_l</span>，并设 <span data-tex="inline">a_l'=x(lhs/(l-1))</span>、<span data-tex="inline">b_l'=x(lh(1-s))</span>。固定 <span data-tex="inline">s</span>，只取 <span data-tex="inline">s&lt;(l-1)/l</span> 的那些连续秩。<span data-tex="inline">B_l</span> 随 <span data-tex="inline">l</span> 递增，<span data-tex="inline">A_l</span> 也递增。为验证后者，观察</p>
+<div data-tex="display">\sqrt{1-r^2}(A_{l+1}-A_l)
+ = (y_{l+1}-y_l)-r(a_l'-a_{l+1}').</div>
+<p>第一个正分位差的起始概率与终、始概率比，分别为 <span data-tex="inline">lh,(l+1)/l</span>。第二个正分位差对应 <span data-tex="inline">(l+1)hs/l,l^2/(l^2-1)</span>。前一对逐项不小于后一对。对任意 <span data-tex="inline">c&gt;1</span>，<span data-tex="inline">x(cp)-x(p)</span> 及其对 <span data-tex="inline">\log p</span> 的导数均随 <span data-tex="inline">p,c</span> 非降。这是因为</p>
+<div data-tex="display">\frac{dx(p)}{d\log p}=L(x(p)),\qquad
+ L(v)=\frac{\Phi(v)}{\phi(v)}=\int_0^\infty e^{vt-t^2/2}\,dt,</div>
+<p><span data-tex="inline">L,L'</span> 均正且递增，故 <span data-tex="inline">x(p)</span> 对 <span data-tex="inline">\log p</span> 的前两阶导数都递增。于是 <span data-tex="inline">A_{l+1}-A_l</span> 非负且随 <span data-tex="inline">q</span> 非降。同理每个 <span data-tex="inline">B_l-A_l</span> 随 <span data-tex="inline">q</span> 非降，第 3 节的 <span data-tex="inline">B</span> 也是如此。</p>
+<p>按 <span data-tex="inline">l</span> 从大到小合并 (5)，第 <span data-tex="inline">l</span> 项只需计从 <span data-tex="inline">A_l</span> 到 <span data-tex="inline">\min(B_l,A_{l+1})</span> 的区间，<span data-tex="inline">l=K</span> 时忽略后一端点。区间的右端与长度均随 <span data-tex="inline">q</span> 非降，且都在正态密度的递增半轴上，所以并集概率随 <span data-tex="inline">q</span> 非降。另一方面，事件 <span data-tex="inline">\{a_j&gt;s\}</span> 随 <span data-tex="inline">s</span> 缩小。只需在上端 <span data-tex="inline">q=Q</span> 计算，并用 <span data-tex="inline">s</span> 左端点和上界积分。</p>
+<h2 id="s5">5　六维上界复算</h2>
+<p><a href="../dawn/audit/jumps.py">核验程序</a>把 <span data-tex="inline">0\le s\le5/6</span> 与 <span data-tex="inline">0\le r\le1</span> 分别等分成 192 格。对一个 <span data-tex="inline">r</span> 格 <span data-tex="inline">[\alpha,\beta]</span>，<span data-tex="inline">s=0</span> 时的并集概率由</p>
+<div data-tex="display">H=\Phi\left(y_6\frac{1+\alpha}{\sqrt{1-\alpha^2}}\right)</div>
+<p>控制，亦可全格直接取 <span data-tex="inline">(5/6)H</span> 作为积分上界，末格用此法。其余 <span data-tex="inline">s</span> 的左端点处，将每个并集新增区间的右端用 <span data-tex="inline">r=\alpha</span> 代入。长度的分母取 <span data-tex="inline">\sqrt{1-\beta^2}</span>，分子取</p>
+<div data-tex="display">\min\!\left(\beta(b_l'-a_l'),\
+ y_{l+1}-y_l+\alpha(a_{l+1}'-a_l')\right)</div>
+<p>并在 <span data-tex="inline">l=6</span> 忽略第二项。密度递增保证这个组合给出概率上界。各格上界取最大记为 <span data-tex="inline">C</span>。第 1 节表格逐行核对</p>
+<div data-tex="display">d(d-1)C+\frac{5p}6+(dk-p)B\,\frac{w}{\sqrt{1-w^2}}&lt;k .</div>
+<p>由 (1) 得 <span data-tex="inline">\mathrm{FDR}&lt;q</span>。全零可取所有坐标相等，因而 <span data-tex="inline">s_6(q)\ge q</span>。</p>
+<p>用 96 位 Arb 球算术，在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B jumps.py
+</code></pre>
+<p><a href="../dawn/audit/jumps.log">核验记录</a>供复算对照。这里的离散路径证明对任意维数适用，数值表针对六维。未将高斯概率和实数积分步骤形式化为 Lean 定理。</p>
+<h2 id="s6">6　Lean 4 形式化的范围</h2>
+<p><a href="../dawn/audit/Jumps.lean">Jumps.lean</a> 形式化了任意秩数、任意网格大小和任意个升降同伴的离散版 (2)。只导入 Init。设 <span data-tex="inline">m\ge1</span>，在 <span data-tex="inline">t=i/m</span>、<span data-tex="inline">i=1,\ldots,mK</span> 取样。取 <span data-tex="inline">D</span> 为 <span data-tex="inline">1,\ldots,K</span> 的正公倍数，令 <span data-tex="inline">W_l=D/l</span>。每个上升同伴 <span data-tex="inline">j</span> 在第 <span data-tex="inline">l</span> 秩恰于第 <span data-tex="inline">u_{jl}</span> 行之后通过，本节的 <span data-tex="inline">u_{jl}</span> 是整数行号。永不过线可取 <span data-tex="inline">mK</span>。把锚点与其余下降同伴的通过数相加得到程序里的 <span data-tex="inline">\mathrm{fall}</span>。整数费用可取</p>
+<div data-tex="display">c_j=\max_{1\le l\le K}\bigl(\min(m,u_{jl})D-\min(ml,u_{jl})W_l\bigr).</div>
+<p>因此 <span data-tex="inline">\min(m,u_{jl})D\le c_j+u_{jl}W_l</span>，正是输入结构的费用条件。程序根据各行的实际通过数求最大秩 <span data-tex="inline">R_i</span>。主定理 <span data-tex="inline">\mathrm{BH.Jumps.path}</span> 给出</p>
+<div data-tex="display">\sum_{i=1}^{mK} \mathbf1_{\{i\le mR_i\}}W_{R_i}
+ \le mD+\sum_j c_j .</div>
+<p>其中 <span data-tex="inline">\mathrm{baseline}</span>、<span data-tex="inline">\mathrm{step}</span>、<span data-tex="inline">\mathrm{total}</span> 分别证明基线、一次删除和全部删除。运行</p>
+<pre><code class="language-powershell">lean -j1 Jumps.lean
+</code></pre>
+<p><a href="../dawn/audit/jump_lean.txt">Lean 4.36.0 记录</a>中的四条定理只用标准公理。对固定残差，取样的秩只有有限个变化点，<span data-tex="inline">u_{jl}/m</span> 趋于原进入位置截断到 <span data-tex="inline">[0,K]</span> 的值。上式除以 <span data-tex="inline">mD</span> 后，左侧为黎曼和，右侧费用由各 <span data-tex="inline">f_l</span> 的连续性收敛，便得到 (2)。最后这一步极限、条件高斯表示、概率积分与 Arb 计算均另作数学论证。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

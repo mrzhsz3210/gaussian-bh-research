@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>5% 这条线 · 六项高斯检验中的 49 种结果</title>
+<style>
+:root{--ink:#102f36;--bg:#f8f7f2;--paper:#fffefa;--line:#c9d5cf;--muted:#405f62;--rust:#963f28;--teal:#05665f;--warm:#f6e9dc;--pale:#e3efeb}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:16px/1.66 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body{max-width:1170px;margin:auto;padding:0 4.3% 38px}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+a{color:var(--teal);text-underline-offset:4px}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #255cd3;outline-offset:3px;position:relative;z-index:5}
+header,footer,.bar,.step{display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap}
+header{font-size:.78rem;letter-spacing:.1em;border-bottom:1px solid var(--line);padding:20px 0;color:var(--teal);font-weight:700}header a{letter-spacing:0}
+h1,h2,h3,p{margin:0}h1,h2{font-family:Georgia,"STSong","SimSun",serif;line-height:1.3}
+h1{font-size:clamp(2.05rem,4.1vw,3.45rem);letter-spacing:-.043em;font-weight:600;margin:28px 0 11px}
+h2{font-size:clamp(1.26rem,2.25vw,1.62rem);font-weight:600;letter-spacing:-.024em}
+.intro{max-width:850px;font-size:1.03rem}.tiny{font-size:.82rem;color:var(--muted)}
+.compare{display:grid;grid-template-columns:1fr 1.14fr 1fr;margin:23px 0 10px;border-block:1px solid var(--line);padding:17px 0}
+.stat{padding:0 17px}.stat:first-child{padding-left:0}.stat:last-child{padding-right:0}.stat+.stat{border-left:1px solid var(--line)}
+.big{font:clamp(1.7rem,3.4vw,2.45rem)/1.24 Georgia,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;display:block;margin:3px 0}
+#mixed{color:var(--rust)}#all{color:var(--teal)}
+.stat b{font-size:.92rem}.stat small{color:var(--muted);font-size:.8rem}
+.bar{margin:14px 0 22px}
+.bar p{font-size:.92rem;flex:1;min-width:min(260px,100%)}
+.switch{display:inline-flex;border:1px solid var(--teal);border-radius:7px;background:var(--paper)}
+.switch button{border:none;background:none;padding:7px 14px;font-weight:650;font-size:.86rem;border-radius:5px}
+.switch [aria-pressed=true]{background:var(--teal);color:#fff}
+.board{display:grid;grid-template-columns:minmax(0,.99fr) minmax(0,1.01fr);gap:clamp(16px,2.25vw,32px);align-items:start}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:clamp(14px,1.9vw,25px)}
+.num{display:inline-block;color:var(--teal);font:italic 1.2rem Georgia;margin-right:8px;letter-spacing:0}
+.step .tiny{padding-top:4px}.panel>p{margin:8px 0 13px;font-size:.91rem}
+#map{display:grid;grid-template-columns:24px repeat(7,minmax(0,1fr));gap:4px}
+.axis{font:600 .83rem Georgia;text-align:center;display:flex;justify-content:center;align-items:center;color:var(--muted);height:24px}
+.side{height:auto}
+.cell{font-weight:600;font-size:clamp(.75rem,1.1vw,.93rem);line-height:1;background:#eaf0eb;border:1px solid transparent;border-radius:4px;padding:0;min-height:clamp(34px,3.45vw,46px);transition:filter .15s}
+.cell:hover{filter:brightness(.91)}
+.cell[aria-pressed=true]{position:relative;z-index:2;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px var(--ink)}
+.r0{background:#edf0ea;color:#365451}
+.r50{background:#cce4dc;color:#124a45}
+.r67{background:#8dc7b9;color:#0e3734}
+.r80{background:#307a70;color:white}
+.r100{background:#90412d;color:white}
+.callout{margin-top:14px;padding:12px 15px;background:#edf3ef;border-radius:6px;font-size:.88rem}
+.callout p+p{margin-top:3px}
+#detail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);padding:11px 0;margin:5px 0}
+#detail strong{display:block;font:1.7rem Georgia;line-height:1.3;color:var(--teal)}
+#detail span{font-size:.8rem;color:var(--muted)}
+table{border-collapse:collapse;width:100%;font-size:.84rem;white-space:nowrap}
+td,th{text-align:right;padding:6px 4px}
+thead{color:var(--muted);font-size:.78rem}td:first-child,th:first-child{text-align:left;padding-left:5px}
+td:last-child,th:last-child{padding-right:5px}
+tbody tr+tr{border-top:1px solid #e2e9e5}
+tr.yes{background:#edf4ee}
+tr.last{background:#cce4dc;color:#0d504b;font-weight:700}
+.composition{margin-top:22px;border-top:1px solid var(--line);padding:22px 0}
+.composition>p{margin:9px 0 14px}
+.chart{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.chart table{font-size:.91rem}.chart th{white-space:normal}
+.chart p{font-size:.92rem;margin-bottom:10px}
+.chart aside{background:var(--warm);padding:18px 20px;border-radius:7px;align-self:center}
+.chart h3{font-size:1rem;margin-bottom:7px}
+.chart aside p:last-child{margin:0}
+details{border-block:1px solid var(--line);padding:13px 0}
+summary{font-weight:650;color:var(--teal);cursor:pointer}
+details p{margin:12px 0 0;font-size:.91rem;overflow-wrap:anywhere}
+footer{padding-top:22px;font-size:.8rem;color:var(--muted)}
+footer small{font-size:.76rem;flex-basis:100%}
+@media(max-width:940px){body{padding-inline:3%}.panel{padding:15px}#map{gap:3px}.big{font-size:clamp(1.3rem,3vw,2.3rem)}td,th{padding-inline:3px}}
+@media(max-width:800px){.board,.chart{grid-template-columns:1fr}.cell{min-height:42px;font-size:.86rem}.panel{padding:17px}.bar{flex-direction:column;align-items:start}.compare{gap:7px}.stat{padding:0 8px}.stat small{display:block}.chart table{font-size:.86rem}#map{gap:5px}}
+@media(max-width:590px){body{padding-inline:4%}header{padding:14px 0;font-size:.69rem;letter-spacing:.055em}h1{margin:22px 0 10px}.intro{font-size:.95rem}.compare{grid-template-columns:1fr;gap:0;padding:6px 0;margin-top:18px}.stat,.stat:first-child,.stat:last-child{display:grid;grid-template-columns:43% 57%;padding:9px 0;align-items:center}.stat+.stat{border:none;border-top:1px solid #d8e0db}.stat small{grid-column:1/-1;font-size:.78rem}.stat b{font-size:.86rem}.big{text-align:right;font-size:1.52rem;margin:0}.bar{gap:10px}.switch{display:grid;width:100%;grid-template-columns:1.22fr 1fr}.switch button{padding:8px 2px}#map{gap:4px;grid-template-columns:16px repeat(7,minmax(0,1fr))}.cell{min-height:38px;font-size:.78rem}.panel{padding:14px 12px}.chart table,table{font-size:.8rem}.chart th,thead{font-size:.72rem}.chart aside{padding:14px}.callout{font-size:.86rem;padding:10px}.step{gap:.3rem}}
+@media(max-width:360px){html{font-size:14px}#map{gap:3px}.cell{min-height:32px;font-size:.75rem}.panel{padding:12px 9px}.axis{height:auto}.big{font-size:1.44rem}.chart table{font-size:.79rem}}
+@media print{body{max-width:100%;padding:0}.board,.chart,.compare,.stat{break-inside:avoid}.cell{print-color-adjust:exact}.switch{display:none}.panel{padding:10px}}
+</style>
+</head>
+<body>
+<header><span>GAUSSIAN BH &nbsp; / &nbsp; 06 &nbsp; · &nbsp; 互动读本</span><a href="https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0">公开版本 ↗</a></header>
+<main>
+<h1>同样设为 5%，哪种情况误报更多？</h1>
+<p class="intro">一次筛选六个项目。把每轮入选项目中实际无效的比例记下来，没选中就记零。对所有轮次取平均，就是错误发现率（FDR）。下面比较两个具体例子。</p>
+<div class="compare" aria-live="polite">
+<div class="stat"><b>事先设定的水平</b><span class="big">5%</span><small>六道筛选门槛都由它决定</small></div>
+<div class="stat"><b>四项无效，两项有效</b><span class="big" id="mixed">—</span><small id="compared"></small></div>
+<div class="stat"><b>六项全部无效</b><span class="big" id="all">5.01453469%</span><small>固定对照例子，相关系数 −0.136414</small></div>
+</div>
+<div class="bar"><div class="switch" role="group" aria-label="只切换中间例子的两对潜变量之间的相关性"><button id="negative" aria-pressed="true">两对负相关</button><button id="independent" aria-pressed="false">两对独立</button></div><p id="explain"></p></div>
+<div class="board">
+<section class="panel">
+<div class="step"><h2><span class="num">01</span>选一种可能的结果</h2><span class="tiny">行是第一对 U，列是第二对 V</span></div>
+<p>四个无效项目组成两对，每对测出同样的 p 值。按六道门槛把它们分成七档。格内的分数是这一轮误选的比例，格子的面积不代表概率。</p>
+<div id="map" role="group" aria-label="两对的七乘七档位表"></div>
+<div id="pick" class="callout" aria-live="polite"></div>
+</section>
+<section class="panel">
+<div class="step"><h2><span class="num">02</span>这一轮怎样入选</h2><span class="tiny" id="chosen"></span></div>
+<p>将六个 p 值从小到大排序。找到最后一个没有超过对应门槛的名次，连同前面的项目一起选中。下面用档内代表值演示。</p>
+<div id="detail"></div>
+<table aria-label="六个项目和各道门槛"><thead><tr><th>名次与项目</th><th>p 值</th><th>门槛</th><th>入选</th></tr></thead><tbody id="ranks"></tbody></table>
+<div id="why" class="callout"></div>
+</section>
+</div>
+<section class="composition">
+<h2><span class="num">03</span>把 49 格合成一个错误发现率</h2>
+<p>把选中数和误选数相同的格子归为一组。每组出现的概率乘以误选比例，再把各组的贡献相加。换一下两对之间的相关关系，就能看出各组的权重怎样变化。</p>
+<div class="chart">
+<table aria-label="各类结果的概率与贡献"><thead><tr><th>误选 / 入选</th><th>出现概率</th><th>贡献<br>（百分点）</th></tr></thead><tbody id="mix"></tbody></table>
+<aside><h3>两个例子和一条统一上界</h3><p id="note"></p><p>上面的数字各自对应一种具体安排。另有<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/six.md">整类混合情形的证明 ↗</a>，给出的上限是 <strong>5.005%</strong>。全零对照约为 5.014535%，已经比这个上限更高。这样，即使换掉例子中的相关关系和信号函数，也能比较两边的最坏情况。</p></aside>
+</div>
+</section>
+<details>
+<summary>展开模型、计算方法和证据来源</summary>
+<p>采用单侧高斯模型。令 U = Φ(X)，V = Φ(Y)，其中 X、Y 都是标准正态，相关系数为 −0.465724564989442865 或 0。前四个 p 值是 U、U、V、V。两对独立时，每对内部仍完全同步。</p>
+<p>取 h = 1/120。两个信号的 p 值为 a(U)、a(V)。当 u ≤ 2h 时 a(u) = 1，其他时候 a(u) = 4h。它们是反向坐标 −X、−Y 的非降函数。这里的“有效”指模型中指定的备择项目，允许这样的阶梯函数。所用构造的方向和信号在切换时保持一致。</p>
+<p>前六档是 ((j−1)h, jh]，第七档是 (6h, 1]。连续分布下不需要单独计入零。格内选取中点，等于门槛算通过。每格的误选比例与实际取哪一个档内值无关。</p>
+<p>负相关的概率表用二元高斯分布对相关系数的导数作区间积分，另与所给研究稿的 Hermite 展开核对。独立时按两档的宽度相乘。页面仅用舍入后的数值演示，合计使用未按显示位数取整的数值。六项全零的例子使用单独的六维计算。</p>
+<p><a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/rectangles.py">49 格积分程序 ↗</a>　 <a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/dawn/n4/lower.md">配对例子的推导 ↗</a>　 <a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/bounds/six-null.md">全零对照 ↗</a></p>
+</details>
+</main>
+<footer><span>Gaussian BH Research　·　项目共同参与者</span><strong>Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang</strong><small>AI 辅助研究稿　/　仅供复核与教学，尚待独立审阅。</small></footer>
+<script>
+"use strict";
+const table = [[1.7179865240730182e-07,4.2604504878025823e-07,6.606769038737921e-07,8.926446925473827e-07,1.1259919550645609e-06,1.3625158358619632e-06,0.008328693660244798],[4.2604504878025823e-07,9.789497928749817e-07,1.4533048645080404e-06,1.903303927697407e-06,2.3422518381586095e-06,2.7761613664265662e-06,0.008323453316494887],[6.606769038737921e-07,1.4533048645080404e-06,2.105727419062272e-06,2.710709297531611e-06,3.290984371377146e-06,3.8568437033113345e-06,0.00831925508677367],[8.926446925473827e-07,1.903303927697407e-06,2.710709297531611e-06,3.4473393794563507e-06,4.145469405298615e-06,4.819693505242433e-06,0.00831541417312556],[1.1259919550645609e-06,2.3422518381586095e-06,3.290984371377146e-06,4.145469405298615e-06,4.947637034501711e-06,5.716410610831912e-06,0.0083117645881181],[1.3625158358619632e-06,2.7761613664265662e-06,3.8568437033113345e-06,4.819693505242433e-06,5.716410610831912e-06,6.570275765592422e-06,0.008308231432546066],[0.008328693660244798,0.008323453316494887,0.00831925508677367,0.00831541417312556,0.0083117645881181,0.008308231432546066,0.9000931877426969]];
+const by=id=>document.getElementById(id),pct=x=>(x*100).toFixed(8)+'%',num=x=>(x*100).toFixed(8);
+const widths=[1,1,1,1,1,1,114];
+const prob=(i,j)=>neg?table[i-1][j-1]:widths[i-1]*widths[j-1]/14400;
+let neg=true,ii=3,jj=7;
+const val=i=>i===7?63:(i-.5);
+function score(i,j){
+ const items=[['U 甲',val(i),1],['U 乙',val(i),1],['V 甲',val(j),1],['V 乙',val(j),1],['信号一',i<=2?120:4,0],['信号二',j<=2?120:4,0]].sort((a,b)=>a[1]-b[1]);
+ let r=0;items.forEach((a,k)=>{if(a[1]<=k+1)r=k+1});
+ const v=items.slice(0,r).reduce((a,b)=>a+b[2],0),f=r?v/r:0;
+ return {items,r,v,f,txt:r===0?'0':v===r?'1':(r===4?'1/2':r===5?'4/5':'2/3')};
+}
+function renderMap(){
+ const map=by('map');map.innerHTML='<div class="axis">↘</div>';
+ for(let j=1;j<=7;j++)map.insertAdjacentHTML('beforeend','<div class="axis">V'+j+'</div>');
+ for(let i=1;i<=7;i++){
+  map.insertAdjacentHTML('beforeend','<div class="axis side">U'+i+'</div>');
+  for(let j=1;j<=7;j++){
+   const one=score(i,j),b=document.createElement('button');
+   b.className='cell r'+Math.round(100*one.f);
+   b.id='u'+i+'v'+j;b.textContent=one.txt;
+   b.setAttribute('aria-label','U 第'+i+'档，V 第'+j+'档，选中'+one.r+'项，误选'+one.v+'项');
+   b.addEventListener('click',()=>pick(i,j));
+   b.addEventListener('keydown',e=>{
+    const moves={ArrowUp:[-1,0],ArrowDown:[1,0],ArrowLeft:[0,-1],ArrowRight:[0,1]};
+    if(!moves[e.key])return;e.preventDefault();
+    const [a,c]=moves[e.key],x=Math.min(7,Math.max(1,i+a)),y=Math.min(7,Math.max(1,j+c));
+    pick(x,y);by('u'+x+'v'+y).focus()
+   });
+   map.append(b);
+  }
+ }
+}
+function compact(x){return (x/1.2).toFixed(4).replace(/\.?0+$/,'')+'%'}
+function interval(j){return '('+compact(j-1)+', '+compact(j===7?120:j)+']'}
+function pick(i,j){
+ ii=i;jj=j;
+ document.querySelectorAll('.cell').forEach(x=>{const yes=x.id==='u'+i+'v'+j;x.setAttribute('aria-pressed',String(yes));x.tabIndex=yes?0:-1});
+ const {r,v,items,txt,f}=score(i,j),p=prob(i,j);
+ by('pick').innerHTML='<p><strong>U'+i+'</strong> '+interval(i)+'　 <strong>V'+j+'</strong> '+interval(j)+'</p><p>这格出现的概率约为 <b>'+pct(p)+'</b>，贡献 '+num(p*f)+' 个百分点。</p>';
+ by('chosen').textContent='第 '+i+' 行，第 '+j+' 列';
+ by('detail').innerHTML=[['入选',r+' 项'],['其中误选',v+' 项'],['本轮误选比例',txt]].map(x=>'<div><span>'+x[0]+'</span><strong>'+x[1]+'</strong></div>').join('');
+ by('ranks').innerHTML=items.map((a,k)=>'<tr class="'+(r===k+1?'last':r>k?'yes':'')+'"><td>'+(k+1)+'　'+a[0]+'</td><td>'+compact(a[1])+'</td><td>'+compact(k+1)+'</td><td>'+(r>k?'是':'否')+'</td></tr>').join('');
+ by('why').textContent=r?'第 '+r+' 名是最后一个达标的名次。入选的 '+r+' 项里，'+v+' 项无效，所以这轮误选比例为 '+v+' / '+r+' = '+(100*f).toFixed(2).replace(/\.?0+$/,'')+'%。':'这一轮没有名次达标。没有项目入选，误选比例按 0 计算。';
+}
+function show(useNeg){
+ neg=useNeg;
+ by('negative').setAttribute('aria-pressed',String(neg));by('independent').setAttribute('aria-pressed',String(!neg));
+ let groups={},sum=0;
+ for(let i=1;i<=7;i++)for(let j=1;j<=7;j++){
+  const {v,r,f}=score(i,j),p=prob(i,j),k=v+' / '+r;
+  if(!groups[k])groups[k]={v,r,prob:0,f};groups[k].prob+=p;sum+=f*p;
+ }
+ by('mix').innerHTML=Object.values(groups).sort((a,b)=>a.r-b.r||a.v-b.v).map(g=>'<tr><td>'+(g.r?g.v+' / '+g.r:'无人入选')+'</td><td>'+pct(g.prob)+'</td><td>'+num(g.prob*g.f)+'</td></tr>').join('')+'<tr class="last"><td>合计</td><td>100%</td><td>'+num(sum)+'</td></tr>';
+ by('mixed').textContent=pct(sum);
+ by('mixed').style.color=neg?'var(--rust)':'var(--teal)';
+ by('compared').textContent='比设定水平'+(sum>.05?'高 ':'低 ')+num(Math.abs(sum-.05))+' 个百分点';
+ by('explain').textContent=neg?'混合例子略高于 5%，仍低于全零对照。切换到独立，看看混合例子的数字怎样变化。':'把两对之间的相关系数改成零，混合例子就会降到 5% 以下。全零对照始终不动。';
+ by('note').textContent=neg?'负相关例子的误选率比全零对照低 '+num(.05014534687120033-sum)+' 个百分点。比较时两边可以各自选择相关结构。':'两对独立时，混合例子的错误发现率恰为 2671 / 54000。两对改成负相关后，49 格的分数不变，权重改变。';
+ pick(ii,jj);
+}
+by('negative').onclick=()=>show(true);by('independent').onclick=()=>show(false);renderMap();show(true);
+</script>
+</body>
+</html>

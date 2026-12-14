@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>七维及以下混合模型的首项比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">主结论</a><a class="subitem" href="#s2">证明索引</a><a class="subitem" href="#s3">不限制方向数的调和和界</a><a class="subitem" href="#s4">复核</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../next/seven/README.md">Markdown ↗</a></div><div class="source-path">next/seven/README.md</div></div><section lang="zh-CN" data-source="next/seven/README.md"><h1>七维及以下混合模型的首项比较</h1>
+<h2 id="s1">主结论</h2>
+<p>采用 Lyu 与 Wang 的单侧高斯模型，真零值为 <span data-tex="inline">\Phi(X_i)</span>，备择值为 <span data-tex="inline">a_\ell(Y_\ell)</span>，其中 <span data-tex="inline">a_\ell</span> 为任意 Borel 非降函数。所有潜变量联合高斯，标准正态边缘。设 <span data-tex="inline">K\le7</span>，有 <span data-tex="inline">n</span> 个真零与 <span data-tex="inline">m=K-n\ge1</span> 个备择，<span data-tex="inline">h=q/K</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。允许奇异矩阵，矩阵与函数均可随 <span data-tex="inline">q</span> 改变。</p>
+<p>沿 <span data-tex="inline">q\downarrow0</span> 的序列抽取子列，令相关量及各阈值的标准化极限存在。称</p>
+<div data-tex="display">d(U,V)=\lim z\sqrt{2(1-\operatorname{corr}(U,V))}</div>
+<p>有限的真零在同一极值簇内，距离为零的真零属于同一方向。若 <span data-tex="inline">-Y_\ell</span> 与某簇的距离有限，则该备择分配给此簇。若它在该簇按原秩网格计算时以正测度通过最大可能秩，即簇内真零数加 <span data-tex="inline">m</span>，则称该分配有效。各定义及积分极限见 <a href="next--seven--repeated.html">repeated.md</a> 第 2 节和 <a href="next--seven--one.html">one.md</a> 第 1 节。</p>
+<p><strong>定理。</strong> 若每个获得有效分配的簇至多含两个不同真零方向，则</p>
+<div data-tex="display">\lim \operatorname{FDR}/q\le1.</div>
+<p>当 <span data-tex="inline">m\ge4</span> 时不需要方向数限制。对于 <span data-tex="inline">m=1,2,3</span>，未获有效分配的簇也无需限制方向数。若原序列的每个子列都能抽取符合上述条件的进一步子列，则上极限同样不超过 1。所有固定真零相关矩阵都包含在内。</p>
+<p>等号只能有两种簇大小配置。<span data-tex="inline">K=6</span> 时为 <span data-tex="inline">2+2</span>，<span data-tex="inline">K=7</span> 时为 <span data-tex="inline">2+2+1</span>。两个双真零簇均各只有一个方向，两个备择分别与两方向反向距离为零，且第 4 秩通过切点的上尾概率除以 <span data-tex="inline">h</span> 趋于 2。详见 <a href="next--seven--repeated.html">repeated.md</a> 第 4 节。这两种配置确实能达到首项等号。</p>
+<p><strong>范围。</strong> 该结论控制序列的首项。它不能单独决定等号配置在正水平上是否超过全零上确界。含三个或更多不同真零方向的有效簇在 <span data-tex="inline">m\le3</span> 时也不由本节定理统一处理。未在这个受限类中找到首项严格超标的反例。</p>
+<h2 id="s2">证明索引</h2>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>备择数</th>
+<th>论证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>任意，所有簇均只有一个方向</td>
+<td><a href="next--seven--repeated.html">重复簇与等号条件</a></td>
+</tr>
+<tr>
+<td>1</td>
+<td><a href="next--seven--one.html">联合越界和切换损失</a></td>
+</tr>
+<tr>
+<td>2，每簇至多一个有效分配</td>
+<td><a href="next--seven--two.html">径向路径与两簇约束</a></td>
+</tr>
+<tr>
+<td>2，两个备择同属一个簇</td>
+<td><a href="next--seven--same.html">共同切点</a>及<a href="next--seven--equal.html">两个大小均为 2 的方向</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="next--seven--three.html">三备择的秩枚举与远距离界</a></td>
+</tr>
+<tr>
+<td>3，额外覆盖 <span data-tex="inline">K\le6</span> 的任意方向数</td>
+<td><a href="next--seven--unrestricted.html">端点估计和三个真零的成对上界</a></td>
+</tr>
+<tr>
+<td>至少 4</td>
+<td>见下文</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s3">不限制方向数的调和和界</h2>
+<p>在任一极值簇内固定高斯回归残差后，真零归一化值为 <span data-tex="inline">t/w_i</span>，将权重按 <span data-tex="inline">w_1\ge\cdots\ge w_l&gt;0</span> 排序。虽然排序后单个权重的期望不必为 1，但总权重的期望为簇大小 <span data-tex="inline">l</span>。固定 <span data-tex="inline">i</span>，强制 <span data-tex="inline">j</span> 个备择通过、其余不通过时，真零 <span data-tex="inline">i</span> 的拒绝区间右端点为</p>
+<div data-tex="display">T_{ij}=\max_{k\ge i}(k+j)w_k,\qquad 0\le j\le m.</div>
+<p>约定 <span data-tex="inline">T_{i,-1}=0</span>。在 <span data-tex="inline">T_{i,j-1}&lt;t\le T_{ij}</span> 中若真零 <span data-tex="inline">i</span> 被拒绝，实际通过的备择数必至少为 <span data-tex="inline">j</span>。事实上，在实际秩处通过的备择强制通过，其余备择强制不通过，不改变拒绝数。若实际通过数为 <span data-tex="inline">j'\ge j</span>，令 <span data-tex="inline">k</span> 实现 <span data-tex="inline">T_{ij}</span>，则强制后秩至少是 <span data-tex="inline">k+j'\ge T_{ij}/w_i</span>。因此该真零的积分贡献至多为</p>
+<div data-tex="display">w_i\sum_{j=0}^m(1-T_{i,j-1}/T_{ij})
+\le w_i\left(1+\sum_{j=1}^m\frac1{i+j}\right)\le w_i H_{m+1},</div>
+<p>其中 <span data-tex="inline">H_r=\sum_{v=1}^r1/v</span>。第一步不等式用 <span data-tex="inline">T_{i,j-1}/T_{ij}\ge(k+j-1)/(k+j)\ge(i+j-1)/(i+j)</span>。各簇求和并取期望，得到首项至多 <span data-tex="inline">nH_{m+1}</span>。对于 <span data-tex="inline">m=4,5,6</span> 依次有 <span data-tex="inline">n\le3,2,1</span>，故 <span data-tex="inline">n(H_{m+1}-1)&lt;m</span>。无真零时 FDR 恒为 0。</p>
+<h2 id="s4">复核</h2>
+<p>各数值证书用有理数处理离散状态和弦系数，用 python-flint 的 Arb 球算术包覆非有理函数。在本目录的 PowerShell 中运行以下六份文件，遇到任何未通过的严格比较会中止。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+$env:PYTHONDONTWRITEBYTECODE = &quot;1&quot;
+foreach ($name in &quot;one&quot;,&quot;two&quot;,&quot;same&quot;,&quot;equal&quot;,&quot;three&quot;,&quot;unrestricted3&quot;) {
+    $actual = py -3.11 &quot;$name.py&quot;
+    if ($LASTEXITCODE -ne 0) { throw $name }
+    if (Compare-Object (Get-Content &quot;$name.txt&quot;) $actual) { throw $name }
+    Write-Output &quot;$name PASS&quot;
+}
+</code></pre>
+<p>另附 <a href="../next/seven/hr_search.py">hr_search.py</a> 和<a href="../next/seven/probe.log">探索日志</a>。程序在单个极值簇中给定真零方向重数和备择数，对回归残差使用数值求积，用差分进化搜索。先按各个强制备择数分割径向区间，再计算每段实际最大的可行备择数。日志保留了搜索求积和加密求积两个结果。两者的偏差说明粗网格有误差，所有严格结论均独立于该搜索。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

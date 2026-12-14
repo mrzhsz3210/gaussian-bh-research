@@ -1,0 +1,33 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>三个真零、任意 K\ge7 的复制不等式与 Lean 4 核验 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　逐点比较</a><a class="subitem" href="#s2">2　平均步骤的形式化范围</a><a class="subitem" href="#s3">3　复现与信任范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/replicate/proof.md">Markdown ↗</a></div><div class="source-path">advance/replicate/proof.md</div></div><section lang="zh-CN" data-source="advance/replicate/proof.md"><h1>三个真零、任意 <span data-tex="inline">K\ge7</span> 的复制不等式与 Lean 4 核验</h1>
+<p><strong>结论。</strong> 对每个 <span data-tex="inline">K\ge7</span>、每个 <span data-tex="inline">q\in(0,1)</span>，恰有三个真零时的混合 FDR 不超过全零上确界 <span data-tex="inline">s_K(q)</span>。只要求三项真零的联合分布允许按下述方式复制为全零配置。高斯模型允许奇异相关阵，因而满足这一条件。其余 <span data-tex="inline">K-3</span> 个备择可任意依赖全部数据。</p>
+<p><strong>来源。</strong> 复制方案来自早期公开技术稿 第 7 页，见<a href="advance--comparison.html">与资料比对</a>。本目录把该方案连到实际 BH 判决并写成 <a href="../advance/replicate/Replicate.lean">Lean 代码</a>。证书沿用<a href="../next/lean/BH.lean">已有 BH 定义</a>，只依赖 Lean 的 Init，不需要 Mathlib。</p>
+<h2 id="s1">1　逐点比较</h2>
+<p>把每项 <span data-tex="inline">p</span> 值记为首次通过 <span data-tex="inline">rq/K</span> 的正整数箱号，所有门槛都未通过时记 <span data-tex="inline">K+1</span>。这给出对任意秩 <span data-tex="inline">r=1,\ldots,K</span> 的等价判断 <span data-tex="inline">b\le r</span>。<span data-tex="inline">p=0</span> 可放在第一箱。把真零列在最前，箱号记为 <span data-tex="inline">a,b,c</span>。其余项组成长度 <span data-tex="inline">K-3</span> 的列表。Lean 的 Sample 记录这些箱号和长度等式，实际允许任意自然数箱号。</p>
+<p>用 <span data-tex="inline">r</span> 表示 BH 最后通过的秩，没有则取 0。用 <span data-tex="inline">j</span> 表示真零中箱号不大于 <span data-tex="inline">r</span> 的个数。由实际秩等于该阈值下通过的总数可得</p>
+<div data-tex="display">0\le j\le 3,\qquad j\le r\le j+K-3 .</div>
+<p>原列表的 FDP 等于 <span data-tex="inline">j/\max(r,1)</span>。这些陈述使用 BH.rank_equal_count，包含无拒绝及多个相同箱号的情形。</p>
+<p>取 <span data-tex="inline">m=1,2</span>，指定一个真零复制 <span data-tex="inline">K-2m</span> 份，另外两个各复制 <span data-tex="inline">m</span> 份。令 <span data-tex="inline">W_{mi}</span> 为指定第 <span data-tex="inline">i</span> 项后，长为 <span data-tex="inline">K</span> 的复制列表发生至少一次 BH 拒绝的指标。代码直接用 BH.rank 在复制后的列表上计算。length_replica 证明复制长度，all_null 证明复制列表的真零拒绝数等于其拒绝指标乘以其自身的 <span data-tex="inline">\max(r_{\rm copy},1)</span>。</p>
+<p>在原列表的秩 <span data-tex="inline">r</span> 上，若指定的真零已通过，则复制列表有 <span data-tex="inline">mj+K-3m</span> 项通过。若未通过则有 <span data-tex="inline">mj</span> 项通过。记 <span data-tex="inline">I(r,t)=\mathbf1_{\{0&lt;r\le t\}}</span>。若在原秩上已通过至少 <span data-tex="inline">r</span> 项且 <span data-tex="inline">r&gt;0</span>，复制后的最后通过秩也为正，即使它比原来的秩更大。因此</p>
+<div data-tex="display">\sum_{i=1}^3 W_{mi}\ \ge\
+ V_m=jI(r,mj+K-3m)+(3-j)I(r,mj).</div>
+<p>在代码中 copy_count、one_win 和 all_three 依次处理计数、单个复制判决和三项合计。quota 对 <span data-tex="inline">j=0,1,2,3</span> 分情形给出</p>
+<div data-tex="display">12j\le \max(r,1)(3V_1+V_2).</div>
+<p>从而 pointwise 证明</p>
+<div data-tex="display">\boxed{12j\le \max(r,1)\left(3\sum_iW_{1i}+\sum_iW_{2i}\right)} .</div>
+<p>这是直接交叉相乘的整数不等式，没有除法取整。<span data-tex="inline">m=1</span> 的每个方向各占 <span data-tex="inline">3/12</span>，<span data-tex="inline">m=2</span> 的每个方向各占 <span data-tex="inline">1/12</span>，总权重为 1。维数 <span data-tex="inline">K</span> 是全称量词中的任意自然数，唯一维数限制为 <span data-tex="inline">K\ge7</span>。</p>
+<h2 id="s2">2　平均步骤的形式化范围</h2>
+<p>令 <span data-tex="inline">d(s)=\max(r(s),1)</span>。为避开自然数除法，给非负整数函数 <span data-tex="inline">f</span> 定义实际解释</p>
+<div data-tex="display">\mathcal E(f)=\mathbb E[f(s)/d(s)] .</div>
+<p>取 <span data-tex="inline">f=j</span> 即得混合 FDR，取 <span data-tex="inline">f=d\,W_{mi}</span> 即得第 <span data-tex="inline">(m,i)</span> 个复制模型的拒绝概率。代码的 first、second、third 分别给出这三个方向上的 <span data-tex="inline">d\,W_{mi}</span>。</p>
+<p><strong>Lean 已检查的部分。</strong> averaged 对任意取值在有序加法目标中的映射 <span data-tex="inline">\mathcal E</span>，在显式假设其可加、保序后，推出</p>
+<div data-tex="display">12\mathcal E(j)\le
+ 3\sum_i\mathcal E(d\,W_{1i})+\sum_i\mathcal E(d\,W_{2i}).</div>
+<p>这里 12 倍和 3 倍由 tally 的重复加法表达。global_bound 另外假设目标上的序传递、加法保序、12 倍可消去，以及六个复制项具有共同上界 <span data-tex="inline">S</span>，推出 <span data-tex="inline">\mathcal E(j)\le S</span>。各项均是定理参数，未向 Lean 内核声明新的公理。finite_bound 对有限列表和自然数权重的求和，实际证明了所需可加性、保序性与消去律。若列表赋予有理概率，可把各项概率除以 <span data-tex="inline">d(s)</span> 后通分，用所得自然数权重和按同一分母放大的上界应用此定理。</p>
+<p><strong>仍由纸面论证连接的部分。</strong> Lean 文件没有构造实数概率空间，也没有定义高斯分布、全零上确界或 Lebesgue 积分。应用于高斯情形时，实际箱号只有有限种，所有需要积分的函数有界，真实期望满足上述公理化定理的条件。固定复制方向后，高斯潜向量被一个重复抽取坐标的确定性线性映射送到 <span data-tex="inline">K</span> 维，仍是标准正态边缘的联合高斯向量。复制方案不依赖当前观测值。每个复制后的全零模型均可行，其拒绝概率都不超过 <span data-tex="inline">s_K(q)</span>。取共同上界 <span data-tex="inline">S=s_K(q)</span> 即得结论。无须随机混合后的高斯分布自身仍为高斯。</p>
+<h2 id="s3">3　复现与信任范围</h2>
+<p>在本目录运行</p>
+<pre><code class="language-powershell">py -3.11 -B check.py &gt; lean.txt
+</code></pre>
+<p>也可以把 Lean 4.36.0 可执行文件路径作为第一个参数。<a href="../advance/replicate/check.py">脚本</a>在临时目录重新编译 BH.lean 与 Replicate.lean，不使用项目已有的 olean。随后检查八个关键声明的公理报告。任何编译错误、警告、证明占位、缺少声明或额外公理都会导致失败。<a href="../advance/replicate/lean.txt">日志</a>显示全部通过，所用公理仅为 Lean 标准的 propext、Classical.choice、Quot.sound。</p>
+<p>这份核验针对 <span data-tex="inline">K\ge7</span> 且恰有三个真零的复制比较。五、六维的三真结果另有区间算术证书，未由本文件检查。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

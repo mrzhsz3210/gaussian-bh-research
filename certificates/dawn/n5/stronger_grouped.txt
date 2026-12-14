@@ -1,0 +1,57 @@
+PASS co_D10 states 117649
+PASS co_D4 states 117649
+PASS co_Q10 states 117649
+PASS co_Q4 states 117649
+PASS co_T10 states 117649
+PASS tpieces0 states 117649
+PASS tpieces1 states 117649
+PASS tpieces2 states 117649
+PASS tpieces3 states 117649
+PASS co_M0 states 117649
+PASS co_M1 states 117649
+PASS co_M4 states 117649
+PASS co_M5 states 117649
+PASS extra_5 states 117649
+PASS extra_6 states 117649
+PASS extra_2 states 117649
+PASS extra_3 states 117649
+PASS extra_4 states 117649
+PASS splitP2 states 117649
+PASS splitP3 states 117649
+PASS coverage, states 2352980 bound 799/16000
+PASS extra_2 gate 5 None checks 41 boxes 59815 depth 128 gap 76962254
+PASS splitP2 gate 5 None checks 76 boxes 49173 depth 256 gap 44660168
+PASS co_D10 triple 2 0 checks 1 boxes 4157 depth 1024 gap 1093086456
+PASS co_D10 triple 2 1 checks 1 boxes 181 depth 1024 gap 29637375193
+PASS co_D10 triple 2 2 checks 1 boxes 309 depth 1024 gap 217482701
+PASS co_D4 triple 2 0 checks 1 boxes 2237 depth 512 gap 53176233
+PASS co_D4 triple 2 1 checks 1 boxes 151 depth 512 gap 30384182786
+PASS co_D4 triple 2 2 checks 1 boxes 331 depth 1024 gap 77580357
+PASS co_Q10 triple 0 0 checks 1 boxes 876 depth 2048 gap 15312486061
+PASS co_Q4 triple 0 0 checks 1 boxes 690 depth 1024 gap 4314676295
+PASS co_T10 triple 0 0 checks 1 boxes 2852 depth 2048 gap 2726041702
+PASS tpieces0 triple 0 0 checks 1 boxes 112 depth 1024 gap 14142707792
+PASS tpieces1 triple 0 0 checks 1 boxes 47 depth 256 gap 77673897398
+PASS tpieces2 triple 0 0 checks 1 boxes 341 depth 512 gap 13468813272
+PASS tpieces3 triple 0 0 checks 1 boxes 65 depth 256 gap 117921021591
+PASS co_M0 triple 0 0 checks 1 boxes 146978 depth 512 gap 32312329
+PASS co_M0 triple 0 1 checks 1 boxes 45306 depth 1024 gap 130305370
+PASS co_M0 triple 0 2 checks 1 boxes 53529 depth 1024 gap 138936619
+PASS co_M1 triple 2 0 checks 1 boxes 48164 depth 2048 gap 636381353
+PASS co_M1 triple 2 1 checks 1 boxes 3383 depth 1024 gap 3236635558
+PASS co_M1 triple 2 2 checks 1 boxes 1714 depth 1024 gap 1378061601
+PASS co_M4 triple 2 0 checks 1 boxes 35016 depth 1024 gap 309615227
+PASS co_M4 triple 2 1 checks 1 boxes 2579 depth 512 gap 1029905056
+PASS co_M4 triple 2 2 checks 1 boxes 850 depth 512 gap 10691657397
+PASS co_M5 triple 2 0 checks 1 boxes 25370 depth 512 gap 689437641
+PASS co_M5 triple 2 1 checks 1 boxes 2279 depth 512 gap 11507644904
+PASS co_M5 triple 2 2 checks 1 boxes 1088 depth 1024 gap 16969438233
+PASS extra_5 triple 2 0 checks 1 boxes 33237 depth 1024 gap 114193479
+PASS extra_5 triple 2 1 checks 1 boxes 2210 depth 1024 gap 5385610540
+PASS extra_5 triple 2 2 checks 1 boxes 2514 depth 4096 gap 123994882
+PASS extra_6 triple 2 0 checks 1 boxes 29895 depth 512 gap 305989655
+PASS extra_6 triple 2 1 checks 1 boxes 2198 depth 512 gap 10548977809
+PASS extra_6 triple 2 2 checks 1 boxes 1030 depth 1024 gap 6605610589
+PASS extra_3 triple 2 0 checks 1 boxes 14273 depth 1024 gap 112769842
+PASS extra_4 triple 2 0 checks 1 boxes 47900 depth 2048 gap 2506172073
+PASS splitP3 triple 2 0 checks 1 boxes 165033 depth 4096 gap 20556613

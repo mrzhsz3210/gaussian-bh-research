@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一个备择的极限公式与高斯均值平移的超额阶 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　变分公式</a><a class="subitem" href="#s3">3　一个确定性上界</a><a class="subitem" href="#s4">4　用对数正态密度估计超额</a><a class="subitem" href="#s5">5　独立残差给出下界</a><a class="subitem" href="#s6">6　适用范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/shift/order.md">Markdown ↗</a></div><div class="source-path">dawn/shift/order.md</div></div><section lang="zh-CN" data-source="dawn/shift/order.md"><h1>一个备择的极限公式与高斯均值平移的超额阶</h1>
+<p><strong>研究稿，2026 年 12 月 14 日。</strong> 这一结果用解析证明，不依赖有限参数反例的数值积分，也不依赖高斯全零的一致渐近界。水平的极限先于维数的极限。</p>
+<h2 id="s1">1　结论</h2>
+<p>有 <span data-tex="inline">n</span> 个真零和一个备择，<span data-tex="inline">K=n+1</span>，<span data-tex="inline">h=q/K</span>。真零为 <span data-tex="inline">\bar\Phi(X_i)</span>。用 <span data-tex="inline">U_n(q)</span> 表示唯一备择为 <span data-tex="inline">\bar\Phi(\mu-Z)</span>、<span data-tex="inline">\mu&gt;0</span> 时的最坏 FDR。所有 <span data-tex="inline">X_i,Z</span> 联合中心高斯且各自标准。用 <span data-tex="inline">V_n(q)</span> 表示备择可为 <span data-tex="inline">Z</span> 的任意非降 Borel 函数时的最坏 FDR。相关阵和备择可以随水平改变。令</p>
+<div data-tex="display">A_n=\lim_{q\downarrow0}U_n(q)/q,\qquad B_n=\lim_{q\downarrow0}V_n(q)/q.</div>
+<p><strong>定理。</strong> 两个极限均存在。限制均值平移模型为正定且每对真零严格正相关不改变 <span data-tex="inline">A_n</span>。当 <span data-tex="inline">n\to\infty</span> 时</p>
+<div data-tex="display">\log 2\ \le\ \liminf_n\sqrt{4\pi\log n}\,(A_n-1)
+ \ \le\ \limsup_n\sqrt{4\pi\log n}\,(A_n-1)
+ \ \le\ \frac{\pi^2}{6}+\frac14. \tag{1}</div>
+<p>此外 <span data-tex="inline">B_n-1=O(\log\log n/\sqrt{\log n})</span>。这给出一个均值平移的超额量级 <span data-tex="inline">\Theta(1/\sqrt{\log n})</span>。固定 <span data-tex="inline">n</span> 时全零最坏值除以 <span data-tex="inline">q</span> 趋于 1，见<a href="dawn--shift--proof.html">全零删项界</a>。式 (1) 因此也是相对于全零最坏配置的超额阶。这里不主张 (1) 两端为最优常数，也没有交换两个极限。</p>
+<h2 id="s2">2　变分公式</h2>
+<p>取 <span data-tex="inline">0\le d\le n</span>，任取有限协方差的中心高斯向量 <span data-tex="inline">H=(H_1,\ldots,H_d)</span>，记</p>
+<div data-tex="display">v_i=\mathbb E H_i^2,\qquad W_i=\exp(H_i-v_i/2).</div>
+<p>对参数 <span data-tex="inline">t&gt;0</span>，真零在秩 <span data-tex="inline">k</span> 通过当且仅当 <span data-tex="inline">t\le kW_i</span>。备择在秩 <span data-tex="inline">k\ge2</span> 通过当且仅当 <span data-tex="inline">t\ge C_k</span>。在一般模型取任意 <span data-tex="inline">\infty\ge C_2\ge\ldots\ge C_K\ge0</span>。在平移模型要求 <span data-tex="inline">C_k=c/k</span>，<span data-tex="inline">c\in[0,\infty]</span>。秩 1 的备择状态不影响 FDP，见<a href="dawn--shift--proof.html">末秩计数</a>。计算这些 <span data-tex="inline">d+1</span> 项的 BH，保留门槛的归一化秩 <span data-tex="inline">1,\ldots,d+1</span>。写</p>
+<div data-tex="display">I(W,C)=\int_0^\infty \mathrm{FDP}(t;W,C)\,dt,\qquad S=\sum_{i=1}^d W_i.</div>
+<p>当 <span data-tex="inline">d=0</span> 时两者为零。在两类门槛下分别有</p>
+<div data-tex="display">(n+1)A_n=n+\sup_{d,H,c}\mathbb E(I-S),\qquad
+ (n+1)B_n=n+\sup_{d,H,C}\mathbb E(I-S).\tag{2}</div>
+<p><strong>上界，远离备择反向的真零。</strong> 固定 <span data-tex="inline">n</span>，在趋零的水平序列上任取模型。写 <span data-tex="inline">z=\bar\Phi^{-1}(h)</span>，<span data-tex="inline">\rho_i=\operatorname{corr}(X_i,Z)</span>。抽子列使每个 <span data-tex="inline">z^2(1-\rho_i)</span> 有广义极限，称极限有限者为核心，其余为外部。先证每个外部真零至多贡献 <span data-tex="inline">(1+o(1))h</span>。</p>
+<p>给定对 <span data-tex="inline">X_i</span> 的所有高斯回归残差，用同一残差把 <span data-tex="inline">X_i</span> 依次置为 <span data-tex="inline">\xi_k=\bar\Phi^{-1}(kh u)</span>，<span data-tex="inline">k=K,K-1,\ldots,1</span>，其中 <span data-tex="inline">0&lt;u&lt;1</span>。对每个可能末秩分别换元 <span data-tex="inline">P_i=kh u</span>，则真零 <span data-tex="inline">i</span> 的贡献除以 <span data-tex="inline">h</span> 恰为</p>
+<div data-tex="display">\int_0^1\mathbb E\,\#\{k:R(\xi_k)=k\}\,du.</div>
+<p>若有两次命中，先命中的秩在后一次已经不可行，所以至少一个坐标在某一门槛由通过变为不通过。非负相关的其他真零无此变化。负相关真零要在第一次通过，给定正的 <span data-tex="inline">X_i</span> 时概率至多 <span data-tex="inline">q</span>，完全负相关时为零。此处每个门槛下的通过指标都沿整条路径单调。</p>
+<p>唯一备择只有在 <span data-tex="inline">\rho_i&gt;0</span> 时可能丢失通过状态。此时残差标准差 <span data-tex="inline">\sigma_i=\sqrt{1-\rho_i^2}</span> 满足 <span data-tex="inline">z\sigma_i\to\infty</span>。正态风险率的下界给出 <span data-tex="inline">\xi_1-\xi_K\le\log K/\bar\Phi^{-1}(q)=O_n(1/z)</span>。每道备择门槛对应一个半直线或常值，故下降概率至多 <span data-tex="inline">(\xi_1-\xi_K)/(\sqrt{2\pi}\sigma_i)=o(1)</span>。上述界一致于 <span data-tex="inline">u</span>，共有限道门槛，命中数至多 <span data-tex="inline">K</span>。这就证明了外部项的上界。</p>
+<p><strong>上界，核心。</strong> 写核心 <span data-tex="inline">X_i=\rho_i Z+H_{i,q}/z</span>，其中 <span data-tex="inline">H_q</span> 独立于 <span data-tex="inline">Z</span>。协方差有界，沿子列收敛，可用协方差平方根耦合使 <span data-tex="inline">H_q\to H</span> 几乎处处，且 <span data-tex="inline">z^2(1-\rho_i)\to v_i/2</span>。令 <span data-tex="inline">t=\bar\Phi(Z)/h</span>，则测度为 <span data-tex="inline">h\,dt</span>，<a href="dawn--shift--proof.html">二十维证明</a>中的尾比给核心的 <span data-tex="inline">P_i/h\to t/W_i</span>。外部 <span data-tex="inline">X_i</span> 在固定 <span data-tex="inline">t</span> 下通过最高门槛的概率趋零。事实上 <span data-tex="inline">\bar\Phi^{-1}(q)-\rho_i\bar\Phi^{-1}(ht)=(1-\rho_i)z+O_n((1+|\log t|)/z)</span>，除以 <span data-tex="inline">\sqrt{1-\rho_i^2}</span> 后趋正无穷，退化时直接成立。</p>
+<p>每道备择门槛的通过区间在 <span data-tex="inline">t</span> 轴上是上区间。可再取子列使各切点趋于 <span data-tex="inline">C_k</span>。对均值平移，令 <span data-tex="inline">c=\lim\exp(z(2z-\mu))</span>，取广义极限。有限正 <span data-tex="inline">c</span> 时 <span data-tex="inline">P_A/h\to c/t</span>，两个端点由夹逼得相应的恒通过或恒不通过。在任意有限 <span data-tex="inline">t</span> 区间做有界收敛，门槛等号只影响零测集。核心 <span data-tex="inline">i</span> 通过 <span data-tex="inline">q</span> 的总质量除以 <span data-tex="inline">h</span> 为 <span data-tex="inline">K</span>，在 <span data-tex="inline">t\le L</span> 内该质量趋于 <span data-tex="inline">\mathbb E\min(L,KW_i)</span>。故核心在无界尾部的总贡献可任意小。核心贡献除以 <span data-tex="inline">h</span> 趋于 <span data-tex="inline">\mathbb E I</span>。又 <span data-tex="inline">\mathbb E S=d</span>，取任意逼近上确界的序列得 (2) 的上界。</p>
+<p><strong>下界。</strong> 给定任意有限参数，取核心 <span data-tex="inline">X_i=\sqrt{1-v_i/z^2}Z+H_i/z</span>。在一般模型，预设切点，用刚好等于最早可通过秩乘 <span data-tex="inline">h</span> 的值作输出，无可通过秩时输出 1，秩从 2 开始。它是 <span data-tex="inline">Z</span> 的非降函数。在平移模型取 <span data-tex="inline">\mu=2z-\log(c)/z</span>，端点 <span data-tex="inline">c=0,\infty</span> 可分别用 <span data-tex="inline">\mu=3z,z/2</span>。其他 <span data-tex="inline">n-d</span> 项为相互独立且独立于核心和备择的标准真零。核心的极限如上。若 <span data-tex="inline">C_2</span> 有限，固定的一项外部真零通过 <span data-tex="inline">2h</span>、其他全部真零大于 <span data-tex="inline">q</span> 且备择通过 <span data-tex="inline">2h</span> 时，贡献为 <span data-tex="inline">1/2</span>。该事件概率为 <span data-tex="inline">(2-o(1))h</span>，因备择通过 <span data-tex="inline">2h</span> 的概率趋于 1。若 <span data-tex="inline">C_2=\infty</span>，可令备择在秩 2 恒不通过或以趋于 1 的概率不通过，外部真零只需通过 <span data-tex="inline">h</span> 且其他全部真零大于 <span data-tex="inline">q</span>，即可取得 <span data-tex="inline">(1-o(1))h</span> 的贡献。这些事件对不同外部真零互斥。所有核心之间的相关最终严格正，平移模型可按<a href="dawn--shift--proof.html">正定逼近</a>取极限。证毕。</p>
+<h2 id="s3">3　一个确定性上界</h2>
+<p>将 <span data-tex="inline">W</span> 按降序写为 <span data-tex="inline">w_1\ge\cdots\ge w_d&gt;0</span>。对秩 <span data-tex="inline">j+1</span> 的混合拒绝，必有 <span data-tex="inline">C_{j+1}\le t\le(j+1)w_j</span>，而纯真零拒绝只可能在 <span data-tex="inline">t\le S</span>。若 <span data-tex="inline">I&gt;S</span>，则</p>
+<div data-tex="display">B=\max_{1\le j\le d:\ C_{j+1}\le(j+1)w_j}(j+1)w_j&gt;S .</div>
+<p>取任意达最大值的 <span data-tex="inline">m</span>，记 <span data-tex="inline">L=\sum_{i&gt;m}w_i</span>。因为 <span data-tex="inline">I\le B</span>，立刻有 <span data-tex="inline">I-S\le w_m\le S/m</span>。另有关键界</p>
+<div data-tex="display">I-S\le b_m:=\frac{C_{m+1}}{m+1},\qquad w_m\ge b_m.\tag{3}</div>
+<p>为证 (3)，在 <span data-tex="inline">[0,B]</span> 先用常数 <span data-tex="inline">m/(m+1)</span>。在 <span data-tex="inline">[0,C_{m+1})</span> 添补 <span data-tex="inline">1/(m+1)</span> 即已足够。在 <span data-tex="inline">[C_{m+1},B]</span> 秩 <span data-tex="inline">m+1</span> 可行，末秩必含备择。若末秩含 <span data-tex="inline">j&gt;m</span> 个真零，则需添补 <span data-tex="inline">1/(m+1)-1/(j+1)</span>。定义 <span data-tex="inline">B_k=\max_{j\ge k}(j+1)w_j</span>。所有后续添补的总积分至多</p>
+<div data-tex="display">\sum_{k=m+1}^d \frac{B_k}{k(k+1)}\le\frac L{m+1}.\tag{4}</div>
+<p>第一步按增量分层。第二步将尾序列拆成非负阶梯。令 <span data-tex="inline">w_{d+1}=0</span>，则
+<span data-tex="inline">B_k\le\sum_{j=k}^d(j+1)(w_j-w_{j+1})</span>，因为右边控制每个候选。交换求和，用 <span data-tex="inline">\sum_{k=m+1}^j 1/(k(k+1))=1/(m+1)-1/(j+1)</span> 得 (4)。于是</p>
+<div data-tex="display">I\le mw_m+b_m+L/(m+1)\le S+b_m.</div>
+<p>另一个不等式由秩区间非空直接得到。这个估计既控制了单个真零的获益，也扣除了更高末秩同时拒绝多个真零的影响。</p>
+<h2 id="s4">4　用对数正态密度估计超额</h2>
+<p>置 <span data-tex="inline">N=\log n</span>，固定 <span data-tex="inline">0&lt;\varepsilon&lt;1/2</span>。在 <span data-tex="inline">I&gt;S</span> 的样本，把 <span data-tex="inline">I-S</span> 等分给排序最靠前的 <span data-tex="inline">m</span> 个真零。每份至多 <span data-tex="inline">w_m/m</span>，也至多 <span data-tex="inline">b_m/m</span>。<span data-tex="inline">m&gt;N</span> 时用 <span data-tex="inline">S/m</span>，期望至多 <span data-tex="inline">n/N</span>。</p>
+<p>当 <span data-tex="inline">m\le N</span> 时，方差 <span data-tex="inline">v_i&lt;2(1-\varepsilon)N</span> 的小方差项只贡献 <span data-tex="inline">o(n/\sqrt N)</span>。事实上，若其 <span data-tex="inline">W_i\le n^{1-\varepsilon/2}</span>，所有前 <span data-tex="inline">m</span> 项中这部分合计至多 <span data-tex="inline">N n^{1-\varepsilon/2}</span>。其余小方差项的期望至多</p>
+<div data-tex="display">\sum_{i:\,v_i&lt;2(1-\varepsilon)N}\mathbb E[W_i\mathbf1_{\{\log W_i&gt;(1-\varepsilon/2)N\}}]
+ \le n\,e^{-\varepsilon^2 N/16}.</div>
+<p>这是因为以 <span data-tex="inline">W_i</span> 倾斜后 <span data-tex="inline">\log W_i</span> 的均值为 <span data-tex="inline">v_i/2</span>、方差为 <span data-tex="inline">v_i</span>。</p>
+<p>对于其余坐标，任取非负函数 <span data-tex="inline">f</span>，同一倾斜给出</p>
+<div data-tex="display">\mathbb E f(W_i)\le
+ \frac1{\sqrt{4\pi(1-\varepsilon)N}}\int_0^\infty f(w)\frac{dw}{w^2}.\tag{5}</div>
+<p>平移情形只需考虑 <span data-tex="inline">0&lt;c&lt;\infty</span>。每一份超额受控于</p>
+<div data-tex="display">f(w)=\max_{j\ge1}\frac{b_j}{j}\mathbf1_{\{w\ge b_j\}},
+ \qquad b_j=\frac{c}{(j+1)^2}.</div>
+<p>取 <span data-tex="inline">b_0=\infty</span>，则 <span data-tex="inline">[b_j,b_{j-1})</span> 上最大值为 <span data-tex="inline">b_j/j</span>。故</p>
+<div data-tex="display">\int f(w)\,\frac{dw}{w^2}
+ =1+\sum_{j\ge2}\frac{2j+1}{j(j+1)^2}
+ =\frac{\pi^2}6+\frac14.</div>
+<p>一般单调情形改用 <span data-tex="inline">\sum_{1\le j\le N,\ 0&lt;b_j&lt;\infty}(b_j/j)\mathbf1_{\{w\ge b_j\}}</span>，积分至多为 <span data-tex="inline">H_{\lfloor N\rfloor}=O(\log N)</span>。结合 (2)，最后令 <span data-tex="inline">\varepsilon</span> 趋零得所述上界。</p>
+<h2 id="s5">5　独立残差给出下界</h2>
+<p>取 <span data-tex="inline">d=n</span>，<span data-tex="inline">H_i=D\epsilon_i</span>，其中 <span data-tex="inline">\epsilon_i</span> 独立标准正态。设</p>
+<div data-tex="display">D=\sqrt{2N}+4\sqrt{\log N},\qquad C_2=e^{D^2/2},\qquad c=2C_2 .</div>
+<p>单个权重 <span data-tex="inline">w</span> 的精确积分为 <span data-tex="inline">w+\psi(w)</span>，其中</p>
+<div data-tex="display">\psi(w)=\tfrac12\min\{C_2,(2w-C_2)_+\}.</div>
+<p>这是在 <span data-tex="inline">t&lt;C_2</span> 计入一个真零过秩 1，在 <span data-tex="inline">t\ge C_2</span> 计入秩 2 的一半。设 <span data-tex="inline">L=S-w_1</span>。当 <span data-tex="inline">t&gt;3L</span> 时，任何含 <span data-tex="inline">j\ge2</span> 个真零的末秩都不可能出现，因 <span data-tex="inline">(j+1)w_j\le (j+1)L/(j-1)\le3L</span>。所有排名靠后的真零单独计算也不能贡献。因此</p>
+<div data-tex="display">I\ge w_1+\psi(w_1)-3L\ge S+\sum_i\psi(W_i)-5L.</div>
+<p>由倾斜和对称性，</p>
+<div data-tex="display">\mathbb E L/n=\Pr(D+\epsilon_1&lt;\max_{2\le i\le n}\epsilon_i)=o(N^{-1/2}).</div>
+<p>具体地，将右边按 <span data-tex="inline">\epsilon_1&lt;-2\sqrt{\log N}</span> 或其他项最大值超过 <span data-tex="inline">\sqrt{2N}+2\sqrt{\log N}</span> 分开，用并集界即可。最后在 <span data-tex="inline">W_1</span> 倾斜分布下换元 <span data-tex="inline">y=\log(W_1/C_2)</span>。由支配收敛，</p>
+<div data-tex="display">\lim D\sqrt{2\pi}\,\mathbb E\psi(W_1)
+ =\int_{\mathbb R}\frac{\min(1,(2e^y-1)_+)}{2e^y}\,dy=\log 2.</div>
+<p>积分在 <span data-tex="inline">y&lt;-\log 2</span> 时为零，在正半轴指数衰减。代入 (2)，因 <span data-tex="inline">D\sim\sqrt{2N}</span>，得到 (1) 左侧。</p>
+<h2 id="s6">6　适用范围</h2>
+<p>变分公式保留了所有高斯残差间的相关性。上界用到单个备择，尤其是式 (4) 中分母只比真零数多 1。多个信号的情形另需论证。已知的固定维因子模型高斯均值平移增长结果允许信号数量变化，与本篇的单信号、先小水平再大维数的极限次序不同。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

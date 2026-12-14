@@ -1,0 +1,183 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>独立或两两非正相关真零与一个高斯信号的交点 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　把混合问题化为一条门槛</a><a class="subitem" href="#s3">3　两种最优分配</a><a class="subitem" href="#s4">4　直接核验有限维反例</a><a class="subitem" href="#s5">5　相变和交点所在的大区间</a><a class="subitem" href="#s6">6　在 I_n 上只有一次交叉</a><a class="subitem" href="#s7">7　交点的渐近展开</a><a class="subitem" href="#s8">8　范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/audit/phase.md">Markdown ↗</a></div><div class="source-path">dawn/audit/phase.md</div></div><section lang="zh-CN" data-source="dawn/audit/phase.md"><h1>独立或两两非正相关真零与一个高斯信号的交点</h1>
+<p>本节把维数与水平一起变化，研究一个信号能否超过<strong>任意相关结构</strong>下的全零上确界。以下均为单侧检验。令 <span data-tex="inline">K=n+1</span>，<span data-tex="inline">h=q/K</span>。令 <span data-tex="inline">X_1,\ldots,X_n,Y</span> 为联合中心高斯，各自方差为 1。真零的 <span data-tex="inline">P</span> 值为 <span data-tex="inline">\Phi(X_i)</span>，唯一的备择为 <span data-tex="inline">\Phi(Y-\mu)</span>，其中 <span data-tex="inline">\mu&gt;0</span>，或为任意取值于 <span data-tex="inline">[0,1]</span> 的非降 Borel 函数 <span data-tex="inline">a(Y)</span>。对真零要求相互独立或两两相关系数非正。记 <span data-tex="inline">f_n(q)</span> 为由此得到的四类模型中任意指定一类的混合 FDR 上确界，<span data-tex="inline">s_K(q)</span> 为全部 <span data-tex="inline">K</span> 项均为真零时的 FDR 上确界，后者不设相关系数符号限制。</p>
+<h2 id="s1">1　结论</h2>
+<p>令</p>
+<div data-tex="display">L=\log 2,\quad A=\frac{L^2}{2\pi},\quad \gamma_*=\frac A2,\quad
+ B=A+L-4,\quad V=1+\frac{L^2}{12},\quad
+ C=A+\frac{8-L+L^2/4}{A}-V,</div>
+<div data-tex="display">c_*=\frac{e^{-B/2}}L,\qquad
+ \tau_*=1-\frac{B+2}{2A}-\frac C2 .</div>
+<p>近似值为 <span data-tex="inline">\gamma_*=0.03823323604\ldots</span>，<span data-tex="inline">c_*=7.2551103343\ldots</span>，<span data-tex="inline">\tau_*=-39.03649352\ldots</span>。</p>
+<p><strong>定理 1。</strong> 令 <span data-tex="inline">n\to\infty</span>，若 <span data-tex="inline">\log(1/q)/n\to\gamma\in(0,\infty]</span>，则</p>
+<div data-tex="display">\frac{f_n(q)-s_{n+1}(q)}h
+ \longrightarrow
+ \max\left\{\frac12,\frac{\log 2}{\sqrt{4\pi\gamma}}\right\}-1 . \tag{1}</div>
+<p>因此 <span data-tex="inline">\gamma&gt;\gamma_*</span> 时混合最坏值严格小于全零最坏值，<span data-tex="inline">\gamma&lt;\gamma_*</span> 时严格超过。后一结论在 <span data-tex="inline">\gamma=0</span> 且 <span data-tex="inline">q\le 0.1n^{-3/2}/\sqrt{\log n}</span> 时也成立。</p>
+<p><strong>定理 2。</strong> 对上述每类混合模型，在 <span data-tex="inline">n</span> 充分大时，区间</p>
+<div data-tex="display">0&lt;q\le \frac{0.1}{n^{3/2}\sqrt{\log n}}</div>
+<p>内恰有一个水平 <span data-tex="inline">q_n</span> 满足 <span data-tex="inline">f_n(q_n)=s_{n+1}(q_n)</span>。小于该点时混合严格较小，大于该点时混合严格较大。四类模型的交点都满足</p>
+<div data-tex="display">\boxed{\displaystyle q_n=c_*\sqrt n\,e^{-\gamma_* n}
+ \left(1+\frac{\tau_*}n+o(n^{-1})\right).} \tag{2}</div>
+<p>这里没有断言不同模型在每个 <span data-tex="inline">n</span> 的交点完全相同，也没有推断更大水平上是否再次相交。允许正半定相关阵与要求正定，以上上确界相同，理由见第 6 节。</p>
+<p><strong>显式例子。</strong> 取 <span data-tex="inline">n=1024</span>、<span data-tex="inline">q=10^{-7}</span>、<span data-tex="inline">\mu=6.46</span>。真零等相关 <span data-tex="inline">-\varepsilon</span>，其中 <span data-tex="inline">\varepsilon=0</span> 或 <span data-tex="inline">10^{-8}</span>。取独立标准正态 <span data-tex="inline">E</span>，设</p>
+<div data-tex="display">p=1-(n-1)\varepsilon,\qquad
+ Y=-\frac{\sum_i X_i}{\sqrt{n+1}}+\sqrt{1-\frac{np}{n+1}}\,E .</div>
+<p>两例都正定，第二例所有不同坐标的相关系数都严格为负。均有</p>
+<div data-tex="display">\mathrm{FDR}&gt;1.0003q&gt;1.00011q&gt;s_{1025}(q).</div>
+<p>第 4 节直接核验，无需知道定理 2 中“充分大”的起点。</p>
+<h2 id="s2">2　把混合问题化为一条门槛</h2>
+<p><strong>全零。</strong> 对 <span data-tex="inline">0&lt;q&lt;1/2</span>，<a href="dawn--audit--jumps.html">路径引理</a>给出</p>
+<div data-tex="display">q\le s_K(q)\le q\{1+(K-1)q\}. \tag{3}</div>
+<p>下界可取独立。上界中每个真零锚点只需为负相关真零同伴付费。若该同伴有正费用，它必能在 <span data-tex="inline">t=K</span> 时通过第 <span data-tex="inline">K</span> 道门槛。给定锚点为 <span data-tex="inline">\Phi^{-1}(q)&lt;0</span>，此同伴的条件均值非负、条件方差至多为 1，故通过概率至多为 <span data-tex="inline">q</span>。完全反向时通过概率为零。每项费用至多为 1，对全部有向对求和得到 (3)。</p>
+<p><strong>混合。</strong> 对每个真零 <span data-tex="inline">i</span>，把其余真零都置为 1，仍用原来的门槛 <span data-tex="inline">lh</span> 和原备择，记所得 FDP 为 <span data-tex="inline">T_i</span>。令</p>
+<div data-tex="display">J=\max\big(\{j\in[1,n]\cap\mathbb Z:\#\{i:\Phi(X_i)\le(j+1)h\}\ge j\}\cup\{0\}\big).</div>
+<p>若 <span data-tex="inline">J\le1</span>，实际 FDP 等于 <span data-tex="inline">\sum_iT_i</span>。确实，不可能拒绝两个真零，而能通过 <span data-tex="inline">2h</span> 的真零也至多一个。若 <span data-tex="inline">J\ge2</span>，两者都在 <span data-tex="inline">[0,J]</span>。任意指定的 <span data-tex="inline">j</span> 个真零同时不超过 <span data-tex="inline">(j+1)h</span> 的概率至多 <span data-tex="inline">((j+1)h)^j</span>，这是把非正相关提高到零的 Slepian 比较，亦可用<a href="dawn--audit--obtuse.html">矩形插值论证</a>第 4.2 节。因此 <span data-tex="inline">q\le1/50</span> 时</p>
+<div data-tex="display">\left|\mathrm{FDR}-\sum_i\mathbb ET_i\right|
+ \le\sum_{j=2}^n j\binom nj((j+1)h)^j
+ \le\sum_{j\ge2}j(5q)^j\le 100q^2 . \tag{4}</div>
+<p>这里用 <span data-tex="inline">\binom nj\le(en/j)^j</span>。</p>
+<p>令 <span data-tex="inline">z(p)=-\Phi^{-1}(p)</span>，简记 <span data-tex="inline">z=z(h)</span>，<span data-tex="inline">y</span> 表示备择过第 2 秩的潜变量切点，故过线事件为 <span data-tex="inline">Y\le y</span>，允许无穷端点。均值平移时 <span data-tex="inline">y=\mu-z(2h)</span>。若 <span data-tex="inline">\rho(X_i,Y)=-r</span> 且 <span data-tex="inline">|r|&lt;1</span>，写 <span data-tex="inline">\sigma=\sqrt{1-r^2}</span>。则</p>
+<div data-tex="display">\frac{\mathbb ET_i}h-1=g(r,y)
+ =\int_0^1\left[
+ \Phi\!\left(\frac{y-r z(2ht)}\sigma\right)
+ -\Phi\!\left(\frac{y-r z(ht)}\sigma\right)\right]dt . \tag{5}</div>
+<p>事实上 <span data-tex="inline">T_i=\mathbf1_{\{P_i\le h,Y&gt;y\}}+\frac12\mathbf1_{\{P_i\le2h,Y\le y\}}</span>。<span data-tex="inline">r\le0</span> 时 (5) 非正，端点按连续性理解。<span data-tex="inline">r=1</span> 时取 <span data-tex="inline">y=z</span> 可得 <span data-tex="inline">g=1/2</span>，且 <span data-tex="inline">1/2</span> 是任意 <span data-tex="inline">r,y</span> 下的上界，直接由 <span data-tex="inline">T_i</span> 的表达式可知。</p>
+<p>令 <span data-tex="inline">r_i=(-\rho(X_i,Y))_+</span>。设 <span data-tex="inline">v_i</span> 为 <span data-tex="inline">X_i</span> 的单位方向，<span data-tex="inline">e</span> 为 <span data-tex="inline">-Y</span> 的单位方向。由于真零间内积非正，</p>
+<div data-tex="display">(\textstyle\sum_i r_i^2)^2
+ =\langle e,\sum_i r_i v_i\rangle^2\le\|\sum_i r_i v_i\|^2\le\sum_i r_i^2 .</div>
+<p>于是 <span data-tex="inline">\sum r_i^2\le1</span>。以下求在这个约束下把 (5) 的正项分别最大化所得的上界，并证明对充分大的 <span data-tex="inline">n</span> 可用同一切点实现。</p>
+<h2 id="s3">3　两种最优分配</h2>
+<p>置 <span data-tex="inline">M(p)=\phi(z(p))/p</span>，<span data-tex="inline">D=M(h)-M(2h)</span>，<span data-tex="inline">a=\phi(0)D</span>。以</p>
+<div data-tex="display">\mathbb E f(T_h)=\frac1D\int_0^1\int_{z(2ht)}^{z(ht)} f(v)\,dv\,dt \tag{6}</div>
+<p>定义一个概率分布，因为 <span data-tex="inline">\int_0^1 z(pt)\,dt=M(p)</span>。对 <span data-tex="inline">0\le r&lt;1</span>，<span data-tex="inline">\lambda=r/\sqrt{1-r^2}</span>，式 (5) 可写为</p>
+<div data-tex="display">g(r,y)=a\lambda\,
+ \mathbb E\exp\!\left[-\tfrac12\{y/\sigma-\lambda T_h\}^2\right].</div>
+<p>令 <span data-tex="inline">g_*(r)=\sup_y g(r,y)</span>，<span data-tex="inline">G_n(q)=n g_*(1/\sqrt n)</span>。我们将证明，对 <span data-tex="inline">n</span> 充分大、所有 <span data-tex="inline">0&lt;q\le1/50</span>，</p>
+<div data-tex="display">\sup\sum_i\left(\frac{\mathbb E T_i}h-1\right)
+ =\max\{1/2,G_n(q)\}. \tag{7}</div>
+<p>更强地，左侧即使改成在 <span data-tex="inline">r_i\ge0,\sum r_i^2\le1</span> 下取 <span data-tex="inline">\sum g_*(r_i)</span> 的最大值，结论也成立。所有趋零估计在这个水平范围上一致，因为 <span data-tex="inline">z(h)\to\infty</span> 一致成立。</p>
+<h3>3.1　分布收缩与凹性</h3>
+<p>有</p>
+<div data-tex="display">zD\to L,\qquad
+ z(T_h-z)\ \Longrightarrow\ E_1-U,\qquad
+ z^2\operatorname{Var}(T_h)\to V, \tag{8}</div>
+<p>其中 <span data-tex="inline">E_1</span> 是均值 1 的指数变量，<span data-tex="inline">U</span> 独立且在 <span data-tex="inline">[0,L]</span> 上均匀。各固定阶绝对矩也收敛。在 (6) 中令 <span data-tex="inline">t=e^{-u}</span>。换元 <span data-tex="inline">v\mapsto z(v-z)</span>，区间两端分别收敛到 <span data-tex="inline">u-L,u</span>。确实，<span data-tex="inline">d z(p)/d\log p=-1/M(p)</span>，且 <span data-tex="inline">z(p)&lt;M(p)&lt;z(p)+1/z(p)</span>。这也给出新上端至多为 <span data-tex="inline">u</span>，下端至少为 <span data-tex="inline">-2L</span>（充分小的 <span data-tex="inline">h</span>）。以 <span data-tex="inline">e^{-u}(u+2L)^{j+1}</span> 控制第 <span data-tex="inline">j</span> 阶积分，先取 <span data-tex="inline">j=0</span> 求归一化常数，再取其余 <span data-tex="inline">j</span>，即得 (8)。</p>
+<p>记 <span data-tex="inline">Z=T_h-\mathbb E T_h</span>，<span data-tex="inline">W(\lambda)=\max_b \mathbb E e^{-(b-\lambda Z)^2/2}</span>。当 <span data-tex="inline">0\le\lambda\le1</span> 时，最大点唯一且位于 <span data-tex="inline">|b|\le1/2</span>，对充分小的 <span data-tex="inline">h</span> 成立。因为被最大化的函数及其对 <span data-tex="inline">b</span> 的前两阶导数与 <span data-tex="inline">e^{-b^2/2}</span> 及相应导数的差一致为 <span data-tex="inline">O(\mathbb E|Z|)=O(z^{-1})</span>，区间外函数值有固定缺口，区间内二阶导严格负且远离零。对 <span data-tex="inline">\lambda</span> 的二阶偏导为 <span data-tex="inline">O(\mathbb E Z^2)</span>，混合二阶偏导为 <span data-tex="inline">O(\mathbb E|Z|)</span>。隐函数定理与驻点求导给出</p>
+<div data-tex="display">W(0)=1,\quad W'(0)=0,\quad W''(\lambda)=O(z^{-2}).</div>
+<p>对 <span data-tex="inline">x\in(0,1/8]</span> 令 <span data-tex="inline">\lambda(x)=\sqrt{x/(1-x)}</span>。于是</p>
+<div data-tex="display">\psi(x)=g_*(\sqrt x)/a=\lambda(x) W(\lambda(x))</div>
+<p>严格递增、严格凹，并连续延拓到 <span data-tex="inline">\psi(0)=0</span>。具体而言，作为 <span data-tex="inline">\lambda</span> 的函数，其一、二阶导数分别为 <span data-tex="inline">1+O(z^{-2})</span>、<span data-tex="inline">O(\lambda z^{-2})</span>。而 <span data-tex="inline">\lambda''(x)=(4x-1)/(4x^{3/2}(1-x)^{5/2})</span>，<span data-tex="inline">\lambda(x)(\lambda'(x))^2/|\lambda''(x)|</span> 在本段有界。故凹性和递增性在充分小的 <span data-tex="inline">h</span> 下同时成立。若 <span data-tex="inline">\max r_i^2\le1/8</span>，由 Jensen 不等式即得上界 <span data-tex="inline">G_n(q)</span>，且</p>
+<div data-tex="display">G_n(q)=a\sqrt n(1+o(1)) . \tag{9}</div>
+<h3>3.2　排除中间分配</h3>
+<p>令 <span data-tex="inline">x=\max_i r_i^2</span>，<span data-tex="inline">R=a\sqrt n</span>。先取一个下文固定的充分小常数 <span data-tex="inline">\delta&gt;0</span>。若 <span data-tex="inline">1/8\le x\le1-\delta</span>，由 <span data-tex="inline">\lambda(t)\le\sqrt t+C_\delta t</span> 对 <span data-tex="inline">t\le1-\delta</span> 成立，单列最大的一项并用柯西不等式，可得</p>
+<div data-tex="display">\sum_i g_*(r_i)\le a\{\sqrt{7n/8}+O_\delta(1)\}&lt;G_n(q).</div>
+<p>设 <span data-tex="inline">1-\delta&lt;x&lt;1</span>，记 <span data-tex="inline">\lambda=\lambda(x)</span>。其余项之和至多 <span data-tex="inline">R/\lambda</span>，因为其余每项平方至多 <span data-tex="inline">1-x</span>。最大的一项满足某个绝对常数 <span data-tex="inline">c_0&gt;0</span> 给出的估计</p>
+<div data-tex="display">g_*(\sqrt x)\le \tfrac12-c_0\min(1,z/\lambda).</div>
+<p>为证此式，给定标准正态残差 <span data-tex="inline">E</span>，过第 2 秩的进入位置是 <span data-tex="inline">u=\Phi((\sigma E-y)/r)/h</span>，而 <span data-tex="inline">g(r,y)=\tfrac12\mathbb E(1-|u-1|)_+</span>，可由 (5) 或直接积分得到。对 <span data-tex="inline">0&lt;v\le1/2</span>，事件 <span data-tex="inline">|u-1|&lt;v</span> 对应的残差区间长度为 <span data-tex="inline">\lambda[z(h(1-v))-z(h(1+v))]\le C_0\lambda v/z</span>，由分位数导数和 Mills 界得到。取 <span data-tex="inline">v</span> 为 <span data-tex="inline">\min(1,z/\lambda)</span> 的足够小固定倍数，该事件概率至多为 <span data-tex="inline">1/2</span>，即得所需缺口。</p>
+<p>若 <span data-tex="inline">R\le2</span>，先选 <span data-tex="inline">\delta</span> 使 <span data-tex="inline">2\sqrt{\delta/(1-\delta)}&lt;c_0/2</span>，再取 <span data-tex="inline">z&gt;4/c_0</span>。其余项至多弥补缺口的一半。若 <span data-tex="inline">R&gt;2</span>，令 <span data-tex="inline">\delta</span> 也满足 <span data-tex="inline">\sqrt{\delta/(1-\delta)}&lt;1/4</span>，则总和至多 <span data-tex="inline">1/2+R/4&lt;G_n(q)</span>。<span data-tex="inline">x=1</span> 时其余项全为零。</p>
+<h3>3.3　达到上界</h3>
+<p>用独立真零。取 <span data-tex="inline">Y=-X_1</span>、<span data-tex="inline">y=z</span>，给出集中值 <span data-tex="inline">1/2</span>。取 <span data-tex="inline">Y=-\sum_i X_i/\sqrt n</span>，则所有 <span data-tex="inline">r_i=1/\sqrt n</span>，共用最大化 (5) 的切点，给出分散值 <span data-tex="inline">G_n(q)</span>。两种选择均能写成严格正均值的高斯平移，后一种的 <span data-tex="inline">y=r\mathbb E T_h+\sigma b</span>，其中 <span data-tex="inline">|b|\le1/2</span>，故 <span data-tex="inline">\mu=y+z(2h)&gt;0</span>。这证明了 (7)。由 (4)</p>
+<div data-tex="display">\left|\frac{f_n(q)}h-n-\max\{1/2,G_n(q)\}\right|\le100(n+1)q . \tag{10}</div>
+<h2 id="s4">4　直接核验有限维反例</h2>
+<p>第 1 节例子中真零相关阵在全 1 方向的特征值为 <span data-tex="inline">p&gt;0</span>，其余为 <span data-tex="inline">1+\varepsilon</span>。独立噪声系数非零，故完整相关阵正定。任一真零与 <span data-tex="inline">Y</span> 的相关为 <span data-tex="inline">-r=-p/\sqrt{n+1}</span>。令 <span data-tex="inline">y=6.46-z(2h)</span>。在 <span data-tex="inline">1/100\le t\le1</span> 时，(6) 的整个积分区间位于 <span data-tex="inline">[z(2h),z(h/100)]</span> 中。在这个大区间的两个端点 <span data-tex="inline">v</span> 核对 <span data-tex="inline">|y-rv|/\sigma&lt;1/32</span>，由线性性对整段成立。故</p>
+<div data-tex="display">n g(r,y)\ge n\frac r\sigma\phi(1/32)
+      \{D(h)-D(h/100)/100\}&gt;1.3262 .</div>
+<p>这里 <span data-tex="inline">D(h)=M(h)-M(2h)</span>，右端由 (6) 扣除 <span data-tex="inline">t&lt;1/100</span> 部分得到。用 (4) 和 (3) 即得第 1 节的不等式。<a href="../dawn/audit/phase.py">独立计算脚本</a>使用 128 位 Arb 球算术，在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B phase.py
+</code></pre>
+<p><a href="../dawn/audit/phase.log">运行记录</a>含两种参数的严格下界和渐近常数的核对。数值只用于显式例子及小数表示。</p>
+<h2 id="s5">5　相变和交点所在的大区间</h2>
+<p>Mills 界给出 <span data-tex="inline">z^2\sim2\log(1/h)</span>。在定理 1 的条件下，<span data-tex="inline">z^2/n\to2\gamma</span>。由 (8) 和 (9)</p>
+<div data-tex="display">G_n(q)\sim\frac{L\sqrt n}{\sqrt{2\pi}\,z}.</div>
+<p>结合 (3) 和 (10)，即得 (1)。</p>
+<p>为了比较随 <span data-tex="inline">q</span> 变化的两个上确界，取 <span data-tex="inline">\eta=\gamma_*/4</span>，令</p>
+<div data-tex="display">I_n=[-(\gamma_*+\eta)n,-(\gamma_*-\eta)n],\qquad t=\log q.</div>
+<p>在 <span data-tex="inline">I_n</span> 左侧，(8)–(10) 中 <span data-tex="inline">G_n(q)\le\sqrt{\gamma_*/(\gamma_*+\eta)}+o(1)</span>，故混合严格较小。右侧到 <span data-tex="inline">q=n^{-5/2}</span> 为止，<span data-tex="inline">G_n(q)\ge\sqrt{\gamma_*/(\gamma_*-\eta)}+o(1)&gt;1</span>，而 (3) 除以 <span data-tex="inline">h</span> 后超出 <span data-tex="inline">n+1</span> 的部分至多为 <span data-tex="inline">n(n+1)q=o(1)</span>，故混合严格较大。最后，若</p>
+<div data-tex="display">n^{-5/2}\le q\le 0.1 n^{-3/2}/\sqrt{\log n},</div>
+<p>则 <span data-tex="inline">z^2\le 7\log n+O(1)</span>，<span data-tex="inline">G_n(q)\ge(L/\sqrt{14\pi}+o(1))\sqrt{n/\log n}</span>，而 <span data-tex="inline">L/\sqrt{14\pi}&gt;0.1</span>。由 (3)、(10) 仍有混合严格较大的结论。</p>
+<h2 id="s6">6　在 <span data-tex="inline">I_n</span> 上只有一次交叉</h2>
+<p>记 <span data-tex="inline">F(t)=f_n(q)/h-n</span>，<span data-tex="inline">S(t)=s_K(q)/h-n</span>，<span data-tex="inline">G(t)=G_n(q)</span>。以下局部估计也在 <span data-tex="inline">I_n</span> 向两端各扩大 1 后的区间成立。这里 <span data-tex="inline">z\asymp\sqrt n</span>，<span data-tex="inline">G</span> 在两个大于 <span data-tex="inline">1/2</span> 的正常数之间，且</p>
+<div data-tex="display">|F-G|=O(nq),\qquad 1\le S\le1+n(n+1)q . \tag{11}</div>
+<p>我们将证明 <span data-tex="inline">F-S</span> 严格递增。仅有 (11) 并不足以保证这一点。</p>
+<p><strong>参数闭包。</strong> 相关阵取相应闭的半正定集合。任意单调备择用各秩的有序潜变量切点 <span data-tex="inline">-\infty\le y_1\le\ldots\le y_K\le\infty</span> 表示，任意一组这样的切点都能由阶梯函数实现。在改变 <span data-tex="inline">q</span> 时若保持切点不变，阶梯函数的输出值可随之调整。均值平移则用 <span data-tex="inline">0\le\mu\le\infty</span>，包括两个极限。命中任意有限切点的边缘概率为零，故有限箱概率对参数和 <span data-tex="inline">t</span> 联合连续，无穷端点也由尾界得到连续性。紧致性给出最大值和 <span data-tex="inline">F,S</span> 的连续性。把相关阵与单位阵凸混合再取极限，或把均值端点以有限正均值逼近，都不改变上确界。</p>
+<h3>6.1　<span data-tex="inline">G</span> 的下斜率</h3>
+<p>存在绝对常数 <span data-tex="inline">c&gt;0</span>，使任意 <span data-tex="inline">t_1&lt;t_2</span> 在上述区间内均有</p>
+<div data-tex="display">G(t_2)-G(t_1)\ge c(t_2-t_1)/n. \tag{12}</div>
+<p>令 <span data-tex="inline">r=1/\sqrt n</span>、<span data-tex="inline">\lambda=1/\sqrt{n-1}</span>。把 (5) 写成 <span data-tex="inline">\int_0^{1/2}\Pr(f_2(u)&gt;s)\,ds</span>，其中 <span data-tex="inline">f_2(u)=\frac12(1-|u-1|)_+</span>。取 <span data-tex="inline">y=r z(h)+\sigma b</span>。被积概率为标准正态落入下列区间的概率</p>
+<div data-tex="display">\left(b+\lambda[z(h)-z(2hs)],\
+       b+\lambda[z(h)-z(2h(1-s))]\right).</div>
+<p>令 <span data-tex="inline">t</span> 从 <span data-tex="inline">t_1</span> 增至 <span data-tex="inline">t_2</span>，固定 <span data-tex="inline">b</span> 为在 <span data-tex="inline">t_1</span> 最大化概率积分所用的值。由第 3.1 节的最大点估计和 <span data-tex="inline">\mathbb E T_h-z=O(1/z)</span>，这个 <span data-tex="inline">b</span> 绝对值至多为 1。每个区间都是扩大的，因为 <span data-tex="inline">\Phi(x)/\phi(x)</span> 递增。对 <span data-tex="inline">1/8\le s\le1/4</span>，区间两端都在 <span data-tex="inline">[-2,2]</span> 内，右端对 <span data-tex="inline">t</span> 的导数至少为 <span data-tex="inline">c_1\lambda/z^3</span>。确实，对固定 <span data-tex="inline">a_0\in[3/2,7/4]</span>，Mills 展开给出一致的</p>
+<div data-tex="display">1/M(a_0 h)-1/M(h)=(\log a_0)/z^3+O(z^{-5}),</div>
+<p>也见第 7 节。正态密度在此有正下界。乘以 <span data-tex="inline">n</span> 并积分得到 (12)。</p>
+<h3>6.2　混合模型中随水平改变的误差</h3>
+<p>在 <span data-tex="inline">t</span> 处取任一达到 <span data-tex="inline">F(t)</span> 的参数组 <span data-tex="inline">\theta</span>。由第 3.2 节的严格缺口，必有 <span data-tex="inline">\max r_i^2&lt;1/8</span>，因为其他情形在本区间（<span data-tex="inline">G</span> 一致远离 <span data-tex="inline">1/2</span>）会损失固定正常数。还必须所有 <span data-tex="inline">r_i&gt;0</span>。若有零项，用 <span data-tex="inline">\psi</span> 在 <span data-tex="inline">1/n</span> 的切线作上界，仅这一项就至少损失</p>
+<div data-tex="display">a\{\psi(1/n)-\psi'(1/n)/n\}\sim a/(2\sqrt n)\asymp1/n .</div>
+<p>切线斜率为正且 <span data-tex="inline">\sum r_i^2\le1</span>，所以其余项不能补回这一损失，它超过 (11) 和 (4) 允许的误差。故全部 <span data-tex="inline">\rho(X_i,Y)</span> 均在 <span data-tex="inline">(-1/\sqrt8,0)</span> 内。</p>
+<p>固定 <span data-tex="inline">\theta</span>，在附近水平保持所有潜变量方向及单调备择切点或平移均值不变。写</p>
+<div data-tex="display">F_\theta(t)=\mathrm{FDR}_\theta/h-n=G_\theta(t)+E_\theta(t),
+ \qquad G_\theta(t)=\sum_i g(r_i,y).</div>
+<p>此处 <span data-tex="inline">\theta</span> 仅在选取它的那一点要求最优。由 (5)，<span data-tex="inline">|G_\theta''|\le C_1 n</span>。因为 <span data-tex="inline">z(p)</span> 对 <span data-tex="inline">\log p</span> 的前两阶导数在小 <span data-tex="inline">p</span> 范围一致有界，<span data-tex="inline">\sigma_i</span> 远离零，<span data-tex="inline">\Phi</span> 的前两阶导数有界。不论有限的 <span data-tex="inline">y</span> 固定还是等于 <span data-tex="inline">\mu-z(2h)</span>，结论都成立。闭包中的无穷切点使 (5) 恒为零。</p>
+<p>对两个相距 <span data-tex="inline">v\le1</span> 的点，令 <span data-tex="inline">q_+</span> 为较大的水平。误差 <span data-tex="inline">E_\theta</span> 之差的绝对值至多</p>
+<div data-tex="display">C_2 n^6 q_+ v. \tag{13}</div>
+<p>以下给出这个粗略的局部界。两次使用同一个高斯样本，比较 <span data-tex="inline">\mathrm{FDP}-\sum T_i</span>。它的绝对值至多为 <span data-tex="inline">n+1</span>，且只有当两个不同真零均不超过 <span data-tex="inline">q_+</span> 时才可能非零。如果一个真零跨过它的某个移动门槛，则还必须有另一个真零不超过 <span data-tex="inline">q_+</span>。对指定的有序对和秩，概率至多为 <span data-tex="inline">q_+^2 v</span>，因为给定第一个坐标的负分位，第二个坐标的条件均值非负、方差至多为 1，而移动造成的边缘概率差至多 <span data-tex="inline">q_+v</span>。</p>
+<p>若备择的一个切点移动，移动长度至多为 <span data-tex="inline">v</span>。对任意指定的两个真零，给定 <span data-tex="inline">Y=y'</span>，两者都不超过 <span data-tex="inline">q_+</span> 的条件概率乘 <span data-tex="inline">\phi(y')</span> 至多为</p>
+<div data-tex="display">\phi(0)e^{-z(q_+)^2}\le C_3 n q_+^2 .</div>
+<p>事实上，两坐标和的方差至多为 2，若和恒为零则同时通过不可能，否则将和标准化，这一事件要求得到的标准正态不超过 <span data-tex="inline">-\sqrt2 z(q_+)</span>。若该正态与 <span data-tex="inline">Y</span> 相关为 <span data-tex="inline">\rho</span>，用条件正态尾界和</p>
+<div data-tex="display">(y')^2+\frac{(\sqrt2 z(q_+)+\rho y')_+^2}{1-\rho^2}\ge 2z(q_+)^2</div>
+<p>即可，<span data-tex="inline">|\rho|=1</span> 时直接成立。后一上界来自 Mills 比及 <span data-tex="inline">z(q_+)=O(\sqrt n)</span>。对切点区间积分，对所有真零对和秩求和，再乘 <span data-tex="inline">2(n+1)</span> 并除以较小的 <span data-tex="inline">h</span>，得到 (13)。分母 <span data-tex="inline">1/h</span> 本身的变化由 (4) 吸收。</p>
+<h3>6.3　全零模型的统一二阶估计</h3>
+<p>令 <span data-tex="inline">S_\theta</span> 表示某一固定全零相关阵的拒绝概率除以 <span data-tex="inline">h</span> 后减 <span data-tex="inline">n</span>。先设正定。对 <span data-tex="inline">x_l=\Phi^{-1}(lh)</span>，有 <span data-tex="inline">0&lt;\dot x_l=\Phi(x_l)/\phi(x_l)&lt;1</span>，点表示对 <span data-tex="inline">t</span> 求导。按各个移动门槛求导得到</p>
+<div data-tex="display">S_\theta'(t)=\sum_{i=1}^K\sum_{l=1}^K l\,D_{il}(t)
+                 -(S_\theta(t)+n),</div>
+<p>其中 <span data-tex="inline">D_{il}</span> 是给定第 <span data-tex="inline">i</span> 个潜变量为 <span data-tex="inline">x_l</span> 时，只改变该项对第 <span data-tex="inline">l</span> 秩的通过状态所造成的拒绝指标增量的条件期望。正定时交界面同时命中的一阶贡献为零，边缘密度乘门槛速度为 <span data-tex="inline">lh</span>。由 <span data-tex="inline">0\le D_{il}\le1</span> 与并集界，<span data-tex="inline">|S_\theta'|=O(n^3)</span>。</p>
+<p>在同一条件残差下耦合两次的 <span data-tex="inline">D_{il}</span>。任一其他坐标在第 <span data-tex="inline">j</span> 秩所用的标准残差切点为 <span data-tex="inline">w=(x_j-\rho x_l)/\sqrt{1-\rho^2}</span>。有</p>
+<div data-tex="display">\phi(w)|\dot w|\le C_4\sqrt n</div>
+<p>且对所有 <span data-tex="inline">\rho\in(-1,1)</span> 一致。当 <span data-tex="inline">\rho&lt;0</span> 时 <span data-tex="inline">|x_j-\rho x_l|\ge1</span>，故 <span data-tex="inline">|\dot w|\le2|w|</span>。当 <span data-tex="inline">\rho\ge0</span> 时，<span data-tex="inline">\Phi(x)/\phi(x)</span> 在负半轴上导数介于 0 和 1，故</p>
+<div data-tex="display">|\dot x_j-\rho\dot x_l|
+ \le |x_j-\rho x_l|+(1-\rho)(1+|x_l|).</div>
+<p>用 <span data-tex="inline">|x_l|=O(\sqrt n)</span> 即可。于是每个 <span data-tex="inline">D_{il}</span> 的 Lipschitz 常数为 <span data-tex="inline">O(n^{5/2})</span>，只需对全部同伴和秩求并集。<span data-tex="inline">S_\theta'</span> 的 Lipschitz 常数取较宽松的 <span data-tex="inline">C_5 n^7</span> 即足够。由此得到的相邻割线斜率之差界在奇异阵上仍成立，因为逐点概率是正定逼近的极限。</p>
+<h3>6.4　比较两侧割线</h3>
+<p>取 <span data-tex="inline">u=n^{-10}</span>，<span data-tex="inline">0&lt;v\le u</span>，且 <span data-tex="inline">t,t+v\in I_n</span>。取在 <span data-tex="inline">t</span> 达到混合上确界的 <span data-tex="inline">\theta</span>。用第 6.2 节的二阶导数及误差界，有</p>
+<div data-tex="display">\frac{F(t+v)-F(t)}v
+ \ge\frac{G_\theta(t)-G_\theta(t-u)}u-O(nu+n^6q)
+ \ge \frac cn-O(nq/u+nu+n^6q).</div>
+<p>第二步用 <span data-tex="inline">G_\theta(t)\ge G(t)-O(nq)</span>、<span data-tex="inline">G_\theta(t-u)\le G(t-u)</span> 和 (12)。另取在 <span data-tex="inline">t+v</span> 达到全零上确界的参数组。用第 6.3 节的相邻割线界得</p>
+<div data-tex="display">\frac{S(t+v)-S(t)}v
+ \le\frac{S(t+v+u)-S(t+v)}u+O(n^7u)
+ \le O(n^2q/u+n^7u).</div>
+<p>两式的误差均为 <span data-tex="inline">o(1/n)</span>。任意更长的区间可分割成长度至多为 <span data-tex="inline">u</span> 的若干段，故 <span data-tex="inline">F-S</span> 在 <span data-tex="inline">I_n</span> 上严格递增。配合第 5 节及连续性，唯一交点成立。</p>
+<h2 id="s7">7　交点的渐近展开</h2>
+<p>以下在 <span data-tex="inline">t\in I_n</span> 中计算。标准正态尾积分逐次分部积分给出</p>
+<div data-tex="display">M(h)=z+z^{-1}-2z^{-3}+10z^{-5}+O(z^{-7}).</div>
+<p>具体地，先得到 <span data-tex="inline">1/M(h)=z^{-1}-z^{-3}+3z^{-5}-15z^{-7}+O(z^{-9})</span>，余项由首个未取项控制，再取倒数。写 <span data-tex="inline">d=z-z(2h)</span>，则</p>
+<div data-tex="display">L=\int_{z-d}^z\frac{\phi(v)}{\Phi(-v)}\,dv,\qquad
+ d=\frac Lz+\frac{L^2/2-L}{z^3}
+       +\frac{L^3/2-2L^2+3L}{z^5}+O(z^{-7}).</div>
+<p>将右侧代入积分，余项为 <span data-tex="inline">O(z^{-6})</span>，而积分对 <span data-tex="inline">d</span> 的导数与 <span data-tex="inline">z</span> 同阶，故给出的 <span data-tex="inline">d</span> 的误差阶成立。用 <span data-tex="inline">L</span> 换成 <span data-tex="inline">\log a_0</span> 时同样的展开在第 6.1 节的闭区间内一致。于是</p>
+<div data-tex="display">D=\frac Lz\left(1+\frac{d_1}{z^2}+\frac{d_2}{z^4}+O(z^{-6})\right),
+ \quad d_1=L/2-2,\quad d_2=L^2/2-7L/2+10 . \tag{14}</div>
+<p>现在 <span data-tex="inline">\lambda=1/\sqrt{n-1}</span>。对 <span data-tex="inline">e^{-(b-\lambda Z)^2/2}</span> 取关于 <span data-tex="inline">\lambda Z</span> 的二阶 Taylor 展开，用 (8) 得到对 <span data-tex="inline">b</span> 一致的</p>
+<div data-tex="display">\mathbb E e^{-(b-\lambda Z)^2/2}
+ = e^{-b^2/2}\{1+(b^2-1)\lambda^2\operatorname{Var}(T_h)/2\}
+     +O(\lambda^3 z^{-3}).</div>
+<p>右侧主项在 <span data-tex="inline">b=0</span> 达到最大，因为 <span data-tex="inline">\lambda^2\operatorname{Var}(T_h)&lt;2/3</span>。故</p>
+<div data-tex="display">G(t)=\phi(0)D\frac n{\sqrt{n-1}}
+       \left\{1-\frac{V}{2(n-1)z^2}+o(n^{-2})\right\}. \tag{15}</div>
+<p>在交点上，由 (11) 得 <span data-tex="inline">G(t)=1+O(n^2q)</span>，右侧误差比任意负幂更小。令 <span data-tex="inline">v=z^2</span>，将 (14)、(15) 取对数可得</p>
+<div data-tex="display">0=\frac12\log\frac{An}v-\frac12\log(1-1/n)
+ +\frac{d_1}v+\frac{d_2-d_1^2/2}{v^2}
+ -\frac{V}{2(n-1)v}+o(n^{-2}).</div>
+<p>这先给出 <span data-tex="inline">v=An+O(1)</span>。代入 <span data-tex="inline">v=An+B+C/n</span>，令 <span data-tex="inline">n^{-1}</span>、<span data-tex="inline">n^{-2}</span> 的系数分别为零，得到</p>
+<div data-tex="display">B=A+2d_1,\qquad C=A+\frac{2d_2-3d_1^2}A-V .</div>
+<p>这些就是第 1 节中的常数。显式部分对 <span data-tex="inline">v</span> 的导数为 <span data-tex="inline">-1/(2An)+O(n^{-2})</span>，故实际 <span data-tex="inline">v=An+B+C/n+o(n^{-1})</span>。最后</p>
+<div data-tex="display">\log q_n=\log(n+1)-v/2-\tfrac12\log(2\pi v)-1/v+O(v^{-2}),</div>
+<p>得到 (2)。</p>
+<p>同一计算还给出两个局部比较。若 <span data-tex="inline">q=c\sqrt n e^{-\gamma_* n}</span>，<span data-tex="inline">c&gt;0</span> 固定，则</p>
+<div data-tex="display">\frac{n^2}q (f_n(q)-s_{n+1}(q))\ \longrightarrow\ \frac{\log(c/c_*)}{A}.</div>
+<p>若 <span data-tex="inline">q=c_*\sqrt n e^{-\gamma_* n}(1+\tau/n+o(1/n))</span>，则</p>
+<div data-tex="display">\frac{n^3}q (f_n(q)-s_{n+1}(q))\ \longrightarrow\ \frac{\tau-\tau_*}{A}.</div>
+<p>事实上，第一种情况在 <span data-tex="inline">v</span> 的常数项造成 <span data-tex="inline">-2\log(c/c_*)+o(1)</span> 的改变，第二种情况在其 <span data-tex="inline">1/n</span> 项的系数中造成 <span data-tex="inline">-2(\tau-\tau_*)+o(1)</span> 的改变。在 (15) 的对数中代入这些偏移并使用 (11) 即可。</p>
+<h2 id="s8">8　范围</h2>
+<p>这里的相变针对<strong>只有一个备择且真零相互独立或两两相关非正</strong>的混合模型。全零比较对象始终允许任意相关。与<a href="dawn--shift--explicit.html">不限制真零相关的固定维数小水平反例</a>并无矛盾，后者使用高度正相关的真零。本文给出解析推导与有限例子的区间核验，未作独立同行评审、完整文献优先权判定或端到端 Lean 形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

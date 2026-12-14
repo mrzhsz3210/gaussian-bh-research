@@ -1,0 +1,19 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BH6.Family.maximal' depends on axioms: [propext, Quot.sound]
+'BH6.Family.exactCount' depends on axioms: [propext, Quot.sound]
+'BH6.Family.scaled' depends on axioms: [propext, Quot.sound]
+'BH6.Family.choiceGate' does not depend on any axioms
+'BH6.Family.optimal' does not depend on any axioms
+'BH6.Family.inside' does not depend on any axioms
+'BH6.Family.outside' does not depend on any axioms
+'BH6.Family.fiveTerms' does not depend on any axioms
+'BH6.Family.correction' depends on axioms: [propext, Quot.sound]
+'BH6.Family.bestTotal' depends on axioms: [propext, Quot.sound]
+'BH6.Family.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH6.Family.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH6.Family.nullTable' does not depend on any axioms
+'BH6.Family.nullTotal' depends on axioms: [propext, Quot.sound]
+'BH6.Family.positiveGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH6.Family.negativeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH6.Family.positiveComparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH6.Family.negativeComparison' depends on axioms: [propext, Classical.choice, Quot.sound]

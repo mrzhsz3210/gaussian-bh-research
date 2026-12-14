@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维真零间相关非正时的完整结论 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 多元尾部密度界</a><a class="subitem" href="#s2">2. 先处理至多三个真零</a><a class="subitem" href="#s3">3. 四真一假的正残差展开</a><a class="subitem" href="#s4">4. 孤立真零的损失</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../next/five/four.md">Markdown ↗</a></div><div class="source-path">next/five/four.md</div></div><section lang="zh-CN" data-source="next/five/four.md"><h1>五维真零间相关非正时的完整结论</h1>
+<p>在 Lyu 与 Wang 的单侧高斯模型中，只限制真零两两相关系数非正，备择与任何变量之间的相关不受限制。允许相关矩阵奇异，允许任意 Borel 非降备择。令 <span data-tex="inline">s_5^-(q)</span> 为所有真零两两非正相关的五维全零模型的上确界，<span data-tex="inline">f_5^-(q)</span> 为所有具有相同真零相关限制的配置的上确界。则</p>
+<div data-tex="display">\boxed{\quad 0&lt;q\le11/100\quad\Longrightarrow\quad f_5^-(q)=s_5^-(q).\quad}</div>
+<p>更精确地，一切有备择的混合模型均满足 <span data-tex="inline">\mathrm{FDR}\le24943q/25000=0.99772q</span>。独立全零达到 <span data-tex="inline">q</span>，这足以完成比较，无须计算 <span data-tex="inline">s_5^-</span> 的精确值。</p>
+<p>设 <span data-tex="inline">h=q/5\le h_*=11/500</span>。沿用<a href="next--five--k5.html">三真二假证明</a>的箱号规则，超过 <span data-tex="inline">5h</span> 取第 6 箱。</p>
+<h2 id="s1">1. 多元尾部密度界</h2>
+<p>对任意真零子集，在 <span data-tex="inline">[0,5h]^d</span> 内任意箱形区域的概率至多为体积。这里 <span data-tex="inline">\Phi^{-1}(5h_*)&lt;-1</span>，用的是原文定理 4.1 证明中的密度比较。为完整起见，令该子集的相关矩阵为 <span data-tex="inline">\Sigma=I-R</span>，其非对角元非正，所以 <span data-tex="inline">R</span> 逐项非负。对于 <span data-tex="inline">t&lt;1</span>，<span data-tex="inline">B=(I-tR)^{-1}</span> 由 Neumann 级数逐项非负且对角至少为 1。级数收敛因为 <span data-tex="inline">R</span> 对称非负，<span data-tex="inline">|v^TRv|\le |v|^TR|v|\le\|v\|^2</span>，这里 <span data-tex="inline">|v|</span> 指逐坐标绝对值。对 <span data-tex="inline">-x</span> 处高斯密度相对于独立密度的对数求导，若各 <span data-tex="inline">x_i\ge1</span>，得到</p>
+<div data-tex="display">-\tfrac12\sum_{ij}R_{ij}\big((Bx)_i(Bx)_j-B_{ij}\big)\le0.</div>
+<p>确实 <span data-tex="inline">(Bx)_i(Bx)_j\ge B_{ij}B_{jj}\ge B_{ij}</span>。故比值不超过 1。对箱形区域积分后令 <span data-tex="inline">t\uparrow1</span>，边缘无原子保证收敛，退化矩阵也成立。</p>
+<h2 id="s2">2. 先处理至多三个真零</h2>
+<ul>
+<li>无真零时 FDP 恒为 0。只有一个真零时由逐点上界 <span data-tex="inline">\mathrm{FDR}/h\le\sum_{r=1}^5 1/r=137/60</span>。</li>
+<li>两个真零时，每项在孤立情况下贡献的期望至多为 <span data-tex="inline">h\sum_{r=1}^4 1/r</span>，因为最多三个备择能帮助通过。两项均不超过 <span data-tex="inline">5h</span> 时额外给出 1 的宽松上界，第一节得 <span data-tex="inline">\mathrm{FDR}/h\le25/6+25h&lt;4.72</span>。</li>
+<li>三真二假由<a href="next--five--k5.html">三段耦合证书</a>得 <span data-tex="inline">\mathrm{FDR}/h\le24943/5000</span>。</li>
+</ul>
+<h2 id="s3">3. 四真一假的正残差展开</h2>
+<p>对任意非空真零子集的箱号 <span data-tex="inline">b</span> 定义</p>
+<div data-tex="display">H(b)=\max\bigl(\{0\}\cup\{j/(j+m): m=0,1,\ b_{(j)}\le j+m\}\bigr).</div>
+<p>用 <span data-tex="inline">H</span> 表示四个真零的逐点上界，记 <span data-tex="inline">L=H-\mathrm{FDP}\ge0</span>。对索引集 <span data-tex="inline">I</span>，按大小从小到大定义</p>
+<div data-tex="display">D(b_I)=\left[H(b_I)-\sum_{\varnothing\ne J\subsetneq I}D(b_J)\right]_+.</div>
+<p>所以 <span data-tex="inline">H\le\sum_{I\ne\varnothing}D(b_I)</span>，右边所有系数非负。对相等箱号的不同下标仍然分别计数。<a href="../next/five/four.py">程序</a>用有理数遍历所有长度为 1 至 4 的排序箱型，并按不同排列数加权，得到</p>
+<div data-tex="display">\sum_{b\in\{1,\ldots,5\}^d}D(b)=
+\begin{cases}
+3/2,&amp;d=1,\\
+1,&amp;d=2,\\
+9/2,&amp;d=3,\\
+32,&amp;d=4.
+\end{cases}</div>
+<p>任一箱号为 6 时 <span data-tex="inline">D=0</span>。由第 1 节的箱形概率上界乘以相应二项式系数，可得</p>
+<div data-tex="display">\mathbb E H/h\le6+6h+18h^2+32h^3.\tag{1}</div>
+<h2 id="s4">4. 孤立真零的损失</h2>
+<p>固定真零 <span data-tex="inline">i</span>，定义 <span data-tex="inline">C_i</span> 为其余三个真零满足下列全部条件的事件</p>
+<ul>
+<li>均大于 <span data-tex="inline">3h</span>；</li>
+<li>至多一个不超过 <span data-tex="inline">4h</span>；</li>
+<li>至少一个大于 <span data-tex="inline">5h</span>。</li>
+</ul>
+<p>当 <span data-tex="inline">b_i=1,2</span> 且 <span data-tex="inline">C_i</span> 成立，高于第 2 秩的交叉均不可能，四个这样的区域互斥。在第 1 箱，若备择通过 <span data-tex="inline">2h</span>，损失为 <span data-tex="inline">1/2</span>。在第 2 箱，若备择不通过 <span data-tex="inline">2h</span>，损失也为 <span data-tex="inline">1/2</span>。</p>
+<p>按<a href="next--five--k5.html">三段耦合第 2–3 节</a>的前两段，以同一 <span data-tex="inline">U</span> 和同一组回归残差耦合两箱。由于真零间非正相关，第 2 套的邻项均小于或等于第 1 套。因此 <span data-tex="inline">C_i</span> 在两套中同时发生的概率为 <span data-tex="inline">p_i=\Pr(C_i\mid b_i=2)</span>。对其补事件分类，若有邻项不超过 <span data-tex="inline">3h</span>，由第 1 节并集界至多贡献 <span data-tex="inline">9h</span>。否则若两个邻项均在第 4 箱，至多贡献 <span data-tex="inline">3h^2</span>。若前两种情况均不发生，三个邻项仍可能全都不超过 <span data-tex="inline">5h</span>，其排序箱型只能是 455 或 555，合计至多 <span data-tex="inline">4h^3</span>。各式均已除去条件段长度 <span data-tex="inline">h</span>。于是</p>
+<div data-tex="display">p_i\ge1-9h-3h^2-4h^3\ge0.800.</div>
+<p>令 <span data-tex="inline">u_i=(\operatorname{corr}(X_i,-Y)_+)^2</span>。不利切换即备择从不通过 <span data-tex="inline">2h</span> 变为通过的概率上界为</p>
+<div data-tex="display">G(u_i)=\operatorname{erf}\left(
+\frac{2\phi(\Phi^{-1}(h_*))-\phi(\Phi^{-1}(2h_*))}{h_*}
+\sqrt{\frac{u_i}{8(1-u_i)}}\right),\qquad G(1)=1,</div>
+<p>其中用到 <a href="next--five--k5.html">k5.md 第 4 节</a>的分位数差单调性。若两套中 <span data-tex="inline">C_i</span> 都发生且没有不利切换，必有一套损失 <span data-tex="inline">1/2</span>。两个箱等长，故</p>
+<div data-tex="display">\mathbb E L/h\ge\sum_{i=1}^4 \tfrac12[0.800-G(u_i)]_+.</div>
+<p>程序把 <span data-tex="inline">[0,1]</span> 分为 4096 个闭格，以右端点给出 <span data-tex="inline">G</span> 上界、左端点给出线性项下界。100 位 Arb 向上取整后使用整数，核实全区间</p>
+<div data-tex="display">\tfrac12[0.800-G(u)]_++0.410u\ge160761/409600&gt;0.392.</div>
+<p>由 Cauchy–Schwarz 及真零两两非正相关，<span data-tex="inline">\sum_i u_i\le1</span>，推导与 <a href="next--five--k5.html">k5.md 第 4 节</a>相同。因此</p>
+<div data-tex="display">\mathrm{FDR}/h\le6+6h_*+18h_*^2+32h_*^3-4(0.392)+0.410
+=77860199/15625000=4.983052736.</div>
+<p>这补齐最后一种混合配置。安装 python-flint 后运行 <code>python k5.py</code> 和 <code>python four.py</code>，分别复核三真及四真证书。见<a href="../next/five/four.txt">四真运行记录</a>。任意维数的小水平极限另见<a href="next--five--general.html">一般结论</a>。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

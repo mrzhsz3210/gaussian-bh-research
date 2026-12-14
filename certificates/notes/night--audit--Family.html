@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维双副本族的有限表与比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#records">阅读与复算记录</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　逐点极值</a><a class="subitem" href="#s2">2　从逐点恒等式到五项公式</a><a class="subitem" href="#s3">3　与两个全零下界比较</a><a class="subitem" href="#s4">4　范围与复现</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　阅读与复算记录</span><a href="../night/audit/Family.md">Markdown ↗</a></div><div class="source-path">night/audit/Family.md</div></div><section lang="zh-CN" data-source="night/audit/Family.md"><h1>六维双副本族的有限表与比较</h1>
+<p><a href="../night/audit/Family.lean">Family.lean</a> 和 <a href="../night/audit/Family.log">Lean 4.36.0 的核验日志</a>对应这一节。设 <span data-tex="inline">0&lt;q&lt;1</span>，<span data-tex="inline">h=q/6</span>。四个真零依次是 <span data-tex="inline">U,U,V,V</span>。两个备择 <span data-tex="inline">A,B</span> 满足</p>
+<div data-tex="display">A\le4h\ \Longleftrightarrow\ U&gt;2h,\qquad
+ B\le4h\ \Longleftrightarrow\ V&gt;2h .</div>
+<p>这些关系只需几乎处处成立。这里不允许用近似副本替换相同值。有限表不要求备择与真零独立，也不对其他五个秩增加约束。</p>
+<h2 id="s1">1　逐点极值</h2>
+<p>以 <span data-tex="inline">x</span> 表示 <span data-tex="inline">U</span> 错过的门槛数。第 0 箱表示 <span data-tex="inline">U\le h</span>，第 <span data-tex="inline">i</span> 箱表示 <span data-tex="inline">ih&lt;U\le(i+1)h</span>（<span data-tex="inline">1\le i\le5</span>），第 6 箱表示 <span data-tex="inline">U&gt;6h</span>。<span data-tex="inline">V,A,B</span> 的箱号分别为 <span data-tex="inline">y,a,b</span>。能通过第 <span data-tex="inline">r</span> 秩的条件恰为箱号小于 <span data-tex="inline">r</span>。<span data-tex="inline">x,y</span> 各计两份。</p>
+<p><code>maximal</code> 证明从第 6 秩向下查找确实得到最大的可行秩，若没有正秩则返回 0。<code>exactCount</code> 证明在此秩通过的个数等于秩本身，包括并列。<code>scaled</code> 证明程序使用的整数分数与 <span data-tex="inline">60\,\mathrm{FDP}</span> 相同。</p>
+<p>构造取</p>
+<div data-tex="display">A^*(U)=
+ \begin{cases}
+ 1,&amp;U\le2h,\\
+ 4h,&amp;U&gt;2h,
+ \end{cases}
+ \qquad B^*(V)=A^*(V).</div>
+<p>两个可能的备择箱号分别为 6 和 3。<code>choiceGate</code> 检查构造满足条件。<code>optimal</code> 对全部 <span data-tex="inline">7^4=2401</span> 个有序四元箱号验证条件蕴含式，其中 <span data-tex="inline">26^2=676</span> 个满足两道门槛。给定每对真零箱号，同一个构造在所有许可备择中同时达到最大 FDP。</p>
+<p>设 <span data-tex="inline">C=\{U\le6h,V\le6h\}</span>。<code>inside</code> 在 <span data-tex="inline">C</span> 内的 36 对真零箱号上验证下表的秩与构造值。上界由 <code>optimal</code> 同时给出。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">C</span> 内的条件</th>
+<th style="text-align:right">构造的最大通过秩</th>
+<th style="text-align:right">最大 FDP</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">U,V</span> 均不超过 <span data-tex="inline">2h</span></td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td><span data-tex="inline">U,V</span> 均超过 <span data-tex="inline">2h</span></td>
+<td style="text-align:right">6</td>
+<td style="text-align:right"><span data-tex="inline">2/3</span></td>
+</tr>
+<tr>
+<td>仅有一个不超过 <span data-tex="inline">2h</span>，较大者不超过 <span data-tex="inline">5h</span></td>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span data-tex="inline">4/5</span></td>
+</tr>
+<tr>
+<td>仅有一个不超过 <span data-tex="inline">2h</span>，较大者超过 <span data-tex="inline">5h</span></td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>outside</code> 对 <span data-tex="inline">C</span> 外的 13 对箱号证明构造值为 <span data-tex="inline">g(U)+g(V)</span>，其中</p>
+<div data-tex="display">g(u)=\tfrac12(\mathbf1_{\{u\le2h\}}+\mathbf1_{\{u\le4h\}}).</div>
+<h2 id="s2">2　从逐点恒等式到五项公式</h2>
+<p>记 <span data-tex="inline">I_{rs}(u,v)=\mathbf1_{\{u\le rh,v\le sh\}}</span>，并令</p>
+<div data-tex="display">P=40I_{66}-20I_{26}-60I_{46}+4I_{22}-24I_{25}.</div>
+<p><code>fiveTerms</code> 验证全部 49 对箱号上的恒等式</p>
+<div data-tex="display">120(\mathrm{FDP}^*(u,v)-g(u)-g(v))=P(u,v)+P(v,u).</div>
+<p>这个对称式不需要任何分布假设。随后取 <span data-tex="inline">U,V</span> 可交换且边缘均匀，写 <span data-tex="inline">B_{s,t}=\Pr(U\le sq,V\le tq)</span>。<span data-tex="inline">g(U)+g(V)</span> 的期望为 <span data-tex="inline">q</span>。通过交换两个坐标，得到最优构造的增量</p>
+<div data-tex="display">\Delta=\mathrm{FDR}^*-q
+ =\tfrac23B_{1,1}-\tfrac13 B_{1/3,1}-B_{2/3,1}
+ +\tfrac1{15}B_{1/3,1/3}-\tfrac25B_{1/3,5/6}.</div>
+<p>Lean 中 <code>Law</code> 给每个四元箱号赋非负整数权重，<code>Allowed</code> 只在正权重处要求门槛成立。<code>project</code> 加总两个备择箱号，得到二元表 <span data-tex="inline">w</span>。只要求 <span data-tex="inline">w</span> 对称，原四元表可以不对称。若总权重为 <span data-tex="inline">N&gt;0</span>，则 <code>actual</code> 是 <span data-tex="inline">60N</span> 倍的 FDR，<code>B w r s</code> 是 <span data-tex="inline">N B_{r/6,s/6}</span>。用 <span data-tex="inline">H=Nh</span> 表示每个标准箱的权重。<code>family</code> 仅假设 <span data-tex="inline">U</span> 前两箱、前四箱的权重为 <span data-tex="inline">2H,4H</span>，证明构造保留 <span data-tex="inline">w</span>、符合门槛且使总分达到 <span data-tex="inline">360H</span> 加上上述修正项的 <span data-tex="inline">60N</span> 倍。<code>correction</code>、<code>bestTotal</code>、<code>upper</code> 分别处理交换性、基线和逐点比较的求和。</p>
+<h2 id="s3">3　与两个全零下界比较</h2>
+<p>下文使用概率尺度。令</p>
+<div data-tex="display">T=B_{1,1},\quad X=B_{1/3,1},\quad W=B_{1/2,1},\quad D=B_{2/3,1},
+ \quad Y=B_{1/3,5/6},\quad Z=B_{1/3,1/3},\quad J=2Y/5-Z/15 .</div>
+<p><strong>非负相关。</strong> 沿 <span data-tex="inline">U</span> 方向，固定 <span data-tex="inline">V\le6h</span> 后的联合累积概率在六段上增量非增。沿 <span data-tex="inline">V</span> 方向，固定 <span data-tex="inline">U\le2h</span> 亦如此。这两组有限不等式是 <code>ConcaveSections</code> 的假设。于是</p>
+<div data-tex="display">3X\ge T,\quad 3D\ge2T,\quad Z\ge2(X-Y),\quad Y-Z\ge3(X-Y).</div>
+<p>进而 <span data-tex="inline">45J-14X=[Z-2(X-Y)]+4[(Y-Z)-3(X-Y)]\ge0</span>。代回五项式可得</p>
+<div data-tex="display">q-\mathrm{FDR}\ge -\Delta\ge\frac{29}{135}T .</div>
+<p>对应 <code>positiveGap</code> 与 <code>positiveComparison</code>。全零取六个相同的均匀值即可达到 <span data-tex="inline">q</span>。</p>
+<p><strong>非正相关。</strong> <code>nullTable</code> 逐点验证全零向量 <span data-tex="inline">(U,U,U,V,V,V)</span> 的拒绝事件。<code>nullTotal</code> 还使用前 3 个箱的权重为 <span data-tex="inline">3H</span>，得全零 FDR 为 <span data-tex="inline">q+T-2W</span>。固定 <span data-tex="inline">V\le6h</span>，沿 <span data-tex="inline">U</span> 方向的联合累积概率增量非减。这一组有限不等式是 <code>ConvexSection</code> 的假设，推出 <span data-tex="inline">X+D\ge2W</span> 和 <span data-tex="inline">B_{5/6,1}\ge5X/2</span>。由集合包含和交换性，<span data-tex="inline">Z\le Y</span> 且</p>
+<div data-tex="display">Y\ge X-T+B_{5/6,1}\ge7X/2-T .</div>
+<p>故 <span data-tex="inline">J\ge Y/3</span>。与同相关的三加三全零模型相比，</p>
+<div data-tex="display">q+T-2W-\mathrm{FDR}
+ \ \ge\ T/3-2X/3+J
+ \ \ge\ \max\{T/3-2X/3,\ X/2\}\ \ge\ T/7 .</div>
+<p>最后一步按 <span data-tex="inline">X</span> 与 <span data-tex="inline">2T/7</span> 的大小比较。对应 <code>negativeGap</code> 与 <code>negativeComparison</code>。当 <span data-tex="inline">T=0</span> 时该式只给出非严格比较。</p>
+<h2 id="s4">4　范围与复现</h2>
+<p>在本目录运行</p>
+<pre><code class="language-powershell">lean -j1 Family.lean
+</code></pre>
+<p>仅使用 Lean 的 Init。<code>choiceGate</code>、<code>optimal</code>、<code>inside</code>、<code>outside</code>、<code>fiveTerms</code> 和 <code>nullTable</code> 的公理查询均为空。其余所列命题仅使用 Lean 的标准公理，详见<a href="../night/audit/Family.log">日志</a>。未通过外部求解器或原生判定向内核传入未经证明的结果。</p>
+<p>形式化止于有限表、整数权重和上述条件下的代数比较。把整数分数与实际 BH 检验相连时，需要按第 1 节对实数分箱。真实高斯概率一般没有共同整数分母。对实数概率，逐点不等式可直接取期望，第 2、3 节给出实数上的线性推导。高斯条件分布导致的增量单调性、真实边缘概率、可交换性和构造的高斯可实现性仍需外部数学论证。这些结果只覆盖指定门槛与精确双副本的族。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#records">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

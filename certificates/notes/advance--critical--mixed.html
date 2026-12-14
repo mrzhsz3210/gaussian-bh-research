@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>双副本项和两个单项共用秩 3 通过切点 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　四组逐路径证书</a><a class="subitem" href="#s2">2　一般重数的单组增益</a><a class="subitem" href="#s3">3　共同切点的两种约束</a><a class="subitem" href="#s4">4　定理的核验</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/mixed.md">Markdown ↗</a></div><div class="source-path">advance/critical/mixed.md</div></div><section lang="zh-CN" data-source="advance/critical/mixed.md"><h1>双副本项和两个单项共用秩 3 通过切点</h1>
+<p>六维，四个真零与两个有效备择在同一个极值簇。记号同<a href="advance--critical--paired4.html">两个近对证明</a>。<span data-tex="inline">I_i</span> 为只保留第 <span data-tex="inline">i</span> 个真零和两个原备择的积分，<span data-tex="inline">J_i</span> 为将这个真零复制成两份时的积分。</p>
+<p><strong>定理。</strong> 若 <span data-tex="inline">d_{12}\le3/5</span>，其余五个真零对距离均至少为 <span data-tex="inline">7/2</span>，则 <span data-tex="inline">\lim\mathrm{FDR}/q&lt;1</span>。</p>
+<h2 id="s1">1　四组逐路径证书</h2>
+<p>令 <span data-tex="inline">B(c;i,j)=\sum_u c_u B_u(w_i,w_j)</span>。对 <span data-tex="inline">\mu=0,3/5,4/5,1</span> 各有一组三列有理系数 <span data-tex="inline">(c,s,t)</span>，使</p>
+<div data-tex="display">\begin{aligned}
+ I-\tfrac12(J_1+J_2)-\mu(I_3+I_4)
+ &amp;\le \tfrac56(w_1+w_2)+\tfrac{11}6(1-\mu)(w_3+w_4)\\
+ &amp;\quad+B(c;1,2)+B(s;3,4)
+ +\sum_{i=1,2;\ j=3,4}B(t;i,j).
+\end{aligned} \tag{1}</div>
+<p>系数为 <a href="../advance/critical/mixed.py">mixed.py</a> 的 rows 字典。用<a href="../advance/critical/chamber.py">径向动态规划</a>时，每个状态的积分收益就是左侧五项 FDP 的加权和。<a href="../advance/critical/mixed.txt">运行记录</a>中四组各核验 21157 个有理顶点。</p>
+<p>固定 <span data-tex="inline">i=1,2</span> 之一，记 <span data-tex="inline">T_\mu(i,3,4)</span> 为下式的一个共同上界，要求三项使用同一对备择。</p>
+<div data-tex="display">(\mathbb E J_i-2)+\mu\big[(\mathbb E I_3-1)+(\mathbb E I_4-1)\big].</div>
+<p>设 <span data-tex="inline">H</span> 为 (1) 右边全部 <span data-tex="inline">B</span> 项的期望，则</p>
+<div data-tex="display">\mathbb E I-6
+ \le \tfrac12\sum_{i=1,2}T_\mu(i,3,4)+(4-5\mu)/3+H. \tag{2}</div>
+<h2 id="s2">2　一般重数的单组增益</h2>
+<p>单组重数 <span data-tex="inline">m=1,2</span>。在该组作锚点的坐标中，两个备择在 <span data-tex="inline">m+1,m+2</span> 秩的通过起点分别为 <span data-tex="inline">X'_\ell,X_\ell</span>，其中 <span data-tex="inline">X'_\ell\ge X_\ell</span>，每对起点是同一对数正态变量乘上不同系数。采用<a href="next--seven--same.html">双备择单组公式</a>，增益是</p>
+<div data-tex="display">\phi_{m,m+2}(X_\ell)\quad\text{或}\quad
+ \phi_{m,m+1}(X'_\ell)+\phi_{m+1,m+2}(X_j),\qquad \ell\ne j,</div>
+<p>其中 <span data-tex="inline">\phi_{l,r}(x)=m(\min(x/l,1)-\min(x/r,1))</span>。将<a href="advance--critical--same3.html">三真零同簇证明</a>第 2 节的 <span data-tex="inline">F_\ell</span> 依次改用这三个三角函数，对应扣除 <span data-tex="inline">a+b,a,b</span>，得增益至多 <span data-tex="inline">a+b+F_1+F_2</span>。对 <span data-tex="inline">y&gt;0</span>，<span data-tex="inline">\phi_{l,r}(x)&gt;y</span> 对应 <span data-tex="inline">ylr/(m(r-l))&lt;x&lt;r(1-y/m)</span>。同一 <span data-tex="inline">X_\ell</span> 的两个区间取并，另加 <span data-tex="inline">X'_\ell</span> 的区间，按对数长度控制居中正态质量，得 <span data-tex="inline">F_\ell</span> 的期望上界。积分上端为</p>
+<div data-tex="display">\max\{2m/(m+2)-a-b,\ m/(m+1)-a,\ m/(m+2)-b\}.</div>
+<p>用 256 等分左和，取程序指定有限组 <span data-tex="inline">(a,b)=(mi/(8(m+1)),mj/(8(m+2)))</span> 的最小上界。<span data-tex="inline">a=b=0</span> 时记所得单备择贡献上界为 <span data-tex="inline">\Psi(s)</span>，它用于下节的单项比较。所有单项上界均向上取整至 <span data-tex="inline">10^{-6}</span> 的整数倍。</p>
+<h2 id="s3">3　共同切点的两种约束</h2>
+<p>对每个备择按第 3 秩通过切点系数 <span data-tex="inline">c_3</span> 分为两类。系数不依赖锚点，等于原高斯通过阈值的上尾质量除以 <span data-tex="inline">h</span> 取极限。下文 <span data-tex="inline">W_s=e^{sZ-s^2/2}</span>，<span data-tex="inline">Z</span> 标准正态，<span data-tex="inline">s</span> 是到当前真零的反向备择距离。</p>
+<ul>
+<li>若 <span data-tex="inline">c_3\le6</span>，在双副本组中 <span data-tex="inline">\phi_{2,3}</span> 的起点不超过该备择在第 3 秩的通过起点。由<a href="next--seven--same.html">单组公式</a>的 <span data-tex="inline">w\le X'_\ell</span> 和第二项峰值 <span data-tex="inline">1/2</span>，增益至多</li>
+</ul>
+<div data-tex="display">\tfrac12+\tfrac13\mathbb E\min(2,6W_s)
+ =\tfrac12+\tfrac23\{\Phi(\log(3)/s-s/2)+3\Phi(-\log(3)/s-s/2)\}.</div>
+<p>右端随 <span data-tex="inline">s</span> 非增，<span data-tex="inline">s=0</span> 取 <span data-tex="inline">7/6</span>。两个备择若同时满足条件，可取较小的上界。</p>
+<ul>
+<li>若 <span data-tex="inline">c_3&gt;6</span>，在单真零组中，该备择的 <span data-tex="inline">a=b=0</span> 贡献为正时必须有 <span data-tex="inline">c_3W_s&lt;3</span>，且贡献不超过 <span data-tex="inline">2/3</span>。故可将 <span data-tex="inline">\Psi(s)</span> 与 <span data-tex="inline">(2/3)\Phi(-\log(2)/s+s/2)</span> 取较小值。后一式非减，故使用距离格的上端点，仅在有上端点时使用。两备择用这些界求和后再与第 2 节所有偏移量下的上界取较小者。</li>
+</ul>
+<h2 id="s4">4　定理的核验</h2>
+<p>在三个方向 <span data-tex="inline">i,3,4</span> 中，两两距离都至少为 <span data-tex="inline">7/2</span>。对每个备择记录最近方向、最近距离、第 3 秩切点类别。最近距离在 <span data-tex="inline">[k/20,(k+1)/20]</span> 内时，其余两个距离至少为 <span data-tex="inline">(69-k)/20</span>，其中 <span data-tex="inline">0\le k&lt;35</span>。最近距离不小于 <span data-tex="inline">35/20</span> 时，三个下界均取 <span data-tex="inline">35/20</span>。遍历两备择全部状态，得到</p>
+<div data-tex="display">T_1(i,3,4)\le1.938707 .</div>
+<p>取 <span data-tex="inline">\mu=1</span>。close 在 <span data-tex="inline">0,3/5</span> 的期望系数等于和小于 <span data-tex="inline">-5/3</span>，其余五对的上界之和至多 <span data-tex="inline">0.024733</span>。代入 (2)，</p>
+<div data-tex="display">\mathbb E I-4\le1.938707+0.024733=1.963440&lt;2.</div>
+<p>这里的距离条件仅为充分条件。其余三组 <span data-tex="inline">\mu</span> 用在<a href="advance--critical--scan.html">距离扫描</a>中。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

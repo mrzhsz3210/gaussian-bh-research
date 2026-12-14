@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维首项的同簇检验 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">复核顺序</a><a class="subitem" href="#s2">验证范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/README.md">Markdown ↗</a></div><div class="source-path">night/six/README.md</div></div><section lang="zh-CN" data-source="night/six/README.md"><h1>六维首项的同簇检验</h1>
+<p>本目录研究六维时四个真零和两个有效备择同处一个极值簇的情形。归一化及与 BH 问题的对应见<a href="next--seven--README.html">首项模型</a>。证明对象是 <span data-tex="inline">q\downarrow0</span> 时沿参数收敛子列的首项 <span data-tex="inline">\mathbb E I/6</span>。这里的距离是极值缩放后的欧氏距离，不是原相关系数。所有旧格号和区间见<a href="advance--critical--scan.html">原始扫描</a>。</p>
+<p><strong>结论。</strong> 在上述同簇条件下，结合<a href="advance--critical--scan.html">原始扫描</a>和<a href="night--paths--proof.html">近对核验</a>等后续结果，首项严格小于 1。四个真零的极值距离可以为零，不要求两反向备择共线于真零，也不要求相关矩阵可逆。证明分成连续几何上界和有限个有理不等式。这里没有计算可以取到的正水平阈值，也没有证明任意高维情形。</p>
+<h2 id="s1">复核顺序</h2>
+<p>在本目录用 Python 3.11 运行下列脚本。需小端环境、NumPy、python-flint 和可从命令行运行的 g++。程序自动把项目原有的依赖目录及前期证明目录加入搜索路径。浮点线性规划只用来发现候选系数，复核时用存档整数及有理路径检验，不依赖优化器。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>核算脚本</th>
+<th>证明文稿</th>
+<th>直接结论或剩余格数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a href="../night/six/verify.py">verify.py</a></td>
+<td><a href="night--six--proof.html">投影引理及基本表</a></td>
+<td>间距至少 2.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="../night/six/repeats.py">repeats.py</a></td>
+<td><a href="night--six--repeats.html">双、三副本</a></td>
+<td>2852 类中剩 <a href="../night/six/remaining.csv">2351</a></td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="../night/six/independent.py">independent.py</a></td>
+<td><a href="night--six--independent.html">有向零期望及逐边价格</a></td>
+<td>剩 <a href="../night/six/uncleared.csv">1190</a></td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="../night/six/spectrum.py">spectrum.py</a></td>
+<td><a href="night--six--spectrum.html">四点联合上界</a></td>
+<td>剩 <a href="../night/six/residual.csv">1023</a></td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="../night/six/excess.py">excess.py</a></td>
+<td><a href="night--six--excess.html">远备择的超额界</a></td>
+<td>121 个距离下端</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="../night/six/leaves.py">leaves.py</a></td>
+<td><a href="night--six--leaves.html">三个单项</a></td>
+<td>剩 <a href="../night/six/after_leaves.csv">883</a></td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="../night/six/radial.py">radial.py</a></td>
+<td><a href="night--six--radial.html">最近半径约束</a></td>
+<td>间距至少 2.2，剩 <a href="../night/six/after_radial.csv">846</a></td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="night--paths--single.html">相邻目录复算</a></td>
+<td><a href="night--paths--proof.html">近对及非对称上界</a></td>
+<td>剩 <a href="../night/paths/after_single.csv">551</a></td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="../night/paths/paired_check.py">两对核算</a></td>
+<td><a href="night--paths--pairs.html">两对真零</a></td>
+<td>剩 <a href="../night/paths/after_pairs.csv">448</a></td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="../night/paths/xcheck.py">共同费用核算</a></td>
+<td><a href="night--paths--charged.html">四点与第三秩</a></td>
+<td>剩 <a href="../night/paths/after_x.csv">318</a></td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="../night/six/state.py">state.py</a></td>
+<td><a href="night--six--state.html">第三秩分档与单项加权</a></td>
+<td>剩 <a href="../night/six/after_state.csv">3</a></td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="../night/paths/final3.py">四点核验</a> 或 <a href="../night/six/second.py">第二张三项表</a></td>
+<td><a href="night--six--state.html">最后三类的补充证明</a></td>
+<td>剩 0</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-powershell">py -3.11 -B -u verify.py
+py -3.11 -B -u repeats.py
+py -3.11 -B -u independent.py
+py -3.11 -B -u spectrum.py
+py -3.11 -B -u excess.py
+py -3.11 -B -u leaves.py
+py -3.11 -B -u radial.py
+</code></pre>
+<p>第 8 至 10 步请按<a href="night--paths--proof.html">单对</a>、<a href="night--paths--single.html">不对称近对</a>、<a href="night--paths--pairs.html">两对</a>及<a href="night--paths--charged.html">四单项</a>列出的命令在相邻目录复算，包含每一步的格号筛选。再回到本目录运行以下命令。第一行一次完成第 11 步和第 12 步的补充三项表证明。第二行独立检查三组路径定价，含四点核验最后三类的价格。</p>
+<pre><code class="language-powershell">py -3.11 -B -u second.py
+py -3.11 -B -u crossbridge.py
+</code></pre>
+<p>也可在本目录只运行 <code>py -3.11 -B -u state.py</code> 完成第 11 步，再到相邻目录执行 <code>py -3.11 -B -u final3.py</code> 完成第 12 步。两条路线在最后三类之前使用相同的证书。</p>
+<p>另外，<a href="night--six--hub.html">双副本中心法</a>直接从第 8 步的 551 类出发，独立排除 195 类，剩 <a href="../night/six/after_hub.csv">356</a>。复算命令为 <code>py -3.11 -B -u hub.py</code>。这条旁支只为提供可比较的独立估计，未计入主证明的排除数。</p>
+<h2 id="s2">验证范围</h2>
+<p>证书由有理数动态规划、Arb 球算术、离散整数几何搜索和相应的数学论证共同构成。源码显式覆盖截断区间外的无界参数。各旧格的全部参数都被相应上界覆盖时才排除。前一步未通过的格由后续估计处理，不以抽样中的成功率作判据。</p>
+<p>此处没有完成 Lean 形式化。数值重算仍依赖证明中的解析不等式、代码、编译器及算术库。格数不对应参数空间体积、概率或解决比例。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,2 @@
+maximum charges: moderate [0.03035663060 +/- 2.41e-12] large [0.02636709587 +/- 1.94e-12]
+PASS 0<q<=0.05 mixed, n=3, FDR/q < 0.984

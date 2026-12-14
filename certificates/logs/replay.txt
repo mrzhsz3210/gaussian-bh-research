@@ -1,0 +1,239 @@
+Gaussian BH Research   /   December 14 edition   /   mathematical replay
+Scope     Selected on supplied inputs and isolated copies
+System    Python 3.12.10, python-flint 0.9.0, NumPy 2.4.2, SciPy 1.17.0
+          g++ 16.2.0, 64-bit Windows, Lean 4.36.0
+The selected source map is in origin.tsv. Timings and machine paths are omitted.
+Counts of boxes include parents unless the relevant proof states otherwise.
+See audit.md for limitations, proof dependencies and the toolchain warning.
+
+Four one-sided tests
+--------------------
+PASS 8 modules, 19 axiom reports
+PASS labelled states 415000 and all exported prices
+PASS 664 fresh continuous bounds against dawn/tight/bounds.txt
+PASS initial 304 rows agree with the original partial log
+SHA256 concatenated Lean sources 8fc1b12f93c00f4c3292144cf54f320637e97d430adb5441be81162ff5e16a97
+PASS 664 Lean certificates, 415000 labelled states plus potential edges, propext only
+
+Five tests with three true nulls
+--------------------------------
+PASS next/five/tail.txt | 61 lines
+PASS z >= 10, FDR/h <= 4.999, 58 intervals, 121566 truth boxes, 26473574 direction boxes
+PASS next/five/finite.txt | 246 lines
+PASS 2.325 <= z <= 10, FDR/h <= 4.999, 241 intervals, 706179 truth boxes, 121198435 direction boxes
+PASS advance/mid/inputs.txt | 209 lines
+PASS advance/mid/certificate.txt | 209 lines | sorted records
+PASS shifted truth bins and both helper bins 47916
+PASS switch path pairs 729
+PASS q = [1/20,307/500], levels 209 truth boxes 5543861
+Depth counts [(32, 2), (64, 13), (128, 28), (256, 98), (512, 68)]
+inputs.bin SHA256 cc2682acb6ed8e17ef029283abc4004d889cb60d271e5b92a91b079d285166b7
+
+Five tests with four true nulls
+-------------------------------
+PASS 1260 recalculated small-level rows equal night/low/caps.txt
+PASS labelled states 2449440 including ties and no true rejection
+PASS all directional costs and all 1260 row totals. Maximum 29990667044214 4B83
+PASS. Largest absolute discrepancy on 900 samples <= 7438 / 10^12
+PASS night/mid/audit.log | 166 lines
+PASS 50000 614000 levels 80 requested 21708 unique 14770 boxes 170560273 slack 2120
+PASS night/audit/middle.txt | 2 lines
+PASS labelled BH replay 79 bands 3980 rows 60054048 labelled inequalities
+PASS exact partition [50000,614000] / 1000000, all U M P gates
+
+Quantitative five-test gap
+--------------------------
+five-transfer | PASS 79 bands, 3980 rows, 7960 endpoints, min absolute 4231485 min relative 62168766
+five-transfer-fine | PASS 79 bands, 3980 rows, 7960 endpoints, min absolute 4309831 min relative 62183882
+five-lift | PASS four true nulls among five. Absolute 30354523 relative 62178844
+five-lift-fine | PASS four true nulls among five. Absolute 30680462 relative 62183882
+five-three | PASS all 209 intervals with the extra gap. Boxes 5906587
+five-top | PASS 19 intervals from 61/100 to 5/7. Boxes 247197
+plateau-gap | PASS linear gap coefficient at least 319257577/1337700000000 above 1/5000
+PASS public runner | gaps-three
+PASS public runner | gaps
+PASS public runner | gaps-fine
+PASS public runner | gaps-top
+
+Six tests with three true nulls
+-------------------------------
+PASS advance/mid/six/inputs.txt | 436 lines
+PASS advance/mid/six/certificate.txt | 436 lines | sorted records
+PASS all 156 segments, boxes 56786
+PASS shifted truth and helper bins 753571
+PASS monotone switch triples 287496 facets 13
+PASS 343 truth states and 11 pairwise majorants
+PASS q = [1/1000,81/125], levels 436 truth boxes 4030748
+Depth counts [(32, 25), (64, 104), (128, 224), (256, 83)]
+inputs.bin SHA256 7600ad5061d1846539de48f9abd619bdcfeffe3c81b67d94692d9d835f3f83cb
+
+Upper levels in five, six and seven tests
+-----------------------------------------
+PASS K 5 from 61/100 to 5/7 segments 19 boxes 247484
+PASS original upper-level log for K=5
+PASS K 6 from 63/100 to 2/3 segments 9 boxes 599219
+PASS original upper-level log for K=6
+PASS K 7 from 17/25 to 7/10 segments 5 boxes 279001
+PASS original upper-level log for K=7
+PASS dawn/high extend.py | 99 lines
+PASS dawn/high replay.py | 114 lines
+
+Six tests at 0.05
+-----------------
+PASS dawn/n4/logs/paired_gate.txt | 7041 lines
+PASS dawn/n4/logs/paired_triple.txt | 64 lines
+PASS dawn/n4/logs/wide_gate.txt | 2260 lines
+PASS dawn/n4/logs/wide_triple.txt | 24 lines
+PASS dawn/n4/logs/sharp_gate.txt | 1090 lines
+PASS dawn/n4/logs/sharp_triple.txt | 28 lines
+PASS dawn/n4/logs/duogate.txt | 58 lines
+PASS dawn/n4/logs/duoprice.txt | 67 lines
+PASS dawn/n4/logs/center_paired.txt | 28 lines
+PASS dawn/n4/logs/center_a.txt | 21 lines
+PASS dawn/n4/logs/center_b.txt | 20 lines
+PASS dawn/n4/logs/center_c.txt | 19 lines
+PASS dawn/n4/logs/center_gate.txt | 45 lines
+PASS dawn/n4/logs/center_audit.txt | 56 lines
+PASS dawn/n5/gate.txt | 65 lines
+PASS dawn/n5/triple.txt | 137 lines
+PASS dawn/n5/states.txt | 21 lines
+PASS dawn/n5/strict_grouped.txt | 59 lines
+PASS dawn/n5/strict_separated.txt | 20 lines
+PASS dawn/n5/strict_levels.txt | 1 lines
+PASS dawn/n5/stronger_grouped.txt | 57 lines
+PASS dawn/n5/stronger_separated.txt | 21 lines
+PASS dawn/n5/stronger_levels.txt | 1 lines
+PASS night/finite6/wide/recheck.py | continuous and integer comparisons
+PASS seven wide-angle gate rows | 281 nodes | 23672858 boxes
+PASS explicitly initialized replay triple 137 lines
+PASS explicitly initialized strict grouped 59 lines
+PASS explicitly initialized stronger grouped 57 lines
+PASS explicitly initialized strict separated 20 lines
+PASS explicitly initialized stronger separated 21 lines
+PASS logs/sharpen-a.txt | 25 lines
+PASS improved triple rows 3 nodes 0 boxes 534386 depth 2048
+PASS logs/sharpen-b.txt | 24 lines
+PASS improved triple rows 2 nodes 0 boxes 957729 depth 8192
+PASS logs/sharpen-gate.txt | 192 lines
+PASS improved gate rows 1 nodes 173 boxes 1869273 depth 8192
+PASS 3764768 checks over 32 tables. Finite six-test comparison only.
+Minimum price minus loss in units of 1/60000000 660 600 540 540
+PASS 49 overlapping probability enclosures
+PASS smooth full-rank FDR above 0.05000147 using the certified original lower bound
+PASS 3430 labelled price checks, uniform FDR/h below 6. Max rounded up 599545019
+PASS recorded goals and exact aggregation. Four-true-null upper 1001/20000
+PASS four-true-null propagation 49879/1000000 25067/500000 conditional on the central and all-null certificates
+PASS four-true-null propagation 49879/1000000 25067/500000 conditional on the central and all-null certificates
+
+Symmetric seven-test construction
+---------------------------------
+seven-sym | PASS symmetric seven-test separation 1/250000000000000 3/2500000 intervals 278 depth 30 minimum 5059715
+seven-sym-fine | PASS symmetric seven-test separation 1/250000000000000 3/2500000 intervals 272 depth 28 minimum 5001939
+seven-check | PASS 550 level intervals and 465 distinct nodes via conditional moments
+seven-limit | PASS small-level liminf strictly above 0.00629 by both lower bounds
+seven-formal | PASS Lean 4.36.0 kernel, 10 x 10 x 8 finite cases only
+PASS public seven-test replay
+'BH.SymmetricSeven.price_bound' does not depend on any axioms
+
+Related analytic and numerical modules
+--------------------------------------
+PASS . -m unittest -v test_search | 12 lines
+PASS dawn/n4 audit.py | 28 lines
+PASS dawn/n4 sharp.py audit | 27 lines
+PASS dawn/n4 sharp.py levels | 1 lines
+PASS dawn/n4 center.py audit | 56 lines
+PASS dawn/n4 levels.py | 13 lines
+PASS dawn/n4 loss.py | 19 lines
+PASS dawn/n4 lower.py | 2 lines
+PASS dawn/n4 transition.py | 2 lines
+PASS dawn/n5 replay.py states | 21 lines
+PASS dawn/n5 levels.py | 1 lines
+PASS dawn/n5 strict.py levels | 1 lines
+PASS dawn/n5 stronger.py levels | 1 lines
+PASS dawn/n5 change.py | 13 lines
+PASS dawn/n5 rate.py | 6 lines
+PASS dawn/n5 ranked.py | 21 lines
+PASS dawn/n5 dilation.py | 6 lines
+PASS dawn/n5 radial.py | 10 lines
+PASS dawn/audit duo.py | 7 lines
+PASS dawn/audit quartet.py | 9 lines
+PASS dawn/audit duorange_check.py | 2 lines
+PASS dawn/audit hermite.py | 3 lines
+PASS dawn/audit slope.py | 17 lines
+PASS dawn/audit jumps.py | 18 lines
+PASS dawn/audit phase.py | 6 lines
+PASS dawn/audit pairlead.py | 6 lines
+PASS dawn/audit pairmax.py | 6 lines
+PASS dawn/audit pairfinite.py | 7 lines
+PASS dawn/audit sixnoise.py | 6 lines
+PASS dawn/audit sixcross.py | 9 lines
+PASS dawn/tight analytic.py | 9 lines
+PASS dawn/tight finite.py | 18 lines
+PASS dawn/tight independent.py | 2 lines
+PASS dawn/tight review.py | 9 lines
+PASS dawn/tight stability.py | 2 lines
+PASS dawn/tight spectral.py | 5 lines
+PASS dawn/theory blocks.py | 12 lines
+PASS dawn/search null_arb.py | 3 lines
+PASS dawn/search multiple_check.py | 2 lines
+PASS dawn/twoside weak.py | 1 lines
+PASS dawn/twoside triangles.py | 6 lines
+PASS dawn/twoside triangles.py --uniform | 5 lines
+PASS dawn/twoside path.py | 2 lines
+PASS dawn/twoside contract.py | 4 lines
+PASS dawn/twoside three.py | 20 lines
+PASS dawn/audit weak_all.py | 3 lines
+PASS dawn/audit contract_all.py | 3 lines
+PASS dawn/mixed4 mixed.py | 2 lines
+PASS dawn/mixed4 repeated.py | 12 lines
+PASS dawn/mixed4 audit.py | 3 lines
+PASS dawn/mix4 mixed.py | 2 lines
+PASS dawn/mix4 repeated.py | 12 lines
+PASS dawn/bridge check.py | 2 lines
+PASS dawn/bridge verify.py | 44 lines
+PASS dawn/shift finite.py | 29 lines
+PASS dawn/shift one.py | 7 lines
+PASS dawn/shift audit.py | 8 lines
+PASS dawn/shift two.py | 11 lines
+PASS dawn/shift explicit.py | 8 lines
+PASS dawn/window lower.py | 3 lines
+PASS dawn/window large.py | 248 lines
+PASS dawn/window middle.py | 35 lines
+PASS dawn/window single.py | 205 lines
+PASS dawn/n4 prior.py | 10 lines
+PASS dawn/search single.py | 116 lines
+PASS dawn/search cluster.py | 332 lines
+PASS dawn/search near22.py | 385 lines
+PASS dawn/search far22.py | 11 lines
+PASS dawn/search recheck_null.py | 2 lines
+PASS dawn/audit duorange.py | 31 lines | compared
+PASS dawn/audit duotiny.py | 9 lines | compared
+PASS dawn/audit obtuse.py | 14 lines
+PASS dawn/n5 projected.py | 28 lines
+PASS dawn/n5 cone.py | 24 lines
+PASS dawn/bridge/verify.log | 44 lines
+PASS night/recheck.py --six --lean | selected earlier checks and asymptotic path calculations
+This replay checks the supporting calculations only. No numerical small-level cutoff follows.
+PASS advance/recheck.py --lean | conventional checks and supporting modules
+
+Separate Lean axiom reports in the dawn group
+---------------------------------------------
+PASS Lean n4/Four 11
+PASS Lean n5/Cover 10
+PASS Lean n5/Conditional 9
+PASS Lean n5/Occupancy 4
+PASS Lean theory/Sparse 5
+PASS Lean theory/Ray 4
+PASS Lean shift/Shift 6
+PASS Lean audit/TwoSided 12
+PASS Lean audit/Contraction 8
+PASS Lean audit/Jumps 4
+PASS Lean bridge/Bridge 9
+PASS Lean tight/Tight 6
+PASS Lean total 88
+
+Interpretation
+--------------
+Replaying the original numerical kernels checks reproducibility. The independent
+finite implementations cover identified subsets only. The probabilistic arguments,
+interval methods, end-to-end correctness and authorship are outside the Lean checks.

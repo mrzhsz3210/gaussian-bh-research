@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一个信号的交换单因子模型，单侧与双侧的临界维数 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　两个模型，四个不同的结论</a><a class="subitem" href="#s2">2　小水平归约</a><a class="subitem" href="#s3">3　从窗口到带符号的一维积分</a><a class="subitem" href="#s4">4　对连续残差尺度的严格控制</a><a class="subitem" href="#s5">5　中段和大尺度的区间验证</a><a class="subitem" href="#s6">6　小尺度的解析处理</a><a class="subitem" href="#s7">7　达到 21 和 44 的见证</a><a class="subitem" href="#s8">8　允许一般协方差时，双侧 43 维已经足够</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/window/proof.md">Markdown ↗</a></div><div class="source-path">dawn/window/proof.md</div></div><section lang="zh-CN" data-source="dawn/window/proof.md"><h1>一个信号的交换单因子模型，单侧与双侧的临界维数</h1>
+<p>研究稿。以下为计算机辅助论证。核心验证器只需 Python 3 和 python-flint。这里的“临界”始终指<strong>先固定检验总数，再令名义水平趋于零</strong>时第一次出现严格的一阶放大。</p>
+<h2 id="s1">1　两个模型，四个不同的结论</h2>
+<p>令 <span data-tex="inline">K=n+1</span>。取相互独立的标准正态变量 <span data-tex="inline">Y,\epsilon_1,\ldots,\epsilon_n,E</span>。真零与唯一信号的统计量分别为</p>
+<div data-tex="display">X_i=bY+\sqrt{1-b^2}\epsilon_i,\qquad
+ T=\mu-\beta Y+\sqrt{1-\beta^2}E,\qquad 0\le b\le1,\ \ |\beta|\le1,\ \ \mu&gt;0.</div>
+<p>单侧用 <span data-tex="inline">\bar\Phi</span>，双侧用 <span data-tex="inline">2\bar\Phi(|\cdot|)</span>。参数均可随水平 <span data-tex="inline">q</span> 变化。双侧可通过整体换向及真零换向令 <span data-tex="inline">\beta\ge0</span>。用 <span data-tex="inline">F_K(q)</span> 表示相应类中 FDR 的上确界。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>条件</th>
+<th>由本篇证明的结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单侧，独立残差的上述单因子模型</td>
+<td><span data-tex="inline">K\le20</span> 时 <span data-tex="inline">\limsup_{q\downarrow0} F_K(q)/q&lt;1</span>。<span data-tex="inline">K=21</span> 时下极限 <span data-tex="inline">&gt;1.002</span></td>
+</tr>
+<tr>
+<td>双侧，独立残差的上述单因子模型</td>
+<td><span data-tex="inline">K\le43</span> 时 <span data-tex="inline">\limsup_{q\downarrow0} F_K(q)/q&lt;1</span>。<span data-tex="inline">K=44</span> 时下极限 <span data-tex="inline">&gt;1.00047</span></td>
+</tr>
+<tr>
+<td>单侧，去掉因子结构的限制</td>
+<td><a href="dawn--shift--proof.html">二十维</a>已经有单个均值平移反例</td>
+</tr>
+<tr>
+<td>双侧，去掉因子结构的限制</td>
+<td>本文第 8 节在 43 维已有单个均值平移反例，其 FDR 与 <span data-tex="inline">q</span> 的比值下极限 <span data-tex="inline">&gt;1.00008</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>前两行得到的首次维数分别是 21 和 44。第一行上界还允许信号为标准潜变量 <span data-tex="inline">\beta Y+\sqrt{1-\beta^2}E</span> 的非降函数。后两行没有断言更小维数均成立。双侧第 4 行的真零仍然两两等相关，信号和各个真零的相关也仍然相同。它打破了给定公因子后各残差相互独立的限制。</p>
+<p><strong>已有研究。</strong> <a href="https://hexagonmath.org/pdf/2612.00070v1">Meng，2612.00070v1</a> 第 3 节提出窗口和半窗口上界，表 2 给出双侧临界维数 44 的数值预测，另有一个固定极小水平的 44 维严格反例。他在第 12 页列出三个开放问题。<a href="https://doi.org/10.5281/zenodo.24799265">He，Zenodo 24799265</a> 的定理 1、2 已经证明双侧独立残差模型的小水平极限与参数约化，最后一节明确留下了 44 的临界积分比较。下文采用他们的思路，将极限窗口进一步放宽到只需一维次序统计量的界，并以球算术校验全部参数。第 8 节使用新的中心化构造。第 4 行意味着若允许一般协方差，则 44 不是一个信号所需的最小维数。这里没有确定单因子模型在所有非渐近水平上第一次出现放大的维数，也没有处理 Meng 提出的 <span data-tex="inline">q=0.001</span> 的全部维数上界。</p>
+<h2 id="s2">2　小水平归约</h2>
+<p>先给出独立的归约以明确适用范围。记 <span data-tex="inline">h=q/K</span>，单侧令 <span data-tex="inline">h_0=h</span>，双侧令 <span data-tex="inline">h_0=h/2</span>，写 <span data-tex="inline">z=\bar\Phi^{-1}(h_0)</span>。在任意趋零序列上可抽取子列使所需广义极限存在。</p>
+<p><strong>远离相关端点。</strong> 单侧若 <span data-tex="inline">z^2(1-b\beta)\to\infty</span>，则按<a href="dawn--shift--order.html">变分公式的外部坐标证明</a>，每个真零贡献至多 <span data-tex="inline">(1+o(1))h</span>。特别地，单侧 <span data-tex="inline">\beta\le0</span> 时，随锚点上升信号不会失去通过状态，不需要用残差标准差作分母。双侧取 <span data-tex="inline">\beta\ge0</span>，结论同样成立。分别令 <span data-tex="inline">X_i=\pm\bar\Phi^{-1}(kh_0 u)</span>，<span data-tex="inline">k=K,\ldots,1</span>，对每个符号和每个秩用同一回归残差，<span data-tex="inline">u\in(0,1)</span>。每个符号贡献除以 <span data-tex="inline">h_0</span> 等于期望命中秩数对 <span data-tex="inline">du</span> 的积分。同号其他真零的通过指标非减，反号真零的通过状态在初始位置出现的概率至多 <span data-tex="inline">q</span>。信号通过每道门槛的集合由两个半直线组成，指标下降概率至多常数乘</p>
+<div data-tex="display">\frac{\log K}{\bar\Phi^{-1}(q/2)\sqrt{1-(b\beta)^2}}=o(1).</div>
+<p>若 <span data-tex="inline">b=1</span>，同伴真零与锚点完全相同，反号事件不可能发生。故再次命中所需的下降概率趋零。固定维数仅有有限个门槛，总 FDR 与 <span data-tex="inline">q</span> 的比值上极限至多 <span data-tex="inline">n/K</span>。</p>
+<p><strong>临界情形。</strong> 其余子列上有 <span data-tex="inline">z^2(1-b\beta)</span> 有界，因而 <span data-tex="inline">b,\beta\to1</span>。令 <span data-tex="inline">D=\lim z\sqrt{1-b^2}</span>，<span data-tex="inline">\tau=\lim z\sqrt{1-\beta^2}</span>，均有限。单侧用 <span data-tex="inline">Y=\bar\Phi^{-1}(h_0 t)</span>，双侧再加上 <span data-tex="inline">Y=-\bar\Phi^{-1}(h_0 t)</span>，两侧各限 <span data-tex="inline">|Y|&gt;0</span>。每一侧固定 <span data-tex="inline">t&gt;0</span> 后真零 <span data-tex="inline">P_i/h</span> 的极限是 <span data-tex="inline">t/W_i</span>，其中 <span data-tex="inline">W_i=\exp(D\epsilon_i-D^2/2)</span> 相互独立，负侧用 <span data-tex="inline">-\epsilon_i</span> 代替 <span data-tex="inline">\epsilon_i</span>。固定 <span data-tex="inline">E</span> 后，单侧备择的极限通过状态由切点给出。一般单调函数时可先对每道门槛在其标准高斯输入上的原始切点抽子列，再用 Mills 比，或直接用 Fatou 上界于有界 <span data-tex="inline">t</span> 区间内的条件最优窗口。</p>
+<p>双侧按 He 的分类也可直接看到，当 <span data-tex="inline">\mu z</span> 有界时，两个尾部的信号绝对值最终都随 <span data-tex="inline">|Y|</span> 增大，极限中随 <span data-tex="inline">t</span> 增大不再获得新的通过。若 <span data-tex="inline">\mu z\to\infty</span>，在负侧信号必过全部门槛，正侧最多只能贡献一个任意窗口。事实上对正侧，若 <span data-tex="inline">z(2z-\mu)\to x\in\mathbb R</span>，归一化信号值趋于 <span data-tex="inline">e^{x-\tau^2/2-\tau E}/t</span>。<span data-tex="inline">z(2z-\mu)\to\pm\infty</span> 时，在 <span data-tex="inline">\mu z\to\infty</span> 下对应恒不通过或恒通过。对 <span data-tex="inline">\mu z</span> 有界的情形，全部通过指标随 <span data-tex="inline">t</span> 非增。分别在末秩为 <span data-tex="inline">r</span> 的部分换元 <span data-tex="inline">t=ry</span>，固定 <span data-tex="inline">y</span> 最多命中一个秩，否则较大秩在较小 <span data-tex="inline">t</span> 时仍可行。命中时密度为 <span data-tex="inline">\#\{i:W_i\ge y\}</span>，所以积分至多 <span data-tex="inline">\sum W_i</span>。</p>
+<p>极限转移可在每侧截断 <span data-tex="inline">0&lt;t&lt;L</span> 后用有界收敛或条件窗口上界。每个真零通过最高门槛的归一化总质量在单侧为 <span data-tex="inline">K</span>，双侧合计为 <span data-tex="inline">2K</span>，而各侧截断质量趋于 <span data-tex="inline">\mathbb E\min(L,KW_i)</span>。由 <span data-tex="inline">\mathbb E W_i=1</span> 得到尾部可忽略。余下只需在独立权重实验中对信号任意的一侧做上界，双侧还要与信号必过时的一侧取平均。</p>
+<h2 id="s3">3　从窗口到带符号的一维积分</h2>
+<p>以下 <span data-tex="inline">D&gt;0</span>。固定 <span data-tex="inline">t</span>，每个真零过第 <span data-tex="inline">k</span> 道门槛的概率为</p>
+<div data-tex="display">p_k=\bar\Phi((\log(t/k)+D^2/2)/D),\qquad f_k=p_k/k.</div>
+<p>对一个真零做置零法。给定 <span data-tex="inline">t</span> 与信号及其余真零，置零后的末秩为 <span data-tex="inline">r</span> 时，该真零对条件 FDR 的贡献为 <span data-tex="inline">f_r</span>。令 <span data-tex="inline">L</span> 为信号永不过线时的置零末秩，<span data-tex="inline">U</span> 为信号始终过线时的置零末秩。则 <span data-tex="inline">1\le L\le r\le U</span>，<span data-tex="inline">U\ge2</span>。记 <span data-tex="inline">\gamma=1</span> 表示单侧，<span data-tex="inline">\gamma=1/2</span> 表示双侧。需要上界的归一化积分，即 FDR 除以 <span data-tex="inline">h</span> 的极限，至多为</p>
+<div data-tex="display">n\int_0^\infty\mathbb E\left[(1-\gamma)f_U+\gamma\max_{L\le k\le U}f_k\right]\,dt .</div>
+<p>这就是极限实验中的窗口或半窗口。令 <span data-tex="inline">g_k=f_k-f_{k+1}</span>。固定 <span data-tex="inline">t</span> 时 <span data-tex="inline">f_k</span> 关于 <span data-tex="inline">k</span> 单峰，因为 <span data-tex="inline">\bar\Phi</span> 对数凹，<span data-tex="inline">\log f_k</span> 是 <span data-tex="inline">\log k</span> 的凹函数。因此最大值等于 <span data-tex="inline">f_U+\sum_{L\le k&lt;U}(g_k)_+</span>。记 <span data-tex="inline">U_k=\Pr(U&gt;k)</span>，<span data-tex="inline">L_k=\Pr(L&gt;k)</span>，只对其余的 <span data-tex="inline">n-1</span> 项真零取概率。由于 <span data-tex="inline">\int f_2\,dt=1</span>，用 <span data-tex="inline">f_U=f_2-\sum_{2\le k&lt;U}g_k</span> 展开，得超过 <span data-tex="inline">n</span> 的量除以 <span data-tex="inline">n</span> 至多为</p>
+<div data-tex="display">\gamma\!\int(g_1)_+(1-L_1)\,dt+
+ \sum_{k=2}^n\int\!\left[(g_k)_-U_k-(g_k)_+\{(1-\gamma)U_k+\gamma L_k\}\right]dt .\tag{2}</div>
+<p>正负部均取非负值。</p>
+<p>令 <span data-tex="inline">V_1\ge\cdots\ge V_{n-1}</span> 是其余 <span data-tex="inline">n-1</span> 个独立标准正态的降序统计量。对每个 <span data-tex="inline">k</span> 分别换元</p>
+<div data-tex="display">\log(t/(k+1))=Dv-D^2/2,\qquad \alpha_k=\log(1+1/k).</div>
+<p>有 <span data-tex="inline">L_k\ge\Pr(V_k\ge v)</span>（<span data-tex="inline">k\le n-1</span>），因为 <span data-tex="inline">k</span> 项其余真零过秩 <span data-tex="inline">k+1</span> 就足够。同时 <span data-tex="inline">U_k\ge\Pr(V_{k-1}\ge v)</span>（<span data-tex="inline">k\ge2</span>）。反之若 <span data-tex="inline">U&gt;k</span>，至少 <span data-tex="inline">k-1</span> 项其余真零通过最高门槛，所以</p>
+<div data-tex="display">U_k\le\Pr\left(V_{k-1}\ge v-\frac1D\log\frac{n+1}{k+1}\right).</div>
+<p>这些是不需要任何大样本近似的单秩界。</p>
+<p>写 <span data-tex="inline">P_k(v;D),Q_k(v;D)</span> 为 <span data-tex="inline">\int (g_k)_+dt,\int (g_k)_-dt</span> 各自从零积分到当前 <span data-tex="inline">t</span> 的值，<span data-tex="inline">M_k(D)=P_k(\infty;D)=Q_k(\infty;D)</span>。由 (2) 和换序积分，得到<strong>每个真零的超额上界</strong></p>
+<div data-tex="display">\mathcal B_n(D)=\gamma M_1(D)
+ -\sum_{j=1}^{n-1}\mathbb E[\gamma P_j(V_j;D)+(1-\gamma)P_{j+1}(V_j;D)]
+ +\sum_{j=1}^{n-1}\mathbb E Q_{j+1}\left(V_j+\frac{\log((n+1)/(j+2))}D;D\right).\tag{3}</div>
+<p>只需证明 <span data-tex="inline">n\mathcal B_n(D)&lt;1</span>，且有一致严格余量。<span data-tex="inline">n=1</span> 时直接用 <span data-tex="inline">I\le1.5W_1</span>，因为在 <span data-tex="inline">t&gt;W_1</span> 时只有秩 2 的一半。</p>
+<h2 id="s4">4　对连续残差尺度的严格控制</h2>
+<p>记 <span data-tex="inline">a=\alpha_k/D</span>，<span data-tex="inline">r_k(D)</span> 是</p>
+<div data-tex="display">e^{\alpha_k}\bar\Phi(r+a)=\bar\Phi(r)</div>
+<p>的唯一根。上尾风险率严格递增，故根存在唯一，随 <span data-tex="inline">D</span> 增大而增大。对固定 <span data-tex="inline">D</span>，<span data-tex="inline">\alpha_k</span> 越大，区间 <span data-tex="inline">[r,r+a]</span> 上风险率的平均值越大，而根处平均值恰为 <span data-tex="inline">D</span>，所以 <span data-tex="inline">r_k(D)</span> 随 <span data-tex="inline">k</span> 非降。变换后 <span data-tex="inline">g_k</span> 在 <span data-tex="inline">v&lt;r_k(D)</span> 时为正。由截断对数正态一阶矩，</p>
+<div data-tex="display">F_k(v;D)=P_k(v;D)-Q_k(v;D)
+ =\Phi(v+a-D)-\Phi(v-D)+e^{Dv-D^2/2}
+ [e^{\alpha_k}\bar\Phi(v+a)-\bar\Phi(v)] .</div>
+<p>因此 <span data-tex="inline">M_k(D)=\Phi(r_k+a-D)-\Phi(r_k-D)\le\alpha_k/(D\sqrt{2\pi})</span>。又 <span data-tex="inline">P_k(v)=F_k(\min(v,r_k))</span>，<span data-tex="inline">Q_k(v)=0</span> 于根左，在右侧等于 <span data-tex="inline">M_k-F_k(v)</span>。</p>
+<p><span data-tex="inline">M_k(D)</span> 随 <span data-tex="inline">D</span> 非增。事实上，增大 <span data-tex="inline">D</span> 等价于把 <span data-tex="inline">W</span> 再乘上一个独立、均值为 1 的对数正态变量 <span data-tex="inline">G</span>。原来的 <span data-tex="inline">g_k(t)</span> 变成 <span data-tex="inline">\mathbb E g_k(t/G)</span>，正部的积分不会增大。还有</p>
+<div data-tex="display">F_k(v;D)=\mathbb E[\min(t/k,W)-\min(t/(k+1),W)]
+ =\int_0^{\alpha_k} e^{Dv-D^2/2+y}\bar\Phi(v+y/D)\,dy .</div>
+<p>固定 <span data-tex="inline">l\le D\le l+\Delta</span>，<span data-tex="inline">\Delta\le1/10</span>，则</p>
+<div data-tex="display">F_k(v;D)\ge F_k(v;l)[1-\Delta(l+1/10-v)_+] .\tag{4}</div>
+<p>这是因为积分中的上尾项非减，指数部分的比值可用 <span data-tex="inline">e^x\ge1+x</span> 从下控制。在 <span data-tex="inline">P_k</span> 的下界中可先用 <span data-tex="inline">v'=\min(v,r_k(l))</span> 再用 (4)。在 <span data-tex="inline">Q_k</span> 的上界中，若 <span data-tex="inline">v\le r_k(l)</span> 直接取零，否则用 <span data-tex="inline">M_k(l)</span> 减 (4) 的右侧。正负两条累积函数都关于 <span data-tex="inline">v</span> 非降。</p>
+<h2 id="s5">5　中段和大尺度的区间验证</h2>
+<p><a href="../dawn/window/middle.py">中段程序</a>以 <span data-tex="inline">1/40</span> 为步长在 <span data-tex="inline">[-5,5]</span> 划分 <span data-tex="inline">V_j</span>，其分布函数是</p>
+<div data-tex="display">\Pr(V_j\le v)=\sum_{i=0}^{j-1}\binom{n-1}i\bar\Phi(v)^i\Phi(v)^{n-1-i}.</div>
+<p>按 (3)，负号下用每格左端的 <span data-tex="inline">P</span> 下界，正号下用每格右端再增加 <span data-tex="inline">\log((n+1)/(j+2))/l</span>，将增量上取整到网格点，取 <span data-tex="inline">Q</span> 上界。两端被删概率和超出右端的点按 <span data-tex="inline">Q\le M</span> 支付，删去的负号项忽略。用 (4) 统一推广到水平段内。双侧验证 <span data-tex="inline">8/25\le D\le7/2</span>，单侧验证 <span data-tex="inline">0.274\le D\le7/2</span>。</p>
+<p>在 <span data-tex="inline">D\ge7/2</span> 时，可用更简单的上界。因所有负部在 <span data-tex="inline">v&lt;r_2</span> 时均为零，最后的正号总和不超过</p>
+<div data-tex="display">\frac{\alpha_2}{D\sqrt{2\pi}}\sum_{j=1}^{n-1}\Pr\left(
+ V_j\ge r_2(D)-\frac{\log((n+1)/3)}D\right)
+ =\frac{\alpha_2(n-1)}{D\sqrt{2\pi}}\bar\Phi\left(r_2(D)-\frac{\log((n+1)/3)}D\right).\tag{5}</div>
+<p>右侧在 <span data-tex="inline">D</span> 上非增，随 <span data-tex="inline">n</span> 增大非减。<span data-tex="inline">D\ge6</span> 时仅用 <span data-tex="inline">\gamma M_1(6)</span> 与 (5) 在 <span data-tex="inline">D=6</span>、最大 <span data-tex="inline">n</span> 的值已经足够。<span data-tex="inline">7/2\le D\le6</span> 时把 <span data-tex="inline">n</span> 分成连续整数区间 <span data-tex="inline">[n_0,n_1]</span>，上面两个正项用 <span data-tex="inline">n_1</span>。在负号各项下只保留 <span data-tex="inline">j\le J\le n_0-1</span>，由于增加独立项只会提高相同下标的降序统计量，用 <span data-tex="inline">n_0</span> 的 <span data-tex="inline">V_j</span>。在 <span data-tex="inline">[-2,6]</span> 网格上取左端，用 <span data-tex="inline">P_k(v;D)\ge F_k(v;D)</span> 及 (4)，其余部分舍去。程序验证所得的每项上界乘 <span data-tex="inline">n_1</span> 小于 1，从而也小于每个 <span data-tex="inline">n</span> 所需的阈值（即每项上界 <span data-tex="inline">&lt;1/n_1\le1/n</span>）。</p>
+<p><a href="../dawn/window/large.py">大尺度程序</a>和<a href="../dawn/window/single.py">单侧入口</a>列出所有分段。浮点数仅用来建议 <span data-tex="inline">\Delta</span> 的取值。每一步检查整数端点递增、步长、连续覆盖和整段严格余量。正态累积量及余量以 112 位 Arb 外包。根由二分得到，每次检查方向。所有有限区间的余量取小仍严格正。复核记录见<a href="../dawn/window/middle.log">双侧中段</a>、<a href="../dawn/window/large.log">双侧两端</a>、<a href="../dawn/window/single.log">单侧全部区间</a>。</p>
+<h2 id="s6">6　小尺度的解析处理</h2>
+<p>对任意权重，写 <span data-tex="inline">S=\sum W_i</span>、<span data-tex="inline">w_j</span> 为降序权重、<span data-tex="inline">A=\max j w_j</span>。信号任意一侧的积分 <span data-tex="inline">I</span> 至多为 <span data-tex="inline">S+w_1</span>。信号必过一侧的积分 <span data-tex="inline">I_0\le S-(S-A)/2</span>。具体地，取 <span data-tex="inline">m</span> 最大化 <span data-tex="inline">(m+1)w_m</span>，令 <span data-tex="inline">L=\sum_{i&gt;m}w_i</span>。在 <span data-tex="inline">0&lt;t\le(m+1)w_m</span> 上，末秩至少为 <span data-tex="inline">m+1</span>，所以前 <span data-tex="inline">m</span> 个真零的积分合计至多 <span data-tex="inline">mw_m</span>。其余各项的额外贡献也可用同一基线估计。若实际有 <span data-tex="inline">j\ge m</span> 个真零通过，FDP 比 <span data-tex="inline">m/(m+1)</span> 高 <span data-tex="inline">(j-m)/((j+1)(m+1))</span>。对任一额外项 <span data-tex="inline">i</span>，在末秩 <span data-tex="inline">r</span> 的区间换元 <span data-tex="inline">y=t/r</span>，同一 <span data-tex="inline">y</span> 最多命中一次，且 <span data-tex="inline">y\le w_i</span>。区间外无真零被拒。故 <span data-tex="inline">I_0\le mw_m+L/(m+1)\le(S+A)/2</span>，这也是<a href="dawn--shift--order.html">超额阶证明</a>第 3 节的同一算法。</p>
+<p><strong>双侧。</strong> 若 <span data-tex="inline">n\ge2</span>，由最大值的矩上界，</p>
+<div data-tex="display">\mathbb E w_1\le\exp(D\sqrt{2\log n}-D^2/2).</div>
+<p>取 <span data-tex="inline">p=\sqrt{2\log n}/D</span>，用 <span data-tex="inline">w_1\le(\sum W_i^p)^{1/p}</span> 及 Jensen 即得。<span data-tex="inline">D=0</span> 直接取极限。当 <span data-tex="inline">n\le10</span> 且 <span data-tex="inline">D\le8/25</span>，或 <span data-tex="inline">n\le42</span> 且 <span data-tex="inline">D\le1/4</span>，该界严格小于 2。余下 <span data-tex="inline">n\ge11,\,1/4\le D\le8/25</span>，取五个不交对。<span data-tex="inline">S-A</span> 至少是各对 <span data-tex="inline">\min\{|W_i-W_j|,\min(W_i,W_j)\}</span> 的和。因为达到 <span data-tex="inline">A</span> 时给选中的每项扣去同一个不超过其值的数，两项都选中时剩余差额至少为绝对差，未同时选中时至少为较小者。</p>
+<p>记 <span data-tex="inline">d=D/\sqrt2</span>，<span data-tex="inline">C_m(D)=\mathbb E(W_1-mW_2)_+</span>。由正态倾斜，</p>
+<div data-tex="display">C_m(D)=\Phi(d-\log(m)/(2d))-m\Phi(-d-\log(m)/(2d)).</div>
+<p>每对的贡献期望为 <span data-tex="inline">2(C_1-C_2)</span>。分别在各项取不利端点后仍超过 <span data-tex="inline">0.146</span>。因此 <span data-tex="inline">[\mathbb E I+\mathbb E I_0]/2-n\le\mathbb E w_1/2-5(0.146)/4&lt;1</span>。具体计算见大尺度程序的 tiny 函数。</p>
+<p><strong>单侧。</strong> 若 <span data-tex="inline">I&gt;S</span>，用<a href="dawn--shift--order.html">确定性证明</a>的 <span data-tex="inline">B=(m+1)w_m&gt;S</span>。即使信号任意改变通过状态，也有 <span data-tex="inline">I-S\le B-S</span>，这里可直接令 <span data-tex="inline">B=\max_{1\le m\le n}(m+1)w_m</span>。<span data-tex="inline">m=n</span> 时至多 <span data-tex="inline">w_n</span>。若 <span data-tex="inline">m&lt;n</span>，则</p>
+<div data-tex="display">I-S-w_n\le w_m-(n-m+1)w_n.</div>
+<p>对前 <span data-tex="inline">m</span> 项和最后一项作比较，取正部并平均。对于每一对 <span data-tex="inline">(x,y)</span>，</p>
+<div data-tex="display">\frac{(x-(n-m+1)y)_+}{m}
+ \le (x-ny)_++\frac{(x-2y)_+}{n-1},</div>
+<p>因为未截断的左侧为 <span data-tex="inline">y+(x-(n+1)y)/m</span>，最大值在两端之一。对所有有序互异对求和，利用 <span data-tex="inline">\mathbb E w_n\le\mathbb E\min(W_1,W_2)=1-C_1</span>，得到</p>
+<div data-tex="display">\mathbb E(I-S)\le 1-C_1+n C_2+n(n-1)C_n.</div>
+<p><span data-tex="inline">C'_m(D)=\sqrt2\,\phi(d-\log(m)/(2d))</span>。在 <span data-tex="inline">0\le D\le0.274</span> 上，<span data-tex="inline">C_1</span> 凹，<span data-tex="inline">m\ge2</span> 时 <span data-tex="inline">C_m</span> 凸，均从零出发。故检查右端 <span data-tex="inline">C_1-n C_2-n(n-1)C_n&gt;0</span> 即可覆盖 <span data-tex="inline">D&gt;0</span>。靠近 0 另用 <span data-tex="inline">(I-S)_+\le n w_1/(n+1)</span>，因 <span data-tex="inline">t&gt;S</span> 时正 FDP 至多 <span data-tex="inline">n/(n+1)</span>。其期望在 <span data-tex="inline">D\to0</span> 时上极限严格小于 1，保证一致严格余量。</p>
+<h2 id="s7">7　达到 21 和 44 的见证</h2>
+<p>单侧取 <span data-tex="inline">D=4.75,\ x=D^2/2+\log 2-0.62</span>，双侧取 <span data-tex="inline">D=5.33</span> 和同样形式的 <span data-tex="inline">x</span>。令 <span data-tex="inline">b=\sqrt{1-D^2/z^2},\,\beta=1,\,\mu=2z-x/z</span>。单侧积分为<a href="dawn--shift--proof.html">独立残差积分</a> <span data-tex="inline">J(x)</span>。双侧另一侧的信号必过，故用 <span data-tex="inline">[J(x)+\mathbb E I_0]/2</span>。球算术直接给出</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th style="text-align:right">检验总数</th>
+<th style="text-align:right">极限 FDR 除以 <span data-tex="inline">q</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单侧</td>
+<td style="text-align:right">21</td>
+<td style="text-align:right"><span data-tex="inline">1.002013423\pm2.73\times10^{-10}</span></td>
+</tr>
+<tr>
+<td>双侧</td>
+<td style="text-align:right">44</td>
+<td style="text-align:right"><span data-tex="inline">1.000477701\pm2.25\times10^{-10}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../dawn/window/lower.py">单侧程序</a>与<a href="../dawn/window/lower.log">记录</a>、<a href="../dawn/shift/two.py">双侧程序</a>与<a href="../dawn/shift/two.log">记录</a>复用前文的末秩递推和 Acb 分段积分。此处 <span data-tex="inline">\log t</span> 截断到 <span data-tex="inline">[-20,72]</span>，每个积分加入的误差为 <span data-tex="inline">e^{-20}+nK\bar\Phi((72-\log K-D^2/2)/D)&lt;3\times10^{-9}</span>。</p>
+<h2 id="s8">8　允许一般协方差时，双侧 43 维已经足够</h2>
+<p>取 <span data-tex="inline">n=42,\ K=43,\ D=5.32</span>。令 <span data-tex="inline">Z,\epsilon_1,\ldots,\epsilon_n</span> 独立标准正态，<span data-tex="inline">\bar\epsilon</span> 为后 <span data-tex="inline">n</span> 项的平均值。按<a href="dawn--shift--proof.html">单侧中心化证明</a>把真零改为</p>
+<div data-tex="display">X_i=\sqrt{1-v/z^2}\,Z+D(\epsilon_i-\bar\epsilon)/z,\qquad v=D^2(1-1/n).</div>
+<p>用 <span data-tex="inline">\mu-Z</span> 作信号，<span data-tex="inline">\mu=2z-x/z</span>。双侧两个区域对应的极限积分之和除以 <span data-tex="inline">2K</span> 给出极限比值。其中一个区域为中心化 <span data-tex="inline">F(x)</span>，另一个为中心化的信号必过积分。后者与独立残差的必过积分有同一期望，因为乘上公共因子 <span data-tex="inline">G</span> 会把 <span data-tex="inline">t</span> 同比例伸缩，而 <span data-tex="inline">\mathbb E G=1</span> 且 <span data-tex="inline">G</span> 与中心化权重独立。</p>
+<p>取 <span data-tex="inline">\Delta=0.45</span>，<span data-tex="inline">x_0=D^2/2+\log 2-0.622</span>，<span data-tex="inline">\tau=D^2/n</span>。用五个 <span data-tex="inline">x_0+j\Delta</span> 和<a href="dawn--shift--proof.html">非负平方核</a>的权重 <span data-tex="inline">c_j\exp((j\Delta)^2/(2\tau))</span>，其中 <span data-tex="inline">c=(1,-8,18,-8,1)</span>。这给 <span data-tex="inline">\sup_x F(x)</span> 的下界。代入双侧公式后得到的下界区间为 <span data-tex="inline">1.00008685\pm1.70\times10^{-9}</span>。因此存在某个固定 <span data-tex="inline">x</span>，让全部充分小的水平上 FDR 与 <span data-tex="inline">q</span> 的比值严格超过 <span data-tex="inline">1.00008</span>。该存在性证明没有指定 <span data-tex="inline">x</span> 或小水平的具体起点。</p>
+<p>若要求正定，可固定每个 <span data-tex="inline">q</span> 后加入足够小的独立标准噪声并保持各方差为 1。门槛命中概率为零，严格超额保留。对充分小的水平，这也超过所有双侧高斯全零配置的最坏 FDR，因为固定维数下全零最坏值除以 <span data-tex="inline">q</span> 趋于 1，见<a href="../../research/next/records2/proof.md">全零一致证明</a>。这一最后比较不用于确认相对于名义水平的严格放大。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

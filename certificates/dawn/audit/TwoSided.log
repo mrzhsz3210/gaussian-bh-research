@@ -1,0 +1,12 @@
+'TwoSided.maximal' depends on axioms: [propext, Quot.sound]
+'TwoSided.force' depends on axioms: [propext]
+'TwoSided.telescope' depends on axioms: [propext, Quot.sound]
+'TwoSided.path' depends on axioms: [propext, Quot.sound]
+'TwoSided.entry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TwoSided.crossing' depends on axioms: [propext, Quot.sound]
+'TwoSided.pair' does not depend on any axioms
+'TwoSided.trio' does not depend on any axioms
+'TwoSided.four' does not depend on any axioms
+'TwoSided.repeated' depends on axioms: [propext, Quot.sound]
+'TwoSided.twoNulls' does not depend on any axioms
+'TwoSided.oneSignal' depends on axioms: [propext]

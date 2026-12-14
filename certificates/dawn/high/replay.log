@@ -1,0 +1,114 @@
+median 2 3 states 3612 margin 120
+checking K 6 level 621/1000 5/8 A 16384
+grid 32 tested 2434 pending 16945
+grid 64 tested 16945 pending 34629
+grid 128 tested 34629 pending 37204
+grid 256 tested 37204 pending 23832
+grid 512 tested 23832 pending 13314
+grid 1024 tested 13314 pending 3138
+grid 2048 tested 3138 pending 4
+grid 4096 tested 4 pending 0
+PASS boxes 131500 upper 5559833680476693 target 5559835164672000
+median 2 3 states 3612 margin 204
+checking K 6 level 5/8 629/1000 A 16384
+grid 32 tested 2434 pending 16678
+grid 64 tested 16678 pending 23730
+grid 128 tested 23730 pending 14325
+grid 256 tested 14325 pending 5347
+grid 512 tested 5347 pending 816
+grid 1024 tested 816 pending 0
+PASS boxes 63330 upper 5637121852866092 target 5637144576000000
+median 4 5 6 7 states 3612 margin 120
+checking K 6 level 1247/2000 6237/10000 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 56315
+grid 128 tested 56315 pending 80878
+grid 256 tested 80878 pending 91485
+grid 512 tested 91485 pending 32872
+grid 1024 tested 32872 pending 7283
+grid 2048 tested 7283 pending 972
+grid 4096 tested 972 pending 0
+PASS boxes 289224 upper 5608153436757400 target 5608153546752000
+median 4 5 6 7 states 3612 margin 186
+checking K 6 level 6237/10000 78/125 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 55023
+grid 128 tested 55023 pending 78257
+grid 256 tested 78257 pending 83636
+grid 512 tested 83636 pending 29312
+grid 1024 tested 29312 pending 6526
+grid 2048 tested 6526 pending 664
+grid 4096 tested 664 pending 0
+PASS boxes 272837 upper 5612018828768186 target 5612019017318400
+median 4 5 6 7 states 3612 margin 120
+checking K 6 level 78/125 1561/2500 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 53400
+grid 128 tested 53400 pending 73929
+grid 256 tested 73929 pending 74924
+grid 512 tested 74924 pending 26476
+grid 1024 tested 26476 pending 5672
+grid 2048 tested 5672 pending 428
+grid 4096 tested 428 pending 0
+PASS boxes 254248 upper 5617817091675078 target 5617817223168000
+median 4 5 6 7 states 3612 margin 120
+checking K 6 level 1561/2500 6247/10000 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 53010
+grid 128 tested 53010 pending 69925
+grid 256 tested 69925 pending 63678
+grid 512 tested 63678 pending 22451
+grid 1024 tested 22451 pending 4198
+grid 2048 tested 4198 pending 0
+PASS boxes 232681 upper 5625546537150065 target 5625548164300800
+median 4 5 6 7 states 3612 margin 120
+checking K 6 level 6247/10000 5/8 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 49003
+grid 128 tested 49003 pending 64306
+grid 256 tested 64306 pending 53808
+grid 512 tested 53808 pending 19384
+grid 1024 tested 19384 pending 4158
+grid 2048 tested 4158 pending 0
+PASS boxes 210078 upper 5631346358944712 target 5631346370150400
+median 4 5 6 7 states 3612 margin 120
+checking K 6 level 5/8 1251/2000 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 48009
+grid 128 tested 48009 pending 62916
+grid 256 tested 62916 pending 54211
+grid 512 tested 54211 pending 22037
+grid 1024 tested 22037 pending 5556
+grid 2048 tested 5556 pending 0
+PASS boxes 212148 upper 5637144546167288 target 5637144576000000
+median 4 5 6 7 states 3612 margin 216
+checking K 6 level 1251/2000 313/500 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 45359
+grid 128 tested 45359 pending 55960
+grid 256 tested 55960 pending 44518
+grid 512 tested 44518 pending 13925
+grid 1024 tested 13925 pending 3290
+grid 2048 tested 3290 pending 0
+PASS boxes 182471 upper 5646807371841733 target 5646808252416000
+median 4 5 6 7 states 3612 margin 180
+checking K 6 level 313/500 627/1000 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 45433
+grid 128 tested 45433 pending 55638
+grid 256 tested 55638 pending 45577
+grid 512 tested 45577 pending 14901
+grid 1024 tested 14901 pending 3334
+grid 2048 tested 3334 pending 0
+PASS boxes 184302 upper 5656471293659257 target 5656471928832000
+median 4 5 6 7 states 3612 margin 236
+checking K 6 level 627/1000 629/1000 A 16384
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 43090
+grid 128 tested 43090 pending 53795
+grid 256 tested 53795 pending 45119
+grid 512 tested 45119 pending 15075
+grid 1024 tested 15075 pending 3802
+grid 2048 tested 3802 pending 0
+PASS boxes 180300 upper 5675797181988802 target 5675799281664000
+PASS median cases K 6 boxes 2213119 all states 68068

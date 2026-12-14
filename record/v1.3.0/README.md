@@ -1,0 +1,3 @@
+# Historical file manifest for v1.3.0
+
+These three files reproduce the public manifest, timestamp request and signed timestamp response from [v1.3.0](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.3.0). They concern [revision e2d35ae2c5](https://github.com/mrzhsz3210/gaussian-bh-research/tree/e2d35ae2c541ac06d932d899b9bd282ae8c787c5), archived by [Software Heritage](https://archive.softwareheritage.org/swh:1:rev:e2d35ae2c541ac06d932d899b9bd282ae8c787c5/). To verify the files listed in this manifest use the v1.3.0 tree. See the [current verification instructions](../README.md) for signature checks.

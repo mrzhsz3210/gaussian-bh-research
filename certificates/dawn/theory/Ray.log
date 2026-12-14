@@ -1,0 +1,4 @@
+'BH.Ray.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Ray.count_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Ray.maximal' depends on axioms: [propext, Quot.sound]
+'BH.Ray.one_hit' depends on axioms: [propext, Classical.choice, Quot.sound]

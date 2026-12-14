@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维和七维的补充结果 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">七维</a><a class="subitem" href="#s2">六维的范围</a><a class="subitem" href="#s3">四个真零和两有效备择同簇时的两个距离范围</a><a class="subitem" href="#s4">复核</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/README.md">Markdown ↗</a></div><div class="source-path">advance/critical/README.md</div></div><section lang="zh-CN" data-source="advance/critical/README.md"><h1>六维和七维的补充结果</h1>
+<h2 id="s1">七维</h2>
+<p><a href="advance--critical--seven.html">七维解析反例</a>给出两组参数与一个显式的小水平区间。与早期公开技术稿 第 2–5、15 页的核心构造重合，七维反例本身不能据此主张独创。与该材料的比较见文稿第 8 节。</p>
+<h2 id="s2">六维的范围</h2>
+<p>使用<a href="next--seven--README.html">已有首项极值簇定义</a>。沿 <span data-tex="inline">q\downarrow0</span> 任取收敛子列，<span data-tex="inline">h=q/6</span>，极值距离 <span data-tex="inline">d_{ij}</span> 为 <span data-tex="inline">z\sqrt{2(1-\rho_{ij})}</span> 的极限，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。以下只讨论四真零与两备择。所有首项严格小于 1 的结论指 <span data-tex="inline">\lim\mathrm{FDR}/q&lt;1</span>，因此沿所讨论的序列最终有 <span data-tex="inline">\mathrm{FDR}&lt;s_6(q)</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>有效备择如何分配</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>至多一个有效</td>
+<td><a href="advance--critical--one4.html">首项严格小于 1</a></td>
+</tr>
+<tr>
+<td>各获分配的簇不同</td>
+<td><a href="advance--critical--split.html">首项至多 1</a>，<a href="advance--critical--six_boundary.html">取等附近最终严格小于全零上确界</a></td>
+</tr>
+<tr>
+<td>同簇且其中至多两个真零</td>
+<td>由<a href="next--seven--same.html">已有双方向证明</a>得首项严格小于 1</td>
+</tr>
+<tr>
+<td>同簇且其中三个真零</td>
+<td><a href="advance--critical--same3.html">首项严格小于 1</a></td>
+</tr>
+<tr>
+<td>四个真零和两个有效备择在同簇内</td>
+<td>至多两个真零方向时由<a href="next--seven--equal.html">已有证明</a>处理。可分成两个内部距离各至多 <span data-tex="inline">3/5</span> 的对时由<a href="advance--critical--paired4.html">新证书</a>处理。另见<a href="advance--critical--mixed.html">近对与两个单项</a>及下节</td>
+</tr>
+</tbody>
+</table></div>
+<p>对六维的固定真零矩阵，早期公开技术稿第 16–20 页已有证明。<a href="advance--critical--six_boundary.html">此处的边界处理</a>还允许同簇真零并不完全相同，详见其第 6 节。</p>
+<h2 id="s3">四个真零和两有效备择同簇时的两个距离范围</h2>
+<p><strong>补充定理。</strong> 如果所有六个 <span data-tex="inline">d_{ij}\le11/5</span>，或者所有六个 <span data-tex="inline">d_{ij}\ge9/2</span>，则首项严格小于 1。</p>
+<p>沿用<a href="advance--critical--same3.html">三真零同簇证明</a>中的记号。对 <span data-tex="inline">S=\varnothing,\mu=0</span> 和 <span data-tex="inline">S=\{1,2,3,4\},\mu=1</span>，有</p>
+<div data-tex="display">I-\mu\sum_{i\in S} I_i\le
+ \frac{11}6\left(\sum_i w_i-\mu\sum_{i\in S} w_i\right)
+ +\sum_{i&lt;j}\sum_u c_u B_u(w_i,w_j).</div>
+<p>两列有理系数见 <a href="../advance/critical/diameter.py">diameter.py</a> 的 near 和 far，均通过 <a href="../advance/critical/chamber.py">chamber.py</a> 的 3729 个顶点检查。第一列在 <span data-tex="inline">0,11/5</span> 的期望系数均严格小于 <span data-tex="inline">-2/9</span>，所以第一种距离范围有 <span data-tex="inline">\mathbb E I&lt;22/3-6(2/9)=6</span>。</p>
+<p>第二种距离范围使用第二列，单项用<a href="advance--critical--same3.html">三真零同簇证明</a>第 2 节的方法。偏移量 <span data-tex="inline">(a,b)=(i/12,j/18)</span> 使用脚本中的 11 组，积分用 256 等分左和。令 <span data-tex="inline">H(u,v)</span> 为所得单项增益上界，其中两个反向备择的距离下界为 <span data-tex="inline">u/20,v/20</span>。每个备择到最近真零的距离若落在 <span data-tex="inline">[p/20,(p+1)/20]</span>，则到其他真零的距离下界为 <span data-tex="inline">(89-p)/20</span>。只需用 <span data-tex="inline">p=0,\ldots,44</span>，若最近距离至少 <span data-tex="inline">45/20</span>，取末格仍给出有效下界。对另一个备择用 <span data-tex="inline">r</span>。设 <span data-tex="inline">l=89-p,k=89-r</span>。由两个备择选择的最近真零相同或不同，四项增益和至多为</p>
+<div data-tex="display">\max\{H(p,r)+3H(l,k),\ H(p,k)+H(l,r)+2H(l,k)\}.</div>
+<p>对全部组合作有理数比较，最大值至多 <span data-tex="inline">1.962460</span>。每对的期望系数不超过 <span data-tex="inline">\max(0,g_{\rm far}(9/2))</span>。加上六对总和后，增益至多 <span data-tex="inline">1.976044&lt;2</span>，详见<a href="../advance/critical/diameter.txt">运行日志</a>。</p>
+<p><strong>仍有空白。</strong> 四真零、两有效备择全同簇，真零有三个或四个不同方向，无法配成两个距离各至多 <span data-tex="inline">3/5</span> 的对，且既有距离大于 <span data-tex="inline">11/5</span>、又有距离小于 <span data-tex="inline">39/10</span> 时，上述证书没有统一解决。利用双副本和单项共用切点还可排除具有一个距离至多 <span data-tex="inline">3/5</span> 且其余距离均至少 <span data-tex="inline">7/2</span> 的情形。另有<a href="advance--critical--triple.html">三个近方向证明</a>排除内部距离均至多 <span data-tex="inline">3/5</span> 的三元组，<a href="advance--critical--wide4.html">远距离改进</a>把 <span data-tex="inline">9/2</span> 降至 <span data-tex="inline">39/10</span>。经过<a href="advance--critical--scan.html">距离网格核算</a>，这条分支的未决区域包含在 <a href="../advance/critical/open.csv">open.csv</a> 的 2852 个格号类中。这里也未证明对所有正水平的六维结论。</p>
+<h2 id="s4">复核</h2>
+<p>在本目录依次运行以下脚本。七维和六维边界的离散命题另有 <a href="../advance/critical/Critical.lean">Lean 内核检查</a>，其余数值证书使用 Python 有理数和 Arb 球算术，连续概率推导仍依赖正文。</p>
+<pre><code class="language-powershell">$env:PYTHONDONTWRITEBYTECODE = &quot;1&quot;
+foreach ($test in &quot;seven&quot;,&quot;six_boundary&quot;,&quot;check_lean&quot;,&quot;split&quot;,&quot;same3&quot;,&quot;one4&quot;,&quot;paired4&quot;,&quot;diameter&quot;,&quot;mixed&quot;,&quot;triple&quot;,&quot;wide4&quot;,&quot;scan&quot;) {
+    $actual = py -3.11 &quot;$test.py&quot;
+    if ($LASTEXITCODE -ne 0) { throw $test }
+    $name = if ($test -eq &quot;check_lean&quot;) { &quot;lean&quot; } else { $test }
+    if (Compare-Object (Get-Content &quot;$name.txt&quot;) $actual) { throw $test }
+    Write-Output &quot;$test PASS&quot;
+}
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

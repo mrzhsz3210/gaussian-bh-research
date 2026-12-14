@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四真零、两有效备择同簇时的两个近距离对 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　两组路径上界</a><a class="subitem" href="#s2">2　最小交叉距离不超过 3</a><a class="subitem" href="#s3">3　最小交叉距离大于 3</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/paired4.md">Markdown ↗</a></div><div class="source-path">advance/critical/paired4.md</div></div><section lang="zh-CN" data-source="advance/critical/paired4.md"><h1>四真零、两有效备择同簇时的两个近距离对</h1>
+<p>沿用<a href="next--seven--README.html">首项模型</a>。六维的四个真零和两个有效备择在同一个极值簇内，真零方向可有四个。真零到真零的极值距离记为 <span data-tex="inline">d_{ij}</span>，即 <span data-tex="inline">z\sqrt{2(1-\rho_{ij})}</span> 的极限。</p>
+<p><strong>定理。</strong> 如果四个真零能划分成两个不相交的对，各对内部距离均不超过 <span data-tex="inline">3/5</span>，则 <span data-tex="inline">\lim\mathrm{FDR}/q&lt;1</span>。不要求交叉距离有统一的上界。</p>
+<h2 id="s1">1　两组路径上界</h2>
+<p>记对内距离为 <span data-tex="inline">a=d_{12}, b=d_{34}</span>，其余四对距离称为交叉距离。按<a href="advance--critical--split.html">分簇证明</a>固定残差，局部权重为 <span data-tex="inline">w_i</span>，FDP 径向积分为 <span data-tex="inline">I</span>。另记 <span data-tex="inline">J_i</span> 为只保留真零 <span data-tex="inline">i</span>、将其复制成两个真零、保留两个原备择时的径向积分，阈值网格仍为原网格。令</p>
+<div data-tex="display">H(c,e)=\sum_{\{i,j\}\ \mathrm{对内}}\sum_u c_u B_u(w_i,w_j)
+       +\sum_{\{i,j\}\ \mathrm{交叉}}\sum_u e_u B_u(w_i,w_j).</div>
+<p>两组不等式为</p>
+<div data-tex="display">I\le\frac{11}6\sum_i w_i+H(\text{inside},\text{outside}), \tag{1}</div>
+<div data-tex="display">I-\tfrac12\sum_i J_i
+ \le \frac56\sum_i w_i+H(\text{close},\text{remote}). \tag{2}</div>
+<p>四组有理数列见 <a href="../advance/critical/paired4.py">paired4.py</a>，<a href="../advance/critical/paired4.txt">运行日志</a>中两次均覆盖 21157 个有理顶点。用<a href="../advance/critical/chamber.py">路径算法</a>时两个备择都用秩 <span data-tex="inline">7,6,\ldots,2</span>，(2) 的收益额外扣除同一备择状态下四个双副本 FDP 之和的一半。各项的分箱只取决于 <span data-tex="inline">w_i</span> 原来的网格，故顶点论证不变。<span data-tex="inline">g_c(d)</span> 仍表示一对的期望贡献，其区间最大值可由端点控制。</p>
+<h2 id="s2">2　最小交叉距离不超过 3</h2>
+<p>设最小交叉距离为 <span data-tex="inline">d</span>。适当重标号，四个交叉距离分别至多为</p>
+<div data-tex="display">3,\quad 3+a,\quad 3+b,\quad 3+a+b.</div>
+<p>将 <span data-tex="inline">a,b</span> 的范围 <span data-tex="inline">[0,3/5]</span> 分别按 <span data-tex="inline">1/50</span> 的步长分为 30 格。每格内两个对内的 inside 用本格端点最大值。四个交叉对的 outside 分别在从零到上述上界的区间上取端点最大值，其中 <span data-tex="inline">a,b</span> 取各自上端点。程序核验共 900 格，得</p>
+<div data-tex="display">\mathbb E H(\text{inside},\text{outside})&lt;-1.344 .</div>
+<p>所以 (1) 的期望严格小于 <span data-tex="inline">22/3-4/3=6</span>。</p>
+<h2 id="s3">3　最小交叉距离大于 3</h2>
+<p>close 在距离零处的期望系数恰为 <span data-tex="inline">-5/3</span>，在 <span data-tex="inline">3/5</span> 处小于 <span data-tex="inline">-5/3</span>。remote 在 3 处严格为负，在无穷趋于零，故在所有有限距离 <span data-tex="inline">d&gt;3</span> 都严格为负。于是 (2) 给出</p>
+<div data-tex="display">\mathbb E I&lt;\tfrac12\sum_i\mathbb E J_i .</div>
+<p><a href="next--seven--equal.html">双副本证明</a>第 2–4 节已证明，两个距离至少为 3 的方向分别作为双副本组，保留同一对备择，单独计算时两组的期望增益之和至多为 2。该证明只需备择的反向距离、三角不等式和两组共用的通过切点，不限制其他方向，其中与这两组无关的真零均可置为 1。对应本节记号，取交叉对 <span data-tex="inline">(1,3),(2,4)</span>，分别得到</p>
+<div data-tex="display">\mathbb E J_1+\mathbb E J_3\le6,\qquad
+ \mathbb E J_2+\mathbb E J_4\le6.</div>
+<p>因此 <span data-tex="inline">\mathbb E I&lt;6</span>，证明完成。运行 <code>py -3.11 paired4.py</code> 可核验此次新增的离散与区间比较。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

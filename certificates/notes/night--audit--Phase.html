@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>联合渐近构造的有限秩核验 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#records">阅读与复算记录</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　填充数量</a><a class="subitem" href="#s2">2　初次成功与末次交叉</a><a class="subitem" href="#s3">3　复制与剩余槽位</a><a class="subitem" href="#s4">4　范围与复现</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　阅读与复算记录</span><a href="../night/audit/Phase.md">Markdown ↗</a></div><div class="source-path">night/audit/Phase.md</div></div><section lang="zh-CN" data-source="night/audit/Phase.md"><h1>联合渐近构造的有限秩核验</h1>
+<p><a href="../night/audit/Phase.lean">Phase.lean</a> 对应<a href="night--dimension--joint.html">联合极限定理</a>第 4 至 6 节。核心问题有三个。常数备择能否实际填到各秩。某个秩通过之后，会不会还有更高的秩通过。复制并填充到更大维数时，拒绝比例是否保留。</p>
+<h2 id="s1">1　填充数量</h2>
+<p>取正整数 <span data-tex="inline">r_1\le R_0\le K</span>。令原始需求为</p>
+<div data-tex="display">C_r=r-1-m(r)+F_r.</div>
+<p>程序中 <code>first</code> 对应 <span data-tex="inline">r_1</span>，<code>cap</code> 对应 <span data-tex="inline">R_0</span>，<code>raw</code> 对应 <span data-tex="inline">C</span>。对 <span data-tex="inline">r\ge r_1</span>，实际需求为</p>
+<div data-tex="display">C'_r=\min_{\min(r,R_0)\le s\le K} C_s.</div>
+<p>低于 <span data-tex="inline">r_1</span> 时取零。注意右端始终延伸到 <span data-tex="inline">K</span>。若只把 <span data-tex="inline">R_0</span> 之前的最小值保留下来，将无法直接控制截断后的可行秩。</p>
+<ul>
+<li><code>suffixSpec</code> 与 <code>neverAbove</code> 保证 <span data-tex="inline">C'_r\le C_r</span> 在 <span data-tex="inline">r_1\le r\le K</span> 的全部秩上成立。</li>
+<li><code>unchanged</code> 与 <code>safeAt</code> 保证若 <span data-tex="inline">r_1\le a\le R_0</span>，从 <span data-tex="inline">a</span> 至本段末尾的 <span data-tex="inline">m</span> 不变且 <span data-tex="inline">F</span> 每步至多降 1，后续各段的 <span data-tex="inline">C_s</span> 均不小于 <span data-tex="inline">C_a</span>，则 <span data-tex="inline">C'_a=C_a</span>。</li>
+<li><code>increasing</code> 与 <code>constants</code> 证明在 <span data-tex="inline">C_r\ge0</span> 的前提下 <span data-tex="inline">C'</span> 非降、每一步新增的备择数均非负，按相邻差安装的累计个数恰为 <span data-tex="inline">C'_r</span>，其总数不超过 <span data-tex="inline">C_{R_0}</span>。具体模型还有足够空位这一点依赖原文中的规模估计。</li>
+</ul>
+<h2 id="s2">2　初次成功与末次交叉</h2>
+<p>程序将被观察的真零能通过的最小秩记作 <span data-tex="inline">a=\lceil t\rceil</span>。从这一秩起，通过者总数为</p>
+<div data-tex="display">p(r)=1+N(r)+m(r)-D(r)+C'_r.</div>
+<p>给定这一计数关系，<code>necessary</code> 证明第 <span data-tex="inline">r</span> 秩可行必有 <span data-tex="inline">D(r)\le F_r+N(r)</span>。<code>sufficient</code> 证明当 <span data-tex="inline">C'_r=C_r</span> 时该条件也充分。<code>stepUp</code> 证明搜索确实找到最大的可行秩。<code>lastCrossing</code> 推出若 <span data-tex="inline">a</span> 可行，而所有超过 <span data-tex="inline">u</span> 且不小于 <span data-tex="inline">a</span> 的秩都有 <span data-tex="inline">D(r)&gt;F_r+N(r)</span>，则 <span data-tex="inline">a\le R\le u</span>。这里不要求各秩连续通过。</p>
+<p><strong>格点的等号。</strong> 等距离网格有 <span data-tex="inline">n+1</span> 个点，步长为正整数 <span data-tex="inline">s</span>。最高点减去观测分数为 <span data-tex="inline">v</span>。在 <span data-tex="inline">0\le v\le ns</span> 时，以 <span data-tex="inline">v-is\ge0</span> 记一次失败，<span data-tex="inline">i=0,\dots,n</span>。由 <code>grid</code>，失败个数 <span data-tex="inline">d_0</span> 满足</p>
+<div data-tex="display">v\le s d_0\le v+s .</div>
+<p><code>gridSum</code> 将其加总。可以把重复的分数逐项列入求和。上、下格点恰取等号都在证明中。</p>
+<p><strong>裕量。</strong> 对应原证明当前段的整数尺度，令 <span data-tex="inline">s</span> 表示步长 <span data-tex="inline">\Delta</span>，<span data-tex="inline">W</span> 表示 <span data-tex="inline">sM_jd</span>，<span data-tex="inline">X,Y</span> 分别对应 <span data-tex="inline">M_jd(B_j-T(t))</span> 与 <span data-tex="inline">M_jd(B_j-T(r))</span>。跨入后续段时，<span data-tex="inline">X</span> 可换成该段全部匹配门失败所给的下界。所有量按同一分数单位换算。</p>
+<ol>
+<li>在 <span data-tex="inline">r=a</span>，若 <span data-tex="inline">sD\le X+W</span>、<span data-tex="inline">X-Y\le W</span>、<span data-tex="inline">Y+4W&lt;s(F+1)</span> 且 <span data-tex="inline">W\ge0</span>，则 <code>firstMargin</code> 给出 <span data-tex="inline">D\le F</span>。</li>
+<li>对更高的秩，若 <span data-tex="inline">X\le sD</span>、<span data-tex="inline">sF\le Y+4W</span>、<span data-tex="inline">sN\le W</span>，则 <code>crossingMargin</code> 保证该秩可行时必有 <span data-tex="inline">X-Y\le5W</span>。于是 <span data-tex="inline">X-Y&gt;5W</span> 即可排除它。</li>
+</ol>
+<p><code>phaseBound</code> 把这些条件与填充和末次交叉合并，结论为 <span data-tex="inline">a\le R\le u</span>。原文第 5 节另外用实数的分位数导数和高斯概率界来选择 <span data-tex="inline">u</span> 并检验这些条件。</p>
+<h2 id="s3">3　复制与剩余槽位</h2>
+<p>在小模型中按 <span data-tex="inline">k</span> 个检验计算。每个检验复制 <span data-tex="inline">a&gt;0</span> 份，且 <span data-tex="inline">ak\le K</span>。若填充项都不通过，则新计数 <span data-tex="inline">q(r)</span> 非降，取值只能是 <span data-tex="inline">aj</span>，<span data-tex="inline">0\le j\le k</span>。在每个 <span data-tex="inline">aj</span> 处，新计数为原计数 <span data-tex="inline">p(j)</span> 的 <span data-tex="inline">a</span> 倍。这一关系来自原文按 <span data-tex="inline">q'=qak/K</span> 调整检验水平，此处的计数符号 <span data-tex="inline">q(r)</span> 与水平 <span data-tex="inline">q</span> 无关。</p>
+<p><code>copyRank</code> 在这些计数关系下证明新秩为原秩的 <span data-tex="inline">a</span> 倍。关键是任何可行的 <span data-tex="inline">r</span> 都能向上移到可行的 <span data-tex="inline">q(r)=aj</span>。<code>copyFDP</code> 在原真零拒绝数 <span data-tex="inline">v\le R</span> 的前提下核对</p>
+<div data-tex="display">(av)\max(1,R)=v\max(1,aR).</div>
+<p>所以分子也按 <span data-tex="inline">a</span> 倍复制时，FDP 保持不变，包括原秩为零的情况。</p>
+<h2 id="s4">4　范围与复现</h2>
+<p>在本目录中运行</p>
+<pre><code class="language-powershell">lean -j1 Phase.lean
+</code></pre>
+<p>使用 Lean 4.36.0 的 Init，<a href="../night/audit/Phase.log">日志</a>列出 17 条命题依赖的公理，仅涉及 Lean 的标准公理。所有秩和个数均保留为整数。格点和裕量部分核验的是整数尺度的代数命题，真实高斯分数通常不在共同整数格上。原文对真实分数直接使用等距计数及实数不等式。条件高斯分布、高概率事件、分位数估计、真实备择映射、平滑逼近、积分及极限均不在本次 Lean 证明中。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#records">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

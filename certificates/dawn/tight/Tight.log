@@ -1,0 +1,6 @@
+'BH.Tight.close' does not depend on any axioms
+'BH.Tight.copies' does not depend on any axioms
+'BH.Tight.single' does not depend on any axioms
+'BH.Tight.two' does not depend on any axioms
+'BH.Tight.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Tight.transfer' depends on axioms: [propext, Quot.sound]

@@ -1,0 +1,2 @@
+PASS 846 classes, removed {'short': 20, 'previous': 163, 'one': 112} 551 remaining
+Minima {0: 5, 2: 3, 3: 215, 4: 328}

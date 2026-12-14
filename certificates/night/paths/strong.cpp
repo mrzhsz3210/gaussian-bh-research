@@ -1,0 +1,194 @@
+// Clustered pair + two distant singles. Certificate check.
+#include "../six/geometry.hpp"
+#include <string>
+#include <cstdint>
+struct Auxiliary {int A[2][G][N],B[N][N];} aux[3];
+int layers[2][2][N];
+struct Box{
+    int x,y,z,side,value,first,second,span,j;
+    int last=0;
+};
+struct CostLine{int d,l,h,s[40];};
+vector<CostLine> lines;
+int terms,alpha[40],beta[40];
+struct Search: Geometry{
+    CostLine price;
+    struct Pt {int x,z,side,p,j;};
+    vector<Pt> sites;
+    int replica(int a,int b,int i,int j,int u,int v){
+        auto &p=aux[1];
+        return min({p.B[i][j],min(p.A[0][a/2][i],p.A[0][b/2][j])+
+            min(500000,p.A[1][a/2][i]+p.A[1][b/2][j]),
+            layers[0][0][u]+layers[0][1][v]});
+    }
+    int upper(int a,int b,int i,int j){
+        auto& p=aux[0];
+        return min(500000,p.A[0][a/2][i]+p.A[0][b/2][j])+min(333334,p.A[1][a/2][i]+p.A[1][b/2][j]);
+    }
+    vector<Box> tree;
+    int best,ga,gb;
+    array<Box,4> config;
+    int build(int left,int right){
+        auto i=sites.begin()+left,j=sites.begin()+right;
+        int x=500,y=-500,z=0,r=500,p=0,p2=0,side=i->side;
+        for(auto k=i;k!=j;k++){
+            x=min(x,k->x);y=max(y,k->x);z=max(z,k->z);r=min(r,k->z);p=max(p,k->p);p2=max(p2,k->j);
+        }
+        int id=tree.size();
+        tree.push_back({x,y+w,z,side,p,-1,-1,y-x+z-r,p2});
+        if(right-left>1){
+            int mid=(left+right)/2;
+            if(y-x>=z-r)
+                nth_element(i,sites.begin()+mid,j,[](Pt a,Pt b){return a.x<b.x;});
+            else nth_element(i,sites.begin()+mid,j,[](Pt a,Pt b){return a.z<b.z;});
+            int a=build(left,mid),b=build(mid,right);
+            tree[id].first=a;tree[id].second=b;tree[id].last=int(tree.size())-1;
+        }
+        return id;
+    }
+    int parent(int a,int b){
+        if(b<0)return a;
+        if(a<0)return b;
+        int id=tree.size();
+        tree.push_back({0,0,d,-2,max(tree[a].value,tree[b].value),a,b,2000,max(tree[a].j,tree[b].j)});
+        return id;
+    }
+    int prepare(int a,int b){
+        tree.clear();
+        int t=lut.F[d];
+        if(T==240)t=max(t,min(aux[0].B[120][120],gain(prices[a][120][0],prices[b][120][0])));
+        int t2=layers[0][0][d]+layers[0][1][d];
+        if(T==240)t2=max(t2,replica(a,b,120,120,0,0));
+        tree.push_back({0,0,d,-1,t,-1,-1,0,t2});
+        int root=0;
+        for(int side=T==240?1:0;side<=(T==240?2:0);side++){
+            sites.clear();
+            int prev=-1,last=-1,last2=-1;
+            for(auto C:cells)if(C.side==side){
+                if(C.x!=prev)last=last2=-1;
+                prev=C.x;
+                int aa=C.side==2?b:a,bb=C.side==2?a:b;
+                int value=min({C.ub,upper(aa,bb,C.i,C.j),aux[0].B[C.i][C.j],gain(prices[aa][C.i][C.h],
+                                                 prices[bb][C.j][C.k],C.cap,C.left,C.right)});
+                int rep=replica(aa,bb,C.i,C.j,C.u,C.v);
+                if(value>t||rep>t2){
+                    if(value<=last&&rep<=last2)continue;
+                    sites.push_back({C.x,C.z,C.side,value,rep});
+                    last=value;last2=rep;
+                }
+            }
+            if(!sites.empty())root=parent(root,build(0,sites.size()));
+        }
+        return root;
+    }
+    int eval(int pair,int singles,int rep)const{
+        int v=10000000;
+        for(int i=0;i<terms;i++)v=min(v,price.s[i]+(2*pair*alpha[i]+rep*beta[i]+7)/8+singles);
+        return v;
+    }
+    int need(const Box& a,const Box& b,int dist)const{
+        if(a.side<0||a.side!=b.side)return 0;
+        int u=max(a.y-b.x,b.y-a.x);
+        return max(0,dist*dist-u*u);
+    }
+
+    bool bad_triangle(const Box& A,const Box& B,const Box& C,int ab,int ac,int bc)const{
+        if(A.side<0||B.side<0||C.side<0||A.side!=B.side||A.side!=C.side)return false;
+        int64_t x=A.z,y=B.z,z=C.z;
+        int64_t p=x*x+y*y-ab,q=x*x+z*z-ac,r=y*y+z*z-bc;
+        if(p*z+q*y>=0 || p*z+r*x>=0 || q*y+r*x>=0)return false;
+        if(p*q<=2*x*x*r)return false;
+        return 4*x*x*y*y*z*z+p*q*r<x*x*r*r+y*y*q*q+z*z*p*p;
+    }
+    long long steps=0;
+    void search(array<int,4> ids,int a,int b){
+        steps++;
+        const auto&A=tree[ids[0]],&B=tree[ids[1]],&C=tree[ids[2]],&D=tree[ids[3]];
+        // Within either pair we may order the leaves by their tree indices.
+        // Only prune within one ordinary subtree (union nodes are appended last).
+        if(A.side>=0&&A.side==B.side&&ids[0]>max(B.last,ids[1]))return;
+        if(C.side>=0&&C.side==D.side&&ids[2]>max(D.last,ids[3]))return;
+        int cap=eval(A.value+B.value,C.value+D.value,A.j+B.j);
+        if(cap<=best)return;
+        if(A.side>=0&&B.side>=0){
+            if(A.side==B.side&&max(A.x-B.y,B.x-A.y)>price.h)return;
+            if(A.side!=B.side&&240-A.y-B.y>price.h)return;
+        }
+        int width=0,which=-1,tot=0,need2[4][4]{};
+        for(int i=0;i<4;i++){
+            const auto&u=tree[ids[i]];
+            int high=u.side<0?2000:u.span+1;
+            if(u.first>=0&&high>width){width=high;which=i;}
+            tot-=4*square(u.z);
+            for(int j=0;j<i;j++){
+                const auto&v=tree[ids[j]];
+                int req=need(u,v,i==1?price.l:price.d);
+                if(req>square(u.z+v.z))return;
+                need2[i][j]=req;tot+=req;
+            }
+        }
+
+        if(tot>0)return;
+        for(int k=2;k<4;k++)for(int j=1;j<k;j++)for(int i=0;i<j;i++){
+            if(bad_triangle(tree[ids[i]],tree[ids[j]],tree[ids[k]],need2[j][i],need2[k][i],need2[k][j]))return;
+        }
+        if(which<0){
+            best=cap;config={A,B,C,D};ga=a;gb=b;
+            return;
+        }
+        int v=ids[which];
+        int i=tree[v].first,j=tree[v].second;
+        if(tree[i].value<tree[j].value)swap(i,j);
+        ids[which]=i;search(ids,a,b);
+        ids[which]=j;search(ids,a,b);
+    }
+    int high[100]{};
+    void run(int from,int to,int step,int lower){
+        d=80;w=2;
+        for(T=from;T<=to;T+=step){
+            cells.clear();
+            if(T==240){geometry(1);geometry(2);}else geometry(0);
+            for(int a=0;a<2*G;a++)for(int b=a;b<2*G;b++){
+                int root=prepare(a,b);
+                for(int i=0;i<int(lines.size());i++){
+                    price=lines[i];best=max(lower,high[i]);
+                    search({root,root,root,root},a,b);
+                    if(best>max(lower,high[i])){
+                        high[i]=best;
+                        cout<<T<<" cell "<<i<<" best "<<best<<" gates "<<a<<' '<<b;
+                        for(auto u:config)cout<<" ["<<u.x<<','<<u.z<<','<<u.side<<','<<u.value<<","<<u.j<<"]";
+                        cout<<endl;
+                    }
+                }
+            }
+            if(T%20==0)cerr<<"T "<<T<<" steps "<<steps<<endl;
+        }
+        for(int i=0;i<int(lines.size());i++)cout<<"MAX "<<i<<' '<<max(lower,high[i])<<endl;
+    }
+};
+int main(int argc,char**argv){
+    static_assert(sizeof(int)==4);
+    assert(argc==7);
+    ifstream f(argv[6],ios::binary);
+    f.read(reinterpret_cast<char*>(&lut),sizeof(lut));f.read(reinterpret_cast<char*>(&aux),sizeof(aux));
+    f.read(reinterpret_cast<char*>(&layers),sizeof(layers));assert(f&&f.peek()==EOF);
+    for(int g=0;g<2*G;g++)for(int k=0;k<N;k++)for(int w=0;w<8;w++)prices[g][k][w].init(k,w,g);
+    CostLine c{};
+    ifstream in(argv[1]);
+    in>>terms; assert(in&&0<terms&&terms<40);
+    for(int i=0;i<terms;i++){
+        in>>alpha[i]>>beta[i];
+        assert(in&&0<=alpha[i]&&alpha[i]<=6&&0<=beta[i]&&beta[i]<=6);
+    }
+    while(in>>c.d>>c.l>>c.h){
+        assert(0<=c.l&&c.l<c.h&&c.h<=c.d&&c.d<=90);
+        for(int i=0;i<terms;i++){
+            in>>c.s[i];assert(in&&abs(c.s[i])<10000000);
+        }
+        lines.push_back(c);
+    }
+    assert(in.eof()&&!lines.empty()&&lines.size()<100);
+    Search s{};s.run(stoi(argv[2]),stoi(argv[3]),stoi(argv[4]),stoi(argv[5]));
+}
+
+

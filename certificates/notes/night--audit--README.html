@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>从复算到形式化，分别核查了什么 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#records">阅读与复算记录</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　重新按带编号的 BH 数据算一次</a><a class="subitem" href="#s2">2　Lean 4 内核验证的具体对象</a><a class="subitem" href="#s3">3　复核命令</a><a class="subitem" href="#s4">4　用条件密度检查六维 5% 数值</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　阅读与复算记录</span><a href="../night/audit/README.md">Markdown ↗</a></div><div class="source-path">night/audit/README.md</div></div><section lang="zh-CN" data-source="night/audit/README.md"><h1>从复算到形式化，分别核查了什么</h1>
+<p><strong>目前是有部分形式化的计算机辅助证明。</strong> 主结论要同时依靠数学论证、误差估计、程序和运行记录。Lean 4 证明的每个定理都有自己的假设。特别是把一个积分上界作为输入后验证整数比较，并不能验证那个积分上界的来源。</p>
+<h2 id="s1">1　重新按带编号的 BH 数据算一次</h2>
+<p>小水平的<a href="night--low--audit.html">第二套核查</a>逐一枚举五个带编号的箱号。它重新计算最大拒绝秩、真零拒绝数、状态函数和分组价格，共 <span data-tex="inline">315\cdot6^5=2449440</span> 种状态。还用条件正态积分抽查 900 个点，所见最大绝对偏差不超过 <span data-tex="inline">7438/10^{12}</span>。抽查用于发现实现错误，连续域证明依靠<a href="night--low--integral.html">积分误差界</a>。</p>
+<p>中间水平的<a href="../night/audit/middle.py">复核程序</a>独立读取 79 份整数表，不导入原分组算法。四个真零保留编号，在六个箱的完整笛卡尔积中逐项加入允许的备择箱号。每种情况直接对五个箱号排序，取满足第 <span data-tex="inline">r</span> 个箱号小于 <span data-tex="inline">r</span> 的最大秩，以此重算实际 FDP。程序按模式重新展开三元分数，检查每行门槛的左、内部和右分支，包括没有拒绝及并列。分数以 24000 放大，再以 60 消去秩分母。单个分数绝对值不超 300000，求和、放大使用 64 位整数。另核查水平和门槛分割没有空隙。</p>
+<p><a href="../night/audit/middle.txt">中段复算结果</a>为 3980 行、60054048 个带编号比较。主验证的 20435058 是合并对称状态后的另一计数。二者覆盖同一问题。这个交叉检查不需要信任浮点线性规划，也不取代<a href="night--mid--angles.html">三元连续参数检验</a>。</p>
+<h2 id="s2">2　Lean 4 内核验证的具体对象</h2>
+<p>本阶段使用 Lean 4.36.0 和自带的 Init。下列六个模块各自可单独运行。日志只列出主动执行公理查询的命题，辅助引理也随其所在模块一同类型检查。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>文件</th>
+<th>已经形式化的范围</th>
+<th>保留在外部的环节</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../night/low/Transport.lean">Transport.lean</a> 与<a href="../night/low/lean.txt">输出</a></td>
+<td>八类覆盖的整数版本、路径代价及望远镜求和、单向穿越和布尔不一致的比较</td>
+<td>条件高斯分布、概率分箱、相邻箱移动的方向</td>
+</tr>
+<tr>
+<td><a href="../night/audit/Caps.lean">Caps.lean</a> 与<a href="../night/audit/lean.txt">输出</a></td>
+<td>20 组各 63 行的实际常数、五个分项之和，以及每行统一界和相对界</td>
+<td>价格与真实概率的联系、分项上界本身</td>
+</tr>
+<tr>
+<td><a href="../night/mid/Reduction.lean">Reduction.lean</a> 与<a href="../night/mid/lean.log">输出</a></td>
+<td>秩计数、三类角度覆盖、门槛、分数归约、父盒与基点、正负项、端点合成、三维累积和界、差分变换及 Abel 求和误差</td>
+<td>全部分数表的逐状态检验、微积分、Arb 与 C++ 实现</td>
+</tr>
+<tr>
+<td><a href="../night/audit/Circle.lean">Circle.lean</a> 与<a href="../night/audit/circle.log">输出</a></td>
+<td>七个平面方向的整数扇区覆盖。对所有已排序的六个扇区，证明存在共同方向及五重计数</td>
+<td>实角度映射、正态分位数、凸多面体和概率极值</td>
+</tr>
+<tr>
+<td><a href="../night/audit/Family.lean">Family.lean</a> 与<a href="night--audit--Family.html">证明范围</a></td>
+<td>六维精确双副本的逐点上界、交换后的五项恒等式、整数质量和正负相关两组比较</td>
+<td>实际高斯概率、极限和趋于同步的误差</td>
+</tr>
+<tr>
+<td><a href="../night/audit/Phase.lean">Phase.lean</a> 与<a href="night--audit--Phase.html">证明范围</a></td>
+<td>高维构造的未来最小值、填充数、末秩、整数格点比较和复制</td>
+<td>正态条件分布、实值格点、积分与联合极限</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一个数值证书由<a href="../night/audit/lean_caps.py">生成器</a>读取原始价格与极值表重新组装。若生成结果和所附 Lean 源文件不同，直接失败。第二个证书由<a href="../night/audit/lean_planar.py">生成器</a>读取<a href="../night/audit/planar_base.txt">证明模板</a>并重做扇区细分，检查其与 Lean 源码一致。其树是建议的见证，内核另行验证。两个有限计算命题均使用 Lean 内核归约，查询显示不依赖任何公理。涉及推理的其他命题可用 Lean 的标准公理 propext、Classical.choice 和 Quot.sound。未以 sorry、外部原生布尔判定或用户添加的新公理填补证明。</p>
+<p><a href="../night/audit/planar.txt">平面 Python 检查</a>用 242 个盒覆盖 475020 种有序输入，又逐个输入查找证书。另一个 <a href="../night/audit/circle.cpp">C++ 循环</a>直接遍历 24 条候选射线，用扇区中心的圆周距离加半扇区宽度，单位为半个扇区。将七个上界排序，检查最小值不超过 6，第二至第四个值分别不超过 8、12、14，第一和第五个值之和不超过 24。该检查也<a href="../night/audit/circle.txt">全部通过</a>。</p>
+<h2 id="s3">3　复核命令</h2>
+<p>以下从解压后的 certificates 目录运行，Python 3.11 能导入 NumPy 和 python-flint。Lean 与 g++ 可从命令行调用。也可指定 Lean 4.36.0 的可执行文件。</p>
+<pre><code class="language-powershell">$lean = (Get-Command lean).Source
+&amp; $lean --version
+&amp; $lean -j1 night/low/Transport.lean
+&amp; $lean -j1 night/mid/Reduction.lean
+&amp; $lean -j1 night/audit/Family.lean
+&amp; $lean -j1 night/audit/Phase.lean
+py -3.11 -B night/audit/lean_caps.py $lean
+py -3.11 -B night/audit/lean_planar.py $lean
+py -3.11 -B night/audit/planar.py
+g++ -O3 -std=c++17 -ftrapv night/audit/circle.cpp -o circle.exe
+./circle.exe
+py -3.11 -B night/audit/middle.py
+</code></pre>
+<p>小水平可先从现成极值表核对整数汇总，再选择重建连续域上界。中段 audit 重算分数表、插值、任务及记录的对应关系，重跑角积分需要另用 run。两者具体差别见<a href="night--low--audit.html">小水平复核</a>和<a href="night--mid--README.html">中段说明</a>。以往的四维复验另见<a href="../../research/next/audit/audit.md">四维记录</a>。</p>
+<p>也可用<a href="../night/recheck.py">解压后统一入口</a>复算默认项目。五维连续核验选项会单独编译中段程序，再由 Python 生成输入。六维 5% 的两组门槛表在默认项目中直接读取。若需从头重建，先按<a href="night--finite6--duo--proof.html">双副本</a>和<a href="night--finite6--trio--proof.html">三点簇</a>在解压副本内重做，再分别按<a href="night--finite6--duoplus--proof.html">两对条件</a>和<a href="night--finite6--regular--proof.html">角度扩展</a>核对价格。</p>
+<p>这些实现由同一研究流程编写。程序之间尽量避免共用被检验的逻辑，仍可能有共同的建模错误。外部研究者逐步审阅和独立重建会提供不同种类的证据。</p>
+<h2 id="s4">4　用条件密度检查六维 5% 数值</h2>
+<p><a href="../night/audit/conditional.py">独立数值程序</a>按六个原始秩直接排序求 FDP。它对双副本混合构造的两个主元先分箱，再用一维条件正态概率对另一个积分。对三个双副本的全零配置，则先固定两个代表元，直接根据排序确定第三个代表元的允许末箱，再做两层积分。两个计算都不调用一参数超额公式或全零下界公式。命令为</p>
+<pre><code class="language-powershell">py -3.11 -B night/audit/conditional.py
+</code></pre>
+<p><a href="../night/audit/conditional.txt">实算输出</a>给出以下对比。独立三代表元的概率和 <span data-tex="inline">0.05</span> 在显示精度内一致。代表元等相关 <span data-tex="inline">-0.18</span> 时，三对全零的概率约 <span data-tex="inline">0.05013978668</span>，高于<a href="night--finite6--duoplus--proof.html">严格下界</a> <span data-tex="inline">0.05013682</span>。双副本混合构造在其最优相关系数处约 <span data-tex="inline">0.05000674929</span>，和<a href="../night/finite6/duo/optimal.txt">球算术结果</a>吻合。这里用的是 SciPy 浮点积分，目的在于检查计算方式的一致性，严格比较仍由前述证书给出。这一抽查不涉及所有可能的六维矩阵。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#records">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

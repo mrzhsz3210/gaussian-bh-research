@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>任意维数的紧密聚类充分条件 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">一、让高秩和低秩分别支付</a><a class="subitem" href="#s2">二、同一次核验覆盖更高水平</a><a class="subitem" href="#s3">三、二元尾差的角度界</a><a class="subitem" href="#s4">四、推出统一维数公式</a><a class="subitem" href="#s5">五、固定维数的数值改进</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/cluster/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/cluster/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/cluster/proof.md"><h1>任意维数的紧密聚类充分条件</h1>
+<p><strong>定理。</strong> 设 <span data-tex="inline">K\ge3</span>，有 <span data-tex="inline">1\le n&lt;K</span> 个真零。真零 <span data-tex="inline">p</span> 值 <span data-tex="inline">U_i</span> 边缘均匀，每一对具有潜在相关系数 <span data-tex="inline">\rho_{ij}</span> 的高斯 copula。允许奇异相关，备择可以任意依赖真零。设 <span data-tex="inline">0&lt;q_0\le1/2</span>，<span data-tex="inline">\Phi,\phi</span> 为标准正态分布函数和密度。令</p>
+<div data-tex="display">L(q_0)=\frac{q_0}{\phi(\Phi^{-1}(q_0))},\qquad
+ \Theta=\max_{i&lt;j}\arccos\rho_{ij}</div>
+<p>（不足两项时取 <span data-tex="inline">\Theta=0</span>）。本节角度直接用弧度，<span data-tex="inline">\log</span> 为自然对数。若</p>
+<div data-tex="display">\Theta\le \frac{L(q_0)}{K\sqrt{(\log K)/2}}, \tag{1}</div>
+<p>则对于每个 <span data-tex="inline">q_0\le q&lt;1</span>，BH 的 <span data-tex="inline">\operatorname{FDR}&lt;q\le s_K(q)</span>。最后一步用全零 <span data-tex="inline">p</span> 值全部相同的构造即可。条件 (1) 只限制真零之间的相关性。</p>
+<p>下文先证明一条保留各对实际相关系数的准则。由它推出 (1) 的证明完全用解析不等式。末节另用数值给出低维更宽的范围。任意一类真零数都可套用，不要求所有混合配置的参数相同。</p>
+<h2 id="s1">一、让高秩和低秩分别支付</h2>
+<p>记 <span data-tex="inline">h=q/K</span>。对真零 <span data-tex="inline">p</span> 值 <span data-tex="inline">u</span>，令 <span data-tex="inline">r(u)</span> 为使 <span data-tex="inline">u\le rh</span> 的最小正秩，若不存在取 <span data-tex="inline">K+1</span>。定义</p>
+<div data-tex="display">g(u)=\mathbf1_{\{u\le q\}}\min(1,n/r(u)),\qquad
+ \alpha(u)=\mathbf1_{\{r(u)&lt;n\}}/r(u),</div>
+<div data-tex="display">B=\frac1n\sum_i g(U_i),\qquad A=\sum_i \alpha(U_i).</div>
+<p>有逐点比较</p>
+<div data-tex="display">\operatorname{FDP}\le B+(1-B)A
+   =B+\frac1n\sum_{i\ne j}\alpha(U_i)(1-g(U_j)). \tag{2}</div>
+<p>若最终秩 <span data-tex="inline">R\ge n</span>，每个被拒真零都给 <span data-tex="inline">B</span> 至少贡献 <span data-tex="inline">1/R</span>。若 <span data-tex="inline">1\le R&lt;n</span>，每个被拒真零给 <span data-tex="inline">A</span> 至少贡献 <span data-tex="inline">1/R</span>，而 <span data-tex="inline">B+(1-B)A\ge\min(1,A)</span>。<span data-tex="inline">R=0</span> 时左边是零。等式中对角项消失，因为 <span data-tex="inline">\alpha(u)&gt;0</span> 蕴含 <span data-tex="inline">g(u)=1</span>。</p>
+<p>令</p>
+<div data-tex="display">d_r=\begin{cases}
+ 1/[r(r+1)] &amp; 1\le r&lt;n-1,\\
+ 1/(n-1) &amp; r=n-1,
+ \end{cases}
+ \qquad
+ w_\ell=\begin{cases}
+ n/[\ell(\ell+1)]&amp; n\le\ell&lt;K,\\
+ n/K&amp;\ell=K .
+ \end{cases}</div>
+<p>当 <span data-tex="inline">n=1</span> 时 <span data-tex="inline">d</span> 为空表。相邻差分给出</p>
+<div data-tex="display">\alpha(u)=\sum_{r=1}^{n-1}d_r\mathbf1_{\{u\le rh\}},\qquad
+ 1-g(u)=\sum_{\ell=n}^K w_\ell\mathbf1_{\{u&gt;\ell h\}}.</div>
+<p>记 <span data-tex="inline">D_{r\ell}(q,\rho)=\Pr(U\le rq/K,\ V&gt;\ell q/K)</span>，其中 <span data-tex="inline">U,V</span> 为一对潜在相关 <span data-tex="inline">\rho</span> 的真零。由 (2) 和边缘均匀性，</p>
+<div data-tex="display">\frac{\operatorname{FDR}}q
+ \le b_{n,K}
+ +\frac1n\sum_{i\ne j}\sum_{r&lt;n,\ \ell\ge n}
+          d_r w_\ell\,\frac{D_{r\ell}(q,\rho_{ij})}q,\qquad
+ b_{n,K}=\frac nK\left(1+\sum_{\ell=n+1}^K\frac1\ell\right). \tag{3}</div>
+<p>右边只有二元量。第一项留下的余量满足</p>
+<div data-tex="display">1-b_{n,K}=\frac1K\sum_{\ell=n+1}^K\frac{\ell-n}{\ell}
+ \ge\frac1{K(n+1)}. \tag{4}</div>
+<p>此处已经处理 <span data-tex="inline">n=1</span>。以下令 <span data-tex="inline">n\ge2</span>。</p>
+<h2 id="s2">二、同一次核验覆盖更高水平</h2>
+<p>对于固定 <span data-tex="inline">r&lt;\ell</span>，<span data-tex="inline">D_{r\ell}(q,\rho)/q</span> 关于 <span data-tex="inline">q</span> 非增。令 <span data-tex="inline">s\in(0,1)</span>，记 <span data-tex="inline">x=\Phi^{-1}(srq/K)</span>、<span data-tex="inline">y=\Phi^{-1}(\ell q/K)</span>。当 <span data-tex="inline">|\rho|&lt;1</span> 时，换元 <span data-tex="inline">U=srq/K</span> 得</p>
+<div data-tex="display">\frac{D_{r\ell}(q,\rho)}q=\frac rK\int_0^1
+ \left[1-\Phi\left(\frac{y-\rho x}{\sqrt{1-\rho^2}}\right)\right]\,ds.</div>
+<p><span data-tex="inline">y-\rho x</span> 对 <span data-tex="inline">\log q</span> 的导数为 <span data-tex="inline">m(y)-\rho m(x)&gt;0</span>，因为 <span data-tex="inline">x&lt;y</span> 且</p>
+<div data-tex="display">m(t)=\Phi(t)/\phi(t)=\int_0^\infty e^{tu-u^2/2}\,du</div>
+<p>严格递增且为正。对每个 <span data-tex="inline">s</span> 比较即可，不需要积分号下求导。奇异端点由连续性得到。因此只需在 <span data-tex="inline">q=q_0</span> 验证 (3) 右边小于 1。由二元 Plackett 公式，<span data-tex="inline">D_{r\ell}</span> 又随 <span data-tex="inline">\rho</span> 非增。</p>
+<h2 id="s3">三、二元尾差的角度界</h2>
+<p>以下固定 <span data-tex="inline">q=q_0</span>。令 <span data-tex="inline">\theta=\arccos\rho</span>，<span data-tex="inline">x=\Phi^{-1}(rq_0/K),y=\Phi^{-1}(\ell q_0/K)</span>，<span data-tex="inline">d=y-x&gt;0</span>。从相关为 1 时的零差开始，按角度积分二元 Plackett 公式：</p>
+<div data-tex="display">D_{r\ell}=\frac1{2\pi}\int_0^\theta
+ \exp\left(-\frac{(x+y)^2}{4(1+\cos t)}
+           -\frac{d^2}{4(1-\cos t)}\right)dt .</div>
+<p>因 <span data-tex="inline">1+\cos t\le2</span> 且 <span data-tex="inline">1-\cos t\le t^2/2</span>，有</p>
+<div data-tex="display">D_{r\ell}\le\frac{e^{-(x+y)^2/8}}{2\pi} I(d,\theta),\qquad
+ I(d,\theta)=\int_0^\theta e^{-d^2/(2t^2)}dt. \tag{5}</div>
+<p>当 <span data-tex="inline">\theta=0</span> 时该项为零。对于正角度，有闭式和上界</p>
+<div data-tex="display">I(d,\theta)=
+ \theta e^{-d^2/(2\theta^2)}
+ -d\sqrt{\frac\pi2}\operatorname{erfc}\left(\frac d{\sqrt2\theta}\right)
+ \le\frac{\theta e^{-d^2/(2\theta^2)}}{1+d^2/\theta^2}. \tag{6}</div>
+<p>闭式由直接求导核对。上界来自对 <span data-tex="inline">t e^{-d^2/(2t^2)}</span> 求导，其导数为 <span data-tex="inline">(1+d^2/t^2)e^{-d^2/(2t^2)}</span>。</p>
+<h2 id="s4">四、推出统一维数公式</h2>
+<p>由 <span data-tex="inline">x&lt;y\le z=\Phi^{-1}(q_0)\le0</span>，在所需区间上 <span data-tex="inline">\phi(t)\le\phi(z)</span>。故</p>
+<div data-tex="display">e^{-(x+y)^2/8}\le\sqrt{2\pi}\,\phi(z),\qquad
+ d\ge(\ell-r)L(q_0)/K .</div>
+<p>写 <span data-tex="inline">u=\sqrt{(\log K)/2}</span>，<span data-tex="inline">J(v)=e^{-v^2/2}/(1+v^2)</span>。由 (1)、(5)、(6) 及 <span data-tex="inline">J</span> 在非负半轴非增，</p>
+<div data-tex="display">\frac{D_{r\ell}(q_0,\rho_{ij})}{q_0}\le
+ \frac{J((\ell-r)u)}{K\sqrt{2\pi}\,u}. \tag{7}</div>
+<p>两列权重 <span data-tex="inline">d_r,w_\ell</span> 都非负且总和各为 1。考虑 <span data-tex="inline">(n-1)(n+1)d_rw_\ell</span> 的总量。角点 <span data-tex="inline">(n-1,n)</span> 的权重是 1。角点同行同列的其余位置权重之和是 <span data-tex="inline">n+(n-2)=2(n-1)</span>，这些位置 <span data-tex="inline">\ell-r\ge2</span>。剩下的位置总重 <span data-tex="inline">n(n-2)</span>，且 <span data-tex="inline">\ell-r\ge3</span>。所以 (3) 第二项乘以 <span data-tex="inline">K(n+1)</span> 后，至多为</p>
+<div data-tex="display">\frac{J(u)+2K J(2u)+K^2 J(3u)}{\sqrt{2\pi}\,u}
+ =
+ \frac{1}{\sqrt{\pi\log K}}
+ \left(\frac{K^{-1/4}}{1+(\log K)/2}
+ +\frac2{1+2\log K}
+ +\frac{K^{-1/4}}{1+9(\log K)/2}\right).</div>
+<p>因为 <span data-tex="inline">K\ge3</span>，<span data-tex="inline">\log K&gt;1</span>，最后一项整体严格小于
+<span data-tex="inline">(2/3+2/3+2/11)/\sqrt{\pi}&lt;1</span>。结合 (4) 即得所述结论。</p>
+<h2 id="s5">五、固定维数的数值改进</h2>
+<p><a href="../night/finite6/cluster/verify.py">核验程序</a>直接把 (6) 的闭式代入 (5)，再代入 (3)。若所有真零对的相关下界为 <span data-tex="inline">\rho_*</span>，就把每对都换成 <span data-tex="inline">\rho_*</span>。程序使用 112 位 Arb 球算术，只在严格上界小于 1 时接受。相关下界按万分之一网格选择，网格仅用来寻找方便陈述的充分条件。没有声称这些界最优。脚本同时对六维排序真零箱号和所有可能的秩直接复核 (2)。</p>
+<p>在本目录执行以下命令即可复算。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+py -3.11 -B verify.py
+</code></pre>
+<p><a href="../night/finite6/cluster/verify.txt">计算记录</a>给出 <span data-tex="inline">q_0=1/20</span> 时以下统一的真零对相关下限，每一个数均同时适用于对应维数的全部混合配置。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>维数 <span data-tex="inline">K</span></th>
+<th style="text-align:right">4</th>
+<th style="text-align:right">5</th>
+<th style="text-align:right">6</th>
+<th style="text-align:right">7</th>
+<th style="text-align:right">8</th>
+<th style="text-align:right">9</th>
+<th style="text-align:right">10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相关下限</td>
+<td style="text-align:right">0.9469</td>
+<td style="text-align:right">0.9741</td>
+<td style="text-align:right">0.9850</td>
+<td style="text-align:right">0.9904</td>
+<td style="text-align:right">0.9934</td>
+<td style="text-align:right">0.9953</td>
+<td style="text-align:right">0.9965</td>
+</tr>
+</tbody>
+</table></div>
+<p>六维时还可以随起始水平选择相关下限。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">q_0</span></th>
+<th style="text-align:right">0.001</th>
+<th style="text-align:right">0.01</th>
+<th style="text-align:right">0.05</th>
+<th style="text-align:right">0.1</th>
+<th style="text-align:right">0.2</th>
+<th style="text-align:right">0.5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>相关下限</td>
+<td style="text-align:right">0.9941</td>
+<td style="text-align:right">0.9907</td>
+<td style="text-align:right">0.9850</td>
+<td style="text-align:right">0.9799</td>
+<td style="text-align:right">0.9701</td>
+<td style="text-align:right">0.9270</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，六维任何混合配置只要真零相关都至少为 <span data-tex="inline">197/200</span>，就在整个 <span data-tex="inline">1/20le q&lt;1</span> 上有 <span data-tex="inline">operatorname{FDR}&lt;0.999917q</span>。这一上界只使用真零对的分布，允许备择依赖真零的全部观测值。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

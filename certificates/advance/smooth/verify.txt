@@ -1,0 +1,6 @@
+8..60 min gap at 11 30875 > 0 in millionths
+61..1000 min gap at 62 33268 > 0 in millionths
+1001..9999 min gap at 9999 346244 > 0 in millionths
+10000..10^16 1939338 > 1870400 in millionths
+K >= 10^16 5466770 > 5440000 in millionths
+PASS 10472 finite rank checks

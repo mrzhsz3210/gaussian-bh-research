@@ -1,0 +1,30 @@
+PASS 1024 graphs, 52 equivalence relations, 7 cluster patterns
+PASS T part 1 gates [(2, 0, 2400)] target 144265
+PASS T part 2 gates [(2, 2400, 3600)] target 144265
+PASS T part 3 gates [(2, 3600, 12000)] target 144265
+PASS T part 4 gates [(2, 12000, 114000)] target 144265
+PASS T part 5 gates [(-2, 0, 6000)] target 144265
+PASS T states 588245 truth modes [2, 1, 0] gate modes [1, 0, 0]
+PASS D part 1 gates [(3, 0, 2400)] target 144265
+PASS D part 2 gates [(3, 2400, 3600)] target 144265
+PASS D part 3 gates [(3, 3600, 12000)] target 144265
+PASS D part 4 gates [(3, 12000, 114000)] target 144265
+PASS D part 5 gates [(-3, 0, 6000)] target 144265
+PASS D states 588245 truth modes [2, 1, 1] gate modes [1, 0, 1]
+PASS M part 1 gates [(2, 0, 2400)] target 144265
+PASS M part 2 gates [(2, 2400, 3600)] target 144265
+PASS M part 3 gates [(3, 3600, 12000)] target 144265
+PASS M part 4 gates [(3, 12000, 114000)] target 144265
+PASS M part 5 gates [(-3, 0, 6000)] target 144265
+PASS M part 6 gates [(2, 3600, 114000), (3, 0, 3600)] target 144265
+PASS M part 7 gates [(-2, 0, 6000), (3, 0, 3600)] target 144265
+PASS M states 823543 truth modes [0, 1, 1] gate modes [0, 0, 1]
+PASS Q part 1 gates [(2, 0, 2400)] target 144265
+PASS Q part 2 gates [(2, 2400, 3600)] target 144265
+PASS Q part 3 gates [(2, 3600, 12000)] target 144265
+PASS Q part 4 gates [(2, 12000, 114000)] target 144265
+PASS Q part 5 gates [(-5, 0, 6000)] target 144265
+PASS Q part 6 gates [(-2, 0, 6000), (5, 0, 114000)] target 144265
+PASS Q states 705894 truth modes [2, 1] gate modes [1, 0]
+PASS 4999/100000 1/20 mixed < 721469/14400000 all-null >= [0.050109297504267758734 +/- 3.91e-22]
+PASS 1/20 25001/500000 mixed < 144313/2880000 all-null >= [0.050119354040744901323 +/- 2.35e-22]

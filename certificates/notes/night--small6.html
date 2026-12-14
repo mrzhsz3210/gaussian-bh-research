@@ -1,0 +1,135 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维充分小水平的全局零最不利性 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　定理</a><a class="subitem" href="#s2">2　首项分类</a><a class="subitem" href="#s3">3　四个真零、两个有效备择同簇的穷尽检验</a><a class="subitem" href="#s4">4　越过首项相等的障碍</a><a class="subitem" href="#s5">5　验证范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/small6.md">Markdown ↗</a></div><div class="source-path">night/small6.md</div></div><section lang="zh-CN" data-source="night/small6.md"><h1>六维充分小水平的全局零最不利性</h1>
+<h2 id="s1">1　定理</h2>
+<p>采用与<a href="night--five.html">五维证明</a>相同的单侧高斯模型。允许任意半正定相关矩阵及非降 Borel 备择函数，随 <span data-tex="inline">q</span> 改变。记 <span data-tex="inline">m_6=\max_{n&lt;6} f_{n,6}</span>。存在一个与模型参数无关的 <span data-tex="inline">\delta&gt;0</span>，对每个 <span data-tex="inline">0&lt;q&lt;\delta</span>，</p>
+<div data-tex="display">\boxed{\quad q&lt;m_6(q)=f_{4,6}(q)&lt;s_6(q)=f_6(q).\quad}</div>
+<p>实际上 <span data-tex="inline">m_6-q\le 2(s_6-q)/3</span>，其精确表达式只需优化一个相关系数。本文没有给出 <span data-tex="inline">\delta</span> 的具体数值，尤其不能由此覆盖 <span data-tex="inline">q=0.05</span>。另有<a href="night--finite6--top--proof.html">高水平证明</a>独立处理 <span data-tex="inline">0.63\le q&lt;1</span>。</p>
+<p><strong>推论。</strong> 对所有充分小的正水平，在单侧高斯模型中，能够出现 <span data-tex="inline">f_K&gt;s_K</span> 的最小维数恰为 7。理由是原作者证明了维数至多三的情形，本项目证明了<a href="../../research/round2/README.md">四维</a>和<a href="night--five.html">五维</a>，本节补上六维，<a href="advance--rank2--proof.html">七维</a>在 <span data-tex="inline">0&lt;q\le3\cdot10^{-7}</span> 给出严格反例。<a href="../../research/next/general/separate.md">每个八维及以上维数</a>在 <span data-tex="inline">0&lt;q\le1/2500</span> 也有反例。取共同端点时还要和未知的 <span data-tex="inline">\delta</span> 取小，不能把 <span data-tex="inline">\delta</span> 自动设成 <span data-tex="inline">3\cdot10^{-7}</span>。如果允许任选水平寻找最小反例维数，仍是 6 或 7。</p>
+<p>证明分为两步。先把可能在首项上追平全零的混合序列归到唯一一种结构，再比较比首项更小的误差。后一部分另给出两种论证，其中一种还刻画所有最坏混合情形。</p>
+<h2 id="s2">2　首项分类</h2>
+<p><strong>引理。</strong> 对任何 <span data-tex="inline">q\downarrow0</span> 且 <span data-tex="inline">\mathrm{FDR}\ge q</span> 的混合序列，可取子列并重标号，使恰有四个真零和两个备择，满足<a href="advance--critical--six_boundary.html">边界定理</a>式 (1)。</p>
+<p>固定真零数 <span data-tex="inline">n</span>，记 <span data-tex="inline">h=q/6,\ z=-\Phi^{-1}(h)</span>。<span data-tex="inline">n\le2</span> 时按每个真零落入的概率箱计，<span data-tex="inline">\mathrm{FDR}\le(n/6)H_6 q\le49q/60</span>，其中 <span data-tex="inline">H_6=\sum_{r=1}^6 1/r</span>。<span data-tex="inline">n=3</span> 时在 <span data-tex="inline">0&lt;q\le0.001</span> 有<a href="advance--mid--six--proof.html">上界</a> <span data-tex="inline">59999q/60000</span>。<span data-tex="inline">n=5</span> 时，<a href="advance--six--proof.html">五真一假证明</a>给出 <span data-tex="inline">\limsup f_{5,6}/q\le5999/6000</span>。所以上述序列最终只有 <span data-tex="inline">n=4</span>。</p>
+<p>对真零潜变量及两个备择潜变量的正、负版本，取子列使所有</p>
+<div data-tex="display">d(X,X')=\lim z\sqrt{2(1-\operatorname{corr}(X,X'))}</div>
+<p>存在于 <span data-tex="inline">[0,\infty]</span>，同时取各秩切点及回归残差的收敛子列。有限距离为同一个极值簇，零距离为同方向。<span data-tex="inline">d</span> 由标准高斯变量的 <span data-tex="inline">L^2</span> 距离放大得来，因此满足三角不等式。若 <span data-tex="inline">-Y</span> 与某真零簇距离有限，就把备择 <span data-tex="inline">a(Y)</span> 分配给该簇。称这项分配有效，是指在该簇的极限模型中有正测度能通过该簇真零数加 2 对应的秩。切点等于无穷、从不通过或始终通过都包括在模型中。</p>
+<p>这里略述极限变换以明确证书覆盖的对象。两个不同簇内的真零同时落到 <span data-tex="inline">6h</span> 以下的概率为 <span data-tex="inline">o(h)</span>，故可按簇相加，各簇保留两个原备择与原秩门槛。取簇中一个真零为锚，固定其值为 <span data-tex="inline">th</span>，则其高斯坐标为 <span data-tex="inline">-z+(\log t)/z+o(1/z)</span>。经共同高斯回归，簇内真零的 <span data-tex="inline">p</span> 值除以 <span data-tex="inline">h</span> 后趋于 <span data-tex="inline">t/w_i</span>，其中 <span data-tex="inline">\log w_i</span> 为均值 <span data-tex="inline">-d_i^2/2</span>、方差 <span data-tex="inline">d_i^2</span> 的正态量，<span data-tex="inline">d_i</span> 为到锚的距离，<span data-tex="inline">\mathbb E w_i=1</span>。分配到本簇的备择随 <span data-tex="inline">t</span> 增长更易通过，其他备择的通过事件非增或恒定。每个固定残差的极限秩只在有限多个分点切换。若残差采用标准化且极限切点与 <span data-tex="inline">t</span> 无关，则其边缘连续，等号集为零测集。截断 <span data-tex="inline">t\le B</span> 后可用有界收敛，截断外用每个真零作反向条件，余项上极限不超过 <span data-tex="inline">\sum_i\mathbb E(6-Bw_i)_+</span>，令 <span data-tex="inline">B\to\infty</span> 即可。完整推导见<a href="../../research/next/general/one5.md">极限变换</a>、<a href="next--seven--repeated.html">多备择约束</a>及<a href="next--seven--one.html">方向模型</a>。若 <span data-tex="inline">I</span> 是单簇 FDP 在 <span data-tex="inline">dt</span> 下的积分，得到</p>
+<div data-tex="display">\lim\mathrm{FDR}/q=\frac16\sum_{\text{簇}}\mathbb E I.</div>
+<p>穷尽两个备择的有效分配，结果如下。所有严格小于 1 的结论指取出的收敛子列的极限，尚未要求全体参数共享同一个显式间隙。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>分配</th>
+<th>证明</th>
+<th>首项 <span data-tex="inline">\lim\mathrm{FDR}/q</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>至多一项有效</td>
+<td><a href="advance--critical--one4.html">单项界</a></td>
+<td><span data-tex="inline">&lt;1</span></td>
+</tr>
+<tr>
+<td>两项有效，分属不同簇</td>
+<td><a href="advance--critical--split.html">分簇界</a>、<a href="next--seven--two.html">两方向</a>、<a href="next--seven--repeated.html">等号条件</a></td>
+<td><span data-tex="inline">\le1</span></td>
+</tr>
+<tr>
+<td>同属一簇，簇中至多两个真零</td>
+<td><a href="next--seven--same.html">共同切点</a>与<a href="next--seven--equal.html">两方向补充</a></td>
+<td><span data-tex="inline">&lt;1</span></td>
+</tr>
+<tr>
+<td>同属一簇，簇中三个真零</td>
+<td><a href="advance--critical--same3.html">三真零同簇</a></td>
+<td><span data-tex="inline">&lt;1</span></td>
+</tr>
+<tr>
+<td>同属一簇，簇中四个真零</td>
+<td>下节</td>
+<td><span data-tex="inline">&lt;1</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>由 <span data-tex="inline">\mathrm{FDR}\ge q</span>，只可能为第二行的等号。此时按所引等号判据，四个真零必定分成两个双真零簇，每簇内副本与主元的距离为零，分配的反向备择到该主元的距离也为零，并有 <span data-tex="inline">\Pr(A_i&gt;4h)/h\to2</span>。由于 <span data-tex="inline">2\sin(\theta/2)</span> 在 <span data-tex="inline">[0,\pi]</span> 上和夹角 <span data-tex="inline">\theta</span> 互相控制，恰得<a href="night--limit6.html">边界条件</a>式 (1)。</p>
+<h2 id="s3">3　四个真零、两个有效备择同簇的穷尽检验</h2>
+<p>这里必须证明 <span data-tex="inline">\mathbb E I&lt;6</span>。取四个真零之间的六条距离，顺序为 <span data-tex="inline">12,13,14,23,24,34</span>。每一条乘 20 后按 <span data-tex="inline">0,6,12,20,30,44,55,70,90,\infty</span> 分成九段。邻段共享端点，末段无界。三角不等式和欧氏 Ptolemy 不等式用必要条件剔除不可能的格，24 种标号下取字典序最小者。由 <a href="advance--critical--scan.html">scan.md</a> 的对称性证明，<span data-tex="inline">9^6=531441</span> 个原始组合剩 88212 个满足这些必要条件，合并为 4675 类。</p>
+<p>数值部分用两类可逐步复核的上界。给定真零权重，把径向变量按 <span data-tex="inline">rw_i</span> 分段，两个备择的最小通过秩都只能沿一个方向移动。用有理数动态规划对全部路径比较原 FDP 积分和若干更简单的积分，借助齐次性及多面体分区把路径比较化至有理顶点。例如在共同锚点下，两条备择路径用归一化切点系数乘各自权重 <span data-tex="inline">W_1,W_2</span> 表示。换元 <span data-tex="inline">t=w_i s</span>，单个真零项满足 <span data-tex="inline">I_i=w_i F(W_1/w_i,W_2/w_i)</span>，其中 <span data-tex="inline">F</span> 使用同样的各秩切点系数。取期望时以 <span data-tex="inline">w_i</span> 倾斜，才得到以真零 <span data-tex="inline">i</span> 为锚点的联合分布，详见<a href="night--six--independent.html">有向项的证明</a>。取期望后，有些项只依赖一条真零边的两个端点，有些项要求所有真零与两个备择共享同一个位置关系、同一组切点。后者以两个反向备择的连线为轴，同时约束四个真零的投影和离轴距离。积分和格内变化向外包围，最后以整数比较。几何筛选只用必要条件，故允许并不存在的外包位置。具体的连续域证明、整数范围、无界端点与程序见下表各链接。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>检查完成后</th>
+<th style="text-align:right">本步排除</th>
+<th style="text-align:right">尚需处理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="advance--critical--scan.html">原扫描</a></td>
+<td style="text-align:right">1823</td>
+<td style="text-align:right">2852</td>
+</tr>
+<tr>
+<td><a href="night--six--proof.html">投影</a>和<a href="night--six--repeats.html">副本</a></td>
+<td style="text-align:right">501</td>
+<td style="text-align:right">2351</td>
+</tr>
+<tr>
+<td><a href="night--six--independent.html">六条边分别定价</a></td>
+<td style="text-align:right">1161</td>
+<td style="text-align:right">1190</td>
+</tr>
+<tr>
+<td><a href="night--six--spectrum.html">四个位置联合约束</a></td>
+<td style="text-align:right">167</td>
+<td style="text-align:right">1023</td>
+</tr>
+<tr>
+<td><a href="night--six--excess.html">超额界</a>与<a href="night--six--leaves.html">三项和</a></td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">883</td>
+</tr>
+<tr>
+<td><a href="night--six--radial.html">最近距离限制</a></td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">846</td>
+</tr>
+<tr>
+<td><a href="night--paths--proof.html">近对</a>和<a href="night--paths--single.html">非对称估计</a>取交</td>
+<td style="text-align:right">295</td>
+<td style="text-align:right">551</td>
+</tr>
+<tr>
+<td><a href="night--paths--pairs.html">两对联合</a></td>
+<td style="text-align:right">103</td>
+<td style="text-align:right">448</td>
+</tr>
+<tr>
+<td><a href="night--paths--charged.html">共同第三秩</a></td>
+<td style="text-align:right">130</td>
+<td style="text-align:right">318</td>
+</tr>
+<tr>
+<td><a href="night--six--state.html">按共同长度分档</a></td>
+<td style="text-align:right">315</td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td><a href="night--paths--final3.html">三加一权重</a>或<a href="night--six--state.html">补充三项表</a></td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后三类分别为 <span data-tex="inline">(4,4,6,4,6,6)</span>、<span data-tex="inline">(4,4,6,5,5,5)</span> 和 <span data-tex="inline">(4,4,6,5,5,6)</span>。第一种复核把第四个点单列，对 36 套系数逐一验证，再对 <span data-tex="inline">121\cdot561\cdot3</span> 个面板、切点与格号组合复算。第二种复核改用一张不同的三点距离表和原有三点表取小，共检查 218 个子格。两者各自足以处理末三类，二者有共同的解析引理与代码依赖。另有<a href="../night/six/crossbridge.py">独立路径重算</a>直接枚举两条有序的备择路径状态，不用第一种方法的排序压缩。</p>
+<p><a href="../night/audit/grid.py">覆盖检查</a>从头生成原始组合，检查各次未排除集合的成员关系、无重复和末三格的实际标签。<a href="../night/audit/grid.txt">日志</a>显示没有遗漏。该程序不代替逐个不等式的复核。每一行使用的都是在整个对应区间内有效的严格上界，故同簇情形严格小于 1。至此引理证毕。</p>
+<h2 id="s4">4　越过首项相等的障碍</h2>
+<p><strong>直接证明。</strong> 若任意小的水平存在混合配置达到或超过 <span data-tex="inline">s_6(q)</span>，则可选这样的趋零序列。因 <span data-tex="inline">s_6(q)\ge q</span>，引理适用。取出的子列满足<a href="advance--critical--six_boundary.html">六维边界定理</a>的全部条件，故最终严格小于 <span data-tex="inline">s_6(q)</span>，矛盾。固定水平时各真零数最坏值可取到，证明见<a href="night--limit6.html">紧性与归约</a>第 2 节。因此有统一的充分小水平区间，且上确界之间严格分开。</p>
+<p><strong>更精细的证明。</strong> 引理加上<a href="night--limit6.html">极值归约</a>第 3、4 节，把混合最优值恰好化为</p>
+<div data-tex="display">m_6(q)=q+\max_{\rho\in[-1,1]}E_q(\rho).</div>
+<p><a href="night--optimal.html">一参数分析</a>式 (3) 对同一对主元构造四加二全零模型，超额至少为混合超额的 <span data-tex="inline">3/2</span>。其第 3 节还证明最优超额严格为正。因此得到本篇定理及量化比较。第 4 节给出</p>
+<div data-tex="display">m_6(q)-q\sim C\,q^{2p_*}\big[\log(1/q)\big]^{p_*-2},
+ \quad p_*=1.494207391358\ldots,\quad C=0.0602913480717\ldots.</div>
+<p>常数由唯一根定义。<a href="../night/audit/constant.py">Arb 复算</a>用 176 次二分及球算术包围各常数，详见<a href="../night/audit/constant.txt">数值区间</a>。这条渐近式描述混合最坏值，没有给出 <span data-tex="inline">s_6(q)</span> 的精确渐近展开。</p>
+<h2 id="s5">5　验证范围</h2>
+<p><a href="night--six--README.html">同簇复算顺序</a>列出证书的依赖关系。原始扫描、分簇和边界公式用<a href="../advance/recheck.py">此前复核程序</a>中的相应步骤。所有搜索用的浮点最优值均不作为证明。主引理的高斯极限、解析上界、连续区间包围和所有程序合在一起才构成证明，当前没有从高斯概率定义开始的端到端 Lean 证明，也尚未经过外部同行评审。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

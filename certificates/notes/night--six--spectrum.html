@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>最短距离格号为 5 时的四点联合上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　单项的截断修正</a><a class="subitem" href="#s2">2　几何与切点分面</a><a class="subitem" href="#s3">3　按四个格的分值排序</a><a class="subitem" href="#s4">4　期望比较</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/spectrum.md">Markdown ↗</a></div><div class="source-path">night/six/spectrum.md</div></div><section lang="zh-CN" data-source="night/six/spectrum.md"><h1>最短距离格号为 5 时的四点联合上界</h1>
+<p><a href="night--six--independent.html">前一步</a>保留 1190 类，其中最短距离格号为 5 的有 204 类。这里同时使用三类第二秩切点和全部六个距离下界。四个真零始终属于同一个极值簇，两个备择都有效分配给它，比较量仍为 <span data-tex="inline">\mathbb E I-6</span>。</p>
+<h2 id="s1">1　单项的截断修正</h2>
+<p>沿用<a href="night--six--proof.html">投影证明</a>的 <span data-tex="inline">R,\phi_{LJ},A_\lambda</span> 及 <span data-tex="inline">X_\ell,Y_\ell,v,w</span>。令 <span data-tex="inline">0\le\lambda\le3/8</span>，</p>
+<div data-tex="display">H_\lambda(x)=A_\lambda(x)+(1/2-2x/3)_+,\qquad
+ L_\lambda(y)=\min\{y/2,\max(\lambda,1-y/2)\}.</div>
+<p>则</p>
+<div data-tex="display">R\le H_\lambda(X_1)+\phi_{23}(X_2)+L_\lambda(Y_2)-\lambda .\tag{1}</div>
+<p>交换两下标后仍成立。</p>
+<p>证明如下。<span data-tex="inline">H_\lambda(x)\ge\phi_{13}(x)</span>，且</p>
+<div data-tex="display">H_\lambda(x)\ge\max\{\phi_{23}(x)+\lambda,\ \sup_{b\ge x}\phi_{12}(b)\}.</div>
+<p>在 <span data-tex="inline">x\le3/4</span> 时用 <span data-tex="inline">H_\lambda=1/2</span>，在 <span data-tex="inline">3/4\le x\le1</span> 时用 <span data-tex="inline">H_\lambda=2x/3</span>，在 <span data-tex="inline">x\ge1</span> 时 <span data-tex="inline">H_\lambda=\phi_{23}+\max(\phi_{12},\lambda)</span>。又 <span data-tex="inline">L_\lambda(y)\ge\phi_{12}(y)</span>，且 <span data-tex="inline">b\le y</span> 时 <span data-tex="inline">L_\lambda(y)\ge\min(\lambda,\phi_{12}(b))</span>。</p>
+<ul>
+<li>若 <span data-tex="inline">v=X_1,w&lt;v</span>，则 <span data-tex="inline">w=Y_2</span>。用 <span data-tex="inline">H_\lambda(X_1)\ge\phi_{23}(v)+\lambda</span> 即可。</li>
+<li>若 <span data-tex="inline">v=X_1,w=v</span>，用 <span data-tex="inline">Y_2\ge v</span>。当 <span data-tex="inline">\phi_{12}(v)\le\lambda</span> 时用 <span data-tex="inline">H_\lambda\ge\phi_{23}+\lambda</span>，其余情况用 <span data-tex="inline">H_\lambda\ge\phi_{13}</span>。</li>
+<li>若 <span data-tex="inline">v=X_2</span>，则 <span data-tex="inline">X_1\le w\le Y_2</span>，从而 <span data-tex="inline">H_\lambda(X_1)\ge\max(\lambda,\phi_{12}(w))</span>。结合上面 <span data-tex="inline">L_\lambda(Y_2)</span> 的下界即得 (1)。</li>
+</ul>
+<p>取 <span data-tex="inline">\lambda=0,1/8,2/8,3/8</span>。由于</p>
+<div data-tex="display">L_\lambda(y)-\lambda=(\phi_{12}(y)-\lambda)_+-(\lambda-y/2)_+,</div>
+<p>若 <span data-tex="inline">u</span> 是 <span data-tex="inline">\log c_{2,\ell}</span> 的有限上界，<span data-tex="inline">\lambda&gt;0</span> 时有</p>
+<div data-tex="display">\mathbb E[L_\lambda(Y_\ell)-\lambda]\le Q_{\ell,\lambda}-
+ \lambda\{1-D(s_\ell,u-\log(2\lambda))\}.\tag{2}</div>
+<p>没有有限上界或 <span data-tex="inline">\lambda=0</span> 时省去扣除项。用距离格左端求 <span data-tex="inline">D</span> 的上界。<span data-tex="inline">Q_{\ell,\lambda}</span> 仍用<a href="night--six--proof.html">投影证明</a>第四节两种方法，当本类有有限下端时，利用该下端在整个距离格上界定正部期望。对 <span data-tex="inline">\lambda=1/4</span> 的 <span data-tex="inline">H_\lambda</span> 使用原表，其余三行按 <span data-tex="inline">\mathbb E A_\lambda + (1-D(s,\log c_3-\log(3/4)))/2</span> 求上界，求 <span data-tex="inline">D</span> 下界时取切点格下端、距离格右端。缺少所需端点时该下界用零。</p>
+<h2 id="s2">2　几何与切点分面</h2>
+<p>所有几何距离仍以 <span data-tex="inline">1/20</span> 为一单位，网格步长 2。轴上两个备择距离所在分面的下端为 <span data-tex="inline">T_0</span>，最后一个分面为 <span data-tex="inline">[240,\infty)</span>。将第二秩切点 <span data-tex="inline">\log c_2</span> 按下表分成三类，类别在四个锚点间共用。第三秩切点仍按原来 11 类处理。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">T_0</span></th>
+<th>第一断点</th>
+<th>第二断点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">T_0&lt;58</span></td>
+<td>5</td>
+<td>8</td>
+</tr>
+<tr>
+<td><span data-tex="inline">58\le T_0&lt;74</span></td>
+<td>7</td>
+<td>10</td>
+</tr>
+<tr>
+<td><span data-tex="inline">74\le T_0&lt;92</span></td>
+<td>9</td>
+<td>13</td>
+</tr>
+<tr>
+<td><span data-tex="inline">92\le T_0</span></td>
+<td>12</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../night/six/spectrum.py">制表程序</a>用 Arb 包围上式，再向上取整至 <span data-tex="inline">10^{-6}</span>。允许 (2) 的上界为负。对每个单项同时用 <a href="night--six--proof.html">proof.md</a> 的上界、(1) 的两个方向及<a href="advance--critical--mixed.html">单项区间长度上界</a>取最小值。矩形外部的自由项按<a href="night--six--proof.html">同样的方法</a>处理，截断距离取 60。两备择共有 <span data-tex="inline">33\cdot34/2=561</span> 种类别组合。</p>
+<h2 id="s3">3　按四个格的分值排序</h2>
+<p><a href="../night/six/spectrum.cpp">整数搜索</a>用四个距离下端 <span data-tex="inline">(44,55,70,90)</span>，内部编号为 0 至 3，恰与旧表格号 5 至 8 对应。四个候选格按分值非增排列，允许重复。对两格计算最大可能的轴向差及离轴和，得到两点距离上界。将该上界达到的最大下端编号记为本对的上限。若连 44 也不可能达到，则不选这个组合。与自由项相关的对和末面板异侧的对直接取 3。对三点与四点的离轴平方和条件，只代入共同下界 44，仍是必要条件。</p>
+<p>记 <span data-tex="inline">V</span> 为一个含 <span data-tex="inline">4^6</span> 个整数的表。内部边顺序为 <span data-tex="inline">12,13,23,14,24,34</span>，均以分值排序后的位置编号。初始化各项为 <span data-tex="inline">1845000</span>，仅用于提高搜索时截断的效率。每个候选四元组若可行，就用它的总分更新所有不超过其逐边上限的表项。这样 <span data-tex="inline">V</span> 沿每一坐标非增。</p>
+<p>当已选出部分格时，尚未确定上限的边暂时取 3。若即使将余下格分值全部替换为当前分值，所得和也不超过上述索引的表项，则无需继续。原因是后续格只会有更小或相等的分值，后续可用的任何表项也不小于此处表项。遍历结束时，表值就是经过几何必要条件放宽后所需的上界。实际真零编号可能与分值顺序不同，应用时必须遍历 24 个排列取最大，并把外部边顺序 <span data-tex="inline">12,13,14,23,24,34</span> 转为内部顺序。</p>
+<h2 id="s4">4　期望比较</h2>
+<p>沿用<a href="night--six--proof.html">第一节的路径证书</a> <span data-tex="inline">\mu=23/25</span>。令 <span data-tex="inline">S</span> 为所选表值，<span data-tex="inline">H</span> 为六条边的 <span data-tex="inline">g_c</span> 上界之和，二者都用 <span data-tex="inline">10^{-6}</span> 为单位。令 <span data-tex="inline">a=23,b=25</span>。验收只需用整数检查</p>
+<div data-tex="display">4(b-a)10^6+3a(S-2\cdot10^6)+3bH&lt;0.</div>
+<p>左端为 <span data-tex="inline">3b\cdot10^6(\mathbb E I-6)</span> 的上界。</p>
+<p><a href="../night/six/spectrum.txt">核验结果</a>显示 204 类中有 167 类通过，其中最大上界为 <span data-tex="inline">-95683/75000000</span>。<a href="../night/six/residual.csv">剩余表</a>有 1023 类，其中最小格号为 5 的有 37 类。运行本目录 <code>py -3.11 -B -u spectrum.py</code> 可复算。程序重建上界表、复查有理路径、以 <code>-ftrapv</code> 编译、检查 4096 个内部编号组合全部出现，并与已存结果表比较。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

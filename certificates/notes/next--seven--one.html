@@ -1,0 +1,48 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>单个备择及两个不同的真零极值方向 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">结论和适用范围</a><a class="subitem" href="#s2">两方向同时越界</a><a class="subitem" href="#s3">由备择切换速度扣除损失</a><a class="subitem" href="#s4">区间验证</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../next/seven/one.md">Markdown ↗</a></div><div class="source-path">next/seven/one.md</div></div><section lang="zh-CN" data-source="next/seven/one.md"><h1>单个备择及两个不同的真零极值方向</h1>
+<h2 id="s1">结论和适用范围</h2>
+<p>沿用<a href="next--seven--repeated.html">重复簇推导</a>的单侧模型，设 <span data-tex="inline">K\le7</span>，仅有一个备择，<span data-tex="inline">h=q/K</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。取一条趋于零的水平序列，抽子列令所有所需的极限存在。用</p>
+<div data-tex="display">d(X,Y)=\lim z\sqrt{2(1-\operatorname{corr}(X,Y))}</div>
+<p>定义扩充距离。距离有限的真零属于同一个簇，距离为零的真零属于同一个方向。备择潜变量为 <span data-tex="inline">Y</span>，称 <span data-tex="inline">-Y</span> 所在的簇为分配到备择的簇。若该簇中至多有两个真零方向，则</p>
+<div data-tex="display">\lim \frac{\operatorname{FDR}}h &lt; K-1+\frac9{10}.</div>
+<p>其他簇的真零方向数不限。若每条子列均可进一步抽取满足上述条件的子列，该结论也适用于上极限。</p>
+<p>不同簇的真零只有 <span data-tex="inline">o(h)</span> 的概率同时小于 <span data-tex="inline">Kh</span>，同一方向可在 <span data-tex="inline">o(h)</span> 误差下合并。给定一个簇中锚点 <span data-tex="inline">P=\Phi(X)=ht</span>，沿用高斯回归与共同残差耦合，每个真零的归一化值在极限中为 <span data-tex="inline">t/W_i</span>，其中</p>
+<div data-tex="display">\log W_i \sim N(-d_i^2/2,d_i^2),\qquad d_i=d(X,X_i).</div>
+<p>这是将 <span data-tex="inline">X=-z+(\log t)/z+o(1/z)</span> 代入回归，再用正态尾比值得到的。<span data-tex="inline">W_i</span> 可相关，且 <span data-tex="inline">\mathbb E W_i=1</span>。未获分配的簇中，给定残差，所有通过指示随 <span data-tex="inline">t</span> 非增。因此拒绝数 <span data-tex="inline">R(t)</span> 非增，每一真零的拒绝区间为 <span data-tex="inline">0&lt;t&lt;T_i</span>，其上 <span data-tex="inline">R(t)\ge T_i/W_i</span>。该项积分贡献至多 <span data-tex="inline">W_i</span>，期望至多 1。这里可先在有界 <span data-tex="inline">t</span> 上取极限，再令上限 <span data-tex="inline">B</span> 趋于无穷。截断误差除以 <span data-tex="inline">h</span> 的上极限至多为</p>
+<div data-tex="display">\sum_i\left[K-\mathbb E\min(B,KW_i)\right]\longrightarrow0 ,</div>
+<p>因为只需覆盖 <span data-tex="inline">P_i\le Kh</span> 的事件，其归一化总质量为 <span data-tex="inline">K</span>。单方向且获分配的簇，由重复簇推导的式 (3) 得增益至多 <span data-tex="inline">6/7</span>。下面处理余下的情形。</p>
+<h2 id="s2">两方向同时越界</h2>
+<p>两个方向各有 <span data-tex="inline">a,b</span> 个真零，<span data-tex="inline">n=a+b\le6</span>，簇内最大可能秩为 <span data-tex="inline">H=n+1</span>。以第一组为锚点，两个方向的归一化值为 <span data-tex="inline">t,t/W</span>，其中 <span data-tex="inline">\log W\sim N(-d^2/2,d^2)</span>，<span data-tex="inline">d</span> 为两方向间距离。所需积分测度为 <span data-tex="inline">dt</span> 与残差律之积，记为 <span data-tex="inline">\mu</span>。联合越界的质量为</p>
+<div data-tex="display">C(i,j;d)=\mu\{t\le i,t/W\le j\}=\mathbb E\min(i,jW)
+=i\Phi\left(\frac{\log(j/i)}d-\frac d2\right)
++j\Phi\left(\frac{\log(i/j)}d-\frac d2\right).</div>
+<p>该式在 <span data-tex="inline">d=0,\infty</span> 分别延拓为 <span data-tex="inline">\min(i,j),0</span>。其导数为 <span data-tex="inline">-i\phi(\log(j/i)/d-d/2)&lt;0</span>。</p>
+<p>令 <span data-tex="inline">i,j</span> 分别为两个归一化值向上取整后截到 <span data-tex="inline">H+1</span> 的结果。在每个格子上允许备择任意选择是否通过，所得 FDP 的最大值为</p>
+<div data-tex="display">B(i,j)=
+\begin{cases}
+1,&amp;i\le a\ \text{或}\ j\le b\ \text{或}\ \max(i,j)\le n,\\
+n/(n+1),&amp;\max(i,j)\le H,\\
+a/(a+1),&amp;i\le a+1,\\
+b/(b+1),&amp;j\le b+1,\\
+0,&amp;\text{其余}.
+\end{cases}</div>
+<p>条件从上到下依次判断。第一行可让备择不通过。其余情形要有真零拒绝就必须让备择通过，此时被拒绝的真零越多，FDP 越大。定义 <span data-tex="inline">\Delta_{ij}B=B(i,j)-B(i+1,j)-B(i,j+1)+B(i+1,j+1)</span>，则双重望远镜求和给出积分上界相对 <span data-tex="inline">n</span> 的增益</p>
+<div data-tex="display">U(d)=\frac a{a+1}+\frac b{b+1}
+ +\sum_{i,j=1}^{H}\Delta_{ij}B\, C(i,j;d).</div>
+<p>单边项来自 <span data-tex="inline">B(i,H+1),B(H+1,j)</span>。</p>
+<h2 id="s3">由备择切换速度扣除损失</h2>
+<p>记 <span data-tex="inline">s_a=d(X,-Y)</span>，另一个方向定义 <span data-tex="inline">s_b</span>，故 <span data-tex="inline">s_a+s_b\ge d</span>。备择在秩 <span data-tex="inline">a+1</span> 的通过条件可写为 <span data-tex="inline">t\ge cW_A</span>，其中 <span data-tex="inline">c\in[0,\infty]</span> 是确定的，<span data-tex="inline">\log W_A\sim N(-s_a^2/2,s_a^2)</span>。令 <span data-tex="inline">u</span> 在 <span data-tex="inline">(0,1)</span> 上均匀，独立于残差，以同一组残差比较 <span data-tex="inline">t_-=au</span> 和 <span data-tex="inline">t_+=a+u</span> 两点。两点之间备择由不通过变成通过的概率至多为</p>
+<div data-tex="display">g_a(s_a)=2\Phi\left(\frac{(a+1)\log((a+1)/a)}{2s_a}\right)-1,\qquad g_a(0)=1 .</div>
+<p>确实，给定 <span data-tex="inline">u</span> 后这是正态变量落入长度为 <span data-tex="inline">\log(t_+/t_-)</span> 的区间的概率。居中区间最大，且其质量关于区间长度为凹函数。由 Jensen 不等式和 <span data-tex="inline">\mathbb E\log(t_+/t_-)=(a+1)\log((a+1)/a)</span> 即得。<span data-tex="inline">c=0,\infty</span> 时没有切换。</p>
+<p>若 <span data-tex="inline">t_-/W&gt;H</span>，则两点均与另一组隔离。若备择在低点通过秩 <span data-tex="inline">a+1</span>，低点 FDP 相对 <span data-tex="inline">B</span> 损失 <span data-tex="inline">1/(a+1)</span>，其积分权重为 <span data-tex="inline">a</span>。若在高点仍未通过，高点损失 <span data-tex="inline">a/(a+1)</span>，积分权重为 1。因此在上述隔离事件上，除去发生切换的情形，必损失至少 <span data-tex="inline">a/(a+1)</span>。不要求该事件与切换独立。第一组的损失下界为</p>
+<div data-tex="display">L_a(d,s_a)=\frac a{a+1}
+\left[1-\frac{C(a,H;d)}a-g_a(s_a)\right]_+ .</div>
+<p>交换锚点得第二组下界 <span data-tex="inline">L_b</span>。两份损失分别落在“只有第一组可能被拒绝”和“只有第二组可能被拒绝”两个互斥区域，故真实增益至多为 <span data-tex="inline">U-L_a-L_b</span>。</p>
+<h2 id="s4">区间验证</h2>
+<p><a href="../next/seven/one.py">one.py</a> 用 90 位二进制精度的 Arb 球算术验证上式严格小于 <span data-tex="inline">9/10</span>。设 <span data-tex="inline">N=64</span>，把 <span data-tex="inline">d</span> 分到 <span data-tex="inline">[k/N,(k+1)/N]</span>，<span data-tex="inline">0\le k&lt;9N</span>，最后一格为 <span data-tex="inline">[9,\infty)</span>。<span data-tex="inline">U</span> 中的各个 <span data-tex="inline">C</span> 依有理系数的正负选取上界或下界。若仅靠 <span data-tex="inline">U</span> 已足够，可跳过扣减。否则在第 <span data-tex="inline">k</span> 格取 <span data-tex="inline">l=\min(k,\lfloor Ns_a\rfloor)</span>，遍历所有 <span data-tex="inline">0\le l\le k</span>。此时</p>
+<div data-tex="display">s_a\ge l/N,\quad s_b\ge\max(0,k-1-l)/N.</div>
+<p>由 <span data-tex="inline">C,g</span> 的单调性即得两组损失的共同下界。包括无穷尾格在内，每格都以区间严格比较验收，失败会抛出异常。<a href="../next/seven/one.txt">运行记录</a>中的每个值为该组参数下所有上界的最大值的球包络，并非最优增益估计。</p>
+<p>在本目录中以 PowerShell 执行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+py -3.11 one.py
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

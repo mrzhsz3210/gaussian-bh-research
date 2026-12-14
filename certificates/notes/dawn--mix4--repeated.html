@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一个重复坐标与两个单坐标，所有 0&lt;q\le1/20 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　沿用中心水平的有向边分解</a><a class="subitem" href="#s2">2　让同一张网格覆盖全部小水平</a><a class="subitem" href="#s3">3　0\le R\le c=1/20</a><a class="subitem" href="#s4">4　1/20\le R\le5/8</a><a class="subitem" href="#s5">5　覆盖和复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/mix4/repeated.md">Markdown ↗</a></div><div class="source-path">dawn/mix4/repeated.md</div></div><section lang="zh-CN" data-source="dawn/mix4/repeated.md"><h1>一个重复坐标与两个单坐标，所有 <span data-tex="inline">0&lt;q\le1/20</span></h1>
+<p><strong>引理。</strong> 对三个联合标准正态变量，记 <span data-tex="inline">P_i=2\bar\Phi(|X_i|)</span>。在四项全零配置 <span data-tex="inline">(P_1,P_1,P_2,P_3)</span> 上使用 BH，令 <span data-tex="inline">G</span> 为至少拒绝一次的概率，<span data-tex="inline">R=\max_{i&lt;j}|\rho_{ij}|</span>。若 <span data-tex="inline">R\le5/8</span> 且 <span data-tex="inline">0&lt;q\le1/20</span>，则 <span data-tex="inline">G\le q</span>。等号当且仅当 <span data-tex="inline">R=0</span>。允许奇异协方差。</p>
+<h2 id="s1">1　沿用中心水平的有向边分解</h2>
+<p>采用<a href="dawn--mixed4--repeated.html">中心水平证明</a>第 1、2 节的记号。令 <span data-tex="inline">h=q/4</span>，<span data-tex="inline">\eta=q/8</span>，<span data-tex="inline">z_l=\bar\Phi^{-1}(l\eta)</span>，且 <span data-tex="inline">x=\bar\Phi^{-1}(p\eta)</span>。对 <span data-tex="inline">0&lt;p\le4</span> 使用这些分位数，沿 <span data-tex="inline">p</span> 积分时正态坐标的绝对微元为 <span data-tex="inline">\eta\,dp/\phi(x)</span>。先取正定矩阵。</p>
+<p>对有向边 <span data-tex="inline">i\to j</span>，<span data-tex="inline">k</span> 为余下一点，<span data-tex="inline">a=c_i,b=c_i+c_j,d=c_i+c_k</span>，其中重数为 <span data-tex="inline">(2,1,1)</span>。令 <span data-tex="inline">r=|\rho_{ij}|</span>，<span data-tex="inline">s=\sqrt{1-r^2}</span>。必要时翻转 <span data-tex="inline">X_j</span> 的符号，使其与 <span data-tex="inline">X_i</span> 的相关为 <span data-tex="inline">r</span>。取翻转后的相关 <span data-tex="inline">\alpha=\rho_{ik},\beta=\rho_{jk}</span>。给定 <span data-tex="inline">X_i=x,X_j=\pm z_l</span> 时，<span data-tex="inline">X_k</span> 的均值、方差为 <span data-tex="inline">ux\pm vz_l,\tau^2</span>，其中</p>
+<div data-tex="display">u=\frac{\alpha-r\beta}{1-r^2},\quad v=\frac{\beta-r\alpha}{1-r^2},\quad
+ \tau^2=1-\alpha u-\beta v .</div>
+<p>定义 <span data-tex="inline">f_t(m)=\Pr(|m+\tau Z|\ge t)</span>，<span data-tex="inline">Z</span> 为标准正态，令</p>
+<div data-tex="display">W_{l,j}=a[\min(1,p/l)-\min(1,p/j)],\qquad
+ W_b=W_{a,b},\quad W_4=W_{a,4},</div>
+<div data-tex="display">F_b(m)=W_b[1-f_{z_4}(m)],\qquad
+ F_4(m)=W_4 f_{z_4}(m)-(W_4-W_{d,4}) f_{z_d}(m).</div>
+<p>用中心水平证明中的分部积分和两个有效越界直接换元，便有</p>
+<div data-tex="display">\frac{q-G}{h}=\sum_{i\ne j}T_{ij},\qquad
+ \frac{T_{ij}}\eta=\frac r s\sum_{l\in\{b,4\}}\int_0^l
+ [D_+(l)F_l(ux+vz_l)-D_-(l)F_l(ux-vz_l)]\,dp , \tag{1}</div>
+<div data-tex="display">D_\pm(l)=\frac{\phi((z_l\mp rx)/s)}{\phi(x)}.</div>
+<p>此处的 <span data-tex="inline">D_\pm</span> 与中心证明的同名函数相差因子 <span data-tex="inline">1/\phi(x)</span>。积分上端取 <span data-tex="inline">l</span>，因为 <span data-tex="inline">W_l</span> 在 <span data-tex="inline">p\ge l</span> 为零。</p>
+<h2 id="s2">2　让同一张网格覆盖全部小水平</h2>
+<p>以 <span data-tex="inline">X=\bar\Phi^{-1}(p/160)</span>，<span data-tex="inline">Z_l=\bar\Phi^{-1}(l/160)</span> 表示 <span data-tex="inline">q=1/20</span> 时的值。设 <span data-tex="inline">m(x)=\bar\Phi(x)/\phi(x)</span>。<span data-tex="inline">m(x)</span> 递减而 <span data-tex="inline">xm(x)</span> 递增，见<a href="dawn--mix4--mixed.html">分位差的统一估计</a>第 2 节。保持 <span data-tex="inline">p</span> 固定，对 <span data-tex="inline">L=\log(1/q)</span> 求导，<span data-tex="inline">x,z_l</span> 的导数分别为 <span data-tex="inline">m(x),m(z_l)</span>。当 <span data-tex="inline">p\le l</span> 时，<span data-tex="inline">x\ge z_l\ge z_4&gt;0</span>，故</p>
+<div data-tex="display">0\le x-z_l\le X-Z_l,\qquad
+ 1\le x/z_l\le X/Z_l,\qquad z_l/z_4\le Z_l/Z_4 .</div>
+<p>这里较大的正数增加得较慢，差和比均不增加。直接展开正态密度给出</p>
+<div data-tex="display">D_+(l)=\frac l p\,K_l e^{rxz_l/(1+r)},\qquad
+ D_-(l)=\frac l p\,K_l e^{-rxz_l/(1-r)},</div>
+<div data-tex="display">K_l=\frac{m(x)}{m(z_l)}e^{-r^2(x-z_l)^2/(2s^2)},\qquad
+ \frac{Z_l}{X}e^{-r^2(X-Z_l)^2/(2s^2)}\le K_l\le1. \tag{2}</div>
+<p>实际上 <span data-tex="inline">m(x)/m(z_l)\ge z_l/x</span>，这个较精确的形式也会用到。令</p>
+<div data-tex="display">V_l=\frac l p W_l=\max(0,\min(l-a,a(l/p-1)))\qquad(l=b,4),</div>
+<p>可见 <span data-tex="inline">0\le V_l\le l-a</span>，且在中心变量 <span data-tex="inline">X</span> 上非降。</p>
+<p>对 <span data-tex="inline">M\ge0</span>，记</p>
+<div data-tex="display">H_z(M)=
+ \begin{cases}
+ \bar\Phi(z-M)+\bar\Phi(z+M),&amp;M&lt;z,\\
+ 1,&amp;M\ge z.
+ \end{cases}</div>
+<p>由中心证明第 3 节，只要 <span data-tex="inline">|m|\le M</span> 就有 <span data-tex="inline">f_{z_4}(m)\le H_{z_4}(M)</span>。若当 <span data-tex="inline">L</span> 增加时 <span data-tex="inline">z_4-M</span> 不减，则 <span data-tex="inline">H_{z_4}(M)\le H_{Z_4}(M_0)</span>，其中 <span data-tex="inline">M_0</span> 为中心水平的值。确实，若 <span data-tex="inline">M\le M_0</span>，使用 <span data-tex="inline">H_z</span> 对门槛和对 <span data-tex="inline">M</span> 的单调性。若 <span data-tex="inline">M&gt;M_0</span> 且 <span data-tex="inline">M_0&lt;Z_4</span>，则 <span data-tex="inline">z_4\pm M\ge Z_4\pm M_0</span>。</p>
+<h2 id="s3">3　<span data-tex="inline">0\le R\le c=1/20</span></h2>
+<p>设 <span data-tex="inline">s_0=\sqrt{1-c^2}</span>，<span data-tex="inline">\tau_0^2=1-2c^2/(1-c)</span>。中心证明第 3 节的偶函数混合导数界与回归系数界仍然适用，有</p>
+<div data-tex="display">|f_t(ux+vz_l)-f_t(ux-vz_l)|\le4\phi(1)xz_l|uv|/\tau_0^2,\qquad
+ |uv|\le\frac{\alpha^2+\beta^2}{2(1-c)^2}.</div>
+<p>对 (1) 的各项，先计算 <span data-tex="inline">(D_+-D_-)F_l(ux+v z_l)</span>，再以 <span data-tex="inline">D_-</span> 乘上 <span data-tex="inline">F_l</span> 的两值之差。第一部分非负，保留 <span data-tex="inline">l=b</span> 的部分。此时</p>
+<div data-tex="display">|ux+v z_b|\le c(x+z_b)/(1-c).</div>
+<p>因 <span data-tex="inline">2c/(1-c)&lt;1</span>，此上界对 <span data-tex="inline">L</span> 的导数至多为 <span data-tex="inline">m(z_4)</span>，故可以用第 2 节的方法在中心水平控制条件尾概率。还有</p>
+<div data-tex="display">e^{rxz_b/(1+r)}-e^{-rxz_b/(1-r)}
+ \ge 2rxz_b/(1+r).</div>
+<p>把 (2) 中 <span data-tex="inline">m(x)/m(z_b)\ge z_b/x</span> 代入，得到正项的下界。第二部分沿用中心证明对 <span data-tex="inline">F_b,F_4</span> 分别按 <span data-tex="inline">W_b,2W_4</span> 计价，用 <span data-tex="inline">D_-(l)\le l/p</span> 和 <span data-tex="inline">xz_l/z_4^2\le XZ_l/Z_4^2</span>。合并后有</p>
+<div data-tex="display">\frac{T_{ij}}{\eta z_4^2}\ge r^2 P_{ab}-r\,\frac{\alpha^2+\beta^2}2 N_{ab},</div>
+<div data-tex="display">P_{ab}=\int_0^b V_b\frac{2}{1+c}
+ e^{-c^2(X-Z_b)^2/(2s_0^2)}
+ \left[1-H_{Z_4}\left(\frac{c(X+Z_b)}{1-c}\right)\right]dp,</div>
+<div data-tex="display">N_{ab}=\frac{4\phi(1)\cdot160}{s_0(1-c)^2\tau_0^2 Z_4^2}
+ [(b-a)Z_b\phi(Z_b)+2(4-a)Z_4\phi(Z_4)] .</div>
+<p><span data-tex="inline">N_{ab}</span> 中用到了 <span data-tex="inline">V_l\le l-a</span> 和 <span data-tex="inline">\int_0^l X\,dp=160\phi(Z_l)</span>。程序对 <span data-tex="inline">(a,b)=(1,2),(1,3),(2,3)</span> 分别核验 <span data-tex="inline">P_{ab}&gt;2.2,N_{ab}&lt;40</span>。在六个方向上相加时，<span data-tex="inline">\sum(\alpha^2+\beta^2)/2=\sum r^2</span>，故总和除以 <span data-tex="inline">\eta z_4^2</span> 后至少为 <span data-tex="inline">(2.2-40c)\sum r^2=0.2\sum r^2</span>。</p>
+<h2 id="s4">4　<span data-tex="inline">1/20\le R\le5/8</span></h2>
+<p>取 <span data-tex="inline">U\ge R</span>。沿用中心证明中的上界</p>
+<div data-tex="display">M_b=U\max\left(\frac{x+z_b}{1+r},\frac{x-z_b}{1-r}\right),\qquad
+ M_4=U\frac{x+z_4}{1-r},</div>
+<p>分别控制 <span data-tex="inline">|ux+v z_b|</span> 和 <span data-tex="inline">|ux-v z_4|</span>。若 <span data-tex="inline">2U&lt;1+r</span>，则 <span data-tex="inline">z_4-M_b</span> 不减，因为第一分式乘 <span data-tex="inline">U</span> 后的导数至多为 <span data-tex="inline">m(z_4)</span>，第二分式本身非增。于是取 <span data-tex="inline">C=1-H_{Z_4}(M_{b,0})</span>，否则直接取 <span data-tex="inline">C=0</span>。若 <span data-tex="inline">2U&lt;1-r</span>，则 <span data-tex="inline">z_4-M_4</span> 同样不减，取 <span data-tex="inline">D=H_{Z_4}(M_{4,0})</span>，否则取 <span data-tex="inline">D=1</span>。下标 <span data-tex="inline">0</span> 表示用中心分位数代入的值。</p>
+<p>将第 4 秩的正项丢掉。对 <span data-tex="inline">l=b</span> 用 <span data-tex="inline">F_b(ux+vz_b)\ge C W_b</span>，<span data-tex="inline">F_b(ux-vz_b)\le W_b</span>。由 (2) 有</p>
+<div data-tex="display">\frac{T_{ij}}\eta\ge\frac r s\left[
+ \int_0^b V_b K_b\{C e^{rXZ_b/(1+r)}-e^{-rXZ_b/(1-r)}\}\,dp
+ -\int_0^4 V_4 D e^{-r XZ_4/(1-r)}\,dp\right] . \tag{3}</div>
+<p>注意第一项的花括号可正可负，<span data-tex="inline">K_b</span> 必须保留上下两个界。</p>
+<h2 id="s5">5　覆盖和复算</h2>
+<p><a href="../dawn/mix4/repeated.py">核验程序</a>使用 96 位 Arb 球算术。以 <span data-tex="inline">X</span> 为中心网格，<span data-tex="inline">Z_4,Z_3,Z_2,Z_1,3,4,6</span> 每两个相邻点之间 16 等分。每格 <span data-tex="inline">[X_0,X_1]</span> 的精确 <span data-tex="inline">p</span> 长度由 <span data-tex="inline">160(\bar\Phi(X_0)-\bar\Phi(X_1))</span> 包围。对第 3 节的正项，分别取各非负因子的下界，丢弃 <span data-tex="inline">X&gt;6</span> 的部分即可。对于 (3)，取 <span data-tex="inline">r\in[l,t]</span>，计算过程如下。</p>
+<ol>
+<li><span data-tex="inline">M_{b,0}</span> 取上界时，两分式分别代入 <span data-tex="inline">X_1,l</span> 和 <span data-tex="inline">X_1,t</span>。只在 <span data-tex="inline">2U&lt;1+l</span> 时使用此上界。<span data-tex="inline">M_{4,0}</span> 代入 <span data-tex="inline">X_1,t</span>，只在 <span data-tex="inline">2U&lt;1-t</span> 时使用其上界。</li>
+<li>花括号内的两指数和最后一项的指数均以 <span data-tex="inline">l,X_0</span> 代入。<span data-tex="inline">K_b</span> 用 (2) 的下界代入 <span data-tex="inline">X_1,t</span>，上界取 1。乘 <span data-tex="inline">K_b,V_b</span> 或 <span data-tex="inline">r/s</span> 时，分别取两端点乘积的较小者。<span data-tex="inline">V_4</span> 取上界。对 <span data-tex="inline">X&gt;6</span>，两项按 <span data-tex="inline">-(b-a+4-a)</span> 乘以余段 <span data-tex="inline">p</span> 长度给下界。</li>
+<li>对每个无向边，取 <span data-tex="inline">2T_{12}</span> 型和 <span data-tex="inline">T_{13}+T_{23}</span> 型的较小下界，这两个下标在此处代表 <span data-tex="inline">(a,b)</span>。对每个 <span data-tex="inline">R</span> 段，其最右端即 <span data-tex="inline">U</span>。取三条边中至少一条是最大边，其余两条允许整个 <span data-tex="inline">[0,U]</span>，据此合计三个下界。计算 <span data-tex="inline">R</span> 段、<span data-tex="inline">r</span> 格和共同端点的规则与<a href="dawn--mixed4--repeated.html">中心证明第 4 节</a>相同。八段 <span data-tex="inline">R</span> 的端点依次为 <span data-tex="inline">0.05,0.08,0.14,0.22,0.32,0.42,0.50,0.56,0.625</span>。段内 <span data-tex="inline">r</span> 步幅分别为 <span data-tex="inline">0.002,0.005</span> 及其余六段的 <span data-tex="inline">0.01</span>。</li>
+</ol>
+<p><a href="../dawn/mix4/repeated.txt">计算记录</a>在第 4 节范围内给出的三边合计下界均大于 <span data-tex="inline">0.013</span>，单位是 <span data-tex="inline">T/\eta</span>。对奇异矩阵，固定 <span data-tex="inline">q</span>，在三个潜变量上混入趋于零的独立噪声并保持单位方差，再复制第一个变量。因各临界值的边缘概率为零而有连续性。若原来 <span data-tex="inline">R&gt;0</span>，第 3、4 节的界沿逼近序列具有共同正余量。若 <span data-tex="inline">R=0</span> 则式 (1) 的各项都为零。</p>
+<p>本节仅依赖中心证明的数学分解，不使用其在单一水平上算出的积分数值。用 Python 3.11、python-flint 和断言，从当前目录运行 <code>py -3.11 -B repeated.py</code> 即可复算。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

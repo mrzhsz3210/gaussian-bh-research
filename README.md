@@ -7,43 +7,51 @@ Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang
 
 [中文说明](README.zh-CN.md) · [Contributions and AI use](CONTRIBUTORS.md) · [Reproduction](REPRODUCING.md) · [Timestamp evidence](record/README.md)
 
-> **Research materials · 14 December 2026 · v1.3.0**
+> **Research materials · 14 December 2026 · v1.4.0**
 >
 > These are AI-assisted working proofs, computational certificates and research software released for scrutiny. The mathematical claims await independent expert review. This release makes no claim of priority, journal acceptance or complete formal verification.
 
-## New in v1.3.0 · Six tests with duplicate pairs
+[Current release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0) · [English papers](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Papers-v1.4.0.pdf) · [中文技术稿](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Technical-Note-zh-CN-v1.4.0.pdf) · [Research ZIP](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Research-v1.4.0.zip)
 
-With four true p-values $U,U,V,V$ and two coordinatewise nondecreasing alternatives, the mixed false discovery rate cannot exceed the six-test global-null supremum at **any** level $0<q<1$. The two pair directions may have any correlation. At 5% the bound for this class is below 5.0035%. A second estimate permits within-pair correlations of at least 0.999999 over the band from 4.9900% to 5.0117%.
+## At a glance
 
-This is a result for a specific family. The general six-test comparison at 5% still requires upper bounds with four or five true nulls. Read the [scope and checks](pairs/README.md), [5% argument](pairs/pairs.md), [all-level proof](pairs/all-levels.md) or [中文补篇](pairs/README.zh-CN.md).
+In six one-sided Gaussian tests at nominal level 5%, a mixed configuration can exceed 5%. Yet **one global-null example exceeds every mixed configuration** on the bounds in this collection. All four-through-seven comparisons use the [model of Lyu and Wang](https://arxiv.org/abs/2611.19589v1). True nulls give $\Phi(X_i)$, each signal is a nondecreasing Borel function of its own Gaussian coordinate, and the two sides optimize their correlations separately. Singular matrices are allowed.
 
-## Results from v1.2.0
+|Tests|Comparison with the global-null supremum|Proofs and checks|
+|---:|---|---|
+|4|The global null is least favorable for all levels. For $0<q\le0.10$ the exact mixed maximum is $15q/16$.|[All levels](research/round2/README.md) · [Short paper](certificates/dawn/tight/FourTests.pdf) · [664 Lean rows](certificates/logs/tables.txt)|
+|5|All levels. Strict for $q<5/6$. From $5/6$ a mixed configuration can tie at one.|[Proof](certificates/five.md) · [Gap bounds](certificates/five-gap.md) · [Chinese proof](certificates/night/five.md) · [Slider](certificates/five-demo.html)|
+|6|Strict for $0.049879\le q\le0.050134$. The global null is also least favorable for $q\ge0.6235$. A separate argument treats sufficiently small levels without a numerical cutoff.|[Center](certificates/six.md) · [Interval](certificates/wider.md) · [High](certificates/dawn/high/proof.md) · [Small](certificates/night/small6.md)|
+|7|A mixture strictly beats every global null for $0<q\le1.2\cdot10^{-6}$. The global null is least favorable for $q\ge0.68$. The 5% case remains open here.|[Symmetric example](certificates/seven.md) · [Earlier example](advances/seven-extension.md) · [High levels](certificates/night/finite6/top/proof.md)|
+|8 and above|Strict separation on the common interval $0<q\le1/2500$ in the general monotone model.|[Construction](research/next/general/highdim.md) · [Uniform interval](research/next/general/separate.md)|
 
-- **Four one-sided tests.** For $0<q\le0.10$ the sharp mixed supremum is $15q/16$. A [reconstructed proof](bounds/four.md) and [875 new price records](bounds/four-certificate.md) include singular correlations and equality conditions.
-- **Five one-sided tests.** The global null is least favorable throughout [$0<q\le0.050175$](bounds/five-range.md). A [separate 5% calculation](bounds/five.md) bounds the mixed FDR by 0.04999. A feasible global null exceeds 0.05014617. The all-level report remains unverified here.
-- **Six one-sided tests.** On $0.049900\le q\le0.050117$, a [global-null example](bounds/six-null.md) beats $q+0.000144$, and [three or fewer true nulls](bounds/six-three.md) give FDR below $q$. The [pair supplement](pairs/README.md) now covers some four-null configurations.
-- **Two-sided tests.** At 5%, [203 tests with two ordinary shifts](bounds/two-sided-203.md) yield FDR above 0.050001 with positive definite covariance. [Four tests with at least one signal](bounds/folded-four.md) obey the nominal bound. The all-null four-test case is outside that proof.
-- **One shifted normal.** [Explicit examples](bounds/small-level.md) address 27 one-sided tests at $10^{-6}$ and 20 one-sided or 43 two-sided tests at much smaller levels.
+For seven tests, [two identical signal functions](certificates/seven.md) give strict separation through 0.00012% and a limiting lower bound above 0.00629 for the excess over the global-null supremum divided by the level. The earlier 0.00003% bound used a different signal rule.
 
-[Earlier proofs and limits](bounds/README.md) · [中文导读](bounds/README.zh-CN.md) · [Earlier seven-test extension and corrections](advances/README.md) · [Release downloads](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.3.0)
+The smallest dimension with strict separation at some freely chosen level is **six or seven** on the present proofs. The unrestricted all-level six-test question remains unresolved. [The exact duplicate-pair theorem](pairs/all-levels.md) covers all levels in a particular family.
 
-## Two questions
+## New in v1.4.0
 
-**1. What happens as the level tends to zero if the number of tests can grow?**  
-The [uniform asymptotics manuscript](research/next/manuscript.md) proposes a dimension-uniform first-order bound for Gaussian Simes tests, a harmonic asymptotic with unrestricted alternatives, and sharp leading growth of order $q\log(1/q)$ for the worst-case BH false discovery rate under coordinatewise monotone alternatives. The last construction uses step functions. Its scope does not extend automatically to Gaussian mean shifts.
+The [proof collection](certificates/README.md) joins earlier and newly supplied proofs with additional calculations. For five tests with $d=\min(q,5/6-q)>0$, the gap between the global-null and mixed suprema is [at least $d/15000$ and at most $12d/5$](certificates/five-gap.md). In particular the gap is at least 0.003 percentage points from 5% to 61.4%.
 
-**2. In a fixed dimension, can a mixture of nulls and alternatives be worse than every global null?**  
-Write $s_K(q)$ for the supremum of the global-null rejection probability and $f_K(q)$ for the largest FDR over all configurations. Correlation matrices can be optimized separately. A mixed FDR above $q$ alone cannot settle this comparison.
+At $q=0.05$ write $m_6$ for the supremum over mixed configurations and $s_6$ for its global-null counterpart. The central result is
+$$
+0.05000674928594084519411997<m_6
+\le0.05005<0.05014534687<s_6.
+$$
 
-| Tests | Claim in the working materials | Where to check it |
-|---|---|---|
-| 4 | Computer-assisted argument for equality at every level in $(0,1)$ | [Proof](research/round2/README.md) · [Second implementation](research/next/audit/audit.md) |
-| 5 | Equality for $0<q\le0.050175$ and for $q\ge0.614$ | [Lower range](bounds/five-range.md) · [Upper range](research/next/large/proof.md) |
-| 6 | Partial ranges, including a small-level result for a fixed true-null covariance and a high-level certificate for $q\ge0.645$ | [Paired case at every level](pairs/all-levels.md) · [Partial 5% comparison](bounds/six-three.md) · [High-level check](review/extension/verify_high.py) |
-| 7 | Strict separation for $0<q\le3\times10^{-7}$ and equality for $q\ge0.696$. The 5% question remains open here. | [New proof](advances/seven-extension.md) · [Original asymptotic proof](review/paper/seven-short.md) |
-| 8 and above | Strict separation on the common interval $0<q\le1/2500$ in the general monotone model | [Construction](research/next/general/highdim.md) · [Uniform interval](research/next/general/separate.md) |
+- The [received four-null upper bound](certificates/dawn/n4/center.md) was $180223/3600000$. [Six stricter goals](certificates/six.md) lower it to $1001/20000$. The [level interval](certificates/wider.md) extends the received band of $[0.049900,0.050117]$.
+- A [full-rank witness](certificates/smooth.md) with two smooth increasing alternatives still has FDR above $0.05000147$. The examples use general monotone signal functions. Ordinary Gaussian shifts are treated separately.
+- The supplied four-test table log stopped after 304 rows. All 664 have now been checked from row one, covering 415,000 labelled states. The [earlier 875-row proof](bounds/four-certificate.md) is a separate route. The [audit](certificates/audit.md) identifies which steps still depend on mathematical review.
+- [Two-sided mean shifts](certificates/two-sided.md) give a different problem. The low-dimensional arguments cover three tests through 10% and four through 5%. With 203 tests, FDR can exceed 5% at nominal 5%. The [earlier 203-test example](bounds/two-sided-203.md) has a slightly stronger lower bound than the [new parameter choice](certificates/dawn/bridge/proof.md).
 
-These are sufficient ranges. Neither the lowest dimension of separation nor all transition levels are claimed.
+## Reading and reproducing
+
+Download the [release ZIP](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Research-v1.4.0.zip), extract it fully and open **index.html**. The [bilingual reader](certificates/reader.html), [searchable proof index](certificates/library.html) and [interactive 49-cell example](certificates/six-demo.html) work offline. The proof index includes historical bounds and supporting notes. The table above states the current scope.
+
+- [Reproduction guide](REPRODUCING.md) · [Recorded checks](certificates/logs/replay.txt) · [Input and public timestamps](record/README.md)
+- [Research collection](research/next/README.md) · [Review collection](review/README.md) · [Corrections and extensions](advances/README.md) · [Earlier calculations](bounds/README.md) · [Duplicate pairs](pairs/README.md)
+- The [asymptotics manuscript](research/next/manuscript.md) studies levels tending to zero while the number of tests can grow. This differs from holding the number of tests fixed.
+- Please report suspected errors with the release, document, equation or code location and a reproducible calculation when available.
 
 ## The earlier seven-test comparison
 
@@ -51,17 +59,10 @@ The [first set of notes](research/next/seven/repeated.md) isolates a two-pair-pl
 
 For the fixed-correlation witness at $q=10^{-7}$, the reported direct computation gives FDR divided by $q$ of approximately **1.000187015**. A separate argument bounds the same ratio for every global null by **1.0000021**. See [the direct integral](review/extension/direct_seven.py), [the lower bound](review/extension/verify_seven.py) and [the numerical log](review/logs/checks.txt). The moving-correlation argument in the English note is a separate asymptotic proof. The larger v1.1.0 endpoint uses a different parameter set and fresh bounds.
 
-## Reading and reproducing
-
-- The [research collection](research/next/README.md) contains the first manuscript, the four-test proof, wider-dimensional analysis, code, logs and selected Lean lemmas.
-- The [review collection](review/README.md) contains the second set of arguments, including the seven-test witness, independent computations and restricted positive results.
-- For offline reading, download the tagged research bundle and open **index.html**. The [interactive four-test example](bounds/four-demo.html) is available in Chinese. The [pair reader](pairs/reader.html) and [v1.2.0 reader](bounds/reader.html) contain the new and earlier chapters. The [v1.1.0 reader](advances/reader.html) retains the earlier scope. The complete source and all certificates remain accessible without a website.
-- Please report a suspected error with the release identifier, document, equation or code location and a reproducible calculation when available.
-
 The starting problem is from [Chenxin Lyu and Ruodu Wang, arXiv:2611.19589v1](https://arxiv.org/abs/2611.19589v1). The uniform proof uses [Zijian Wei, arXiv:2611.40273v1](https://arxiv.org/abs/2611.40273v1). The two-sided notes discuss [Dobriban](https://arxiv.org/abs/2607.12208), [Zhang](https://arxiv.org/abs/2611.02513v1) and [Meng](https://hexagonmath.org/2612.00070v1). The source papers retain their own attribution and rights.
 
 ## Citation
 
-Zhehan Tan, Di Wu, Xizhi Yang and Jialuo Zhang (project contributors). *Gaussian BH Research. Gaussian Simes tests and the Benjamini–Hochberg false discovery rate*. Research materials, v1.3.0, 14 December 2026. [Version record](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.3.0).
+Zhehan Tan, Di Wu, Xizhi Yang and Jialuo Zhang (project contributors). *Gaussian BH Research. Gaussian Simes tests and the Benjamini–Hochberg false discovery rate*. Research materials, v1.4.0, 14 December 2026. [Version record](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0).
 
 Use the version and commit when citing computations. The [citation file](CITATION.cff) describes this research bundle. Individual manuscript bylines are separate decisions.

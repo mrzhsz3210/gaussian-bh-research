@@ -1,0 +1,158 @@
+truth counts 3
+PASS n 3 states 161 min margin 200
+checking K 5 level 61/100 5/7 A 4096
+grid 32 tested 2434 pending 0
+PASS boxes 2434 upper 5106633453333195 target 5347234283520000
+truth counts 4
+PASS n 4 states 581 min margin 760
+checking K 5 level 61/100 6107/10000 A 4096
+grid 32 tested 2434 pending 4206
+grid 64 tested 4206 pending 5783
+grid 128 tested 5783 pending 6584
+grid 256 tested 6584 pending 3474
+grid 512 tested 3474 pending 1026
+grid 1024 tested 1026 pending 570
+grid 2048 tested 570 pending 0
+PASS boxes 24077 upper 5347218526905156 target 5347234283520000
+PASS n 4 states 581 min margin 880
+checking K 5 level 6107/10000 1223/2000 A 4096
+grid 32 tested 2434 pending 4264
+grid 64 tested 4264 pending 5883
+grid 128 tested 5883 pending 6513
+grid 256 tested 6513 pending 3625
+grid 512 tested 3625 pending 1030
+grid 1024 tested 1030 pending 564
+grid 2048 tested 564 pending 0
+PASS boxes 24313 upper 5360762196942082 target 5360763430502400
+PASS n 4 states 581 min margin 480
+checking K 5 level 1223/2000 1531/2500 A 4096
+grid 32 tested 2434 pending 4318
+grid 64 tested 4318 pending 5761
+grid 128 tested 5761 pending 5756
+grid 256 tested 5756 pending 2307
+grid 512 tested 2307 pending 1026
+grid 1024 tested 1026 pending 548
+grid 2048 tested 548 pending 0
+PASS boxes 22150 upper 5376222059147175 target 5376225312768000
+PASS n 4 states 581 min margin 840
+checking K 5 level 1531/2500 3067/5000 A 4096
+grid 32 tested 2434 pending 4151
+grid 64 tested 4151 pending 5384
+grid 128 tested 5384 pending 5242
+grid 256 tested 5242 pending 2501
+grid 512 tested 2501 pending 1006
+grid 1024 tested 1006 pending 518
+grid 2048 tested 518 pending 0
+PASS boxes 21236 upper 5393611628897807 target 5393619930316800
+PASS n 4 states 581 min margin 860
+checking K 5 level 3067/5000 1229/2000 A 4096
+grid 32 tested 2434 pending 4304
+grid 64 tested 4304 pending 5206
+grid 128 tested 5206 pending 4470
+grid 256 tested 4470 pending 2095
+grid 512 tested 2095 pending 836
+grid 1024 tested 836 pending 196
+grid 2048 tested 196 pending 0
+PASS boxes 19541 upper 5412945438050488 target 5412947283148800
+PASS n 4 states 581 min margin 720
+checking K 5 level 1229/2000 6157/10000 A 4096
+grid 32 tested 2434 pending 4862
+grid 64 tested 4862 pending 5352
+grid 128 tested 5352 pending 4359
+grid 256 tested 4359 pending 2614
+grid 512 tested 2614 pending 718
+grid 1024 tested 718 pending 156
+grid 2048 tested 156 pending 0
+PASS boxes 20495 upper 5434200632775115 target 5434207371264000
+PASS n 4 states 581 min margin 480
+checking K 5 level 6157/10000 617/1000 A 4096
+grid 32 tested 2434 pending 4318
+grid 64 tested 4318 pending 5043
+grid 128 tested 5043 pending 4045
+grid 256 tested 4045 pending 2711
+grid 512 tested 2711 pending 660
+grid 1024 tested 660 pending 40
+grid 2048 tested 40 pending 0
+PASS boxes 19251 upper 5457399710696505 target 5457400194662400
+PASS n 4 states 581 min margin 800
+checking K 5 level 617/1000 773/1250 A 8192
+grid 32 tested 2434 pending 4115
+grid 64 tested 4115 pending 4709
+grid 128 tested 4709 pending 3755
+grid 256 tested 3755 pending 2898
+grid 512 tested 2898 pending 616
+grid 1024 tested 616 pending 382
+grid 2048 tested 382 pending 292
+grid 4096 tested 292 pending 0
+PASS boxes 19201 upper 5482512589960434 target 5482525753344000
+PASS n 4 states 581 min margin 480
+checking K 5 level 773/1250 6199/10000 A 8192
+grid 32 tested 2434 pending 4187
+grid 64 tested 4187 pending 4351
+grid 128 tested 4351 pending 3280
+grid 256 tested 3280 pending 2177
+grid 512 tested 2177 pending 170
+grid 1024 tested 170 pending 0
+PASS boxes 16599 upper 5509578330578446 target 5509584047308800
+PASS n 4 states 581 min margin 720
+checking K 5 level 6199/10000 1243/2000 A 8192
+grid 32 tested 2434 pending 4139
+grid 64 tested 4139 pending 4088
+grid 128 tested 4088 pending 3108
+grid 256 tested 3108 pending 1905
+grid 512 tested 1905 pending 66
+grid 1024 tested 66 pending 0
+PASS boxes 15740 upper 5538565560922055 target 5538575076556800
+PASS n 4 states 581 min margin 480
+checking K 5 level 1243/2000 779/1250 A 8192
+grid 32 tested 2434 pending 3888
+grid 64 tested 3888 pending 3665
+grid 128 tested 3665 pending 2853
+grid 256 tested 2853 pending 1722
+grid 512 tested 1722 pending 116
+grid 1024 tested 116 pending 0
+PASS boxes 14678 upper 5569495732130973 target 5569498841088000
+PASS n 4 states 581 min margin 900
+checking K 5 level 779/1250 5/8 A 8192
+grid 32 tested 2434 pending 1586
+grid 64 tested 1586 pending 1639
+grid 128 tested 1639 pending 417
+grid 256 tested 417 pending 0
+PASS boxes 6076 upper 5602343239175389 target 5602355340902400
+PASS n 4 states 581 min margin 480
+checking K 5 level 5/8 629/1000 A 4096
+grid 32 tested 2434 pending 1227
+grid 64 tested 1227 pending 830
+grid 128 tested 830 pending 0
+PASS boxes 4491 upper 5637141210628229 target 5637144576000000
+PASS n 4 states 581 min margin 540
+checking K 5 level 629/1000 127/200 A 4096
+grid 32 tested 2434 pending 1132
+grid 64 tested 1132 pending 198
+grid 128 tested 198 pending 0
+PASS boxes 3764 upper 5673167293090870 target 5673222301286400
+PASS n 4 states 581 min margin 660
+checking K 5 level 127/200 161/250 A 4096
+grid 32 tested 2434 pending 1121
+grid 64 tested 1121 pending 270
+grid 128 tested 270 pending 0
+PASS boxes 3825 upper 5727138391904692 target 5727338889216000
+PASS n 4 states 581 min margin 480
+checking K 5 level 161/250 33/50 A 4096
+grid 32 tested 2434 pending 1299
+grid 64 tested 1299 pending 284
+grid 128 tested 284 pending 4
+grid 256 tested 4 pending 0
+PASS boxes 4021 upper 5808331064651323 target 5808513771110400
+PASS n 4 states 581 min margin 880
+checking K 5 level 33/50 17/25 A 4096
+grid 32 tested 2434 pending 640
+grid 64 tested 640 pending 72
+grid 128 tested 72 pending 0
+PASS boxes 3146 upper 5952713406025456 target 5952824672256000
+PASS n 4 states 581 min margin 960
+checking K 5 level 17/25 5/7 A 4096
+grid 32 tested 2434 pending 12
+grid 64 tested 12 pending 0
+PASS boxes 2446 upper 6132978967626587 target 6133213298688000
+PASS K 5 from 61/100 to 5/7 segments 19 boxes 247484

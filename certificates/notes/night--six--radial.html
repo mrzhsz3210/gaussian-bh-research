@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>间距至少 2.2 的四个真零 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　近端与远端分开计价</a><a class="subitem" href="#s2">2　第二秩切点的单侧截断</a><a class="subitem" href="#s3">3　两端最近真零的距离</a><a class="subitem" href="#s4">4　原距离格上的路径证书</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/radial.md">Markdown ↗</a></div><div class="source-path">night/six/radial.md</div></div><section lang="zh-CN" data-source="night/six/radial.md"><h1>间距至少 2.2 的四个真零</h1>
+<p>此处的真零间距均指<a href="next--seven--README.html">首项模型</a>的欧氏距离。假设六个假设中四个真零及两个有效备择均在同一极值簇。本节证明</p>
+<div data-tex="display">\min_{i&lt;j}d_{ij}\ge 11/5
+ \quad\Longrightarrow\quad
+ \sum_{i=1}^4G_i\le 1.882 .
+ \tag{1}</div>
+<p>在<a href="night--six--leaves.html">上一步</a>保留的旧格中，最短距离格号为 5 的 37 类由 (1) 和下文的路径证书全部排除。这使得首项严格小于 1 的结果覆盖最短距离不小于 2.2 的整个区域。这里未给出可取的正水平阈值。</p>
+<h2 id="s1">1　近端与远端分开计价</h2>
+<p>符号沿用<a href="night--six--proof.html">投影证明</a>与<a href="night--six--spectrum.html">四点联合上界</a>。令 <span data-tex="inline">\lambda=1/4</span> 或 <span data-tex="inline">3/8</span>，</p>
+<div data-tex="display">M_\lambda(x)=\max\{1/2,\phi_{13}(x),\phi_{23}(x)+\lambda\}.</div>
+<p>则</p>
+<div data-tex="display">R\le M_\lambda(X_1)+(\phi_{13}(X_2)-1/2)_+
+       +L_\lambda(Y_2)-\lambda+(\phi_{12}(Y_1)-1/8)_+ .
+ \tag{2}</div>
+<p>交换两备择下标亦可。</p>
+<p>若 <span data-tex="inline">Y_2&lt;2\lambda</span>，则 <span data-tex="inline">L_\lambda(Y_2)=Y_2/2</span> 且 <span data-tex="inline">w\le Y_2</span>。在 <span data-tex="inline">v=X_1</span> 时用 <span data-tex="inline">M_\lambda(X_1)\ge\phi_{23}(v)+\lambda</span>。在 <span data-tex="inline">v=X_2</span> 时 <span data-tex="inline">\phi_{23}(v)\le2\lambda/6</span>，故 <span data-tex="inline">1/2-\lambda\ge\phi_{23}(v)</span>。两种情况都得到 (2)。</p>
+<p>若 <span data-tex="inline">Y_2\ge2\lambda</span>，则 <span data-tex="inline">L_\lambda(Y_2)\ge\max\{\lambda,\phi_{12}(Y_2)\}</span>。在 <span data-tex="inline">w=v</span> 时用 <span data-tex="inline">R=\phi_{13}(v)</span>。在 <span data-tex="inline">w=Y_2&lt;v</span> 时，<span data-tex="inline">v=X_1</span>，仍可用 <span data-tex="inline">M_\lambda\ge\phi_{23}+\lambda</span>。在 <span data-tex="inline">w=Y_1&lt;v</span> 时用 <span data-tex="inline">\phi_{23}(v)\le1/3</span> 以及 <span data-tex="inline">1/3+1/8\le1/2</span>。</p>
+<p>对 (2) 的首项，</p>
+<div data-tex="display">M_\lambda(x)\le H_\lambda(x)+\tfrac14\,\mathbf1_{\{x&gt;9/4\}}.</div>
+<p>这是因为 <span data-tex="inline">H_\lambda\ge\max\{\phi_{13},\phi_{23}+\lambda\}</span>，且在 <span data-tex="inline">x\le 9/4</span> 时 <span data-tex="inline">H_\lambda\ge1/2</span>。已知 <span data-tex="inline">\log c_3\le u&lt;\log(9/4)</span> 且 <span data-tex="inline">s\le s_+</span>，超出概率不大于 <span data-tex="inline">\Phi((u-\log(9/4))/s_+)</span>。否则用 1。</p>
+<p>第二项除原有层积分外还可以用密度。它只在 <span data-tex="inline">3/4&lt;X_2&lt;3/2</span> 时非零，按对数长度的积分为</p>
+<div data-tex="display">\frac12\{\log(3/2)-\log(4/3)\}.</div>
+<p>令 <span data-tex="inline">u\ge0</span> 为 <span data-tex="inline">\log c_{3,2}</span> 所在类的有限上端，<span data-tex="inline">s_0&gt;0</span> 为距离下界。若 <span data-tex="inline">p=s_0/2+(\log(3/4)-u)/s_0&gt;0</span>，则整个支持上的对数密度不超过 <span data-tex="inline">\varphi(p)/s_0</span>。这是因为 <span data-tex="inline">s/2+(\log(3/4)-u)/s</span> 对 <span data-tex="inline">s&gt;0</span> 递增。将该密度上界与上述积分相乘即得。</p>
+<h2 id="s2">2　第二秩切点的单侧截断</h2>
+<p>设 <span data-tex="inline">D</span> 如投影证明。对 <span data-tex="inline">\lambda=1/8,1/4,3/8</span>，令 <span data-tex="inline">h=\log(2(1-\lambda))</span>，</p>
+<div data-tex="display">f(s,u)=\mathbb E[L_\lambda(e^u W_s)-\lambda]
+ =D(s,u)-(1-\lambda)D(s,u-h)-\lambda.</div>
+<p>固定上端 <span data-tex="inline">U</span>，包括 <span data-tex="inline">U=+\infty</span>。则 <span data-tex="inline">\sup_{u\le U} f(s,u)</span> 关于 <span data-tex="inline">s</span> 非增。</p>
+<p>证明如下。对 <span data-tex="inline">s&gt;0</span>，<span data-tex="inline">f_u</span> 的符号是 <span data-tex="inline">2\Phi(a)-\Phi(a+h/s)</span> 的符号，其中 <span data-tex="inline">a=-u/s-s/2</span>。如<a href="night--six--excess.html">单项超额界</a>，将 <span data-tex="inline">\varphi(a+t)</span> 在 <span data-tex="inline">(-\infty,0)</span> 与 <span data-tex="inline">(0,h/s)</span> 的积分相除，其比值对 <span data-tex="inline">a</span> 严格增加，导数严格为正。事实上，对数导数是两段在该密度下的条件均值之差，右段均值严格更大。比值在 <span data-tex="inline">a\to-\infty</span> 时趋于零，可比较左段与右段后半的积分，在 <span data-tex="inline">a\to+\infty</span> 时趋于无穷。因此唯一极大点 <span data-tex="inline">u_*(s)</span> 存在并可微。无截断时的上确界对 <span data-tex="inline">s</span> 非增，理由是 <span data-tex="inline">W_s</span> 可分解为较小距离的同型变量与一个独立因子的乘积。由此 <span data-tex="inline">f_s(s,u_*(s))\le0</span>。</p>
+<p>再用 <span data-tex="inline">D_s(s,u)=-\varphi(u/s-s/2)</span>，得 <span data-tex="inline">f_s</span> 的符号与</p>
+<div data-tex="display">u-h/2-\left(1/2-\log(1-\lambda)/h\right)s^2</div>
+<p>相同。于是 <span data-tex="inline">u\le u_*(s)</span> 时 <span data-tex="inline">f_s\le0</span>。截断的极值位于 <span data-tex="inline">\min(U,u_*(s))</span>，两分支相接时因 <span data-tex="inline">f_u=0</span> 导数一致。故有截断的上确界也非增。零距离可直接用 <span data-tex="inline">1/2-\lambda</span>。</p>
+<p><a href="../night/six/radial.py">制表程序</a>取距离格左端。若 <span data-tex="inline">U</span> 有限且该处 <span data-tex="inline">f_u(s,U)&gt;0</span>，直接用 <span data-tex="inline">f(s,U)</span>。其余情形在 <span data-tex="inline">[-300,300]</span> 内核查导数异号并二分 46 步，用 <span data-tex="inline">D</span> 对 <span data-tex="inline">u</span> 的单调性作向外包围。其结果与原来的上界同时使用。</p>
+<p>若另有下端 <span data-tex="inline">L&gt;s_+^2/2+\log2</span> 且 <span data-tex="inline">s\le s_+</span>，则</p>
+<div data-tex="display">\mathbb E\phi_{12}(e^uW_s)\le D(s_+,L)-D(s_+,L-\log2)\quad (u\ge L).</div>
+<p>因整个非零支持在 <span data-tex="inline">\log y&lt;\log2</span>，此处对数密度随 <span data-tex="inline">u</span> 增加而下降。固定 <span data-tex="inline">L</span> 后由 <span data-tex="inline">D_s</span> 公式，差随 <span data-tex="inline">s</span> 增加而上升。距离零时左侧为零。再利用 <span data-tex="inline">(x-\lambda)_+\le(1-2\lambda)x</span> 对 <span data-tex="inline">0\le x\le1/2</span> 成立，可同时改进 <span data-tex="inline">Q_{\ell,\lambda}</span> 及 <span data-tex="inline">f</span>。</p>
+<h2 id="s3">3　两端最近真零的距离</h2>
+<p>本节将所有距离乘 20，要求真零间距至少 44。沿轴投影采用宽度 2 的分面与方格，外部截断为 60。第三秩切点采用<a href="night--six--leaves.html">三单项核验</a>的十个内断点。第二秩切点的对数按轴分面下端 <span data-tex="inline">T_0</span> 细分，每一列选择对四个真零共用。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>分面下端</th>
+<th>第一断点</th>
+<th>第二断点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">T_0&lt;62</span></td>
+<td>7</td>
+<td>8</td>
+</tr>
+<tr>
+<td><span data-tex="inline">62\le T_0&lt;78</span></td>
+<td>7</td>
+<td>9</td>
+</tr>
+<tr>
+<td><span data-tex="inline">78\le T_0&lt;92</span></td>
+<td>9</td>
+<td>13</td>
+</tr>
+<tr>
+<td><span data-tex="inline">T_0\ge92</span></td>
+<td>12</td>
+<td>17</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../night/six/radial.cpp">整数搜索</a>固定一对切点类别。先建立两个端点距离格号 <span data-tex="inline">(i,j)</span> 对应的单项上界 <span data-tex="inline">A(i,j)</span>，格号为距离下整后截到 120。此表同时采用以前的单项界、<a href="night--six--excess.html">超额界</a>、第一节和第二节的上界。暂不使用轴向投影信息。若 <span data-tex="inline">i,j&lt;120</span> 且 <span data-tex="inline">i+j+2&lt;T_0</span>，或 <span data-tex="inline">T_0&lt;240</span> 且 <span data-tex="inline">|i-j|&gt;T_0+3</span>，则三角不等式使该格不可能出现，可将其分值记零。将两距离同时截到 120 不会增大绝对差。</p>
+<p>记 <span data-tex="inline">S(l,r)=\max_{i\ge l,j\ge r}A(i,j)</span>，<span data-tex="inline">C(i,r)=\max_{j\ge r}A(i,j)</span>，<span data-tex="inline">B(l,j)=\max_{i\ge l}A(i,j)</span>。分别取两端到四个真零的最近距离格号 <span data-tex="inline">i,j</span>，把它们再截到 22。若 <span data-tex="inline">i&lt;22</span>，第一端的最近者唯一，其余三个点的第一端距离格号至少为 <span data-tex="inline">l=43-i</span>。若 <span data-tex="inline">i=22</span>，所有点的第一端格号均至少为 <span data-tex="inline">l=22</span>。第二端同理，得 <span data-tex="inline">r</span>。</p>
+<p>当 <span data-tex="inline">i,j&lt;22</span> 且最近者不同，总分不超过</p>
+<div data-tex="display">C(i,r)+B(l,j)+2S(l,r).</div>
+<p>若最近者相同，总分不超过 <span data-tex="inline">A(i,j)+3S(l,r)</span>。若某侧为 22，将该侧精确格号换成从 22 开始的后缀最大值即可。例如 <span data-tex="inline">i=22,j&lt;22</span> 时两式均为 <span data-tex="inline">B(22,j)+3S(22,r)</span>。双侧均为 22 时为 <span data-tex="inline">4S(22,22)</span>。</p>
+<p>若上界均不超过 <span data-tex="inline">1.882</span>，排除该最近格号对。对留下的格号对分坐标取最小值，供全部四个真零的两端距离作为补充下界。用这些下界收紧投影方格后，按<a href="night--six--proof.html">轴投影证明</a>的方法计算每格分数，并对同一轴向位置上离轴上端更大、分值不低的格作替代。各格的轴向差及离轴和约束、三点及四点离轴平方和约束与原来相同。</p>
+<p>任选四格后，用各格轴向及离轴上端算出两端最近格号的上界 <span data-tex="inline">a,b</span>，截到 22。自由项在这一步不施加约束。替代格的离轴上端更大，原点对应的上界仍然有效。若所有 <span data-tex="inline">i\le a,j\le b</span> 均已排除，放弃这四格。当 <span data-tex="inline">a,b&lt;22</span> 且两最近者不同时，两个已知上端小于 22 的格就必然分别是两个最近者，因同一侧不可能有两个点的端点距离都小于 22。对每组 <span data-tex="inline">i\le a,j\le b</span>，上式中的四个分数还可分别与各自的投影分数取小。所有这些上界均不超过目标时也可排除。</p>
+<p>最后进一步收紧轴坐标。若同侧两格左端 <span data-tex="inline">x_i&lt;x_j</span>，其实际轴向坐标 <span data-tex="inline">X_i\le X_j</span>，因为格宽与格点间单位步长一致。用离轴上端 <span data-tex="inline">z_i,z_j</span> 得到必要条件</p>
+<div data-tex="display">X_j-X_i\ge \left\lfloor\sqrt{(44^2-(z_i+z_j)^2)_+}\right\rfloor.</div>
+<p>对每一对坐标传播上下界三轮，若有矛盾则排除。将尚可行的区间代回离轴平方距离下界，再做<a href="night--six--leaves.html">三项加权方差检验</a>。各步只使用必要条件。所有平方和、分值及截断都用整数计算，判别式乘积使用 64 位。</p>
+<h2 id="s4">4　原距离格上的路径证书</h2>
+<p>令 <span data-tex="inline">k=82,85,88</span>，<span data-tex="inline">\mu=k/100</span>。对应 <a href="../night/six/radial82.csv">第一表</a>、<a href="../night/six/radial85.csv">第二表</a>、<a href="../night/six/radial88.csv">第三表</a>，分别含 1、5、4 行。沿用<a href="night--six--independent.html">六边独立定价</a>的 <span data-tex="inline">P(w)</span> 及系数格式，每一行验证</p>
+<div data-tex="display">I-\mu\sum_i I_i\le(1-\mu)\frac{11}6\sum_iw_i+P(w).</div>
+<p><a href="../night/six/independent.py">整数核算</a>把各段收益乘 6000，扣除 <span data-tex="inline">110(100-k)D_0\sum_i w_i</span>。这里 <span data-tex="inline">D_0</span> 为当前顶点权重公分母。各边分数以 <span data-tex="inline">60D_0</span> 为单位，比较前再乘 100。矩阵乘积绝对值至多 <span data-tex="inline">100\cdot138\cdot60000\cdot10^7</span>，符合带符号 64 位整数范围。</p>
+<p>设 <span data-tex="inline">C</span> 为六条边的期望上界之和，以 <span data-tex="inline">10^{-6}</span> 为单位。由 (1)，验收条件为</p>
+<div data-tex="display">4(100-k)10^6+3k(1882000-2\cdot10^6)+300C&lt;0 .</div>
+<p>左端为 <span data-tex="inline">300\cdot10^6(\mathbb E I-6)</span> 的上界。</p>
+<p>复算命令为 <code>py -3.11 -B -u radial.py</code>。程序重制球算术表，以 <code>-ftrapv</code> 编译几何检查，检验全部 121 个轴面板、每个面板 561 个类别对及所有路径，再比较<a href="../night/six/after_radial.csv">剩余表</a>。</p>
+<p><a href="../night/six/radial.txt">完整核验日志</a>显示 37 类全部通过，右侧最大的误差上界为 <span data-tex="inline">-26400/300000000</span>。剩余 846 类的最短格号都小于 5。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

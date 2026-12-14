@@ -1,0 +1,60 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>七维及以下的重复极值簇 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 定理</a><a class="subitem" href="#s2">2. 约化</a><a class="subitem" href="#s3">3. 组内积分的两种上界</a><a class="subitem" href="#s4">4. 不超过七维的枚举</a><a class="subitem" href="#s5">5. 达到首阶的例子</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../next/seven/repeated.md">Markdown ↗</a></div><div class="source-path">next/seven/repeated.md</div></div><section lang="zh-CN" data-source="next/seven/repeated.md"><h1>七维及以下的重复极值簇</h1>
+<h2 id="s1">1. 定理</h2>
+<p>采用 Lyu 与 Wang 的单侧模型。设共有 <span data-tex="inline">K\le7</span> 个假设，<span data-tex="inline">n</span> 个真零、<span data-tex="inline">m=K-n\ge1</span> 个备择。无真零时 FDR 恒为 0，以下设 <span data-tex="inline">n\ge1</span>。允许相关矩阵与单调备择函数随 <span data-tex="inline">q</span> 变化，<span data-tex="inline">h=q/K</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。假设对任意两个真零，沿讨论的序列 <span data-tex="inline">q\downarrow0</span>，都有</p>
+<div data-tex="display">z^2(1-\rho_{ij})\longrightarrow 0\quad\text{或}\quad+\infty . \tag{1}</div>
+<p>则 <span data-tex="inline">\limsup \mathrm{FDR}/q\le1</span>。若该上极限等于 1，则沿某条子序列，必有以下情形之一。</p>
+<ul>
+<li><span data-tex="inline">K=6</span>，两个备择，真零分成大小 <span data-tex="inline">2,2</span> 的两簇。</li>
+<li><span data-tex="inline">K=7</span>，两个备择，真零分成大小 <span data-tex="inline">2,2,1</span> 的三簇。</li>
+</ul>
+<p>两种情形均须两个备择分别与两个双真零簇反向接近，且在各自的簇上主导的切换恰在 <span data-tex="inline">2h</span>，实际参与越界时必须能通过第 4 秩。下文还给出这两项限制的精确定义。</p>
+<p>条件 (1) 包含所有固定真零矩阵，也包含若干非固定的情形。若某一真零对的极限在 <span data-tex="inline">(0,\infty)</span>，该对可在同一极值簇中保留不同随机权重，这时本定理没有覆盖。定理只控制首项，不能直接推出充分小水平下 <span data-tex="inline">f_K=s_K</span>。</p>
+<h2 id="s2">2. 约化</h2>
+<p>取达到原上极限的子序列。用 <span data-tex="inline">z^2(1-\rho_{ij})\to0</span> 将真零分组，等价关系来自 <span data-tex="inline">\sqrt{2(1-\rho_{ij})}</span> 是两个标准高斯变量的 <span data-tex="inline">L^2</span> 距离。组内可以将全部真零换成同一代表元的复制，FDR 误差为 <span data-tex="inline">o(h)</span>。事实上，对任一 <span data-tex="inline">1\le r\le K</span>，令 <span data-tex="inline">w=\Phi^{-1}(rh)</span>，两坐标夹角为 <span data-tex="inline">\theta</span>，由二元正态的角度积分，阈值比较不同的概率为</p>
+<div data-tex="display">\frac1\pi\int_0^\theta e^{-w^2/(1+\cos u)}\,du
+ \le \frac{\theta}{\pi}e^{-w^2/2}=O(\theta z h)=o(h).</div>
+<p>最后用 Mills 比值和 (1)。若比较全不变，BH 拒绝数和真零拒绝数均不变。不同组之间两项同时不超过 <span data-tex="inline">Kh</span> 的概率为 <span data-tex="inline">o(h)</span>，因为二者之和的尾界除以 <span data-tex="inline">Kh</span> 至多为</p>
+<div data-tex="display">\exp\!\left(-\frac{\Phi^{-1}(Kh)^2(1-\rho_{ij})}{2(1+\rho_{ij})}\right).</div>
+<p><span data-tex="inline">\rho_{ij}=-1</span> 时按 0 解释。因此，可把各组之外的真零暂置为 1，保留同一批备择和原阈值 <span data-tex="inline">rh</span>，逐组相加，产生 <span data-tex="inline">o(h)</span> 总误差。</p>
+<p>考虑一个大小为 <span data-tex="inline">a</span> 的组，代表元 <span data-tex="inline">P=\Phi(X)</span>，设 <span data-tex="inline">t=P/h</span>。只需在 <span data-tex="inline">0&lt;t\le a+m</span> 上积分，测度为 <span data-tex="inline">h\,dt</span>。对备择潜变量 <span data-tex="inline">Y_\ell</span>，在每个秩 <span data-tex="inline">r</span> 写通过事件为 <span data-tex="inline">Y_\ell\le b_{\ell,r}</span>，允许扩充实数。抽子列使 <span data-tex="inline">z^2(1\pm\operatorname{corr}(X,Y_\ell))</span> 及下述有限多个相关参数均存在极限。</p>
+<p>若 <span data-tex="inline">z^2(1+\operatorname{corr}(X,Y_\ell))</span> 有限，称备择 <span data-tex="inline">\ell</span> <strong>分配</strong>给该组。三角不等式保证每个备择至多被分配一次。在同一高斯回归残差下，固定 <span data-tex="inline">t</span>，有 <span data-tex="inline">X=-z+\log(t)/z+o(1/z)</span>。因此</p>
+<ol>
+<li>若备择分配给本组，设 <span data-tex="inline">\delta=\lim z^2(1+\operatorname{corr}(X,Y_\ell))</span>，则 <span data-tex="inline">z(Y_\ell-z)\to G-\delta-\log t</span>，<span data-tex="inline">G\sim N(0,2\delta)</span>。故给定极限残差后，触发事件随 <span data-tex="inline">t</span> 非降。</li>
+<li>若 <span data-tex="inline">z^2(1-\operatorname{corr}(X,Y_\ell))</span> 有限，同理 <span data-tex="inline">z(Y_\ell+z)\to G+\delta+\log t</span>，其中改用相应的 <span data-tex="inline">\delta</span>。极限触发事件随 <span data-tex="inline">t</span> 非增。</li>
+<li>若两种距离均发散，设 <span data-tex="inline">\rho=\operatorname{corr}(X,Y_\ell)</span>。回归到 <span data-tex="inline">X</span> 后的标准化切点 <span data-tex="inline">(b_{\ell,r}+\rho z)/\sqrt{1-\rho^2}</span> 与给定 <span data-tex="inline">t</span> 的真实切点相差 <span data-tex="inline">o(1)</span>。故极限触发事件与 <span data-tex="inline">t</span> 无关。</li>
+</ol>
+<p>以上可通过联合残差协方差收敛及半正定平方根耦合同时实现。切点按扩充实数取子列，前两类的切点边界对固定残差至多涉及有限个 <span data-tex="inline">t</span>，第三类标准化残差边缘连续。由有界收敛，各组 FDR 除以 <span data-tex="inline">h</span> 的极限等于在 <span data-tex="inline">dt</span> 下对极限 FDP 的积分再取期望。</p>
+<p><strong>跨组约束。</strong> 对分配给某组的备择，若它在该组能以正测度通过秩 <span data-tex="inline">r</span>，则 <span data-tex="inline">\lim z(b_{\ell,r}-z)&gt;-\infty</span>，否则第一类极限事件为空。因此 <span data-tex="inline">\bar\Phi(b_{\ell,r})=O(h)</span>。在任何其他组的有界 <span data-tex="inline">t</span> 区间，该备择几乎处处通过第 <span data-tex="inline">r</span> 秩。事实上不通过要求 <span data-tex="inline">-Y_\ell</span> 进入 <span data-tex="inline">O(h)</span> 的下尾，而它与其他组代表元之间的极值距离发散，适用上面的跨组尾界。</p>
+<h2 id="s3">3. 组内积分的两种上界</h2>
+<p>设 <span data-tex="inline">I</span> 是该组的 FDR 除以 <span data-tex="inline">h</span> 的极限。任意备择下的逐点上界为</p>
+<div data-tex="display">I\le G_m(a)=a+\sum_{j=1}^m\frac{a}{a+j}. \tag{2}</div>
+<p>因为真零要么全被拒绝，要么均未被拒绝，若 <span data-tex="inline">t\in(a+j-1,a+j]</span> 且真零被拒绝，拒绝数至少为 <span data-tex="inline">a+j</span>。</p>
+<p>若该组没有被分配备择，固定残差，所有备择的通过事件随 <span data-tex="inline">t</span> 非增。定义</p>
+<div data-tex="display">N(t)=\max\{r\in\{a,\dots,a+m\}:a+\#\{\ell:P_\ell\le rh\}\ge r\},</div>
+<p>其中通过事件使用上述极限指示函数。<span data-tex="inline">N</span> 非增，真零被拒绝当且仅当 <span data-tex="inline">t\le N(t)</span>，此时 FDP 为 <span data-tex="inline">a/N(t)</span>。令 <span data-tex="inline">T=\sup\{t:t\le N(t)\}</span>，则在 <span data-tex="inline">t&lt;T</span> 上 <span data-tex="inline">N(t)\ge T</span>，积分至多 <span data-tex="inline">a</span>，故 <span data-tex="inline">I\le a</span>。</p>
+<p>若恰有一个备择分配给本组，分别把该备择在所有秩上强制不通过与强制通过，得到非增曲线 <span data-tex="inline">N_0,N_1</span> 及端点 <span data-tex="inline">T_0,T_1</span>，满足 <span data-tex="inline">a\le T_0\le T_1\le a+m</span>。原实际 FDP 在每个 <span data-tex="inline">t</span> 处等于两个强制方案之一。若该备择在实际拒绝数处通过，则强制通过不改变更大秩的通过判定。反之强制不通过也不改变拒绝集合。拒绝数为 0 时可选强制不通过。因此</p>
+<div data-tex="display">I\le \mathbb E\left[\int_0^{T_0}\frac a{T_0}dt+
+ \int_{T_0}^{T_1}\frac a{T_1}dt\right]
+ \le a+\frac{am}{a+m}. \tag{3}</div>
+<p>同理，若有 <span data-tex="inline">b</span> 个被分配备择，固定强制通过数 <span data-tex="inline">j=0,\ldots,b</span> 并把其余强制不通过，构造 <span data-tex="inline">N_j,T_j</span>。实际拒绝数处恰有 <span data-tex="inline">j</span> 个被分配备择通过时，强制这 <span data-tex="inline">j</span> 个通过并将其他被分配者置为不通过，拒绝数不变。由此还得到</p>
+<div data-tex="display">I\le a+a\,\mathbb E\sum_{j=1}^b\left(1-\frac{T_{j-1}}{T_j}\right)
+ \le a+ab\left[1-\left(\frac{a}{a+m}\right)^{1/b}\right], \qquad b\ge1 . \tag{4}</div>
+<p>最后一步为算术几何平均不等式。下面只需 (2)、(3)。</p>
+<h2 id="s4">4. 不超过七维的枚举</h2>
+<p>各组大小之和为 <span data-tex="inline">n</span>。要使首项达到或超过 <span data-tex="inline">q</span>，总增益 <span data-tex="inline">\sum(I-a)</span> 至少为 <span data-tex="inline">m</span>。</p>
+<ul>
+<li><span data-tex="inline">m\ge4</span> 时 <span data-tex="inline">n\le3</span>，由 (2) 有 <span data-tex="inline">\sum I\le nH_{m+1}</span>。对于 <span data-tex="inline">m=4,5,6</span>，分别用 <span data-tex="inline">3H_5&lt;7</span>、<span data-tex="inline">2H_6&lt;7</span>、<span data-tex="inline">H_7&lt;7</span>。若 <span data-tex="inline">K&lt;7</span>，直接写成 <span data-tex="inline">n(H_{m+1}-1)&lt;m</span> 即可。</li>
+<li><span data-tex="inline">m=3</span> 时 <span data-tex="inline">n\le4</span>。有三个得到分配的组时，每组用 (3)，按凹性总增益最多为 <span data-tex="inline">2\times3/4+6/5=2.7</span>。只有两个时，给得到两个备择的组使用 (2)，另一个使用 (3)。两个大小按 <span data-tex="inline">(1,3),(2,2),(3,1)</span> 枚举（增益随大小增加），总增益分别至多 <span data-tex="inline">13/12+3/2</span>、<span data-tex="inline">47/30+6/5</span>、<span data-tex="inline">37/20+3/4</span>，均小于 3。若各组仅一备择，(2) 仍是有效上界。只有一个组得到分配时，(2) 的三项之和小于 3。</li>
+<li><span data-tex="inline">m=1</span> 时至多一个组有增益，由 (3) 至多 <span data-tex="inline">6/7&lt;1</span>。</li>
+<li><span data-tex="inline">m=2</span> 时仅一个组得到分配则 (2) 的两项之和小于 2。若两个组各得一个，记大小 <span data-tex="inline">a\le b</span>，则 <span data-tex="inline">a+b\le5</span>。设 <span data-tex="inline">a&lt;b</span>。若分配给小组的备择不能在小组通过第 <span data-tex="inline">a+2</span> 秩，则该组无增益。否则由跨组约束，它在大组几乎处处通过第 <span data-tex="inline">a+2\le b+1</span> 秩。故大组的 <span data-tex="inline">T_0\ge b+1</span>，(3) 中大组增益至多 <span data-tex="inline">b/(b+2)</span>。小组增益至多 <span data-tex="inline">2a/(a+2)</span>。若 <span data-tex="inline">a=1</span>，两项之和小于 <span data-tex="inline">2/3+1</span>。若 <span data-tex="inline">a=2</span>，必有 <span data-tex="inline">b=3</span>，两项之和至多 <span data-tex="inline">1+3/5</span>。因此等号只能在 <span data-tex="inline">a=b=2</span> 时出现，此时 (3) 恰给总增益上界 2。</li>
+</ul>
+<p>在等号情形，两个组都须有 <span data-tex="inline">T_0=2,T_1=4</span> 几乎处处。组内 <span data-tex="inline">0&lt;t&lt;2</span> 时必须达到 FDP 1，<span data-tex="inline">2&lt;t&lt;4</span> 时必须达到 <span data-tex="inline">1/2</span>。因此各自分配的备择在第 4 秩恰好以 <span data-tex="inline">t=2</span> 为分界由不通过变成通过，另一备择在整个组内始终通过第 4 秩。在第 3 秩，本组以外的备择不能在 <span data-tex="inline">0&lt;t&lt;2</span> 触发，否则不可能保持 FDP 1。由第 2 节的高斯残差表达，非退化残差无法给出确定的 <span data-tex="inline">t=2</span> 切点，故每个分配备择都必须满足</p>
+<div data-tex="display">z^2(1+\operatorname{corr}(X,Y_\ell))\to0,
+ \qquad \frac{\bar\Phi(b_{\ell,4})}h\longrightarrow 2 .</div>
+<p>这还强化了反向接近的速度要求。总计 <span data-tex="inline">n=4</span> 或 5，即得到所述两种分组。</p>
+<h2 id="s5">5. 达到首阶的例子</h2>
+<p>取 <span data-tex="inline">U,V</span> 独立均匀，真零为 <span data-tex="inline">U,U,1-U,1-U,V</span>，第一个备择在 <span data-tex="inline">U&gt;2h</span> 时为 <span data-tex="inline">4h</span>，否则为 1，第二个在 <span data-tex="inline">1-U&gt;2h</span> 时为 <span data-tex="inline">4h</span>，否则为 1。两者分别是 <span data-tex="inline">-\Phi^{-1}(U)</span> 和 <span data-tex="inline">\Phi^{-1}(U)</span> 的非降函数。若去掉 <span data-tex="inline">V</span>，改取 <span data-tex="inline">h=q/6</span> 就是六维构造，每侧的积分是 <span data-tex="inline">3h</span>。</p>
+<p>对于七维，<span data-tex="inline">h=q/7</span>，<span data-tex="inline">0&lt;q&lt;1/2</span>。仅在两端 <span data-tex="inline">U\le5h</span> 或 <span data-tex="inline">1-U\le5h</span> 需要计算新增的交叉项。例如左端用 <span data-tex="inline">t=U/h</span>。基线为双真零块单独的 FDP 加 <span data-tex="inline">\mathbf1_{V\le h}</span>。在 <span data-tex="inline">0&lt;t\le2</span> 上，<span data-tex="inline">V\le4h</span> 时实际 FDP 为 <span data-tex="inline">3/4</span>，否则为 1，故相对基线的积分差为 <span data-tex="inline">-4h^2</span>。在 <span data-tex="inline">2&lt;t\le4</span> 上，<span data-tex="inline">V\le5h</span> 时 FDP 为 <span data-tex="inline">3/5</span>，否则为 <span data-tex="inline">1/2</span>，积分差为 <span data-tex="inline">-h^2</span>。在 <span data-tex="inline">4&lt;t\le5</span> 上，<span data-tex="inline">V\le5h</span> 时 FDP 为 <span data-tex="inline">3/5</span>，否则为 0，积分差为 <span data-tex="inline">2h^2</span>。右端同理。因此</p>
+<div data-tex="display">\mathrm{FDR}=7h-6h^2=q-6q^2/49 .</div>
+<p>这个例子表明，七维三组方向下混合构型的首项可以达到名义水平。要排除此类反例，需要进一步比较次阶项。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

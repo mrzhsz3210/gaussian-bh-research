@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六条边分别定价与零期望的有向项 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　有向项的期望恒为零</a><a class="subitem" href="#s2">2　两类证书</a><a class="subitem" href="#s3">3　应用到距离格</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/independent.md">Markdown ↗</a></div><div class="source-path">night/six/independent.md</div></div><section lang="zh-CN" data-source="night/six/independent.md"><h1>六条边分别定价与零期望的有向项</h1>
+<p><strong>结论。</strong> 在<a href="night--six--repeats.html">双副本和三副本投影核验</a>剩下的 2351 类中，以下两类路径不等式可再排除 1161 类。具体格号见<a href="../night/six/uncleared.csv">剩余表</a>。这里研究的仍是 <span data-tex="inline">q\downarrow0</span> 时的首项，未对单个固定水平给出保证。</p>
+<h2 id="s1">1　有向项的期望恒为零</h2>
+<p>固定四个真零的标签。对 <span data-tex="inline">0&lt;u\le1</span> 令</p>
+<div data-tex="display">B_u(x,y)=\min(\min(x,y),u\max(x,y)),\qquad
+ D_u(x,y)=\min(y,ux)-\min(x,uy).</div>
+<p>若 <span data-tex="inline">x\ge y</span>，则 <span data-tex="inline">D_u=B_u-u\min(x,y)</span>，交换两个自变量时 <span data-tex="inline">D_u</span> 变号。无须假设在当前锚点下 <span data-tex="inline">(w_i,w_j)</span> 本身可交换。因按 <span data-tex="inline">w_i</span> 作指数倾斜后 <span data-tex="inline">\log(w_j/w_i)</span> 服从 <span data-tex="inline">N(-d_{ij}^2/2,d_{ij}^2)</span>，按 <span data-tex="inline">w_j</span> 倾斜后 <span data-tex="inline">\log(w_i/w_j)</span> 有相同分布，故</p>
+<div data-tex="display">\mathbb E\min(w_j,u w_i)=\mathbb E\min(w_i,u w_j),\qquad
+ \mathbb E D_u(w_i,w_j)=0 .</div>
+<p>更明确地，权重可写为 <span data-tex="inline">w_i=\exp(a_i^\top Z-\|a_i\|^2/2)</span>，倾斜将 <span data-tex="inline">Z</span> 平移 <span data-tex="inline">a_i</span>，两方向间距正是 <span data-tex="inline">\|a_i-a_j\|</span>。以上等式也包括 <span data-tex="inline">d_{ij}=0</span>。</p>
+<p>对每个有序书写的无向边 <span data-tex="inline">i&lt;j</span>，分别选系数 <span data-tex="inline">c_{ij,u},e_{ij,u}</span>。定义</p>
+<div data-tex="display">P(w)=\sum_{i&lt;j}\left(\sum_u c_{ij,u} B_u(w_i,w_j)
+                   +\sum_{u&lt;1} e_{ij,u} D_u(w_i,w_j)\right).</div>
+<p>这样可以在路径上区分哪一个权重大。取期望时只需按每条边的 <span data-tex="inline">c</span> 计算 <span data-tex="inline">g_c(d)</span>，不再出现有向项。</p>
+<h2 id="s2">2　两类证书</h2>
+<p><a href="../night/six/coefficients.csv">第一张系数表</a>中每一行都满足</p>
+<div data-tex="display">I\le\frac{11}6\sum_iw_i+P(w).\tag{1}</div>
+<p>副本系数表依次取 <span data-tex="inline">\mu=1,3/4,1/2</span>，对应 <a href="../night/six/duo.csv">duo.csv</a>、<a href="../night/six/mu3.csv">mu3.csv</a> 与 <a href="../night/six/mu2.csv">mu2.csv</a>。每一行都满足</p>
+<div data-tex="display">I-\frac{\mu}{2}(J_1^{(2)}+J_2^{(2)})-\mu(I_3+I_4)
+ \le\left(\frac{11}6-\mu\right)(w_1+w_2)+\frac{11}6(1-\mu)(w_3+w_4)+P(w).\tag{2}</div>
+<p>符号同<a href="night--six--repeats.html">副本投影核验</a>。四张表都按 <span data-tex="inline">12,13,14,23,24,34</span> 的顺序存储六条边，每条边 23 个整数。先列以下 12 个节点的 <span data-tex="inline">c</span>，再列去掉节点 1 的 11 个 <span data-tex="inline">e</span>。</p>
+<div data-tex="display">1/6,\ 1/5,\ 1/4,\ 1/3,\ 2/5,\ 1/2,\ 3/5,\ 2/3,\ 3/4,\ 4/5,\ 5/6,\ 1 .</div>
+<p>所有整数均应除以 <span data-tex="inline">10^6</span>。线性规划仅用于寻找候选值。验收时由<a href="../night/six/independent.py">独立路径核算</a>读取这些整数，无需求解器的输出或浮点残差。</p>
+<p>验证采用<a href="night--six--proof.html">间距证明</a>第一节的径向动态规划。<span data-tex="inline">D</span> 的折点仍为上述节点的比例等式，故不引入新顶点。因同一行的六条边一般具有不同的系数，检验 3729 个排好序的顶点时，必须另做全部 24 种标签排列。对排序位置 <span data-tex="inline">i&lt;j</span>，若原标签在该排列下顺序相反，计算 <span data-tex="inline">D</span> 时再乘 <span data-tex="inline">-1</span>。(1) 的左端路径收益只看排序后的权重，(2) 还取决于哪两个位置属于原标签 1 和 2，故额外核算全部 6 个二元子集。</p>
+<p>具体地，令 <span data-tex="inline">D_0</span> 为当前权重的公分母。各 <span data-tex="inline">60D_0 B_u,60D_0 D_u</span> 均为整数。(1) 的分段收益取 60 倍，扣除 <span data-tex="inline">110\sum_i D_0w_i</span>。(2) 的分段收益取 480 倍，令 <span data-tex="inline">k=4\mu</span>，扣除 <span data-tex="inline">D_0\{(880-220k)\sum_iw_i+100k(w_1+w_2)\}</span>。比较前再把收益乘系数表分母 <span data-tex="inline">10^6</span>，(2) 的成对项同时乘 8。每个 <span data-tex="inline">D_0</span> 经检查至多 1000，每个系数整数绝对值至多 <span data-tex="inline">10^7</span>。矩阵乘法的绝对和至多 <span data-tex="inline">8\cdot138\cdot60000\cdot10^7</span>，其余路径计算在 Python 整数上进行，最终比较落在带符号 64 位整数范围内。</p>
+<h2 id="s3">3　应用到距离格</h2>
+<p>设 <span data-tex="inline">H</span> 为各边期望上界之和。程序检查每个 <span data-tex="inline">u&lt;1</span> 的 <span data-tex="inline">c</span> 非正，从而可按<a href="advance--critical--split.html">分簇引理</a>第二节使用格两端点的较大值。各边用 Arb 单独向上取整至 <span data-tex="inline">10^{-6}</span>。对每个距离格遍历 24 种标签排列，选择任意能给出严格不等式的一行即可。</p>
+<p>由 (1)，<span data-tex="inline">\mathbb E I-6\le 4/3+H</span>。由 (2)，</p>
+<div data-tex="display">\mathbb E I-6\le (4-5\mu)/3+H+
+ \frac{\mu}{2}\left[U_2(d_{13},d_{14},d_{34})+
+              U_2(d_{23},d_{24},d_{34})\right].</div>
+<p>这里 <span data-tex="inline">U_2</span> 的输入是对应的下端格号，表值由<a href="../night/six/repeats.py">副本程序</a>复算并检查与<a href="../night/six/duo_bounds.csv">存储的上界表</a>逐行相同。各式乘 <span data-tex="inline">24\cdot10^6</span> 后，右侧上界均为整数。</p>
+<p><a href="../night/six/independent.txt">复算日志</a>给出 (1) 的 69 行排除 991 类，其中最大上界为 <span data-tex="inline">-6184/24000000</span>。对其余格按上面顺序依次使用 (2) 的 6、8、6 行，另排除 78、83、9 类，各阶段最大上界为 <span data-tex="inline">-848/24000000</span>、<span data-tex="inline">-5194/24000000</span>、<span data-tex="inline">-30750/24000000</span>。剩下 1190 类，按最短距离格号 0 至 5 分别有 5、0、40、429、512、204 类。类数只反映这一固定网格的筛选结果。</p>
+<p>复算时先执行 <a href="../night/six/verify.py">verify.py</a> 与 <a href="../night/six/repeats.py">repeats.py</a>，再在本目录运行 <code>py -3.11 -B -u independent.py</code>。程序会重新比较所有系数、顶点与输入距离格，对已有输出表要求逐行相同。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

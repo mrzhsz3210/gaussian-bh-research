@@ -1,0 +1,115 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维在 5% 及邻近水平的全局零最不利性 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　关键简化</a><a class="subitem" href="#s2">2　四个真零的六条边</a><a class="subitem" href="#s3">3　从单点到一小段水平</a><a class="subitem" href="#s4">4　检查的范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../advance/five.md">Markdown ↗</a></div><div class="source-path">advance/five.md</div></div><section lang="zh-CN" data-source="advance/five.md"><h1>五维在 5% 及邻近水平的全局零最不利性</h1>
+<p><strong>定理。</strong> 采用 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 第 2.1 节</a>的单侧模型。五个潜变量联合高斯，各有标准正态边缘，相关矩阵可任意半正定。真零 <span data-tex="inline">p</span> 值取各自坐标的 <span data-tex="inline">\Phi</span> 值，备择取各自坐标的任意 Borel 非降函数，取值于 <span data-tex="inline">[0,1]</span>。矩阵与这些函数都可随 <span data-tex="inline">q</span> 改变。令 <span data-tex="inline">f_{n,5}</span> 为恰 <span data-tex="inline">n</span> 个真零时 BH 错误发现率的上确界，<span data-tex="inline">s_5=f_{5,5}</span>。有</p>
+<div data-tex="display">\boxed{\quad 0.049975\le q\le0.050008
+ \quad\Longrightarrow\quad
+ f_5(q)=\max_{1\le n\le5}f_{n,5}(q)=s_5(q).\quad}</div>
+<p>特别地，<span data-tex="inline">q_0=1/20</span> 时</p>
+<div data-tex="display">f_{4,5}(q_0)\le0.0500975&lt;0.05014615&lt;s_5(q_0).</div>
+<p>这里的差距只针对四真一假与全零之间的比较。所有全零模型中至少有一个超过 5%，所以不能把此结论解读为名义水平控制。</p>
+<h2 id="s1">1　关键简化</h2>
+<p>一、二真零由原文定理 5.2 和 5.3 处理，三真零由<a href="advance--mid--proof.html">五维三真证明</a>及其两端结果处理。这三种情形在每个水平下均不超过 <span data-tex="inline">s_5(q)</span>。全零本身给出反向不等式。故只需处理四个真零和一个备择。</p>
+<p>先固定 <span data-tex="inline">q_0</span>。五个 <span data-tex="inline">p</span> 值各按首次能通过的秩分箱，完全不能通过记为第六箱。五个箱号足以算出实际的错误发现比例 FDP。难点在于这些箱号的联合分布取决于整张相关矩阵，单看各箱出现的频率会放宽过多。</p>
+<p>以下给每个三真零组合的箱号分配一个整数分值，另给每个真零和备择的组合分配分值。这些分值可以为负。先在所有箱号组合上保证加权分值之和盖住实际 FDP，再对每个三元或二元分值单独求期望上界。线性期望允许同一个真零出现在不同组合中。选择哪套表只依赖模型的相关矩阵和确定的备择门槛概率，在看到数据前完成。这样，全联合分布的问题化为有限的整数不等式与至多三维的高斯概率界。</p>
+<p>三元部分由<a href="advance--price--proof.html">条件正态积分与误差估计</a>控制，二元部分见<a href="advance--gate--proof.html">门槛积分</a>。同一套表无法在所有角度下给出足够小的界。下面逐一证明不同表的适用范围合在一起已覆盖全部矩阵。</p>
+<h2 id="s2">2　四个真零的六条边</h2>
+<p>正半定相关矩阵是单位向量的 Gram 矩阵。用</p>
+<div data-tex="display">d_{ij}=32\arccos(\rho_{ij})/\pi</div>
+<p>表示真零对应单位向量间的夹角，以 <span data-tex="inline">\pi/32</span> 为单位。球面三角不等式仍适用于重复方向和反向。重排标号使 <span data-tex="inline">a=d_{12}</span> 为最短边，其余边依次写为 <span data-tex="inline">b=d_{13},c=d_{14},d=d_{23},e=d_{24},f=d_{34}</span>。三角形的直径指其最长边。按下面顺序处理，已被覆盖的配置不必再考虑。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th>所用结果</th>
+<th>FDR 的有理上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>有一个三角形直径至多 5</td>
+<td><a href="advance--close--mixed--proof.html">三个相近真零</a>，含<a href="advance--close--proof.html">紧密聚类</a></td>
+<td><span data-tex="inline">39997/800000</span></td>
+</tr>
+<tr>
+<td>两条无公共顶点的边都至多 5</td>
+<td><a href="advance--close--dual--proof.html">两对真零的第二部分</a></td>
+<td><span data-tex="inline">59963/1200000</span></td>
+</tr>
+<tr>
+<td>余下配置中 <span data-tex="inline">a\le2</span></td>
+<td><a href="advance--thin--proof.html">一条极短边</a></td>
+<td><span data-tex="inline">20039/400000</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">2&lt;a\le4</span>，至少两条边不超过 5</td>
+<td><a href="advance--star--proof.html">星形，取 <span data-tex="inline">m=2</span></a></td>
+<td><span data-tex="inline">80139/1600000</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">2&lt;a\le4</span>，仅一条边不超过 5</td>
+<td><a href="advance--bridge--proof.html">中间角度 A</a></td>
+<td><span data-tex="inline">15029/300000</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">4&lt;a\le7</span></td>
+<td><a href="advance--bridge--proof.html">中间角度 B、C、D</a></td>
+<td>统一用 <span data-tex="inline">15029/300000</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">a&gt;7</span></td>
+<td><a href="advance--seven32--proof.html">六边都至少为 7</a></td>
+<td><span data-tex="inline">300581/6000000</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>极短边。</strong> 排除前两行后，若 <span data-tex="inline">a\le2</span>，则 <span data-tex="inline">f&gt;5</span>。在三角形 123 中，<span data-tex="inline">b,d</span> 至少一条大于 5，且 <span data-tex="inline">|b-d|\le a</span>，所以两条都大于 3。三角形 124 同理。这正满足第三行的全部条件，包括每个含 12 的三角形最大边至少为 5。</p>
+<p><strong>最短边在 2 和 4 之间。</strong> 把长度不超过 5 的边标出。任意两条标记边相交，且不含三角形。若有两条或更多，则它们都通过同一个顶点。确实，先取两条相交边，任何不含其交点却与两条边都相交的第三条边只可能闭合三角形。以交点为中心，其余三个叶子之间的边都大于 5，所有中心边大于 2，且至少两条中心边至多 5。若只有 12 被标出，含 12 的三元组最短边在 <span data-tex="inline">[2,4]</span>，第二短边大于 5，含 34 的三元组所有边都大于 5。由此得到星形或 A。</p>
+<p><strong>最短边在 4 和 7 之间。</strong> 若每个三角形都有一条边至多 7，则每个三角形的最短边都在 <span data-tex="inline">[4,7]</span>，用 C。否则取三条边都大于 7 的三角形为叶组，第四点为中心。至少一条中心边至多 7。只有一条时，取该边及其对边作两组，分别满足 B 的条件。至少两条时，每个含中心的三角形都有一条边至多 7，还有一条叶边大于 7，故用 D。其余 <span data-tex="inline">a&gt;7</span> 的情况直接属于末行。</p>
+<p>这些论证允许并列最短边。把六个实角分别向上取整，是否不大于整数阈值的判断不变，三角不等式也保留，因为 <span data-tex="inline">\lceil x+y\rceil\le\lceil x\rceil+\lceil y\rceil</span>。<a href="../advance/bridge/Cover.lean">Lean 4 分类</a>检查了所用整数标签的析取覆盖。实角到标签的转化、重标和各分支如何调用表格由本节说明。</p>
+<p>表中最大的有理上界是 <span data-tex="inline">20039/400000</span>。对每个模型取统一上界后再取上确界，得到 <span data-tex="inline">f_{4,5}(q_0)\le0.0500975</span>。仅用<a href="advance--bridge--proof.html">两组重复坐标</a>已有 <span data-tex="inline">s_5(q_0)&gt;0.05011532</span>。为了扩大适用水平，另用<a href="advance--strong--proof.html">等相关系数为 <span data-tex="inline">-1/7</span> 的五维全零矩阵</a>，它给出的严格下界为 <span data-tex="inline">0.05014615</span>。</p>
+<h2 id="s3">3　从单点到一小段水平</h2>
+<p><a href="advance--variation.html">水平变化引理</a>在 <span data-tex="inline">n=4,K=5</span> 给出</p>
+<div data-tex="display">f_{4,5}(q)\le0.0500975+
+ \begin{cases}
+ (23/25)(q_0-q),&amp;0&lt;q\le q_0,\\
+ (32/5)(q-q_0),&amp;q_0&lt;q\le1/3 .
+ \end{cases}</div>
+<p>对同一全零矩阵，BH 至少一次拒绝的事件随水平扩张。用上式在每段最远端取上界，用<a href="../advance/strong/verify.txt">等相关证书</a>在左端取下界，得到下表。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>闭区间</th>
+<th style="text-align:right">四真一假最多</th>
+<th style="text-align:right">全零上确界严格大于</th>
+<th style="text-align:right">至少保留的差距</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">[0.049975,0.05]</span></td>
+<td style="text-align:right">0.05012050</td>
+<td style="text-align:right">0.05012098</td>
+<td style="text-align:right">0.00000048</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[0.05,0.050007]</span></td>
+<td style="text-align:right">0.05014230</td>
+<td style="text-align:right">0.05014615</td>
+<td style="text-align:right">0.00000385</td>
+</tr>
+<tr>
+<td><span data-tex="inline">[0.050007,0.050008]</span></td>
+<td style="text-align:right">0.05014870</td>
+<td style="text-align:right">0.05015320</td>
+<td style="text-align:right">0.00000450</td>
+</tr>
+</tbody>
+</table></div>
+<p>这证明了定理。此处用到的是全零越界事件的单调性，混合模型的 FDR 可以随水平升高而降低。以上区间未主张最宽，也未将其与<a href="../../research/next/general/one5.md">充分小水平结论</a>之间的空白区间视为已覆盖。</p>
+<h2 id="s4">4　检查的范围</h2>
+<p><a href="../advance/bridge/audit.py">独立检查脚本</a>用五个箱号的全部 <span data-tex="inline">6^5</span> 种取值重新计数，直接求出最后满足人数条件的秩。主证明 76 组分值共 590,976 次逐点比较均通过。另核对三元初始格数、各层父子数、计数、目标和严格余量。共 166 条三元不等式，6,210,004 个角度盒，含细分前的父盒，见<a href="../advance/bridge/audit.txt">日志</a>。额外的星形 <span data-tex="inline">m=1</span> 和最小边至少 8 的独立结果未计入。这里没有把每个盒当成一次随机试验。</p>
+<p><a href="../advance/bridge/summary.py">数值合并脚本</a>读取各分支上界和全零下界，逐一用有理数比较，结果见<a href="../advance/bridge/summary.txt">记录</a>。检查日志本身不能验证高斯积分。复算全部四真一假的积分，请在解压目录运行第二条命令。第一条另含全零积分、组合核对与新增 Lean 文件。三真二假等其他分支的全部连续证书另见<a href="advance--README.html">总说明</a>。</p>
+<pre><code class="language-powershell">py -3.11 -B advance/recheck.py
+py -3.11 -B advance/recheck.py --five
+</code></pre>
+<p><a href="../advance/bridge/lean.txt">Lean 运行记录</a>还包括全零下界的逐点比较及水平变化的若干秩引理。证明需要人工核查的部分包括各证书适用范围、条件高斯积分与舍入误差、程序和数学公式的一致性。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

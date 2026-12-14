@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维五真零，允许一对真零任意相关 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　分组和切点</a><a class="subitem" href="#s2">2　型内平均与角度项</a><a class="subitem" href="#s3">3　核验范围和复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/mixed/pair/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/mixed/pair/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/mixed/pair/proof.md"><h1>六维五真零，允许一对真零任意相关</h1>
+<p>采用<a href="night--finite6--proof.html">原模型</a>，五个真零值为 <span data-tex="inline">\Phi(X_i)</span>，备择值为 <span data-tex="inline">a(Y)</span>，其中 <span data-tex="inline">a</span> 非降、Borel 可测，六个潜变量联合中心高斯，方差为一，相关矩阵可奇异。记 <span data-tex="inline">t_{ij}=\arccos(\rho_{ij})/\pi</span>。</p>
+<p><strong>定理。</strong> 若十个真零对中至少九对满足</p>
+<div data-tex="display">t_{ij}\ge 7/16,\qquad\text{即}\quad \rho_{ij}\le\cos(7\pi/16)=0.195090322\ldots,</div>
+<p>则对 <span data-tex="inline">0.04999\le q\le0.050002</span>，该族的 FDR 上确界严格小于六维全零上确界 <span data-tex="inline">s_6(q)</span>。余下一对真零可完全重合。真零与备择潜变量的相关系数没有附加限制。</p>
+<h2 id="s1">1　分组和切点</h2>
+<p>若全部真零对都有 <span data-tex="inline">t_{ij}\ge5/32</span>，结论由<a href="night--finite6--wide--proof.html">真零分离证明</a>给出。因此只需考虑两个 <span data-tex="inline">A</span> 点组成一条长度不超过 <span data-tex="inline">5/32</span> 的边，另三个点记为 <span data-tex="inline">B</span>，其余各边长度至少为 <span data-tex="inline">14/32</span>。三元组和二元组各分为三类。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">类号</th>
+<th>三元组</th>
+<th style="text-align:right">数量 <span data-tex="inline">m_j</span></th>
+<th>二元组</th>
+<th style="text-align:right">数量 <span data-tex="inline">n_j</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0</td>
+<td><span data-tex="inline">BBB</span></td>
+<td style="text-align:right">1</td>
+<td><span data-tex="inline">BB</span></td>
+<td style="text-align:right">3</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td><span data-tex="inline">ABB</span></td>
+<td style="text-align:right">6</td>
+<td><span data-tex="inline">AB</span></td>
+<td style="text-align:right">6</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td><span data-tex="inline">AAB</span></td>
+<td style="text-align:right">3</td>
+<td><span data-tex="inline">AA</span></td>
+<td style="text-align:right">1</td>
+</tr>
+</tbody>
+</table></div>
+<p>取 <span data-tex="inline">h=1/120</span>，按<a href="night--finite6--proof.html">原箱号</a>记 <span data-tex="inline">b_i\in\{0,\ldots,6\}</span>，即 <span data-tex="inline">b_i=\min(\{j\in\{0,\ldots,5\}:p_i\le(j+1)h\}\cup\{6\})</span>。存在 <span data-tex="inline">c\in[0,1]</span>，使 <span data-tex="inline">\mathbf1_{\{b_6\ge2\}}=\mathbf1_{\{\Phi(-Y)\le c\}}</span> 几乎处处。定义门槛事件 <span data-tex="inline">D=\mathbf1_{\{\Phi(Z)\le d\}}</span>，按下表选择方向。在末行以补事件表示，避免对接近 1 的切点做稀疏插值。公共边界任选。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><a href="../night/finite6/mixed/pair/triples.txt">三真零</a>及<a href="../night/finite6/mixed/pair/gates.txt">门槛</a>行号</th>
+<th><span data-tex="inline">120000c</span> 范围</th>
+<th><span data-tex="inline">Z</span></th>
+<th><span data-tex="inline">d</span></th>
+<th><span data-tex="inline">D</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1–3</td>
+<td><span data-tex="inline">[0,2400]</span></td>
+<td><span data-tex="inline">-Y</span></td>
+<td><span data-tex="inline">c</span></td>
+<td><span data-tex="inline">\mathbf1_{\{b_6\ge2\}}</span></td>
+</tr>
+<tr>
+<td>4–6</td>
+<td><span data-tex="inline">[2400,3600]</span></td>
+<td><span data-tex="inline">-Y</span></td>
+<td><span data-tex="inline">c</span></td>
+<td>同上</td>
+</tr>
+<tr>
+<td>7–9</td>
+<td><span data-tex="inline">[3600,12000]</span></td>
+<td><span data-tex="inline">-Y</span></td>
+<td><span data-tex="inline">c</span></td>
+<td>同上</td>
+</tr>
+<tr>
+<td>10–12</td>
+<td><span data-tex="inline">[12000,114000]</span></td>
+<td><span data-tex="inline">-Y</span></td>
+<td><span data-tex="inline">c</span></td>
+<td>同上</td>
+</tr>
+<tr>
+<td>13–15</td>
+<td><span data-tex="inline">[114000,120000]</span></td>
+<td><span data-tex="inline">Y</span></td>
+<td><span data-tex="inline">1-c</span></td>
+<td><span data-tex="inline">\mathbf1_{\{b_6&lt;2\}}</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">2　型内平均与角度项</h2>
+<p>表中每段的三行依次对应类号 <span data-tex="inline">0,1,2</span>。三真零价格行含 84 个按字典序给出的非降三元箱号价格 <span data-tex="inline">C_j</span>、33 个角度函数 <span data-tex="inline">P_j</span> 的结点值、一个目标 <span data-tex="inline">U_j</span>。门槛价格行含 <span data-tex="inline">120000d</span> 的两个端点、28 个非降二元箱号价格 <span data-tex="inline">W_j</span>、<span data-tex="inline">L_j</span> 与 <span data-tex="inline">A_j</span> 各 33 个角度结点值、非负整数 <span data-tex="inline">k_j</span> 和目标 <span data-tex="inline">V_j</span>。各价格对称延拓，角度函数在 <span data-tex="inline">i/32</span> 之间线性插值。写 <span data-tex="inline">\mathcal T_j</span> 和 <span data-tex="inline">\mathcal E_j</span> 分别为第 <span data-tex="inline">j</span> 类三元组和二元组。</p>
+<p><a href="../night/finite6/mixed/pair/verify_pair.py">逐点核验</a>以整数穷举每段的 <span data-tex="inline">7^6</span> 个带标号状态，验证</p>
+<div data-tex="display">24000\,\mathrm{FDP}\le
+ \sum_{j=0}^2\left(\frac1{m_j}\sum_{T\in\mathcal T_j} C_j(b_T)
+       +\frac{D}{n_j}\sum_{e\in\mathcal E_j} W_j(b_e)\right).
+ \tag{1}</div>
+<p>拒绝总数按第 <span data-tex="inline">r</span> 小箱号低于 <span data-tex="inline">r</span> 的最大秩计算，空集取零。上式右端分母以 6 清除。</p>
+<p>令 <span data-tex="inline">u_i=\arccos(\operatorname{corr}(X_i,Z))/\pi</span>，<span data-tex="inline">x_i=\cos(\pi u_i)</span>。采用<a href="night--finite6--proof.html">原证明第 3 节</a>的</p>
+<div data-tex="display">M(x,y,r)=\frac{(1-x^2)x_+^4+(1-y^2)y_+^4}{2}
+             +4x_+^2y_+^2(r-xy).</div>
+<p><a href="../night/finite6/mixed/pair/replay.py">连续核验</a>对每行分别证明</p>
+<div data-tex="display">120\,\mathbb E C_j(b_T)-\frac13\sum_{e\subset T,\ |e|=2} P_j(t_e)&lt;U_j ,
+ \tag{2}</div>
+<div data-tex="display">120\,\mathbb E[D W_j(b_i,b_l)]+L_j(t_{il})
+       +\frac{A_j(u_i)+A_j(u_l)}2+k_j M(x_i,x_l,\rho_{il})&lt;V_j .
+ \tag{3}</div>
+<p>按式 (1) 取各类平均。每个 <span data-tex="inline">BBB</span> 三元组有三条 <span data-tex="inline">BB</span> 边，每个 <span data-tex="inline">ABB</span> 有一条 <span data-tex="inline">BB</span>、两条 <span data-tex="inline">AB</span>，每个 <span data-tex="inline">AAB</span> 有两条 <span data-tex="inline">AB</span>、一条 <span data-tex="inline">AA</span>。同类边出现次数相同。因此边角项抵消所需的条件是</p>
+<div data-tex="display">L_0=P_0+P_1/3,\qquad L_1=2(P_1+P_2)/3,\qquad L_2=P_2/3</div>
+<p>分别在相应边的允许区间成立。又有 <span data-tex="inline">A_0=A_2=-A_1/2</span>，故各顶点的角度项也抵消。程序对每个结点及每条边、每个顶点直接检查。最后 <span data-tex="inline">k_j=n_j k_2</span>，故剩余的 <span data-tex="inline">M</span> 项为 <span data-tex="inline">k_2\sum_{i&lt;l}M(x_i,x_l,\rho_{il})</span>。取 Gram 单位向量 <span data-tex="inline">v_i,z</span> 表示 <span data-tex="inline">X_i,Z</span>，此和是</p>
+<div data-tex="display">2k_2\left\|\sum_i(x_i)_+^2(v_i-x_i z)\right\|^2\ge0.</div>
+<p>每段都有 <span data-tex="inline">\sum_j(U_j+V_j)=144265</span>，故中心水平的统一上界为</p>
+<div data-tex="display">\mathrm{FDR}&lt;\frac{144265}{120\cdot24000}=\frac{28853}{576000}.</div>
+<p>这个值大于 <span data-tex="inline">0.05</span>。按<a href="night--finite6--wide--proof.html">真零分离证明的全零下界</a>，取三个重复的 <span data-tex="inline">U</span> 和三个重复的 <span data-tex="inline">V</span>，潜相关为 <span data-tex="inline">-1/5</span>。程序用 Arb 核对 <span data-tex="inline">q=0.04999,0.05</span> 时其拒绝概率分别大于 <span data-tex="inline">0.05010929,0.05011935</span>。<a href="advance--variation.html">水平变化引理</a>保持真零相关不变，下移、上移的单位增量至多分别为 <span data-tex="inline">1,25/3</span>，故包含水平扰动的两个上界分别为 <span data-tex="inline">721469/14400000</span> 和 <span data-tex="inline">144313/2880000</span>，均严格低于相应区间左端的全零下界。</p>
+<h2 id="s3">3　核验范围和复算</h2>
+<p>沿用<a href="night--finite6--wide--proof.html">分离证明的三元和门槛整数核</a>，所有区间端点均为闭端点。三元组类号 0、1 的初始 32 等分格按升序从 14 号开始。类号 2 的最小角格号取 0 至 4，另两角取 14 至 31。门槛类号 0、1 的真零边取 14 至 31，类号 2 取 0 至 4，另外两角不施加新限制。保留三角不等式和周长上界所需的格，所有严格可行内点均被覆盖。各角度区域为凸多面体，且均有严格内点，故闭包包含全部允许退化边界。三真零使用 32768 微格，门槛使用 16384 微格，所有切点均使用局部条件概率插值界。判定均严格通过有限个闭盒，因此严格界对全族统一成立。</p>
+<p>在当前目录使用 Python 3.11、python-flint 和支持 OpenMP 的 GCC。两次 replay 各自在空的临时目录中从头生成所需的积分表并重新编译整数核，保留全部断言和有符号溢出陷阱。audit 命令另行核对随附记录的连续覆盖、角度消项、层次计数和严格余量。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;1&quot;
+py -3.11 -B replay.py truth
+py -3.11 -B replay.py gate
+py -3.11 -B audit.py
+</code></pre>
+<p><a href="../night/finite6/mixed/pair/truth_log.txt">三元记录</a>、<a href="../night/finite6/mixed/pair/gate_log.txt">门槛记录</a>及<a href="../night/finite6/mixed/pair/audit.txt">审计记录</a>包含 588245 个带标号状态、57098 个三元角度盒和 1696610 个门槛角度盒，最深分别为 2048、1024 等分。门槛计 87 个不同切点和 368 次行与切点的组合。以上是计算机辅助证明，未经 Lean 端到端验证或外部审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

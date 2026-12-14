@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维 5% 水平，五真一假，真零两两相关至多 1/\sqrt2 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　箱号、角度与逐点比较</a><a class="subitem" href="#s3">3　两个连续上界如何合并</a><a class="subitem" href="#s4">4　门槛参数的连续插值</a><a class="subitem" href="#s5">5　三元高斯积分</a><a class="subitem" href="#s6">6　门槛程序的角度导数</a><a class="subitem" href="#s7">7　误差与复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/proof.md"><h1>六维 5% 水平，五真一假，真零两两相关至多 <span data-tex="inline">1/\sqrt2</span></h1>
+<h2 id="s1">1　结论</h2>
+<p>设 <span data-tex="inline">X_1,\ldots,X_5,Y</span> 有单位方差、零均值且联合高斯，允许相关矩阵奇异。五项真零取 <span data-tex="inline">p_i=\Phi(X_i)</span>，一项备择取 <span data-tex="inline">p_6=a(Y)</span>，其中 <span data-tex="inline">a</span> 是任意值在 <span data-tex="inline">[0,1]</span> 中的非降 Borel 函数。若</p>
+<div data-tex="display">\operatorname{corr}(X_i,X_j)\le 1/\sqrt2\quad(1\le i&lt;j\le5),</div>
+<p>则 BH 在 <span data-tex="inline">q=1/20</span> 下有</p>
+<div data-tex="display">\mathrm{FDR}&lt;\frac{7999}{160000}=0.04999375&lt;q\le s_6(q).</div>
+<p>这里 <span data-tex="inline">s_6</span> 表示六项全零在所有高斯相关结构下的 FDR 上确界，最后一项由全部真零 <span data-tex="inline">p</span> 值相同的构造给出。允许真零之间有负相关，真零和备择之间没有额外限制。此证明没有覆盖六维所有混合配置。</p>
+<p>本节沿用本项目五维<a href="advance--price--proof.html">三元高斯积分</a>和<a href="advance--one--proof.html">逐点比较</a>。为六维增加三项步骤。第一，备择门槛的价格同时依赖两个真零箱号。第二，在真零对和真零三元组之间分配同一角度函数，并利用从真零方向中扣除备择分量后的 Gram 矩阵。第三，用条件正态分布的导数控制备择切点在相邻结点之间的全部变化。</p>
+<h2 id="s2">2　箱号、角度与逐点比较</h2>
+<p>令 <span data-tex="inline">h=1/120</span>。六项 <span data-tex="inline">p</span> 值的箱号从 0 起，记</p>
+<div data-tex="display">b(p)=\min(\{j-1:1\le j\le6,\ p\le jh\}\cup\{6\}).</div>
+<p>零值落入第 0 箱，临界值归较低的箱。置 <span data-tex="inline">Z=-Y</span>，<span data-tex="inline">D=\mathbf1_{\{p_6&gt;2h\}}</span>。由 <span data-tex="inline">a</span> 的单调性和标准正态边缘的无原子性，存在 <span data-tex="inline">c\in[0,1]</span> 使得 <span data-tex="inline">D=\mathbf1_{\{\Phi(Z)\le c\}}</span> 几乎处处成立。没有使用 <span data-tex="inline">a</span> 在其余五个门槛上的单调性。</p>
+<p>下文角度均除以 <span data-tex="inline">\pi</span>。记真零间角度为 <span data-tex="inline">t_{ij}</span>，真零与 <span data-tex="inline">Z</span> 的角度为 <span data-tex="inline">u_i</span>，对应余弦为 <span data-tex="inline">r_{ij}=\cos(\pi t_{ij}),\ x_i=\cos(\pi u_i)</span>。假设只是 <span data-tex="inline">t_{ij}\ge1/4</span>。在<a href="../night/finite6/triple.txt">三真零价格表</a>与<a href="../night/finite6/gate.txt">带门槛的两真零价格表</a>中选择行号相同的价格。各文件首行给出行数 8 和最小角格号 8。后者表示最小角度为 <span data-tex="inline">8/32</span>。</p>
+<ul>
+<li>三真零价格行依次为 84 个整数 <span data-tex="inline">C(i,j,k)</span>，按 <span data-tex="inline">0\le i\le j\le k\le6</span> 的字典序排列，随后是 33 个函数值 <span data-tex="inline">P(0),P(1/32),\ldots,P(1)</span> 及目标 <span data-tex="inline">U</span>。</li>
+<li>带门槛价格行前两个整数除以 <span data-tex="inline">120000</span> 后给出 <span data-tex="inline">c</span> 的闭区间，接着是 28 个整数 <span data-tex="inline">W(i,j)</span>，按 <span data-tex="inline">0\le i\le j\le6</span> 字典序排列，末尾为同样的 33 个函数值及两个整数 <span data-tex="inline">K\ge0,V</span>。此处 <span data-tex="inline">K</span> 只表示证书的乘数。</li>
+<li>将 <span data-tex="inline">C,W</span> 分别对称延拓，<span data-tex="inline">P</span> 在相邻格点间线性插值。八个 <span data-tex="inline">c</span> 区间依次覆盖 <span data-tex="inline">[0,1]</span>，公共端点任选一行。</li>
+</ul>
+<p><a href="../night/finite6/join.py">整数验证器</a>验证每行下式，其中 <span data-tex="inline">b_i=b(p_i)</span>。</p>
+<div data-tex="display">10\cdot24000\,\mathrm{FDP}
+ \le \sum_{i&lt;j&lt;k} C(b_i,b_j,b_k)
+ + D\sum_{i&lt;j}W(b_i,b_j). \tag{1}</div>
+<p>两边在真零置换下不变，故只枚举 <span data-tex="inline">\binom{11}{5}=462</span> 个非降真零箱号序列，对每种再枚举 7 个备择箱号。六项箱号一起排序，取满足第 <span data-tex="inline">r</span> 项小于 <span data-tex="inline">r</span> 的最大正秩，若无取 0。真零中箱号小于该秩的项即为被拒的真零，分母取 <span data-tex="inline">\max(1,r)</span>。程序清去分母后用整数比较，重复箱号按重数计。合计 <span data-tex="inline">8\times462\times7=25872</span> 种状态。</p>
+<h2 id="s3">3　两个连续上界如何合并</h2>
+<p>固定所取行，程序分别证明</p>
+<div data-tex="display">\frac{\mathbb E C(b_i,b_j,b_k)}{h}
+ -\frac{P(t_{ij})+P(t_{jk})+P(t_{ki})}{3}&lt;U, \tag{2}</div>
+<div data-tex="display">\frac{\mathbb E[D W(b_i,b_j)]}{h}+P(t_{ij})
+  +K M(x_i,x_j,r_{ij})&lt;V. \tag{3}</div>
+<p>其中 <span data-tex="inline">x_+=\max(x,0)</span>，<span data-tex="inline">f(x)=x_+^2</span>，并定义</p>
+<div data-tex="display">M(x,y,r)=\frac{(1-x^2)f(x)^2+(1-y^2)f(y)^2}{2}
+          +4f(x)f(y)(r-xy).</div>
+<p>将相关矩阵实现为单位向量的 Gram 矩阵，用 <span data-tex="inline">v_i</span> 表示真零方向，用 <span data-tex="inline">z</span> 表示 <span data-tex="inline">Z</span> 方向。令 <span data-tex="inline">e_i=f(x_i)(v_i-x_i z)</span>。每个点有四条相邻边，因此</p>
+<div data-tex="display">\sum_{i&lt;j}M(x_i,x_j,r_{ij})
+ =2\sum_i\|e_i\|^2+4\sum_{i&lt;j}\langle e_i,e_j\rangle
+ =2\left\|\sum_i e_i\right\|^2\ge0.</div>
+<p>每条边又恰好属于三个三元组，所以十个式 (2) 与十个式 (3) 相加后 <span data-tex="inline">P</span> 项相消。由 (1) 得</p>
+<div data-tex="display">\mathrm{FDR}&lt;\frac{U+V}{120\cdot24000}.</div>
+<p><a href="../night/finite6/join.txt">逐行有理数记录</a>给出的最大值为 <span data-tex="inline">7999/160000</span>。这里没有把各边际的最坏参数当成能够同时实现的相关矩阵。</p>
+<h2 id="s4">4　门槛参数的连续插值</h2>
+<p>先固定正定的 <span data-tex="inline">(X_i,X_j,Z)</span> 边际，定义 <span data-tex="inline">F(c)=\mathbb E[D W(b_i,b_j)]</span>。令 <span data-tex="inline">z_m=\Phi^{-1}((m+1)h)</span>，<span data-tex="inline">0\le m&lt;6</span>。对于真零 <span data-tex="inline">X_i</span> 定义</p>
+<div data-tex="display">B_{im}(c)=\Pr(X_i\le z_m,\Phi(Z)\le c),\qquad
+ B'_{im}(c)=\Phi\left(\frac{z_m-x_i\Phi^{-1}(c)}{\sqrt{1-x_i^2}}\right).</div>
+<p>置 <span data-tex="inline">\Delta_m(k)=W(m,k)-W(m+1,k)</span>。定义</p>
+<div data-tex="display">A_{im}=\begin{cases}
+  \max(0,\max_k\Delta_m(k)), &amp; x_i\ge0,\\
+  \max(0,\max_k(-\Delta_m(k))), &amp; x_i&lt;0.
+ \end{cases}</div>
+<p>对另一个真零 <span data-tex="inline">X_j</span> 同理。由于 <span data-tex="inline">F'(c)</span> 是条件于 <span data-tex="inline">Z=\Phi^{-1}(c)</span> 的平均价格，条件二维高斯只随 <span data-tex="inline">c</span> 平移，协方差不变。对平移后的两组箱边界分别求导。第一个坐标第 <span data-tex="inline">m</span> 条边界的贡献为</p>
+<div data-tex="display">B''_{im}(c)\,
+ \mathbb E[\Delta_m(b_j)\mid X_i=z_m,\ Z=\Phi^{-1}(c)].</div>
+<p>可由对移动的矩形边界积分直接得到。第二个坐标有对应的一组项。<span data-tex="inline">B''_{im}</span> 的符号与 <span data-tex="inline">x_i</span> 相反，故</p>
+<div data-tex="display">F''(c)\ \ge\ -\sum_{a\in\{i,j\}}\sum_m A_{am}|B''_{am}(c)|.</div>
+<p>对相邻结点 <span data-tex="inline">l&lt;s</span>，<span data-tex="inline">F</span> 在 <span data-tex="inline">[l,s]</span> 上超过两端线性插值的量至多</p>
+<div data-tex="display">\frac{s-l}{4}
+ \sum_{a\in\{i,j\}}\sum_m A_{am}|B'_{am}(l)-B'_{am}(s)|. \tag{4}</div>
+<p>事实上，函数与其弦之差可表示为 <span data-tex="inline">-F''</span> 对非负核
+<span data-tex="inline">(\min(c,v)-l)(s-\max(c,v))/(s-l)</span> 的积分。核的最大值至多 <span data-tex="inline">(s-l)/4</span>，各 <span data-tex="inline">B'_{am}</span> 单调。该式用于内部结点。正定假设仅用于导数，最终可由连续性延到退化边际。</p>
+<p><a href="../night/finite6/gate.cpp">门槛代码</a>在结点处额外加入左右相邻段所需的误差。两真零分别取两侧之大，再相加。角度盒内的 <span data-tex="inline">B'_{am}</span> 用余弦、正弦及分位数的区间求上下界。角格在 <span data-tex="inline">1/2</span> 处有分界点，故在其内部 <span data-tex="inline">x_a</span> 符号恒定。每段的两端都支付足额的 (4)，整个线段即获控制。结点用 <span data-tex="inline">1/120000</span> 作单位，式 (4) 除以 <span data-tex="inline">h</span> 后，每一单位段长对应因子 <span data-tex="inline">1/4000</span>。</p>
+<p>最左、最右结点为 <span data-tex="inline">10/120000</span> 和 <span data-tex="inline">119990/120000</span>。两个余段上直接用
+<span data-tex="inline">|F(c)-F(c')|\le |c-c'|\max|W|</span>。程序在相应结点各额外支付 <span data-tex="inline">\max|W|/100</span> 的归一化误差。结点分布由<a href="../night/finite6/verify.py">驱动程序</a>逐组核对，首尾与每行的区间匹配。</p>
+<h2 id="s5">5　三元高斯积分</h2>
+<p>式 (2) 的<a href="../night/finite6/triple.cpp">三元程序</a>沿用<a href="advance--price--proof.html">五维三元整数核及其误差证明</a>，改为 6 个有限阈值、7 个箱，归一化因子为 120。先排序三条角，按 <span data-tex="inline">1/32</span> 等分起步，最小角格号至少 8。<span data-tex="inline">P</span> 在每个角格内取两个端点之小，恰为线性插值的最小值。式 (2) 清除分母 3 后直接以整数实现。三元价格的三阶混合差分绝对值之和逐行核对，上界为 6019340。三元表在 C++ 内部改从 1 开始编号。</p>
+<p>式 (3) 的<a href="../night/finite6/gate.cpp">门槛程序</a>固定一个内结点，设 <span data-tex="inline">u=u_i\le v=u_j,\ t=t_{ij}</span>，余弦依次为 <span data-tex="inline">x,y,r</span>。可行角域为</p>
+<div data-tex="display">0\le u\le v\le1,\qquad
+ |u-v|\le t\le \min(u+v,2-u-v),\qquad t\ge 1/4.</div>
+<p>设 <span data-tex="inline">T_{mn}=\Pr(X_i\le z_m,X_j\le z_n,Z\le z_c)</span>，<span data-tex="inline">z_c=\Phi^{-1}(c)</span>。令 <span data-tex="inline">D_{mn}=W(m,n)+W(m+1,n+1)-W(m+1,n)-W(m,n+1)</span>。则</p>
+<div data-tex="display">F(c)=cW(6,6)
+ +\sum_m \Delta_m(6)(B_{im}(c)+B_{jm}(c))
+ +\sum_{m,n} D_{mn} T_{mn}.</div>
+<p>所有积分同样除以 <span data-tex="inline">h</span>。固定前两角，从 <span data-tex="inline">t_*=\min(u+v,2-u-v)</span> 开始，以两真零的二元概率增量乘第三坐标条件概率，向较小的 <span data-tex="inline">t</span> 扫描。初值的平面退化公式、分母平方根与条件概率的包围沿用<a href="../../research/round2/mid/sweep_math.md">三元扫描推导</a>。这里把中间坐标设为 <span data-tex="inline">Z</span>，它只有一个有限阈值。</p>
+<p>对初始 <span data-tex="inline">n=32</span> 的层和后续各二分层，若格号为 <span data-tex="inline">a,b,d</span>，保留 <span data-tex="inline">a\le b,\ d+1\ge b-a,\ d\le a+b+1,\ a+b+d&lt;2n</span>，初层再要求 <span data-tex="inline">d\ge8</span>。这些判据包含所有严格内点的下取整格。以 <span data-tex="inline">u,v</span> 格中点为前两基准角，第三角格中点截入 <span data-tex="inline">[(b-a)/n,\min(a+b+1,2n-1-a-b)/n]</span>，此交点仍在原闭格。基点和任一严格可行目标间的线段除基点外都严格可行。有限个通过的闭盒由闭包覆盖全部边界，因为上述凸多面体有严格内点。用含内点的线段逼近也保证了 <span data-tex="inline">u=0,1</span> 等奇异位置的有效性。</p>
+<h2 id="s6">6　门槛程序的角度导数</h2>
+<p>对两个有限阈值 <span data-tex="inline">z,z'</span> 定义正权重</p>
+<div data-tex="display">w(a;z,z')=60\exp\left(-\frac{(z+z')^2}{4(1+\cos\pi a)}
+                        -\frac{(z-z')^2}{4(1-\cos\pi a)}\right).</div>
+<p>以下列出朝角度减小方向的导数，以方便和程序对应。由 Plackett 公式，<span data-tex="inline">F(c)/h</span> 在真零边 <span data-tex="inline">t</span> 上的该导数为</p>
+<div data-tex="display">\sum_{m,n} w(t;z_m,z_n)D_{mn}
+     \Pr(Z\le z_c\mid X_i=z_m,X_j=z_n).</div>
+<p>在门槛边 <span data-tex="inline">u</span> 上为</p>
+<div data-tex="display">\sum_m w(u;z_m,z_c)\left[
+ \Delta_m(6)+\sum_n D_{mn}
+ \Pr(X_j\le z_n\mid X_i=z_m,Z=z_c)\right].</div>
+<p>其中方括号还与 <span data-tex="inline">[-\max(0,\max_k(-\Delta_m(k))),\max(0,\max_k\Delta_m(k))]</span> 取交。门槛边 <span data-tex="inline">v</span> 同理。条件概率在整个角度盒用<a href="advance--mid--proof.html">条件正态区间公式</a>包围，分母下界为零时仍按正定内点的单侧界处理。</p>
+<p>将 <span data-tex="inline">P</span> 的常数斜率按符号加入真零边导数。对 <span data-tex="inline">M</span> 的偏导乘上对应 <span data-tex="inline">\pi\sin(\pi a)</span> 及表内 <span data-tex="inline">K</span> 后一同加入。两项所用偏导为</p>
+<div data-tex="display">M_r=4x_+^2y_+^2,\qquad
+ M_x=2x_+^3-3x_+^5+8x_+y_+^2r-12x_+^2y_+^3.</div>
+<p><span data-tex="inline">M_y</span> 对称给出。先按符号求和，再分别取朝较大、较小角移动的导数上界与可移动距离之积，连同零取最大。三条边的误差之和控制从基点到任一可行点的积分变化，结点插值误差另按第 4 节加入。</p>
+<h2 id="s7">7　误差与复算</h2>
+<p>令角度微格数 <span data-tex="inline">A=16384</span>，二元中点积分格数 <span data-tex="inline">N=65536</span>，整数概率尺度 <span data-tex="inline">P_0=2^{30}</span>，几何尺度 <span data-tex="inline">Q=2^{27}</span>。<a href="../night/finite6/tables.py">公共表</a>与<a href="../night/finite6/gate_tables.py">逐个切点表</a>用 96 位 Arb 检查舍入和中点积分误差。对二元中的任意两个阈值 <span data-tex="inline">z,z'</span>，按<a href="next--five--finite.html">总变差推导</a>令 <span data-tex="inline">a=(z+z')^2/8,\ b=(z-z')^2/8</span>，</p>
+<div data-tex="display">H=\frac{\pi e^{-a-b}}{4h}
+ \max_{\xi\in\{a,b\},\ \xi&gt;0}(\sqrt \xi+1/\sqrt\xi).</div>
+<p>两真零的累积概率使用 <span data-tex="inline">E=2048</span>，带门槛边的累积概率使用 <span data-tex="inline">E'=65536</span>。每项分别验证 <span data-tex="inline">10HP_0/(8N^2)+2</span> 严格小于相应预算，互补分位数用精确符号对称。累积量从同向端点积分，任一单项或整格增量均适用。对三元扫描，每段权重以两真零二元表的端点差给出。<a href="advance--price--proof.html">Abel 求和论证</a>第 2 节同样适用，整条扫描只需 <span data-tex="inline">E+8</span> 的误差。门槛情形的初始平面值最多使用两项门槛二元量、一项真零二元量、一个切点。因此初值与整条扫描合计用 <span data-tex="inline">2E'+2E+10</span>。对应三真零的合计预算为 <span data-tex="inline">4E+8</span>。</p>
+<p>正态分位数绝对值在真零时小于 2.4，各内部门槛结点小于 4。门槛版把平面符号保护从 <span data-tex="inline">16/Q</span> 增至 <span data-tex="inline">32/Q</span>，扫描分子区间扩张从 <span data-tex="inline">256/Q</span> 增至 <span data-tex="inline">512/Q</span>。其余<a href="../../research/next/audit/audit.md">整数核的分母、开方与查表保护</a>不依赖阈值个数。为说明分子保护，设扫描中点和半径为 <span data-tex="inline">m,w</span>，前两角余弦为 <span data-tex="inline">x,y</span>，阈值为 <span data-tex="inline">z_i,z_j,z_c</span>。分子及其区间半径的实数表达式是</p>
+<div data-tex="display">B=(1-m^2)z_c-(x-ym)z_i-(y-xm)z_j,\qquad
+ R=w(|yz_i+xz_j-2mz_c|+w|z_c|).</div>
+<p>余弦与分位数的读数误差小于 <span data-tex="inline">1/Q</span>，<span data-tex="inline">m,w</span> 误差小于 <span data-tex="inline">2/Q</span>。在 <span data-tex="inline">|m|,|w|,|x|,|y|\le1+2/Q</span> 和各分位数绝对值至多 4 的范围，两式对所有输入的偏导绝对值之和各小于 64，绝对值折点取单侧界。代入读数的总扰动不超过 <span data-tex="inline">256/Q</span>。计算 <span data-tex="inline">B</span> 时三处内部整除与最后整除的误差合计小于 <span data-tex="inline">14/Q</span>，<span data-tex="inline">R</span> 两次整除另小于 <span data-tex="inline">3/Q</span>，均被所用保护吸收。<span data-tex="inline">\pi Q</span> 夹在 421657428 与 421657429 之间。程序以 GCC 有符号溢出陷阱复算，保留全部断言。</p>
+<p>在本目录使用 Python 3.11、python-flint 和带 OpenMP 的 GCC。以下两条核验分别重建公共表、编译相应整数程序、核对输入价格与逐点式。所有临时二进制在临时目录中生成。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;2&quot;
+py -3.11 -B verify.py triple
+py -3.11 -B verify.py gate
+</code></pre>
+<p><a href="../night/finite6/triple_log.txt">三真零记录</a>覆盖 1153852 个角度盒，最深 2048 等分。<a href="../night/finite6/gate_log.txt">带门槛记录</a>对 106 个结点逐组核验，累计 4733430 个角度盒，最深 512 等分。盒数包括细分前的父盒。<a href="../night/finite6/propose.py">价格搜索</a>使用浮点数与线性规划，只解释候选值的来源，不参与证明。搜索可能改写价格表，宜在独立副本中运行。以上构成计算机辅助证明，未作 Lean 全程验证。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,18 @@
+PASS angle and Gram terms
+PASS truth rows 15 boxes 57098 depth 2048
+PASS gate row 1 range 0 2400 nodes 19
+PASS gate row 2 range 0 2400 nodes 19
+PASS gate row 3 range 0 2400 nodes 19
+PASS gate row 4 range 2400 3600 nodes 7
+PASS gate row 5 range 2400 3600 nodes 7
+PASS gate row 6 range 2400 3600 nodes 7
+PASS gate row 7 range 3600 12000 nodes 22
+PASS gate row 8 range 3600 12000 nodes 22
+PASS gate row 9 range 3600 12000 nodes 22
+PASS gate row 10 range 12000 114000 nodes 37
+PASS gate row 11 range 12000 114000 nodes 39
+PASS gate row 12 range 12000 114000 nodes 37
+PASS gate row 13 range 0 6000 nodes 37
+PASS gate row 14 range 0 6000 nodes 37
+PASS gate row 15 range 0 6000 nodes 37
+PASS gate rows 15 distinct nodes 87 visits 368 boxes 1696610 depth 1024

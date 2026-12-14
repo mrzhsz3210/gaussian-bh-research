@@ -1,0 +1,12 @@
+PASS 4 <= a+b < 512, pairs 64770 min expected gain/(ab) [0.301194559306227 +/- 4.87e-16]
+PASS large-size inequalities
+K 16 large block 3 coefficient [0.478857790859792 +/- 2.41e-16]
+K 17 large block 4 coefficient [0.482307396807316 +/- 1.55e-16]
+K 18 large block 4 coefficient [0.485335650747474 +/- 3.56e-16]
+K 20 large block 5 coefficient [0.491509805042860 +/- 1.58e-16]
+K 30 large block 9 coefficient [0.517041423638083 +/- 4.50e-16]
+K 40 large block 13 coefficient [0.536853110395599 +/- 2.44e-16]
+K 50 large block 17 coefficient [0.552995394832784 +/- 2.89e-16]
+K 100 large block 38 coefficient [0.606566572831082 +/- 4.27e-16]
+K 200 large block 80 coefficient [0.663747224952005 +/- 4.66e-16]
+K 500 large block 209 coefficient [0.742697663721387 +/- 2.32e-16]

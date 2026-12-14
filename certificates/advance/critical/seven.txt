@@ -1,0 +1,4 @@
+PASS 576 bin states
+PASS normal tail, integration, global-null constants
+PASS fixed matrix: z*(FDR-q)/h > 1/50
+PASS moving rank-two matrix: (FDR-q)/h > 77/10000

@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>等相关构型中给定备择潜变量后的最优低箱 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#four">四维精确值与等号</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　相邻决策的增量</a><a class="subitem" href="#s2">2　两个低秩的统一估计</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　四维精确值与等号</span><a href="../dawn/tight/alt.md">Markdown ↗</a></div><div class="source-path">dawn/tight/alt.md</div></div><section lang="zh-CN" data-source="dawn/tight/alt.md"><h1>等相关构型中给定备择潜变量后的最优低箱</h1>
+<p>令 <span data-tex="inline">0&lt;q\le0.1</span>，<span data-tex="inline">h=q/4</span>，<span data-tex="inline">a_j=\Phi^{-1}(jh)</span>，<span data-tex="inline">m=h/\phi(a_1)</span>。设 <span data-tex="inline">X_1,X_2,X_3,Z</span> 均为标准高斯，任意不同两项的相关均为 <span data-tex="inline">\rho=1-\sigma^2</span>，<span data-tex="inline">0&lt;\sigma&lt;1</span>，真零取 <span data-tex="inline">\Phi(X_i)</span>，备择潜变量为 <span data-tex="inline">Y=-Z</span>。给定 <span data-tex="inline">Z=z</span>，令 <span data-tex="inline">f_k(z)</span> 为强制备择 <span data-tex="inline">P</span> 值通过第 <span data-tex="inline">k</span> 秩且不通过更早秩时的条件期望 FDP，<span data-tex="inline">1\le k\le4</span>，令 <span data-tex="inline">f_5</span> 对应不通过任何秩。<span data-tex="inline">k=1</span> 包含 <span data-tex="inline">P</span> 值为零。这里取高斯条件密度给出的版本。</p>
+<p><strong>引理。</strong> 对任意固定 <span data-tex="inline">C&gt;0</span>，当 <span data-tex="inline">\sigma/m</span> 充分小时，对所有 <span data-tex="inline">z\ge a_3-C\sigma</span> 同时有</p>
+<div data-tex="display">f_1(z)=f_2(z)&gt;f_3(z)&gt;f_4(z).</div>
+<p>所需的 <span data-tex="inline">\sigma/m</span> 上界只依赖 <span data-tex="inline">C</span>。因此若已给定 <span data-tex="inline">t\ge a_3-C\sigma</span> 且备择在 <span data-tex="inline">Z\le t</span> 时大于 <span data-tex="inline">q</span>、在 <span data-tex="inline">Z&gt;t</span> 时至多为 <span data-tex="inline">q</span>，最优必须在 <span data-tex="inline">Z&gt;t</span> 时取不超过 <span data-tex="inline">2h</span> 的值，忽略零概率集。这一条件可由两段常数的单调备择实现。</p>
+<h2 id="s1">1　相邻决策的增量</h2>
+<p>记 <span data-tex="inline">N_j=\#\{i:X_i\le a_j\}</span>，<span data-tex="inline">H=\{N_j&lt;j,\ j=1,2,3\}</span>。对 <span data-tex="inline">k=2,3,4</span> 设</p>
+<div data-tex="display">E_k=\{N_k=k-1,\ N_j\le j-2\text{ 对每个 }j&gt;k\}.</div>
+<p>这里只有 <span data-tex="inline">j\le4</span>。两种决策只改变第 <span data-tex="inline">k</span> 秩的通过数。若有更大秩通过，或第 <span data-tex="inline">k</span> 秩的可拒绝性未变，末秩及真零拒绝数均相同。其余样本恰为 <span data-tex="inline">E_k</span>。此时低箱给出 FDP <span data-tex="inline">(k-1)/k</span>，高箱只能拒绝真零，且恰在 <span data-tex="inline">H</span> 发生时无拒绝。故</p>
+<div data-tex="display">f_k(z)-f_{k+1}(z)=
+ \Pr(E_k\mid Z=z)\left[\Pr(H\mid E_k,Z=z)-1/k\right].
+ \tag{1}</div>
+<p>首秩决策的改变只能增加没有真零的单项拒绝，故 <span data-tex="inline">f_1=f_2</span>。所有 <span data-tex="inline">E_k</span> 的条件概率均严格为正。</p>
+<p>写 <span data-tex="inline">X_i=T+\sigma\epsilon_i</span>，<span data-tex="inline">Z=T+\sigma\epsilon_0</span>，其中 <span data-tex="inline">T\sim N(0,\rho)</span>，四个 <span data-tex="inline">\epsilon_i</span> 独立标准正态，均独立于 <span data-tex="inline">T</span>。由对称性，计算式 (1) 的条件比值时可指定前 <span data-tex="inline">k-1</span> 项为低项。记 <span data-tex="inline">L_k=\{X_i\le a_k,\ 1\le i\le k-1\}</span>，其余 <span data-tex="inline">4-k</span> 项必须都大于 <span data-tex="inline">a_k</span> 且满足 <span data-tex="inline">N_j\le j-2</span> 的高项限制。给定 <span data-tex="inline">T</span> 后，高项条件的概率 <span data-tex="inline">b_k(T)</span> 非降，独立于低项。<span data-tex="inline">H</span> 在 <span data-tex="inline">E_k</span> 内等价于低项从小到大排序后</p>
+<div data-tex="display">H_k=\{X_{(j)}&gt;a_j,\ 1\le j\le k-1\}.</div>
+<p>给定 <span data-tex="inline">T</span> 和 <span data-tex="inline">L_k</span>，低项为截在 <span data-tex="inline">a_k</span> 以下的独立正态。该截断分布随 <span data-tex="inline">T</span> 严格随机增大，因为两个密度之比是严格递增的指数函数。因此 <span data-tex="inline">g_k(T)=\Pr(H_k\mid L_k,T)</span> 递增。它严格递增，例如固定其余低项在 <span data-tex="inline">(a_{k-1},a_k)</span> 内，最后一项是否超过 <span data-tex="inline">a_1</span> 决定 <span data-tex="inline">H_k</span>。用两个同向单调函数的协方差非负，得到</p>
+<div data-tex="display">\Pr(H\mid E_k,Z=z)=
+ \frac{\mathbb E[g_k(T)b_k(T)\mid L_k,Z=z]}
+      {\mathbb E[b_k(T)\mid L_k,Z=z]}
+ \ \ge\ \Pr(H_k\mid L_k,Z=z).
+ \tag{2}</div>
+<p>右端随 <span data-tex="inline">z</span> 非降，因为 <span data-tex="inline">T</span> 的条件密度从 <span data-tex="inline">z</span> 到 <span data-tex="inline">z'&gt;z</span> 仅多出正比于 <span data-tex="inline">\exp((z'-z)T/\sigma^2)</span> 的权重。左端同样严格递增，保留 <span data-tex="inline">b_k(T)</span> 时仍可作上述倾斜。事实上各相邻增量 <span data-tex="inline">f_k-f_{k+1}</span> 恰有一个零点。随 <span data-tex="inline">z\to\pm\infty</span>，倾斜使 <span data-tex="inline">T</span> 分别趋于对应的无穷端点，比较任意固定半直线和相距 1 的另一侧区间即可。<span data-tex="inline">g_k</span> 的两端极限为 0 和 1，因 <span data-tex="inline">T\to+\infty</span> 时各低项的截断分布趋于集中在 <span data-tex="inline">a_k</span>，这一点也可直接比较两个正态尾概率。各条件比值连续，故由 (1) 得到单交叉。此处没有断言三个零点的次序。</p>
+<h2 id="s2">2　两个低秩的统一估计</h2>
+<p>由 (2) 只需在 <span data-tex="inline">z_0=a_3-C\sigma</span> 考虑右端。写</p>
+<div data-tex="display">\mu=\rho z_0,\qquad s=\sqrt{1-\rho^2}=\sigma\sqrt{2-\sigma^2}.</div>
+<p>各 <span data-tex="inline">X_i</span> 给定 <span data-tex="inline">Z=z_0</span> 后边缘为 <span data-tex="inline">N(\mu,s^2)</span>，且条件相关非负。由 Mills 比递减及 <span data-tex="inline">|a_1|m&lt;1</span>，</p>
+<div data-tex="display">a_{j+1}-a_j\ge m\log((j+1)/j),\qquad
+ a_3-C\sigma\le\mu\le a_3+\sigma^2/m .</div>
+<p>第二式用到 <span data-tex="inline">a_3&lt;0</span>。因此 <span data-tex="inline">\sigma/m</span> 充分小时 <span data-tex="inline">\mu\ge a_2</span>，且 <span data-tex="inline">\mu\le a_3+\sigma</span>。</p>
+<p>当 <span data-tex="inline">k=2</span> 时，<span data-tex="inline">H_2</span> 的失败概率在条件 <span data-tex="inline">L_2,Z=z_0</span> 下为</p>
+<div data-tex="display">\frac{\Phi((a_1-\mu)/s)}{\Phi((a_2-\mu)/s)}
+ \le \exp\!\left(-\frac{(m\log2)^2}{4\sigma^2}\right).</div>
+<p>将分子积分平移 <span data-tex="inline">a_2-a_1</span> 并比较密度即可。此上界趋于零。</p>
+<p>当 <span data-tex="inline">k=3</span> 时，两个低项均大于 <span data-tex="inline">a_2</span> 即保证 <span data-tex="inline">H_3</span>。给定 <span data-tex="inline">Z=z_0</span> 时，由公共因子表示和 Jensen 不等式有 <span data-tex="inline">\Pr(L_3\mid Z=z_0)\ge\Phi((a_3-\mu)/s)^2\ge\Phi(-1)^2</span>。故 <span data-tex="inline">H_3</span> 的失败概率在条件 <span data-tex="inline">L_3,Z=z_0</span> 下至多为</p>
+<div data-tex="display">\frac{2\Phi((a_2-\mu)/s)}{\Phi(-1)^2}
+ \le \frac{2}{\Phi(-1)^2}
+ \Phi\!\left(\frac{C-(m/\sigma)\log(3/2)}{\sqrt2}\right).</div>
+<p>右端同样趋于零，且上述两个界仅依赖 <span data-tex="inline">C</span> 和 <span data-tex="inline">\sigma/m</span>。代入 (1)、(2) 即证引理。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#four">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

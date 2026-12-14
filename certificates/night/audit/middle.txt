@@ -1,0 +1,2 @@
+PASS labelled BH replay 79 bands 3980 rows 60054048 labelled inequalities
+PASS exact partition [50000,614000] / 1000000, all U M P gates

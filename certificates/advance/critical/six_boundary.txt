@@ -1,0 +1,1 @@
+PASS 224 coarse states, 350 refined states, minimum loss per mismatch 1/24

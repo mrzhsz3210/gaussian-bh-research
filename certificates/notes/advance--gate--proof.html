@@ -1,0 +1,30 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维四真一假在 q=0.05 的二元不等式 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 二元正态分布函数</a><a class="subitem" href="#s2">2. 带显式余项的积分</a><a class="subitem" href="#s3">3. 覆盖连续的两个参数</a><a class="subitem" href="#s4">4. 运行与结果</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../advance/gate/proof.md">Markdown ↗</a></div><div class="source-path">advance/gate/proof.md</div></div><section lang="zh-CN" data-source="advance/gate/proof.md"><h1>五维四真一假在 <span data-tex="inline">q=0.05</span> 的二元不等式</h1>
+<p><a href="../advance/gate/verify.py">程序</a>直接读取<a href="../advance/one/gates.txt">九行系数</a>。首行为行数。其余每行是 <span data-tex="inline">L,H,S_1,\ldots,S_6,M,R,V</span>，仅 <span data-tex="inline">L,H</span> 需除以一百万。验证目标为</p>
+<div data-tex="display">100\mathbb E[S_b\mathbf1_{\{\Phi(Z)\le c\}}]-M\cos(\pi t)-R\mathbf1_{\{t&lt;1/8\}}&lt;V</div>
+<p>对 <span data-tex="inline">c\in[L,H]/10^6</span>、<span data-tex="inline">0\le t\le1</span> 恒成立。其中 <span data-tex="inline">X,Z</span> 为相关系数 <span data-tex="inline">\rho=\cos(\pi t)</span> 的联合标准正态变量，<span data-tex="inline">b</span> 为 <span data-tex="inline">\Phi(X)</span> 按 <span data-tex="inline">0.01,\ldots,0.05</span> 划成的六箱编号。这是整份证明中的一个二元校验步骤。</p>
+<h2 id="s1">1. 二元正态分布函数</h2>
+<p>置 <span data-tex="inline">p_i=i/100,\ x_i=\Phi^{-1}(p_i),\ y=\Phi^{-1}(c)</span>，<span data-tex="inline">B_i(c,t)=\Pr(X\le x_i,Z\le y)</span>。记 <span data-tex="inline">d_i=S_i-S_{i+1}</span>。除去指示函数扣减的目标左侧为</p>
+<div data-tex="display">F(c,t)=100\left(S_6c+\sum_{i=1}^5d_i B_i(c,t)\right)-M\cos(\pi t).</div>
+<p>当 <span data-tex="inline">c=0,1</span> 时 <span data-tex="inline">B_i=p_i c</span>。相关系数为 <span data-tex="inline">1,-1</span> 时分别用 <span data-tex="inline">\min(c,p_i)</span> 与 <span data-tex="inline">\max(0,c+p_i-1)</span>。其余位置由 Plackett 公式和变量代换得</p>
+<div data-tex="display">B_i(c,t)=p_i c-\frac12\int_{1/2}^{t}f_i(u)\,du,\qquad
+ f_i(u)=\exp\left[-\frac{x_i^2}2-\frac{(y-x_i\cos(\pi u))^2}{2\sin^2(\pi u)}\right].</div>
+<h2 id="s2">2. 带显式余项的积分</h2>
+<p>从 <span data-tex="inline">1/2</span> 向目标角度积分。若 <span data-tex="inline">t&gt;1/2</span>，先作 <span data-tex="inline">u\mapsto1-u</span> 反射，再按下述办法分段。每次将当前端点折半，最后一段在目标处截断。每段 <span data-tex="inline">[a,b]</span> 满足 <span data-tex="inline">0&lt;a&lt;b\le1/2</span>、<span data-tex="inline">b\le2a</span>。令 <span data-tex="inline">m=(a+b)/2,\ h=(b-a)/2</span>。</p>
+<p>在复圆盘 <span data-tex="inline">|z-m|\le2m/3</span> 内，<span data-tex="inline">|\Im z|&lt;\min(\Re z,1-\Re z)</span>，因为 <span data-tex="inline">2\sqrt2/3&lt;1</span>。记 <span data-tex="inline">A=\pi\Re z/2,\ B=\pi\Im z/2</span>。由 <span data-tex="inline">\tan A\ge A&gt;|B|\ge|\tanh B|</span> 及 <span data-tex="inline">\cot A\ge\pi/2-A&gt;|B|</span> 可知 <span data-tex="inline">\sin^2(\pi z/2)</span> 和 <span data-tex="inline">\cos^2(\pi z/2)</span> 的实部均为正。对倒数也成立。再利用恒等式</p>
+<div data-tex="display">f_i(z)=\exp\left[-\frac{(x_i+y)^2}{4(1+\cos(\pi z))}
+                 -\frac{(x_i-y)^2}{4(1-\cos(\pi z))}\right]</div>
+<p>可知被积函数在该圆盘解析且模长不超过 1，反射后同理。</p>
+<p>因 <span data-tex="inline">h/(2m/3)\le1/2</span>，柯西估计给出中心 Taylor 多项式截至 31 次的区间上一致余项至多 <span data-tex="inline">2^{-31}</span>。16 点 Gauss–Legendre 公式对 31 次多项式精确，权重非负且总和为区间长度，故单段误差至多 <span data-tex="inline">2(b-a)2^{-31}</span>。累加时总长度至多 <span data-tex="inline">1/2</span>，积分前另有 <span data-tex="inline">1/2</span>，每个 <span data-tex="inline">B_i</span> 的总截断误差至多 <span data-tex="inline">2^{-32}</span>。代码由 Arb 计算节点、权重和函数值，再显式加入该半径。</p>
+<h2 id="s3">3. 覆盖连续的两个参数</h2>
+<p>程序先将角度分为八个闭区间。首区间始终扣 <span data-tex="inline">R</span>，第二个区间不扣，故在 <span data-tex="inline">t=1/8</span> 处也验证了实际采用的分支。每个参数矩形都用两偏导的区间界</p>
+<div data-tex="display">F_c=100\left(S_6+\sum_{i=1}^5d_i\Phi\left(\frac{x_i-\rho y}{\sin(\pi t)}\right)\right),\qquad
+ F_t=M\pi\sin(\pi t)-50\sum_{i=1}^5d_i f_i(t).</div>
+<p><span data-tex="inline">\rho</span> 取端点包络，正弦取端点及可能的内部极大值。若 <span data-tex="inline">c</span> 触及 0 或 1，则由条件期望直接取 <span data-tex="inline">F_c\in100[\min_i S_i,\max_i S_i]</span>，并用 <span data-tex="inline">0\le f_i\le\exp(-x_i^2/2)</span>。若正弦区间含零，条件概率取 <span data-tex="inline">[0,1]</span>，密度因子的下界取零，上界用分子绝对值下界及正弦上界。这些导数界只须在矩形内部成立，函数连续性将比较延至端点。</p>
+<p>某偏导符号确定时，选该方向的最大端点，不增加误差。否则选最接近中点的下方格点，误差为偏导绝对值上界乘离较远一端的距离。沿坐标方向依次应用中值定理，将两个误差加到所选点的函数值上。若球上界严格通过则接受整个矩形。否则在误差较大的方向二分。整数参数格仅用于记录端点，每个矩形覆盖其全部实数内点；若细到不能分割仍不能通过，程序抛出异常。</p>
+<h2 id="s4">4. 运行与结果</h2>
+<p>在本目录用 PowerShell 运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+py -3.11 -B verify.py
+</code></pre>
+<p><a href="../advance/gate/verify.txt">运行记录</a>中，所有 <span data-tex="inline">9</span> 行均通过。每行上界向上取整至千分之一显示。采用 96 位二进制精度的 Arb 球运算，验证不依赖用于寻找系数的浮点优化。记录中的最小认证余量为第 9 行的 <span data-tex="inline">3996-3992.502=3.498</span>。这里的上界来自自适应划分，只用于验证严格不等式。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

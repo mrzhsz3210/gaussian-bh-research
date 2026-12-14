@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>保留三个真零单项的上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　另选路径证书</a><a class="subitem" href="#s2">2　求取三项之和</a><a class="subitem" href="#s3">3　整数验收</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/leaves.md">Markdown ↗</a></div><div class="source-path">night/six/leaves.md</div></div><section lang="zh-CN" data-source="night/six/leaves.md"><h1>保留三个真零单项的上界</h1>
+<p><a href="night--six--spectrum.html">上一步</a>保留的 1023 个旧格中，可再排除 140 个。此处只处理六维、四个真零与两个有效备择在同一极值簇时的首项。</p>
+<h2 id="s1">1　另选路径证书</h2>
+<p>沿用<a href="night--six--independent.html">六边定价</a>的 <span data-tex="inline">P(w)</span> 以及<a href="night--six--proof.html">投影证明</a>的 <span data-tex="inline">I_i,G_i</span>。对 <span data-tex="inline">k=3,4</span>，令 <span data-tex="inline">\nu=k/4</span>。选定真零 1，只保留其余三项。下式对 <a href="../night/six/leaves3.csv">k=3 的五行</a>及 <a href="../night/six/leaves4.csv">k=4 的三行</a>分别成立。</p>
+<div data-tex="display">I-\nu\sum_{i=2}^4 I_i\le
+ \frac{11}6\left(\sum_{i=1}^4 w_i-\nu\sum_{i=2}^4 w_i\right)+P(w).</div>
+<p>系数表格式、有向项期望为零的理由与六边定价相同。对每个 <span data-tex="inline">k</span>，<a href="../night/six/independent.py">整数路径程序</a>按 3729 个有理顶点、24 种标签排列验证。路径收益乘 240，扣除 <span data-tex="inline">(440-110k)\sum_iD_0w_i+110kD_0w_1</span>，其中 <span data-tex="inline">D_0</span> 是权重公分母。对排序位置中的四种真零 1 的选法分别求最大值。此时各边以 <span data-tex="inline">60D_0</span> 为单位计算，乘系数后再乘 4，与路径收益乘 <span data-tex="inline">10^6</span> 比较。</p>
+<p>若 <span data-tex="inline">H</span> 控制六条边的期望系数和，则</p>
+<div data-tex="display">\mathbb E I-6\le\frac43-\frac52\nu+\nu(G_2+G_3+G_4)+H .</div>
+<p>对每个旧格使用全部标签排列。只需有一行对一个排列的右端严格为负。</p>
+<h2 id="s2">2　求取三项之和</h2>
+<p><a href="../night/six/leaves.py">制表程序</a>仍按<a href="night--six--proof.html">轴投影</a>和<a href="night--six--spectrum.html">四点联合界</a>求每格分值。第二秩切点仍按轴向分面分成三类。第三秩切点 <span data-tex="inline">\log c_3</span> 的十个内部断点改为</p>
+<div data-tex="display">(0,1,2,4,7,12,20,32,52,80)/40.</div>
+<p>原有插值误差包围和两端尾界不变。每个单项还可同时取<a href="night--six--excess.html">远备择的超额界</a>，使用两距离格号较大者。轴向面板和坐标格宽仍为 2，外部截断为 80，最后面板覆盖 <span data-tex="inline">T\ge240</span>。此处所有距离均已乘 20。</p>
+<p><a href="../night/six/leaves.cpp">整数几何程序</a>对每种备择类别组合按单项分值非增选取三个格，允许重复。单项和上界表的三个坐标分别取下端 <span data-tex="inline">30,44,55,70,90</span>，对应原格号 4 至 8。任一坐标更小时直接用 <span data-tex="inline">3\cdot5/6=5/2</span>。表对三条边完全对称，初始值为 <span data-tex="inline">1.4</span>。这只会把较小的上界向上放宽。</p>
+<p>与<a href="night--six--repeats.html">副本程序</a>相同，先按轴向差上界和离轴和上界确定三条边各自可行的最大格号。设三个离轴向量为 <span data-tex="inline">u,v,w</span>，其长度平方上界为 <span data-tex="inline">r,s,t</span>，三条离轴距离平方下界依次为 <span data-tex="inline">a,b,c</span>，对应 <span data-tex="inline">uv,uw,vw</span>。对任意 <span data-tex="inline">p\ge0</span>，有</p>
+<div data-tex="display">\begin{aligned}
+ 0 &amp;\le \|pu+v+w\|^2\\
+ &amp;\le (p+2)(pr+s+t)-p(a+b)-c\\
+ &amp;= rp^2+(2r+s+t-a-b)p+2(s+t)-c.
+\end{aligned}</div>
+<p>当 <span data-tex="inline">a+b+c&gt;3(r+s+t)</span> 时，取 <span data-tex="inline">p=1</span> 矛盾。再令 <span data-tex="inline">D=a+b-2r-s-t</span>。若 <span data-tex="inline">D&gt;0</span> 且 <span data-tex="inline">D^2&gt;4r(2s+2t-c)</span>，取 <span data-tex="inline">p=D/(2r)</span> 矛盾。若 <span data-tex="inline">r=0</span>，令 <span data-tex="inline">p</span> 趋于无穷即可。同样的检查还须对其余两个顶点各做一次。含自由项的边无下界，离轴向量可取零。最后面板的异侧点之间也无下界，可把两侧向量置于互相正交的子空间。</p>
+<p>三项和可更新时，同时提高所有不大于当前格号的表项及其排列。几何必要条件失败时，任何仍可能通过的下级组合都需降低至少一个当前为正的离轴距离平方下界。因此递归分别降低这类边的格号，最低格号无法再降。不低于本次候选分值的已有上界可提前截断。分值降序与沿格号非增的性质保证截断覆盖所有后继组合，细节同<a href="night--six--repeats.html">副本证明</a>第 3 节。</p>
+<h2 id="s3">3　整数验收</h2>
+<p>设 <span data-tex="inline">S</span> 为三项和表值，<span data-tex="inline">C</span> 为六条边费用上界之和，均以 <span data-tex="inline">10^{-6}</span> 为单位。只接受</p>
+<div data-tex="display">16\cdot10^6-15k\cdot10^6/2+3kS+12C&lt;0 .</div>
+<p><a href="../night/six/leaves.txt">日志</a>显示 <span data-tex="inline">k=3</span> 排除 110 类，最大上界 <span data-tex="inline">-4445/12000000</span>。<span data-tex="inline">k=4</span> 再排除 30 类，最大上界 <span data-tex="inline">-9020/12000000</span>。<a href="../night/six/after_leaves.csv">剩余表</a>有 883 类。不同旧格体积不同，以上计数不表示涉及的参数比例。</p>
+<p>本目录运行 <code>py -3.11 -B -u leaves.py</code> 可重制球算术表、以 <code>-ftrapv</code> 编译、检查 <span data-tex="inline">5^3</span> 个几何表项全部出现、复核两组路径及已有剩余表。无需缓存。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

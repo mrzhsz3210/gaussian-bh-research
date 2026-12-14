@@ -1,0 +1,4 @@
+PASS 648 cells, including 800 checks allowing either early signal at rank one
+PASS seven-sym 278 conditional-moment comparisons
+PASS seven-sym-fine 272 conditional-moment comparisons
+PASS 550 level intervals and 465 distinct nodes via conditional moments

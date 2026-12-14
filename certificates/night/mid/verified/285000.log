@@ -1,0 +1,1278 @@
+INPUT 285000 2cbe0384711b217ef45e3d3db500a326064512354d939af2d8e865925f382a55
+PASS level 285000 thresholds 21 max error 177 / 2147483648
+TASK c27a287397ca52ef27c196696a6d5fa6c246878529bb4ddee8788a460e1a8a9f
+rotation 0
+n 32 boxes 28 children 150
+n 64 boxes 150 children 193
+n 128 boxes 193 children 144
+n 256 boxes 144 children 88
+n 512 boxes 88 children 51
+pending 0 count 2 at 0 0 0 deficit -50871239347
+pending 1 count 5 at 0 0 0 deficit -40596131544
+pending 4 count 5 at 0 0 0 deficit -50378463912
+pending 15 count 5 at 0 0 0 deficit -53864969208
+pending 16 count 11 at 0 0 0 deficit -41335094514
+pending 17 count 11 at 0 0 0 deficit -38836721180
+pending 18 count 2 at 0 0 0 deficit -69063641481
+pending 19 count 2 at 0 0 0 deficit -74314415549
+pending 21 count 2 at 0 0 0 deficit -63005276135
+pending 22 count 11 at 0 0 0 deficit -44250892495
+pending 25 count 3 at 0 0 0 deficit -57906833038
+n 1024 boxes 51 children 17
+pending 1 count 1 at 0 0 0 deficit -27835193312
+pending 16 count 4 at 0 0 0 deficit -30572818654
+pending 17 count 4 at 0 0 0 deficit -27926236558
+pending 22 count 4 at 0 0 0 deficit -33607429909
+n 2048 boxes 17 children 0
+OK 0 upper 11564491589 target 13831942176
+OK 1 upper -603743145156 target -603219566789
+OK 2 upper 330442997350 target 332701051650
+OK 3 upper 176664207743 target 177979149778
+OK 4 upper -470509272 target -244813136
+OK 5 upper 928461521129 target 930901949153
+OK 6 upper 446512665664 target 448375258349
+OK 7 upper -1320132568245 target -1319787615486
+OK 8 upper 1819497300307 target 1824959521357
+OK 9 upper -1204941884900 target -1203868595651
+OK 10 upper 728067887324 target 729175925194
+OK 11 upper 244721716627 target 248118113206
+OK 12 upper -489354353906 target -489136645473
+OK 13 upper 2146795587629 target 2150560992067
+OK 14 upper -763610181581 target -762103291970
+OK 15 upper 365476390998 target 365873231560
+OK 16 upper 664532160165 target 664545257324
+OK 17 upper 69004901563 target 69649337155
+OK 18 upper 551980441922 target 552298434527
+OK 19 upper 425868236679 target 426586889256
+OK 20 upper 310135868245 target 311524715397
+OK 21 upper 523287665641 target 523410484494
+OK 22 upper 1767613349799 target 1767673247563
+OK 23 upper -29660214286 target -27786290922
+OK 24 upper 1099616095406 target 1107779439820
+OK 25 upper 2745894767165 target 2746313758212
+OK 26 upper 962905199231 target 980354202599
+OK 27 upper 2721173066576 target 2732481816035
+OK 28 upper 3708196240255 target 3709041415028
+OK 29 upper 4930796924475 target 4941797960712
+OK 30 upper 5920109492720 target 5923131415855
+OK 31 upper 6636595879596 target 6636884113489
+OK 32 upper 6317957876152 target 6329521221402
+OK 33 upper 5616537766220 target 5617971841990
+PASS 34 rows boxes 671
+rotation 1
+n 32 boxes 50 children 275
+n 64 boxes 275 children 208
+n 128 boxes 208 children 123
+n 256 boxes 123 children 93
+n 512 boxes 93 children 56
+pending 0 count 1 at 0 0 0 deficit -53830340486
+pending 1 count 4 at 0 0 0 deficit -42562084950
+pending 4 count 4 at 0 0 0 deficit -53686739796
+pending 15 count 4 at 0 0 0 deficit -54500511663
+pending 16 count 11 at 0 0 0 deficit -41559592459
+pending 17 count 10 at 0 0 0 deficit -39677247405
+pending 18 count 2 at 0 0 0 deficit -69997769320
+pending 19 count 1 at 0 0 0 deficit -74582490744
+pending 21 count 2 at 0 0 0 deficit -64754433956
+pending 22 count 11 at 0 0 0 deficit -43601795534
+pending 25 count 2 at 0 0 0 deficit -58960070542
+n 1024 boxes 56 children 22
+pending 1 count 1 at 0 159 160 deficit -40000690223
+pending 16 count 5 at 0 0 0 deficit -30891645467
+pending 17 count 5 at 0 0 0 deficit -29318568223
+pending 22 count 4 at 0 0 0 deficit -32964414544
+n 2048 boxes 22 children 0
+OK 0 upper 11564252930 target 13831942176
+OK 1 upper -603702585531 target -603219566789
+OK 2 upper 329511355471 target 332701051650
+OK 3 upper 176660824509 target 177979149778
+OK 4 upper -511651669 target -244813136
+OK 5 upper 929690173318 target 930901949153
+OK 6 upper 446651387133 target 448375258349
+OK 7 upper -1320038820939 target -1319787615486
+OK 8 upper 1820099171484 target 1824959521357
+OK 9 upper -1204802028773 target -1203868595651
+OK 10 upper 728067220642 target 729175925194
+OK 11 upper 247859051933 target 248118113206
+OK 12 upper -493825895753 target -489136645473
+OK 13 upper 2150459134286 target 2150560992067
+OK 14 upper -762192765520 target -762103291970
+OK 15 upper 364838486082 target 365873231560
+OK 16 upper 663538948013 target 664545257324
+OK 17 upper 69471136584 target 69649337155
+OK 18 upper 550984746073 target 552298434527
+OK 19 upper 425878832536 target 426586889256
+OK 20 upper 309617519224 target 311524715397
+OK 21 upper 522509191133 target 523410484494
+OK 22 upper 1767609655185 target 1767673247563
+OK 23 upper -27967781251 target -27786290922
+OK 24 upper 1104279639457 target 1107779439820
+OK 25 upper 2745889126683 target 2746313758212
+OK 26 upper 980138922949 target 980354202599
+OK 27 upper 2713294407724 target 2732481816035
+OK 28 upper 3697886852239 target 3709041415028
+OK 29 upper 4931256888008 target 4941797960712
+OK 30 upper 5921543032948 target 5923131415855
+OK 31 upper 6629337685089 target 6636884113489
+OK 32 upper 6317960811516 target 6329521221402
+OK 33 upper 5616371682168 target 5617971841990
+PASS 34 rows boxes 827
+rotation 2
+n 32 boxes 548 children 2633
+n 64 boxes 2633 children 8308
+n 128 boxes 8308 children 17619
+n 256 boxes 17619 children 15025
+n 512 boxes 15025 children 5426
+pending 0 count 48 at 0 300 301 deficit -40458495167
+pending 1 count 38 at 0 300 301 deficit -35184753646
+pending 3 count 43 at 39 266 306 deficit -65975883551
+pending 4 count 24 at 0 308 309 deficit -42949744661
+pending 7 count 30 at 42 256 299 deficit -61224532825
+pending 9 count 206 at 42 257 300 deficit -53238932632
+pending 15 count 412 at 41 254 296 deficit -42788408749
+pending 16 count 357 at 0 0 0 deficit -41559592459
+pending 17 count 5 at 0 0 0 deficit -39677247405
+pending 18 count 1055 at 40 257 298 deficit -23961084611
+pending 19 count 449 at 41 256 298 deficit -39403455324
+pending 20 count 82 at 42 257 300 deficit -59159006549
+pending 21 count 452 at 0 301 301 deficit -39320941419
+pending 22 count 152 at 0 0 0 deficit -43601795534
+pending 25 count 32 at 0 302 302 deficit -37939243502
+n 1024 boxes 5426 children 2072
+pending 16 count 1 at 0 0 0 deficit -30891645467
+pending 17 count 1 at 0 0 0 deficit -29318568223
+pending 18 count 517 at 81 514 596 deficit -23924301834
+pending 22 count 1 at 0 0 0 deficit -32964414544
+n 2048 boxes 2072 children 0
+OK 0 upper 13829707088 target 13831942176
+OK 1 upper -603222488529 target -603219566789
+OK 2 upper 332666111460 target 332701051650
+OK 3 upper 177965449708 target 177979149778
+OK 4 upper -254476518 target -244813136
+OK 5 upper 930843902388 target 930901949153
+OK 6 upper 448347523649 target 448375258349
+OK 7 upper -1319807861379 target -1319787615486
+OK 8 upper 1824956923343 target 1824959521357
+OK 9 upper -1203873288800 target -1203868595651
+OK 10 upper 729156596271 target 729175925194
+OK 11 upper 248080898527 target 248118113206
+OK 12 upper -489144597312 target -489136645473
+OK 13 upper 2150554069217 target 2150560992067
+OK 14 upper -762219517866 target -762103291970
+OK 15 upper 365865459134 target 365873231560
+OK 16 upper 664491729130 target 664545257324
+OK 17 upper 69633466280 target 69649337155
+OK 18 upper 552294786071 target 552298434527
+OK 19 upper 426583296237 target 426586889256
+OK 20 upper 311524348223 target 311524715397
+OK 21 upper 523400834116 target 523410484494
+OK 22 upper 1767657430220 target 1767673247563
+OK 23 upper -28328237139 target -27786290922
+OK 24 upper 1106319492029 target 1107779439820
+OK 25 upper 2746301905321 target 2746313758212
+OK 26 upper 979569954264 target 980354202599
+OK 27 upper 2732424542473 target 2732481816035
+OK 28 upper 3708792055582 target 3709041415028
+OK 29 upper 4941739255747 target 4941797960712
+OK 30 upper 5923057784704 target 5923131415855
+OK 31 upper 6636228870888 target 6636884113489
+OK 32 upper 6329234592963 target 6329521221402
+OK 33 upper 5617777203643 target 5617971841990
+PASS 34 rows boxes 51631
+TASK 65518c04db6f75efacd320a9753a02808ccb381de691dc2eb0a3f74432654b77
+rotation 0
+n 32 boxes 28 children 52
+n 64 boxes 52 children 7
+n 128 boxes 7 children 0
+OK 0 upper 8554991711632 target 8555484659318
+OK 1 upper 11454507517163 target 11455418660290
+PASS 2 rows boxes 87
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 8553693436351 target 8555484659318
+OK 1 upper 11454880033156 target 11455418660290
+PASS 2 rows boxes 50
+rotation 2
+n 32 boxes 548 children 72
+n 64 boxes 72 children 0
+OK 0 upper 8555224715336 target 8555484659318
+OK 1 upper 11454042286257 target 11455418660290
+PASS 2 rows boxes 620
+TASK 38afebe320e930e581c9beec5c1ba82b02b80be7e4ab4680607217b6825ada3d
+rotation 0
+n 32 boxes 28 children 150
+n 64 boxes 150 children 7
+n 128 boxes 7 children 0
+OK 0 upper 8540972453167 target 8544835287908
+PASS 1 rows boxes 185
+rotation 1
+n 32 boxes 50 children 275
+n 64 boxes 275 children 54
+n 128 boxes 54 children 0
+OK 0 upper 8544780658722 target 8544835287908
+PASS 1 rows boxes 379
+rotation 2
+n 32 boxes 548 children 2355
+n 64 boxes 2355 children 314
+n 128 boxes 314 children 0
+OK 0 upper 8544790670013 target 8544835287908
+PASS 1 rows boxes 3217
+TASK e609dfa15d09f77040dda239f60d75a7a4db73ae4d265c3f6a0c12470c299b69
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 15190343778490 target 15194939310735
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 15194888164818 target 15194939310735
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 0
+OK 0 upper 15194785295517 target 15194939310735
+PASS 1 rows boxes 548
+TASK d0b448c4a4d36e469539ce71bc74d712312dc9f8cef5c35daf71f631287d5ead
+rotation 0
+n 32 boxes 28 children 135
+n 64 boxes 135 children 269
+n 128 boxes 269 children 0
+OK 0 upper 5756971208228 target 5757392922869
+PASS 1 rows boxes 432
+rotation 1
+n 32 boxes 50 children 263
+n 64 boxes 263 children 399
+n 128 boxes 399 children 28
+n 256 boxes 28 children 0
+OK 0 upper 5757331523366 target 5757392922869
+PASS 1 rows boxes 740
+rotation 2
+n 32 boxes 548 children 2343
+n 64 boxes 2343 children 1747
+n 128 boxes 1747 children 0
+OK 0 upper 5757369663829 target 5757392922869
+PASS 1 rows boxes 4638
+TASK 7cd97345799a14699b2b982113c8f337cca1c9e0496461f20796fb51983d4882
+rotation 0
+n 32 boxes 28 children 111
+n 64 boxes 111 children 68
+n 128 boxes 68 children 0
+OK 0 upper 7699291153003 target 7699740342878
+OK 1 upper 8124200851546 target 8124246320480
+PASS 2 rows boxes 207
+rotation 1
+n 32 boxes 50 children 205
+n 64 boxes 205 children 116
+n 128 boxes 116 children 0
+OK 0 upper 7699517678496 target 7699740342878
+OK 1 upper 8124190577021 target 8124246320480
+PASS 2 rows boxes 371
+rotation 2
+n 32 boxes 548 children 1251
+n 64 boxes 1251 children 678
+n 128 boxes 678 children 0
+OK 0 upper 7699689007078 target 7699740342878
+OK 1 upper 8124204206040 target 8124246320480
+PASS 2 rows boxes 2477
+TASK 5bd0c0c086992da9b70cf2a320a6430f7e94787d40fa183f58c79c0e5db2889c
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 9226993402164 target 9245245669638
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 54
+n 64 boxes 54 children 0
+OK 0 upper 9243933321620 target 9245245669638
+PASS 1 rows boxes 104
+rotation 2
+n 32 boxes 548 children 736
+n 64 boxes 736 children 0
+OK 0 upper 9245068633759 target 9245245669638
+PASS 1 rows boxes 1284
+TASK 6599304da8e05189bc873a752a70b6aeb33fca1f3834d0e962f8027f510265dd
+rotation 0
+n 32 boxes 28 children 64
+n 64 boxes 64 children 0
+OK 0 upper 7665544034897 target 7673790150475
+OK 1 upper 7758024695500 target 7760086780870
+PASS 2 rows boxes 92
+rotation 1
+n 32 boxes 50 children 133
+n 64 boxes 133 children 0
+OK 0 upper 7669228995605 target 7673790150475
+OK 1 upper 7759425019513 target 7760086780870
+PASS 2 rows boxes 183
+rotation 2
+n 32 boxes 548 children 659
+n 64 boxes 659 children 0
+OK 0 upper 7673124077243 target 7673790150475
+OK 1 upper 7760025238530 target 7760086780870
+PASS 2 rows boxes 1207
+TASK 9a464518c93254033e5bf400b6f575037e32ac199b1e23edb93766e4dcea4c1d
+rotation 0
+n 32 boxes 28 children 68
+n 64 boxes 68 children 0
+OK 0 upper 6648490665819 target 6655122692112
+OK 1 upper 7826696356509 target 7840140676300
+PASS 2 rows boxes 96
+rotation 1
+n 32 boxes 50 children 164
+n 64 boxes 164 children 40
+n 128 boxes 40 children 0
+OK 0 upper 6654028279947 target 6655122692112
+OK 1 upper 7839259919266 target 7840140676300
+PASS 2 rows boxes 254
+rotation 2
+n 32 boxes 548 children 830
+n 64 boxes 830 children 0
+OK 0 upper 6654422595431 target 6655122692112
+OK 1 upper 7840124713307 target 7840140676300
+PASS 2 rows boxes 1378
+TASK cd80e446630224f4e6ec2b6729be41cb57f2f57fbafba7c2b94d4b1a8ec3921d
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 8477828937245 target 8530636126027
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 15
+n 64 boxes 15 children 0
+OK 0 upper 8528005864016 target 8530636126027
+PASS 1 rows boxes 65
+rotation 2
+n 32 boxes 548 children 573
+n 64 boxes 573 children 0
+OK 0 upper 8530485659422 target 8530636126027
+PASS 1 rows boxes 1121
+TASK 20db1fec3e7a656d20ee2efbc5d8faa813924c3b8696609f598fdfcc2e699936
+rotation 0
+n 32 boxes 28 children 28
+n 64 boxes 28 children 0
+OK 0 upper 7836470826665 target 7840018269732
+PASS 1 rows boxes 56
+rotation 1
+n 32 boxes 50 children 113
+n 64 boxes 113 children 0
+OK 0 upper 7835142693627 target 7840018269732
+PASS 1 rows boxes 163
+rotation 2
+n 32 boxes 548 children 617
+n 64 boxes 617 children 0
+OK 0 upper 7839738721007 target 7840018269732
+PASS 1 rows boxes 1165
+TASK 630724a27cb8b46f93468aa896cd03d4faaca420cbeb561fc2e9ed21703a077b
+rotation 0
+n 32 boxes 28 children 30
+n 64 boxes 30 children 0
+OK 0 upper 9436990490108 target 9440484145496
+PASS 1 rows boxes 58
+rotation 1
+n 32 boxes 50 children 103
+n 64 boxes 103 children 0
+OK 0 upper 9437211680729 target 9440484145496
+PASS 1 rows boxes 153
+rotation 2
+n 32 boxes 548 children 637
+n 64 boxes 637 children 0
+OK 0 upper 9440454608307 target 9440484145496
+PASS 1 rows boxes 1185
+TASK 82ae212a23f0f71a3fd883e1fa59930baed2cc625ad2e48605657175c188eb9b
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 12372487236176 target 12434671203778
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 12429595336085 target 12434671203778
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 636
+n 64 boxes 636 children 0
+OK 0 upper 12434510686972 target 12434671203778
+PASS 1 rows boxes 1184
+TASK cfd76cc7c8fc7d5fb265cca2632de9fab83f209a75f84d454d8405b1a6b898af
+rotation 0
+n 32 boxes 28 children 10
+n 64 boxes 10 children 0
+OK 0 upper 7942587095005 target 7947001610108
+PASS 1 rows boxes 38
+rotation 1
+n 32 boxes 50 children 89
+n 64 boxes 89 children 0
+OK 0 upper 7942250981521 target 7947001610108
+PASS 1 rows boxes 139
+rotation 2
+n 32 boxes 548 children 597
+n 64 boxes 597 children 0
+OK 0 upper 7946976185698 target 7947001610108
+PASS 1 rows boxes 1145
+TASK 7d2248d264ae87d8a5c4ebe157fc9a0ee4fb7a6be4ba6c4bdffdbb55817a20b1
+rotation 0
+n 32 boxes 28 children 4
+n 64 boxes 4 children 0
+OK 0 upper 9566177106439 target 9573784897978
+PASS 1 rows boxes 32
+rotation 1
+n 32 boxes 50 children 55
+n 64 boxes 55 children 0
+OK 0 upper 9573064672373 target 9573784897978
+PASS 1 rows boxes 105
+rotation 2
+n 32 boxes 548 children 521
+n 64 boxes 521 children 0
+OK 0 upper 9573754907612 target 9573784897978
+PASS 1 rows boxes 1069
+TASK 6cbb4b094b3f8360f0d3cb58a6987d4085304d2a990548bd14914a9b8d1f1e3b
+rotation 0
+n 32 boxes 28 children 4
+n 64 boxes 4 children 0
+OK 0 upper 7906895740904 target 7913951836766
+OK 1 upper 8040014961767 target 8049333500903
+PASS 2 rows boxes 32
+rotation 1
+n 32 boxes 50 children 63
+n 64 boxes 63 children 0
+OK 0 upper 7913495172635 target 7913951836766
+OK 1 upper 8048775976452 target 8049333500903
+PASS 2 rows boxes 113
+rotation 2
+n 32 boxes 548 children 885
+n 64 boxes 885 children 8
+n 128 boxes 8 children 0
+OK 0 upper 7913255627416 target 7913951836766
+OK 1 upper 8049209444424 target 8049333500903
+PASS 2 rows boxes 1441
+TASK bd0907bd744b83934c0a5bf28459f874cb93927a6e9e738a7fd05ab8e77c9557
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 8639049814013 target 8835795699892
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 8827666230280 target 8835795699892
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 84
+n 64 boxes 84 children 0
+OK 0 upper 8835345096288 target 8835795699892
+PASS 1 rows boxes 632
+TASK 2517aa024a26dcc8573b75bc66c8b682b5880158b1a5471bf5da5ef41479c91c
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 7691062767474 target 7695456113000
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 7695206761954 target 7695456113000
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 402
+n 64 boxes 402 children 0
+OK 0 upper 7695454011232 target 7695456113000
+PASS 1 rows boxes 950
+TASK 8d2cfbfde5fb63a31fcf712944d418d825001b4045686711eeb58fe096069987
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 7672163431581 target 7691783915962
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 7684207739670 target 7691783915962
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 504
+n 64 boxes 504 children 0
+OK 0 upper 7691743260672 target 7691783915962
+PASS 1 rows boxes 1052
+TASK dec5b29e9925362331e3384d05b88832117a9fbe9c8f86c372cd6784588a3e92
+rotation 0
+n 32 boxes 28 children 15
+n 64 boxes 15 children 0
+OK 0 upper 7893977678447 target 7895835664711
+OK 1 upper 8610294254858 target 8610322801754
+OK 2 upper 13815199790252 target 14054477317275
+PASS 3 rows boxes 43
+rotation 1
+n 32 boxes 50 children 3
+n 64 boxes 3 children 0
+OK 0 upper 7876680943572 target 7895835664711
+OK 1 upper 8610294549444 target 8610322801754
+OK 2 upper 14002704561934 target 14054477317275
+PASS 3 rows boxes 53
+rotation 2
+n 32 boxes 548 children 1623
+n 64 boxes 1623 children 48
+n 128 boxes 48 children 0
+OK 0 upper 7895768261923 target 7895835664711
+OK 1 upper 8610309402910 target 8610322801754
+OK 2 upper 14053585669147 target 14054477317275
+PASS 3 rows boxes 2219
+TASK 84f5f5d3cd564f4620a92e81b96dfd0d3321b27b169c522dab30b95dc5bcc1ed
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 6342608538221 target 6368446510006
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 6355116469952 target 6368446510006
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 240
+n 64 boxes 240 children 0
+OK 0 upper 6368071462472 target 6368446510006
+PASS 1 rows boxes 788
+TASK 4c4582d32f55a7e4f45683ce7a8e0f4bc1660c4b67ce95365b360bb0e57ef25a
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 13916293541844 target 14185574751535
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 14016377669256 target 14185574751535
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 0
+OK 0 upper 14185410592559 target 14185574751535
+PASS 1 rows boxes 548
+TASK 009d67d7105591bee8246a22417721b18f6776926775c03971a8739382444134
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 5885869387215 target 5905627276640
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 5902565977635 target 5905627276640
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 0
+OK 0 upper 5905612998908 target 5905627276640
+PASS 1 rows boxes 548
+TASK 69309b3a8204e8a0bac637ba82291cf0e2a7f8b4e126098abb2f1af17ac4b9db
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 7183618730748 target 7229821528571
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 7166975204301 target 7229821528571
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 0
+OK 0 upper 7229188641113 target 7229821528571
+PASS 1 rows boxes 548
+TASK fd5a5b5defa3bb9c7119d6dd9e106682eb38ec0cafa56db487873c343ec0dd7e
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 9478268706401 target 9550160430366
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 9516073257862 target 9550160430366
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 0
+OK 0 upper 9547965065083 target 9550160430366
+PASS 1 rows boxes 548
+TASK 12eae89e0cde88b82fa43849dbdb4980e70615865751f3ef0e9309ee98381847
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 7908856891236 target 7919337725755
+PASS 1 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 7903959511458 target 7919337725755
+PASS 1 rows boxes 50
+rotation 2
+n 32 boxes 548 children 0
+OK 0 upper 7918972272710 target 7919337725755
+PASS 1 rows boxes 548
+TASK afc918867d5028344686c6509bac25a558077e2cf35c59fa8cc6d196c7936f4b
+rotation 0
+n 32 boxes 28 children 0
+OK 0 upper 7492243964471 target 7513682359615
+OK 1 upper 9857518680000 target 10221070829223
+PASS 2 rows boxes 28
+rotation 1
+n 32 boxes 50 children 0
+OK 0 upper 7461718072364 target 7513682359615
+OK 1 upper 9712446912640 target 10221070829223
+PASS 2 rows boxes 50
+rotation 2
+n 32 boxes 548 children 0
+OK 0 upper 7461820571854 target 7513682359615
+OK 1 upper 10113614108579 target 10221070829223
+PASS 2 rows boxes 548
+TASK e9fe684d792f51e7a8ea8a40812851cd2381d9c4be33a795a164b8b3b9d83b11
+rotation 0
+n 32 boxes 2406 children 12321
+n 64 boxes 12321 children 60108
+n 128 boxes 60108 children 73468
+n 256 boxes 73468 children 37250
+n 512 boxes 37250 children 3032
+pending 1 count 1 at 0 79 80 deficit -93656095236
+pending 2 count 93 at 0 325 325 deficit -50871035673
+pending 3 count 22 at 0 80 80 deficit -64065029394
+pending 4 count 19 at 0 80 80 deficit -64923829603
+pending 6 count 141 at 0 80 80 deficit -41672635386
+pending 7 count 68 at 0 80 80 deficit -59079650867
+pending 8 count 43 at 0 80 80 deficit -61311183305
+pending 9 count 99 at 0 80 80 deficit -45878877777
+pending 10 count 71 at 0 318 319 deficit -59081902605
+pending 13 count 23 at 0 80 80 deficit -60580836104
+pending 16 count 597 at 99 100 200 deficit -41751960207
+pending 23 count 57 at 0 339 340 deficit -55650569675
+n 1024 boxes 3032 children 0
+OK 0 upper 2965168215262 target 2965176701681
+OK 1 upper 3163835048277 target 3163842561441
+OK 2 upper 3052572944930 target 3052574991187
+OK 3 upper 3123445810556 target 3123448394022
+OK 4 upper 3131035354037 target 3131037601234
+OK 5 upper 3309986346651 target 3309996003557
+OK 6 upper 3236671922809 target 3236674469363
+OK 7 upper 3282453232049 target 3282454525771
+OK 8 upper 3382084479098 target 3382093472071
+OK 9 upper 3149995154180 target 3150010619265
+OK 10 upper 2991982914232 target 2991983740059
+OK 11 upper 2841912816853 target 2841913287770
+OK 12 upper 3569985244477 target 3569987553853
+OK 13 upper 3713439222533 target 3713448051474
+OK 14 upper 2605286999036 target 2605301391949
+OK 15 upper 3656016138103 target 3656039371112
+OK 16 upper 3488341690983 target 3488342373040
+OK 17 upper 4136233048467 target 4136240337125
+OK 18 upper 3443860668160 target 3443908788879
+OK 19 upper 3438024494792 target 3438033273618
+OK 20 upper 3759456901672 target 3759472921018
+OK 21 upper 3634668588208 target 3634740628291
+OK 22 upper 3547083372176 target 3547097525649
+OK 23 upper 3585894427397 target 3585900407685
+PASS 24 rows boxes 188585
+rotation 1
+n 32 boxes 2384 children 11688
+n 64 boxes 11688 children 60176
+n 128 boxes 60176 children 9231
+n 256 boxes 9231 children 2224
+n 512 boxes 2224 children 634
+pending 2 count 84 at 0 325 325 deficit -50866126347
+pending 3 count 4 at 0 80 80 deficit -64058892919
+pending 4 count 4 at 0 80 80 deficit -64919100299
+pending 6 count 116 at 0 80 80 deficit -41667766394
+pending 7 count 53 at 0 80 80 deficit -59074303056
+pending 8 count 30 at 0 80 80 deficit -61305494727
+pending 9 count 86 at 0 80 80 deficit -45873841370
+pending 10 count 62 at 0 80 80 deficit -59250233575
+pending 13 count 7 at 0 80 80 deficit -60574643298
+pending 16 count 28 at 0 338 339 deficit -57396700744
+pending 23 count 43 at 0 339 340 deficit -56552312091
+n 1024 boxes 634 children 0
+OK 0 upper 2965174730080 target 2965176701681
+OK 1 upper 3163842117555 target 3163842561441
+OK 2 upper 3052559362056 target 3052574991187
+OK 3 upper 3123425523966 target 3123448394022
+OK 4 upper 3131022995531 target 3131037601234
+OK 5 upper 3309995103511 target 3309996003557
+OK 6 upper 3236659138802 target 3236674469363
+OK 7 upper 3282449156613 target 3282454525771
+OK 8 upper 3382082844473 target 3382093472071
+OK 9 upper 3150010491649 target 3150010619265
+OK 10 upper 2991965063601 target 2991983740059
+OK 11 upper 2841910515855 target 2841913287770
+OK 12 upper 3569981287975 target 3569987553853
+OK 13 upper 3713423430695 target 3713448051474
+OK 14 upper 2605269291222 target 2605301391949
+OK 15 upper 3656037235805 target 3656039371112
+OK 16 upper 3488341046453 target 3488342373040
+OK 17 upper 4136186664430 target 4136240337125
+OK 18 upper 3443880610779 target 3443908788879
+OK 19 upper 3438028964216 target 3438033273618
+OK 20 upper 3759465413319 target 3759472921018
+OK 21 upper 3634730284892 target 3634740628291
+OK 22 upper 3547091562913 target 3547097525649
+OK 23 upper 3585873276237 target 3585900407685
+PASS 24 rows boxes 86337
+rotation 2
+n 32 boxes 1886 children 8750
+n 64 boxes 8750 children 29458
+n 128 boxes 29458 children 5259
+n 256 boxes 5259 children 128
+n 512 boxes 128 children 0
+OK 0 upper 2965161816796 target 2965176701681
+OK 1 upper 3163793080552 target 3163842561441
+OK 2 upper 3052529687210 target 3052574991187
+OK 3 upper 3123432148682 target 3123448394022
+OK 4 upper 3131024339231 target 3131037601234
+OK 5 upper 3309986276585 target 3309996003557
+OK 6 upper 3236669867958 target 3236674469363
+OK 7 upper 3282446077967 target 3282454525771
+OK 8 upper 3382088200607 target 3382093472071
+OK 9 upper 3150009171446 target 3150010619265
+OK 10 upper 2991949769055 target 2991983740059
+OK 11 upper 2841817359646 target 2841913287770
+OK 12 upper 3569973429877 target 3569987553853
+OK 13 upper 3713305235290 target 3713448051474
+OK 14 upper 2605167703475 target 2605301391949
+OK 15 upper 3655994010000 target 3656039371112
+OK 16 upper 3488316573064 target 3488342373040
+OK 17 upper 4135866596972 target 4136240337125
+OK 18 upper 3443898711681 target 3443908788879
+OK 19 upper 3438014312842 target 3438033273618
+OK 20 upper 3759448310345 target 3759472921018
+OK 21 upper 3634561812533 target 3634740628291
+OK 22 upper 3547096629996 target 3547097525649
+OK 23 upper 3585780615933 target 3585900407685
+PASS 24 rows boxes 45481
+TASK c554fb785b73fd772df441f45cdaf9112866a65ca90581534af10050b67650b0
+rotation 0
+n 32 boxes 2406 children 4220
+n 64 boxes 4220 children 1050
+n 128 boxes 1050 children 97
+n 256 boxes 97 children 0
+OK 0 upper 2582348907736 target 2582411363745
+OK 1 upper 4756451796275 target 4756474416857
+PASS 2 rows boxes 7773
+rotation 1
+n 32 boxes 2384 children 3790
+n 64 boxes 3790 children 36
+n 128 boxes 36 children 0
+OK 0 upper 2581738935509 target 2582411363745
+OK 1 upper 4756414652523 target 4756474416857
+PASS 2 rows boxes 6210
+rotation 2
+n 32 boxes 1886 children 1040
+n 64 boxes 1040 children 0
+OK 0 upper 2582242583482 target 2582411363745
+OK 1 upper 4755676938332 target 4756474416857
+PASS 2 rows boxes 2926
+TASK faed6fe43af4a2ed5efe181747045d449d20a6aad369eaa449e6107e9ee278c7
+rotation 0
+n 32 boxes 2406 children 8237
+n 64 boxes 8237 children 29539
+n 128 boxes 29539 children 14090
+n 256 boxes 14090 children 0
+OK 0 upper 2356551976450 target 2356571245903
+OK 1 upper 4254486120209 target 4254729894887
+PASS 2 rows boxes 54272
+rotation 1
+n 32 boxes 2384 children 9127
+n 64 boxes 9127 children 25846
+n 128 boxes 25846 children 590
+n 256 boxes 590 children 0
+OK 0 upper 2356552431693 target 2356571245903
+OK 1 upper 4254677289655 target 4254729894887
+PASS 2 rows boxes 37947
+rotation 2
+n 32 boxes 1886 children 5937
+n 64 boxes 5937 children 3350
+n 128 boxes 3350 children 0
+OK 0 upper 2355780442847 target 2356571245903
+OK 1 upper 4254539830322 target 4254729894887
+PASS 2 rows boxes 11173
+TASK e922511ea9a16f4ac9073ef8b154fb5d002a066298a325f9ffc11c37f2949ee1
+rotation 0
+n 32 boxes 2406 children 8583
+n 64 boxes 8583 children 35030
+n 128 boxes 35030 children 38618
+n 256 boxes 38618 children 0
+OK 0 upper 6402471798838 target 6402475535892
+OK 1 upper 3657015040371 target 3657018623655
+PASS 2 rows boxes 84637
+rotation 1
+n 32 boxes 2384 children 9858
+n 64 boxes 9858 children 46776
+n 128 boxes 46776 children 38198
+n 256 boxes 38198 children 388
+n 512 boxes 388 children 0
+OK 0 upper 6402471244338 target 6402475535892
+OK 1 upper 3656995578896 target 3657018623655
+PASS 2 rows boxes 97604
+rotation 2
+n 32 boxes 1886 children 7302
+n 64 boxes 7302 children 22984
+n 128 boxes 22984 children 64
+n 256 boxes 64 children 0
+OK 0 upper 6402459507176 target 6402475535892
+OK 1 upper 3655703504177 target 3657018623655
+PASS 2 rows boxes 32236
+TASK 1b16d2576fa472c15fc06c9ecb72f95bb9ed3f8e36b5a48db4106e591b666316
+rotation 0
+n 32 boxes 2406 children 8257
+n 64 boxes 8257 children 31396
+n 128 boxes 31396 children 40412
+n 256 boxes 40412 children 40288
+n 512 boxes 40288 children 22178
+pending 1 count 2819 at 144 144 241 deficit 1136004676
+n 1024 boxes 22178 children 0
+OK 0 upper 2107227691139 target 2107229067018
+OK 1 upper 7539632333243 target 7539632552017
+OK 2 upper 3647031304393 target 3647103691653
+OK 3 upper 3721611267040 target 3721649291526
+PASS 4 rows boxes 144937
+rotation 1
+n 32 boxes 2384 children 9650
+n 64 boxes 9650 children 45689
+n 128 boxes 45689 children 80672
+n 256 boxes 80672 children 10901
+n 512 boxes 10901 children 844
+pending 0 count 47 at 41 80 120 deficit -26023908597
+pending 1 count 139 at 36 80 117 deficit -57599788097
+n 1024 boxes 844 children 0
+OK 0 upper 2107224408059 target 2107229067018
+OK 1 upper 7539618578073 target 7539632552017
+OK 2 upper 3646525547284 target 3647103691653
+OK 3 upper 3721580188097 target 3721649291526
+PASS 4 rows boxes 150140
+rotation 2
+n 32 boxes 1886 children 7390
+n 64 boxes 7390 children 27749
+n 128 boxes 27749 children 11712
+n 256 boxes 11712 children 53
+n 512 boxes 53 children 0
+OK 0 upper 2107228637498 target 2107229067018
+OK 1 upper 7539602129051 target 7539632552017
+OK 2 upper 3646525547284 target 3647103691653
+OK 3 upper 3716366849452 target 3721649291526
+PASS 4 rows boxes 48790
+TASK 6e0455147a985ca139bc00dd772b63e3f61fb8d88e5abbe2a6d7268a2a1b5079
+rotation 0
+n 32 boxes 2406 children 6471
+n 64 boxes 6471 children 12588
+n 128 boxes 12588 children 15532
+n 256 boxes 15532 children 16904
+n 512 boxes 16904 children 10070
+pending 0 count 1290 at 142 142 240 deficit 576249255
+n 1024 boxes 10070 children 0
+OK 0 upper 4649980504973 target 4649980702752
+OK 1 upper 3543896700061 target 3543914954883
+OK 2 upper 3575729601548 target 3575740662546
+PASS 3 rows boxes 63971
+rotation 1
+n 32 boxes 2384 children 8130
+n 64 boxes 8130 children 17135
+n 128 boxes 17135 children 14092
+n 256 boxes 14092 children 14320
+n 512 boxes 14320 children 2520
+pending 0 count 570 at 39 80 120 deficit -24951600882
+n 1024 boxes 2520 children 16
+pending 0 count 4 at 79 160 240 deficit -24284061358
+n 2048 boxes 16 children 0
+OK 0 upper 4649975994690 target 4649980702752
+OK 1 upper 3543327276441 target 3543914954883
+OK 2 upper 3575407600796 target 3575740662546
+PASS 3 rows boxes 58597
+rotation 2
+n 32 boxes 1886 children 6706
+n 64 boxes 6706 children 13545
+n 128 boxes 13545 children 326
+n 256 boxes 326 children 0
+OK 0 upper 4649973541738 target 4649980702752
+OK 1 upper 3542949175414 target 3543914954883
+OK 2 upper 3575407600796 target 3575740662546
+PASS 3 rows boxes 22463
+TASK 2f696b3619a138b201f38888b4cb7e9262cb6039a44c67b5bca00acca640f2ca
+rotation 0
+n 32 boxes 2406 children 3783
+n 64 boxes 3783 children 2440
+n 128 boxes 2440 children 848
+n 256 boxes 848 children 0
+OK 0 upper 2435765136650 target 2435890701926
+OK 1 upper 1558601580236 target 1558602829529
+OK 2 upper 3761279770445 target 3761309019537
+OK 3 upper 3674600564397 target 3674645169438
+PASS 4 rows boxes 9477
+rotation 1
+n 32 boxes 2384 children 4291
+n 64 boxes 4291 children 2009
+n 128 boxes 2009 children 1136
+n 256 boxes 1136 children 556
+n 512 boxes 556 children 124
+pending 0 count 31 at 45 80 126 deficit -50499767040
+n 1024 boxes 124 children 0
+OK 0 upper 2435756110451 target 2435890701926
+OK 1 upper 1558554790041 target 1558602829529
+OK 2 upper 3761036684919 target 3761309019537
+OK 3 upper 3674437690801 target 3674645169438
+PASS 4 rows boxes 10500
+rotation 2
+n 32 boxes 1886 children 3893
+n 64 boxes 3893 children 2051
+n 128 boxes 2051 children 0
+OK 0 upper 2435526114835 target 2435890701926
+OK 1 upper 1558430789175 target 1558602829529
+OK 2 upper 3761036684919 target 3761309019537
+OK 3 upper 3671553394420 target 3674645169438
+PASS 4 rows boxes 7830
+TASK cd6a384768da6c71ea43297a7b27f719b0b35c9b87b375da4aedbc9aeb18f828
+rotation 0
+n 32 boxes 2406 children 2124
+n 64 boxes 2124 children 58
+n 128 boxes 58 children 0
+OK 0 upper 3021969402741 target 3022707788611
+OK 1 upper 3812124967269 target 3812474964934
+PASS 2 rows boxes 4588
+rotation 1
+n 32 boxes 2384 children 1875
+n 64 boxes 1875 children 554
+n 128 boxes 554 children 317
+n 256 boxes 317 children 104
+n 512 boxes 104 children 0
+OK 0 upper 3022696495685 target 3022707788611
+OK 1 upper 3812142126477 target 3812474964934
+PASS 2 rows boxes 5234
+rotation 2
+n 32 boxes 1886 children 2477
+n 64 boxes 2477 children 522
+n 128 boxes 522 children 13
+n 256 boxes 13 children 0
+OK 0 upper 3022536728461 target 3022707788611
+OK 1 upper 3810754239179 target 3812474964934
+PASS 2 rows boxes 4898
+TASK baecff0983c9d66ed3f0e580235b93b82375bc63a077872e726b340651533d84
+rotation 0
+n 32 boxes 2406 children 1493
+n 64 boxes 1493 children 0
+OK 0 upper 5130479107129 target 5131283327877
+OK 1 upper 3948843388368 target 3948958288183
+PASS 2 rows boxes 3899
+rotation 1
+n 32 boxes 2384 children 1233
+n 64 boxes 1233 children 228
+n 128 boxes 228 children 83
+n 256 boxes 83 children 0
+OK 0 upper 5130946863036 target 5131283327877
+OK 1 upper 3948664638052 target 3948958288183
+PASS 2 rows boxes 3928
+rotation 2
+n 32 boxes 1886 children 2163
+n 64 boxes 2163 children 190
+n 128 boxes 190 children 11
+n 256 boxes 11 children 0
+OK 0 upper 5130565451750 target 5131283327877
+OK 1 upper 3948664638052 target 3948958288183
+PASS 2 rows boxes 4250
+TASK 4074cdb85defaef81412f8cbc563143b395ecd6186bf16a14cb72eff93f77bd8
+rotation 0
+n 32 boxes 2406 children 1599
+n 64 boxes 1599 children 0
+OK 0 upper 5871261675942 target 5871720657321
+OK 1 upper 3727121740456 target 3727157587083
+PASS 2 rows boxes 4005
+rotation 1
+n 32 boxes 2384 children 1385
+n 64 boxes 1385 children 338
+n 128 boxes 338 children 46
+n 256 boxes 46 children 0
+OK 0 upper 5871273022868 target 5871720657321
+OK 1 upper 3726996339750 target 3727157587083
+PASS 2 rows boxes 4153
+rotation 2
+n 32 boxes 1886 children 2715
+n 64 boxes 2715 children 166
+n 128 boxes 166 children 26
+n 256 boxes 26 children 0
+OK 0 upper 5870809536746 target 5871720657321
+OK 1 upper 3726168646310 target 3727157587083
+PASS 2 rows boxes 4793
+TASK 4925709ee14038e56c4d70c7dcf8b21bd8966ed10eef7444dbd75198c8777612
+rotation 0
+n 32 boxes 2406 children 1573
+n 64 boxes 1573 children 0
+OK 0 upper 4641362168473 target 4641779462701
+OK 1 upper 3585395555434 target 3585533187981
+PASS 2 rows boxes 3979
+rotation 1
+n 32 boxes 2384 children 1431
+n 64 boxes 1431 children 293
+n 128 boxes 293 children 26
+n 256 boxes 26 children 0
+OK 0 upper 4641700623471 target 4641779462701
+OK 1 upper 3585490868332 target 3585533187981
+PASS 2 rows boxes 4134
+rotation 2
+n 32 boxes 1886 children 2833
+n 64 boxes 2833 children 197
+n 128 boxes 197 children 22
+n 256 boxes 22 children 0
+OK 0 upper 4641700623471 target 4641779462701
+OK 1 upper 3585327031833 target 3585533187981
+PASS 2 rows boxes 4938
+TASK 3c2c1a71cb5ff833f67d1c1b28d0cfdf1dce2d02576153a99ce3c61ff58815bd
+rotation 0
+n 32 boxes 2406 children 636
+n 64 boxes 636 children 0
+OK 0 upper 3767891919279 target 3768408600477
+PASS 1 rows boxes 3042
+rotation 1
+n 32 boxes 2384 children 1281
+n 64 boxes 1281 children 268
+n 128 boxes 268 children 11
+n 256 boxes 11 children 0
+OK 0 upper 3768055470505 target 3768408600477
+PASS 1 rows boxes 3944
+rotation 2
+n 32 boxes 1886 children 2901
+n 64 boxes 2901 children 272
+n 128 boxes 272 children 23
+n 256 boxes 23 children 0
+OK 0 upper 3768360842919 target 3768408600477
+PASS 1 rows boxes 5082
+TASK 1ceb77827047a58a010633fc4018063fe99126e0a8b229a72784b4376ed2f3d1
+rotation 0
+n 32 boxes 2406 children 1804
+n 64 boxes 1804 children 1052
+n 128 boxes 1052 children 0
+OK 0 upper 3283632241393 target 3283678591451
+OK 1 upper 3521632222125 target 3521636959518
+PASS 2 rows boxes 5262
+rotation 1
+n 32 boxes 2384 children 2309
+n 64 boxes 2309 children 1429
+n 128 boxes 1429 children 1060
+n 256 boxes 1060 children 618
+n 512 boxes 618 children 0
+OK 0 upper 3283569165142 target 3283678591451
+OK 1 upper 3521624460798 target 3521636959518
+PASS 2 rows boxes 7800
+rotation 2
+n 32 boxes 1886 children 2631
+n 64 boxes 2631 children 761
+n 128 boxes 761 children 540
+n 256 boxes 540 children 194
+n 512 boxes 194 children 0
+OK 0 upper 3283615983092 target 3283678591451
+OK 1 upper 3521617212898 target 3521636959518
+PASS 2 rows boxes 6012
+TASK 36ed16ec11c745ed4403c8b64311e4a3aa9a3d2dc54bbce45f2c45319ec3f7fc
+rotation 0
+n 32 boxes 2406 children 482
+n 64 boxes 482 children 0
+OK 0 upper 3085964550691 target 3086604017074
+PASS 1 rows boxes 2888
+rotation 1
+n 32 boxes 2384 children 1217
+n 64 boxes 1217 children 205
+n 128 boxes 205 children 3
+n 256 boxes 3 children 0
+OK 0 upper 3086498942559 target 3086604017074
+PASS 1 rows boxes 3809
+rotation 2
+n 32 boxes 1886 children 2907
+n 64 boxes 2907 children 297
+n 128 boxes 297 children 15
+n 256 boxes 15 children 0
+OK 0 upper 3086535164957 target 3086604017074
+PASS 1 rows boxes 5105
+TASK 7fef77d4f370e9e61027e0db4a1c78ce43d846f534222c9d381e7581b2b9fe0b
+rotation 0
+n 32 boxes 2406 children 859
+n 64 boxes 859 children 0
+OK 0 upper 6097140642495 target 6097438368595
+OK 1 upper 3348478678961 target 3348921292161
+PASS 2 rows boxes 3265
+rotation 1
+n 32 boxes 2384 children 1230
+n 64 boxes 1230 children 120
+n 128 boxes 120 children 0
+OK 0 upper 6097372455139 target 6097438368595
+OK 1 upper 3348911371494 target 3348921292161
+PASS 2 rows boxes 3734
+rotation 2
+n 32 boxes 1886 children 2042
+n 64 boxes 2042 children 424
+n 128 boxes 424 children 160
+n 256 boxes 160 children 0
+OK 0 upper 6097042523253 target 6097438368595
+OK 1 upper 3348911371494 target 3348921292161
+PASS 2 rows boxes 4512
+TASK 052ccaa2aa7e0b7f25213c23788172f63b790238943a243245c3f891e45f6814
+rotation 0
+n 32 boxes 2406 children 778
+n 64 boxes 778 children 0
+OK 0 upper 3772533600298 target 3776120214257
+OK 1 upper 3573488061481 target 3573537344323
+PASS 2 rows boxes 3184
+rotation 1
+n 32 boxes 2384 children 1384
+n 64 boxes 1384 children 91
+n 128 boxes 91 children 0
+OK 0 upper 3775728282047 target 3776120214257
+OK 1 upper 3573129973206 target 3573537344323
+PASS 2 rows boxes 3859
+rotation 2
+n 32 boxes 1886 children 3052
+n 64 boxes 3052 children 415
+n 128 boxes 415 children 20
+n 256 boxes 20 children 0
+OK 0 upper 3775444334663 target 3776120214257
+OK 1 upper 3573485113997 target 3573537344323
+PASS 2 rows boxes 5373
+TASK 29b5ab2033babf8bfe9425682ffb70b39399c3961ded3121503b9d2753f26f60
+rotation 0
+n 32 boxes 2406 children 1488
+n 64 boxes 1488 children 1328
+n 128 boxes 1328 children 0
+OK 0 upper 8297046476441 target 8297084394405
+OK 1 upper 3657220087131 target 3657263436791
+OK 2 upper 3655375982757 target 3655427338272
+PASS 3 rows boxes 5222
+rotation 1
+n 32 boxes 2384 children 2636
+n 64 boxes 2636 children 1554
+n 128 boxes 1554 children 2631
+n 256 boxes 2631 children 0
+OK 0 upper 8296906613324 target 8297084394405
+OK 1 upper 3657223873433 target 3657263436791
+OK 2 upper 3655410155768 target 3655427338272
+PASS 3 rows boxes 9205
+rotation 2
+n 32 boxes 1886 children 7360
+n 64 boxes 7360 children 4534
+n 128 boxes 4534 children 2645
+n 256 boxes 2645 children 1224
+n 512 boxes 1224 children 0
+OK 0 upper 8296885858426 target 8297084394405
+OK 1 upper 3657082897894 target 3657263436791
+OK 2 upper 3655345085509 target 3655427338272
+PASS 3 rows boxes 17649
+TASK d2c466d735218d0dedfc7fc49f1caf68e43e84a6a2e455dcad0cefcb199e4e85
+rotation 0
+n 32 boxes 2406 children 0
+OK 0 upper 2469977313666 target 2472245452603
+OK 1 upper 3516161119653 target 3516373477097
+PASS 2 rows boxes 2406
+rotation 1
+n 32 boxes 2384 children 533
+n 64 boxes 533 children 33
+n 128 boxes 33 children 0
+OK 0 upper 2471559937701 target 2472245452603
+OK 1 upper 3515968929726 target 3516373477097
+PASS 2 rows boxes 2950
+rotation 2
+n 32 boxes 1886 children 3931
+n 64 boxes 3931 children 1965
+n 128 boxes 1965 children 56
+n 256 boxes 56 children 0
+OK 0 upper 2472131870803 target 2472245452603
+OK 1 upper 3516305147408 target 3516373477097
+PASS 2 rows boxes 7838
+TASK 2fd86f9d6108a83162399e4f2a162dce10a74f842c9ca8babed0d6d9aed09055
+rotation 0
+n 32 boxes 2406 children 0
+OK 0 upper 410458162165 target 410674035425
+OK 1 upper 3338820046570 target 3339006360158
+PASS 2 rows boxes 2406
+rotation 1
+n 32 boxes 2384 children 1061
+n 64 boxes 1061 children 121
+n 128 boxes 121 children 0
+OK 0 upper 410417414100 target 410674035425
+OK 1 upper 3338950428387 target 3339006360158
+PASS 2 rows boxes 3566
+rotation 2
+n 32 boxes 1886 children 2792
+n 64 boxes 2792 children 389
+n 128 boxes 389 children 24
+n 256 boxes 24 children 0
+OK 0 upper 410484620328 target 410674035425
+OK 1 upper 3338942365416 target 3339006360158
+PASS 2 rows boxes 5091
+TASK 24c04d9481f14e36c453180ca656b45c10e71f9101f7d0950d48d774f55334cf
+rotation 0
+n 32 boxes 2406 children 9
+n 64 boxes 9 children 0
+OK 0 upper 1587930974250 target 1588225218969
+OK 1 upper 3358801284061 target 3359203443867
+PASS 2 rows boxes 2415
+rotation 1
+n 32 boxes 2384 children 1282
+n 64 boxes 1282 children 436
+n 128 boxes 436 children 576
+n 256 boxes 576 children 0
+OK 0 upper 1587465498574 target 1588225218969
+OK 1 upper 3359188222148 target 3359203443867
+PASS 2 rows boxes 4678
+rotation 2
+n 32 boxes 1886 children 3700
+n 64 boxes 3700 children 938
+n 128 boxes 938 children 490
+n 256 boxes 490 children 0
+OK 0 upper 1588008256385 target 1588225218969
+OK 1 upper 3359158846176 target 3359203443867
+PASS 2 rows boxes 7014
+TASK 655235df7b5fbd58bffe1281a0218d000d9defcbc44e170e2db04d6ebe3f7917
+rotation 0
+n 32 boxes 2406 children 0
+OK 0 upper 1844430499733 target 1844544572227
+OK 1 upper 3618801667764 target 3618827774459
+PASS 2 rows boxes 2406
+rotation 1
+n 32 boxes 2384 children 947
+n 64 boxes 947 children 344
+n 128 boxes 344 children 200
+n 256 boxes 200 children 0
+OK 0 upper 1843889029506 target 1844544572227
+OK 1 upper 3618678599098 target 3618827774459
+PASS 2 rows boxes 3875
+rotation 2
+n 32 boxes 1886 children 3431
+n 64 boxes 3431 children 858
+n 128 boxes 858 children 254
+n 256 boxes 254 children 0
+OK 0 upper 1844342895470 target 1844544572227
+OK 1 upper 3618707757706 target 3618827774459
+PASS 2 rows boxes 6429
+TASK 2e94d96800feed921a25f01457f8f536cf87e190728083fa0c0d5d3063a60ee2
+rotation 0
+n 32 boxes 2406 children 2
+n 64 boxes 2 children 0
+OK 0 upper 5280845792738 target 5284658757500
+OK 1 upper 2776548656780 target 2778629092147
+PASS 2 rows boxes 2408
+rotation 1
+n 32 boxes 2384 children 161
+n 64 boxes 161 children 0
+OK 0 upper 5284544616215 target 5284658757500
+OK 1 upper 2778541692858 target 2778629092147
+PASS 2 rows boxes 2545
+rotation 2
+n 32 boxes 1886 children 881
+n 64 boxes 881 children 80
+n 128 boxes 80 children 0
+OK 0 upper 5284649566825 target 5284658757500
+OK 1 upper 2778395291377 target 2778629092147
+PASS 2 rows boxes 2847
+TASK fe85eca279e9e8f555bb4319227f2de2052e4d8beaa69df2cc76ec5fc885f81f
+rotation 0
+n 32 boxes 1886 children 9182
+n 64 boxes 9182 children 50300
+n 128 boxes 50300 children 271583
+n 256 boxes 271583 children 111396
+n 512 boxes 111396 children 238
+pending 1 count 1 at 80 80 80 deficit -19182289033
+pending 4 count 37 at 80 80 80 deficit 37014202576
+pending 5 count 9 at 80 80 80 deficit 28144298233
+pending 7 count 19 at 80 80 80 deficit 42440979222
+pending 12 count 2 at 80 80 80 deficit -15507167638
+pending 16 count 9 at 80 80 80 deficit 18102784591
+pending 19 count 5 at 80 80 80 deficit 9089126487
+n 1024 boxes 238 children 0
+OK 0 upper 6813145508248 target 6813149571317
+OK 1 upper 8713873333810 target 8713878758227
+OK 2 upper 12639209480990 target 12639212578799
+OK 3 upper 9242665062029 target 9242675131711
+OK 4 upper 7574621955341 target 7574640830447
+OK 5 upper 13560425054138 target 13560444409085
+OK 6 upper 10468814672374 target 10468821722726
+OK 7 upper 10467474002076 target 10467475250479
+OK 8 upper 9984946068796 target 9984948559675
+OK 9 upper 11340230954346 target 11340234079862
+OK 10 upper 9008878128404 target 9008878586953
+OK 11 upper 9829219091117 target 9829247405260
+OK 12 upper 12094500495791 target 12094503351484
+OK 13 upper 12019561946201 target 12019590531907
+OK 14 upper 11322727621780 target 11322729940647
+OK 15 upper 13274983107013 target 13274992292659
+OK 16 upper 13007533665225 target 13007533941719
+OK 17 upper 12763322750039 target 12763332838686
+OK 18 upper 13528225545317 target 13528618701422
+OK 19 upper 12684623643106 target 12684625415503
+OK 20 upper 12550445504369 target 12550467817046
+OK 21 upper 14704571806768 target 14704578599583
+PASS 22 rows boxes 444585
+END 285000

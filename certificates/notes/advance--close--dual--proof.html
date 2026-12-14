@@ -1,0 +1,98 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维 5% 水平下的两对真零 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 几何及门槛</a><a class="subitem" href="#s2">2. 两端对称的三元价格</a><a class="subitem" href="#s3">3. 连续参数核对</a><a class="subitem" href="#s4">4. 汇总</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../advance/close/dual/proof.md">Markdown ↗</a></div><div class="source-path">advance/close/dual/proof.md</div></div><section lang="zh-CN" data-source="advance/close/dual/proof.md"><h1>五维 5% 水平下的两对真零</h1>
+<p><strong>结论。</strong> 取 <span data-tex="inline">K=5,\ q=0.05</span>。四个真零 <span data-tex="inline">P_i=\Phi(X_i)</span> 服从单侧高斯模型，备择是自身潜变量的非降 Borel 函数。如果四真零能分成两对，每对的相关系数都至少为 <span data-tex="inline">\cos(5\pi/32)</span>，则</p>
+<div data-tex="display">\mathrm{FDR}&lt;39997/800000=0.04999625.</div>
+<p>两对之间没有额外的相关限制。允许奇异相关矩阵。下面在<a href="advance--close--mixed--proof.html">三真接近情形</a>以外的部分给出更小的上界 <span data-tex="inline">59963/1200000</span>。</p>
+<h2 id="s1">1. 几何及门槛</h2>
+<p>以下用 <span data-tex="inline">32\arccos(\rho_{ij})/\pi</span> 作角度单位。三元组的直径为其最大边。若某个三元组的直径不超过 5，直接用<a href="advance--close--mixed--proof.html">三真接近情形</a>。以下假设四个三元组的直径都严格大于 5。</p>
+<p>固定一组符合条件的配对，记两对为 <span data-tex="inline">X,Y</span>。每对的内部边称为标记边。四个三元组各自恰含一条标记边。把标记边长度分为 <span data-tex="inline">[0,2]</span> 和 <span data-tex="inline">[2,5]</span> 两档，公共端点可选任一档。若两对不同档，令 <span data-tex="inline">X</span> 在第一档。</p>
+<p>置 <span data-tex="inline">h=0.01</span>。五个 <span data-tex="inline">p</span> 值以 <span data-tex="inline">h,2h,\ldots,5h</span> 为分界放入第 1 至 6 箱，临界值归入较低箱，零归入第一箱。用 <span data-tex="inline">x=(x_1,x_2),\ y=(y_1,y_2)</span> 记两对内各自排序的箱号。记 <span data-tex="inline">D</span> 为备择 <span data-tex="inline">p</span> 值大于 <span data-tex="inline">3h</span> 的指示。若备择潜变量为 <span data-tex="inline">W</span>，则几乎处处 <span data-tex="inline">D=\mathbf1_{\{\Phi(-W)\le s\}}</span>，其中 <span data-tex="inline">s\in[0,1]</span> 为确定常数。这里使用的是<strong>第三个</strong>门槛。</p>
+<h2 id="s2">2. 两端对称的三元价格</h2>
+<p><a href="../advance/close/dual/prices.txt">三元表</a>与<a href="../advance/close/dual/gates.txt">二元表</a>各有八行，首行是行数。三元表每行的 126 个价格按 <span data-tex="inline">(i,j,k)</span> 的字典序排列，<span data-tex="inline">1\le i\le j\le6</span> 为标记边两端的箱号，第三坐标 <span data-tex="inline">1\le k\le6</span> 独立取值。价格记作 <span data-tex="inline">C_m(i,j;k)</span>，只对标记边两端交换保持不变。最后两个整数为零与上界 <span data-tex="inline">g_m</span>。二元表的前两项除以 <span data-tex="inline">10^6</span> 为 <span data-tex="inline">s</span> 的区间端点，接下来的六项为箱号价格 <span data-tex="inline">S_m</span>，末三项为两个零与上界 <span data-tex="inline">v_m</span>。</p>
+<p>按下表选择两行 <span data-tex="inline">(m,n)</span>。同档时令 <span data-tex="inline">d=4</span>，异档时令 <span data-tex="inline">d=2</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>两对所在档</th>
+<th><span data-tex="inline">0\le s\le0.03</span></th>
+<th><span data-tex="inline">0.03\le s\le1</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>均为第一档</td>
+<td><span data-tex="inline">(1,1)</span></td>
+<td><span data-tex="inline">(2,2)</span></td>
+</tr>
+<tr>
+<td>均为第二档</td>
+<td><span data-tex="inline">(3,3)</span></td>
+<td><span data-tex="inline">(4,4)</span></td>
+</tr>
+<tr>
+<td>第一档、第二档</td>
+<td><span data-tex="inline">(5,6)</span></td>
+<td><span data-tex="inline">(7,8)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>逐点不等式为</p>
+<div data-tex="display">d\cdot24000\,\mathrm{FDP}
+ \le \sum_{j=1}^2\left[
+ C_m(x_1,x_2;y_j)+C_n(y_1,y_2;x_j)
+ +D\{S_m(x_j)+S_n(y_j)\}\right].</div>
+<p><a href="../advance/close/dual/verify_dual.py">程序</a>对每一行组合枚举 <span data-tex="inline">21^2</span> 种箱对，再遍历备择六个箱号。按五个箱号重新排序，求满足临界条件的最大秩 <span data-tex="inline">r</span>，记被拒真零数为 <span data-tex="inline">v</span>。将 <span data-tex="inline">\mathrm{FDP}=v/\max(1,r)</span> 代入，清去分母作整数比较。重复箱号按下标分别计数。</p>
+<h2 id="s3">3. 连续参数核对</h2>
+<p>对同一行，每个标记三元组都有 <span data-tex="inline">100\,\mathbb E C_m&lt;g_m</span>，每个相应真零都有 <span data-tex="inline">100\,\mathbb E[D S_m]&lt;v_m</span>。二元部分直接调用<a href="advance--gate--proof.html">二元门槛验证器</a>，全角度范围取 <span data-tex="inline">M=R=0</span>。三元部分复用<a href="../advance/price/verify.cpp">三元整数核</a>及其<a href="advance--price--proof.html">积分与误差论证</a>，须补充说明角度与价格的对应。</p>
+<p>将三条角度排序后重新标记三元坐标，使</p>
+<div data-tex="display">a=\theta_{12}\le b=\theta_{23}\le c=\theta_{31}.</div>
+<p>最大边 <span data-tex="inline">c&gt;5</span>，故标记边只能是 <span data-tex="inline">a</span> 或 <span data-tex="inline">b</span>。若标记边在第一档且为 <span data-tex="inline">b</span>，则 <span data-tex="inline">c\le a+b\le4</span>，矛盾。因此只须如下三个模式。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>标记边档位</th>
+<th>标记边</th>
+<th>输入核的价格函数</th>
+<th>核对行</th>
+<th style="text-align:right">盒数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一档</td>
+<td><span data-tex="inline">a</span></td>
+<td><span data-tex="inline">C_m(i,j;k)</span></td>
+<td>1、2、5、7</td>
+<td style="text-align:right">3421</td>
+</tr>
+<tr>
+<td>第二档</td>
+<td><span data-tex="inline">b</span></td>
+<td><span data-tex="inline">C_m(j,k;i)</span></td>
+<td>3、4、6、8</td>
+<td style="text-align:right">9090</td>
+</tr>
+<tr>
+<td>第二档</td>
+<td><span data-tex="inline">a</span></td>
+<td><span data-tex="inline">C_m(i,j;k)</span></td>
+<td>3、4、6、8</td>
+<td style="text-align:right">36825</td>
+</tr>
+</tbody>
+</table></div>
+<p>这里 <span data-tex="inline">i,j,k</span> 为重新标记后的三个坐标按顺序给出的箱号。只有分号前的两项作大小排序。该转换在价格读出函数内完成，累积概率、差分及导数的三个坐标均保持原本的顺序。原核对三条边分别计算二阶差分，对全部有序三元箱格计算三阶差分，本身不需要价格在三个坐标上完全对称。循环置换不改变三阶混合差分绝对值之和，程序逐行核对该和至多为 <span data-tex="inline">10^7</span>。</p>
+<p>初始单位角格仍按全角 32 等分。只取最大边格号至少 5 的盒，并让标记边的格号位于相应档的左闭右开整数范围。三角不等式、周长筛选与后续细分保留。严格可行点由此覆盖，边界由有限个闭盒的并取极限覆盖。边长相等时，按标记边所在位置选择相应模式。角度排序等价于对三个标号重排，未假定真零可交换。程序只在内存中替换输入路径、箱格读取顺序、价格坐标置换与初始盒筛选，启用 GCC 有符号溢出陷阱。验收最深达到 512 等分。</p>
+<h2 id="s4">4. 汇总</h2>
+<p>逐点不等式取期望，得到</p>
+<div data-tex="display">\mathrm{FDR}&lt;\frac{2(g_m+g_n+v_m+v_n)}{d\cdot2400000}.</div>
+<p>六种组合按表内先行后列的顺序分别为</p>
+<div data-tex="display">\frac{119909}{2400000},\quad \frac{7489}{150000},\quad
+ \frac{119899}{2400000},\quad \frac{59963}{1200000},\quad
+ \frac{119899}{2400000},\quad \frac{59929}{1200000}.</div>
+<p>最大值为 <span data-tex="inline">59963/1200000&lt;0.05</span>。合并直径不大于 5 的例外情形，得到开头的结论。</p>
+<p>在<a href="advance--price--proof.html">三元核</a>的输入表准备完毕后，在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+py -3.11 -B verify_dual.py
+</code></pre>
+<p><a href="../advance/close/dual/log.txt">验证记录</a>可直接比对。<a href="../advance/close/dual/search.py">搜索脚本</a>与<a href="../advance/close/dual/search.txt">试算记录</a>用于寻找候选价格，浮点搜索不参与严格验收。搜索脚本会重写价格表。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

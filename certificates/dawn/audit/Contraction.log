@@ -1,0 +1,8 @@
+'BH.Contraction.append' depends on axioms: [propext]
+'BH.Contraction.copies' depends on axioms: [propext, Quot.sound]
+'BH.Contraction.lower' depends on axioms: [propext, Quot.sound]
+'BH.Contraction.external' depends on axioms: [propext, Quot.sound]
+'BH.Contraction.failures' depends on axioms: [propext, Quot.sound]
+'BH.Contraction.bonus_initial' depends on axioms: [propext, Quot.sound]
+'BH.Contraction.bonus_late' depends on axioms: [propext, Quot.sound]
+'BH.Contraction.comparison' depends on axioms: [propext, Quot.sound]

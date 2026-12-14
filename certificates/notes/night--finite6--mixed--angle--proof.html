@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维五真零的角度分类证明 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　按小角度的交叠方式分类</a><a class="subitem" href="#s2">2　逐点估计和角度项抵消</a><a class="subitem" href="#s3">3　连续区域验证及复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/mixed/angle/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/mixed/angle/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/mixed/angle/proof.md"><h1>六维五真零的角度分类证明</h1>
+<p>令五个真零值为 <span data-tex="inline">\Phi(X_i)</span>，<span data-tex="inline">X</span> 有标准正态边缘且联合高斯，允许奇异相关阵。第六个值可任意依赖真零。写</p>
+<div data-tex="display">t_{ij}=\arccos(\operatorname{corr}(X_i,X_j))/\pi,
+ \qquad D=\max_{i&lt;j}t_{ij}.</div>
+<p>若满足下列任一条件，则在 <span data-tex="inline">0.04999\le q\le0.050002</span> 上，<span data-tex="inline">\mathrm{FDR}&lt;q\le s_6(q)</span>。</p>
+<ul>
+<li><span data-tex="inline">D\le1/4</span>。</li>
+<li><span data-tex="inline">D\le5/16</span>，且有四个真零彼此之间的六个角度均不超过 <span data-tex="inline">3/32</span>。</li>
+</ul>
+<p>在 <span data-tex="inline">q=1/20</span>，所有这些模型共用严格上界 <span data-tex="inline">14389/288000</span>。结合<a href="night--finite6--wide--proof.html">真零分离情形</a>，对于原模型的一个单调备择，若有反例，五个真零中必有一对 <span data-tex="inline">t_{ij}&lt;5/32</span> 且有另一对 <span data-tex="inline">t_{k\ell}&gt;1/4</span>。这两个不等式只是必要条件。</p>
+<h2 id="s1">1　按小角度的交叠方式分类</h2>
+<p>取 <span data-tex="inline">q_*=1/20</span> 和 <span data-tex="inline">h=1/120</span>。在第一个条件下，<a href="night--finite6--near--proof.html">小直径结果</a>已经覆盖 <span data-tex="inline">D\le23/128</span>，故以下针对 <span data-tex="inline">23/128&lt;D\le1/4</span>。在五个真零上，把 <span data-tex="inline">t_{ij}&lt;2/32</span> 的边称为短边。分类 0 至 3 分别为无短边、仅一条短边、恰有两条且不相交的短边、存在两条相交的短边。五个点上的匹配至多含两条边，分类穷尽。分类 4 单独处理第二个条件。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>分类</th>
+<th>分组或标记</th>
+<th>三元组类型，按价格行次序</th>
+<th>各类所含三元组数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>任意</td>
+<td>全部</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1</td>
+<td>短边两端记为 <span data-tex="inline">A</span>，其余三个点记为 <span data-tex="inline">B</span></td>
+<td><span data-tex="inline">BBB,ABB,AAB</span></td>
+<td>1,6,3</td>
+</tr>
+<tr>
+<td>2</td>
+<td>两条短边的端点分别记为 <span data-tex="inline">A,A</span> 和 <span data-tex="inline">B,B</span>，余点记为 <span data-tex="inline">C</span></td>
+<td><span data-tex="inline">ABC</span>、<span data-tex="inline">AAC</span> 或 <span data-tex="inline">BBC</span>、<span data-tex="inline">AAB</span> 或 <span data-tex="inline">ABB</span></td>
+<td>4,2,4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>所选两条相交短边涉及的三个点记为 <span data-tex="inline">B</span>，另两点为 <span data-tex="inline">A</span></td>
+<td><span data-tex="inline">BBB,ABB,AAB</span></td>
+<td>1,6,3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>指定的四点为 <span data-tex="inline">B</span>，余点为 <span data-tex="inline">A</span></td>
+<td><span data-tex="inline">BBB,ABB</span></td>
+<td>4,6</td>
+</tr>
+</tbody>
+</table></div>
+<p>用单位 Gram 向量表示相关阵，故 <span data-tex="inline">t_{ij}</span> 满足球面距离的三角不等式。分类 3 中，任意两点 <span data-tex="inline">B</span> 的距离至多 <span data-tex="inline">4/32</span>。且任何一个 <span data-tex="inline">AAB</span> 三元组的最大角都大于 <span data-tex="inline">1/32</span>。否则两个 <span data-tex="inline">A</span> 到该组中的 <span data-tex="inline">B</span> 均不超过 <span data-tex="inline">1/32</span>，从而所有五个点的距离至多 <span data-tex="inline">5/32&lt;23/128</span>。</p>
+<p>令 <span data-tex="inline">(x,y,z)</span> 为一个三元组内三条边的 <span data-tex="inline">32t_{ij}</span> 按非降次序排列。以下只需逐行所列的闭区间。下界、上界均按分量理解。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">行</th>
+<th style="text-align:right">分类</th>
+<th>下界</th>
+<th>上界</th>
+<th style="text-align:right">目标 <span data-tex="inline">U_j</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0</td>
+<td>(2,2,2)</td>
+<td>(8,8,8)</td>
+<td style="text-align:right">143890</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">1</td>
+<td>(2,2,2)</td>
+<td>(8,8,8)</td>
+<td style="text-align:right">−31899</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+<td>(2,2,2)</td>
+<td>(8,8,8)</td>
+<td style="text-align:right">191472</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td>(0,2,2)</td>
+<td>(2,8,8)</td>
+<td style="text-align:right">−15683</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">2</td>
+<td>(2,2,2)</td>
+<td>(8,8,8)</td>
+<td style="text-align:right">160438</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">2</td>
+<td>(0,2,2)</td>
+<td>(2,8,8)</td>
+<td style="text-align:right">−75505</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right">2</td>
+<td>(0,2,2)</td>
+<td>(2,8,8)</td>
+<td style="text-align:right">58957</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">3</td>
+<td>(0,0,0)</td>
+<td>(2,2,4)</td>
+<td style="text-align:right">38064</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td style="text-align:right">3</td>
+<td>(0,0,0)</td>
+<td>(4,8,8)</td>
+<td style="text-align:right">15860</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">3</td>
+<td>(0,0,1)</td>
+<td>(8,8,8)</td>
+<td style="text-align:right">89966</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td style="text-align:right">4</td>
+<td>(0,0,0)</td>
+<td>(3,3,3)</td>
+<td style="text-align:right">47170</td>
+</tr>
+<tr>
+<td style="text-align:right">12</td>
+<td style="text-align:right">4</td>
+<td>(0,0,0)</td>
+<td>(3,10,10)</td>
+<td style="text-align:right">96720</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">2　逐点估计和角度项抵消</h2>
+<p>按照<a href="night--finite6--proof.html">原六维证明</a>，箱号 <span data-tex="inline">b_i</span> 为最小的 <span data-tex="inline">j\in\{0,\ldots,5\}</span> 使 <span data-tex="inline">p_i\le(j+1)h</span>，不存在则置为 6。对每一分类，记第 <span data-tex="inline">j</span> 行对应的三元组集合为 <span data-tex="inline">\mathcal T_j</span>，记其大小为 <span data-tex="inline">m_j</span>。<a href="../night/finite6/mixed/angle/prices.txt">整数价格表</a>每行依次是 84 个三元价格 <span data-tex="inline">C_j</span>、33 个角度函数 <span data-tex="inline">P_j</span> 的结点值和一个 <span data-tex="inline">U_j</span>。<span data-tex="inline">C_j</span> 按非降箱号三元组的字典序给出，对称延拓。<span data-tex="inline">P_j</span> 在 <span data-tex="inline">k/32</span> 之间线性插值，<span data-tex="inline">0\le k\le32</span>。</p>
+<p><a href="../night/finite6/mixed/angle/check.py">程序</a>分别遍历每一分类中所有 <span data-tex="inline">7^6</span> 个带标号箱向量，以整数检查</p>
+<div data-tex="display">24000\,\mathrm{FDP}\ \le\
+ \sum_j \frac1{m_j}\sum_{T\in\mathcal T_j} C_j(b_T).
+ \tag{1}</div>
+<p>计算时以 60 清除右边分母。总拒绝数是使第 <span data-tex="inline">r</span> 小箱号小于 <span data-tex="inline">r</span> 的最大 <span data-tex="inline">r</span>，空集取零。负价格允许在不同类型之间分配代价。</p>
+<p>对每行，在第 1 节的整个连续区域，验证</p>
+<div data-tex="display">120\,\mathbb E C_j(b_T)-\frac13\sum_{e\subset T,\ |e|=2}P_j(t_e)&lt;U_j .
+ \tag{2}</div>
+<p>在每一分类内部，以式 (1) 的相同权重平均后，式 (2) 的所有角度项抵消。为核对这一步，对于每一条边 <span data-tex="inline">e</span>，逐个可用结点检查</p>
+<div data-tex="display">\sum_j \frac{\#\{T\in\mathcal T_j:e\subset T\}}{m_j}P_j(t_e)=0 .</div>
+<p>所有区间端点都是结点，故插值仍成立。分类 1 中，短边有 <span data-tex="inline">P_4=0</span>，其余边上有 <span data-tex="inline">3P_2+P_3=P_3+P_4=0</span>。分类 2 中，短边有 <span data-tex="inline">P_6+P_7=0</span>，其余边上有 <span data-tex="inline">P_5+P_6=P_5+2P_7=0</span>。其余分类角度项全为零。</p>
+<p>将 (2) 在同一类型内平均再求和，按 (1) 得到</p>
+<div data-tex="display">\mathrm{FDR}&lt;\frac{\sum_j U_j}{120\cdot24000}
+ =\frac{14389}{288000}.</div>
+<p>这里每一分类的 <span data-tex="inline">\sum_j U_j</span> 都等于 143890。由第六坐标任意，逐点上界同样适用于对备择值最大化后的 FDP。按<a href="night--finite6--near--proof.html">小直径证明</a>的水平变化论证，下移时用该值严格小于 <span data-tex="inline">0.04999</span>，上移 <span data-tex="inline">\delta</span> 时最多增加 <span data-tex="inline">35\delta/2</span>。这给出开头的闭区间。</p>
+<h2 id="s3">3　连续区域验证及复算</h2>
+<p>使用<a href="../night/finite6/wide/refine.py">加密三元整数核</a>和<a href="night--finite6--wide--proof.html">已有误差推导</a>，微格数 32768，二元中点积分格数 65536。积分、导数、条件概率区间、误差预算和二分皆不变。唯一的核改动是初始 32 等分时按上表的分量范围取角格。若某范围为 <span data-tex="inline">[l,r]</span>，保留格号 <span data-tex="inline">l,\ldots,r-1</span>。所有严格内点均在选定格内。三元角度可行域由排序、三角不等式及周长上界给出，与各行范围相交仍为凸集。每行都有满足所有严格不等式的点，<a href="../night/finite6/mixed/angle/audit.py">记录审计</a>以 <span data-tex="inline">1/128</span> 微格检验存在性。因此闭包覆盖等号情形，奇异相关阵也包含在内。三阶差分绝对值之和至多 4071584，未超过原核限值。</p>
+<p>在本目录使用 Python 3.11、python-flint 及支持 OpenMP 的 GCC，保留断言和有符号溢出陷阱。先在 <a href="night--finite6--near--proof.html">near</a> 复算引用的小直径结果，再执行以下两条命令。第一条在临时目录重建积分表并逐行检查，第二条审计随附日志，独立核对角度补偿恒等式、初始格计数、各层衔接和严格余量。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;1&quot;
+py -3.11 -B check.py
+py -3.11 -B audit.py
+</code></pre>
+<p><a href="../night/finite6/mixed/angle/log.txt">完整记录</a>和<a href="../night/finite6/mixed/angle/audit.txt">审计记录</a>含 588245 个箱状态、12 行价格及 120429 个角度盒，最深 4096 等分。角度盒数包含父盒。<a href="../night/finite6/mixed/angle/search.py">浮点搜索</a>仅解释价格来源，使用 NumPy、SciPy 及 <a href="../night/finite6/design.py">design.py</a>，不参与证明。本结果属于计算机辅助证明，尚未由 Lean 端到端验证。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

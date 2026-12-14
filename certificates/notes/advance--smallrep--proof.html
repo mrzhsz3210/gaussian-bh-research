@@ -1,0 +1,104 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四至十一个真零的随机复制精确门槛 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　要比较的具体条件</a><a class="subitem" href="#s2">2　任意可行方案自动覆盖全部更大维数</a><a class="subitem" href="#s3">3　必要条件</a><a class="subitem" href="#s4">4　充分性的整数证书</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/smallrep/proof.md">Markdown ↗</a></div><div class="source-path">advance/smallrep/proof.md</div></div><section lang="zh-CN" data-source="advance/smallrep/proof.md"><h1>四至十一个真零的随机复制精确门槛</h1>
+<p>记 <span data-tex="inline">n</span> 为真零个数，<span data-tex="inline">K&gt;n</span> 为总检验数，<span data-tex="inline">D=K-n</span>，<span data-tex="inline">M=D+1</span>。下表是<strong>交换的正整数随机复制方案</strong>能满足全部秩条件的最小 <span data-tex="inline">K</span>。表中较小 <span data-tex="inline">K</span> 的排除只针对这种充分条件，不能据此断定 BH 存在反例。<span data-tex="inline">K=n</span> 没有备择，取全部权重为 1 即可，故单列在研究范围外。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">真零个数 <span data-tex="inline">n</span></th>
+<th style="text-align:right">最小总数 <span data-tex="inline">K</span></th>
+<th style="text-align:right"><span data-tex="inline">M</span></th>
+<th style="text-align:right">支持中的权型数</th>
+<th>临界前一维的排除依据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">11</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">7</td>
+<td>调和和</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">16</td>
+<td style="text-align:right">12</td>
+<td style="text-align:right">11</td>
+<td>调和和</td>
+</tr>
+<tr>
+<td style="text-align:right">6</td>
+<td style="text-align:right">20</td>
+<td style="text-align:right">15</td>
+<td style="text-align:right">15</td>
+<td>调和和</td>
+</tr>
+<tr>
+<td style="text-align:right">7</td>
+<td style="text-align:right">25</td>
+<td style="text-align:right">19</td>
+<td style="text-align:right">18</td>
+<td>调和和</td>
+</tr>
+<tr>
+<td style="text-align:right">8</td>
+<td style="text-align:right">30</td>
+<td style="text-align:right">23</td>
+<td style="text-align:right">22</td>
+<td>调和和</td>
+</tr>
+<tr>
+<td style="text-align:right">9</td>
+<td style="text-align:right">36</td>
+<td style="text-align:right">28</td>
+<td style="text-align:right">27</td>
+<td>调和和</td>
+</tr>
+<tr>
+<td style="text-align:right">10</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">30</td>
+<td>调和和</td>
+</tr>
+<tr>
+<td style="text-align:right">11</td>
+<td style="text-align:right">47</td>
+<td style="text-align:right">37</td>
+<td style="text-align:right">30</td>
+<td>四项同时为 1 的概率</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s1">1　要比较的具体条件</h2>
+<p>设 <span data-tex="inline">W_1,\ldots,W_n</span> 的取值为正整数，联合分布可交换，<span data-tex="inline">\sum_i W_i=K</span> 几乎处处成立。要求对任意 <span data-tex="inline">j</span> 元子集 <span data-tex="inline">J</span> 和任意整数 <span data-tex="inline">j\le r\le j+D</span>，</p>
+<div data-tex="display">\Pr\left(\sum_{i\in J}W_i\ge r\right)\ge j/r. \tag{1}</div>
+<p>固定一份混合模型观测值。若 BH 拒绝 <span data-tex="inline">r</span> 个，其中 <span data-tex="inline">j&gt;0</span> 个真零，取这些真零的下标集合 <span data-tex="inline">J</span>。每一项都不超过 <span data-tex="inline">rq/K</span>。将每个真零复制 <span data-tex="inline">W_i</span> 次，当 (1) 左侧事件发生时，全零复制列表在第 <span data-tex="inline">r</span> 秩至少有 <span data-tex="inline">r</span> 项达标，因此至少有一次拒绝。取独立于观测的复制随机化，给定观测后全零拒绝指标的平均值至少为混合模型的 FDP。<span data-tex="inline">j=0</span> 或无拒绝时该比较自动成立。</p>
+<p>交换性保证左侧与下标的具体选择无关。先对观测取期望，固定权型和排列的每份复制列表都是允许奇异相关矩阵的高斯全零模型。因此混合 FDR 不超过不限制相关结构的全零上确界。此推导不要求备择单调，也不要求复制后混合分布为一个高斯分布。</p>
+<h2 id="s2">2　任意可行方案自动覆盖全部更大维数</h2>
+<p>取 <span data-tex="inline">j=1</span>、<span data-tex="inline">r=D+1</span> 可知 <span data-tex="inline">\Pr(W_1=D+1)\ge 1/(D+1)</span>。因 <span data-tex="inline">D&gt;0</span>，这只能发生在 <span data-tex="inline">(D+1,1,\ldots,1)</span> 及其排列，且最大项唯一。该权型的总概率 <span data-tex="inline">p_*</span> 至少为 <span data-tex="inline">n/(D+1)</span>。</p>
+<p>给定整数 <span data-tex="inline">u\ge1</span>，把每个权型的一个最大分量加 <span data-tex="inline">u</span>，再均匀随机排列，得到总和 <span data-tex="inline">K+u</span> 的交换方案。为在同一概率空间比较，可以对新旧权型使用同一个随机排列。对 <span data-tex="inline">r\le j+D</span>，各分量只会增加，所以原比较保留。对 <span data-tex="inline">j+D&lt;r\le j+D+u</span>，只须计算上面的集中权型。若唯一大分量落在 <span data-tex="inline">J</span> 内，复制数之和等于 <span data-tex="inline">j+D+u</span>。因此</p>
+<div data-tex="display">\Pr\left(\sum_{i\in J}W'_i\ge r\right)\ge p_*\frac jn
+ \ge \frac j{D+1}\ge\frac jr .</div>
+<p>这也说明，为证明表中门槛的最小性，只须排除紧邻的前一个 <span data-tex="inline">K</span>。</p>
+<h2 id="s3">3　必要条件</h2>
+<p><strong>单项下界。</strong> 由于 <span data-tex="inline">1\le W_i\le M</span>，由 (1) 的 <span data-tex="inline">j=1</span> 条件</p>
+<div data-tex="display">K=n\mathbb E W_1=n\sum_{r=1}^M\Pr(W_1\ge r)
+ \ge n\sum_{r=1}^M \frac1r=nH_M .</div>
+<p><a href="../advance/smallrep/proof.txt">精确核对记录</a>给出 <span data-tex="inline">4\le n\le10</span> 每个临界前一维上 <span data-tex="inline">nH_M-K</span> 的严格正有理数值。</p>
+<p><strong>多项同时为 1。</strong> 用于 <span data-tex="inline">n=11,K=46,M=36,j=4</span>，也适用于下面唯一性条件成立的其他取值。令 <span data-tex="inline">A_k=\{\max_i W_i\ge M-k\}</span>，<span data-tex="inline">0\le k\le n-1-j</span>。如果 <span data-tex="inline">2(M-k)+n-2&gt;K</span>，则满足该阈值的坐标至多一个，故 <span data-tex="inline">\Pr(A_k)=n\Pr(W_1\ge M-k)\ge n/(M-k)</span>。条件在本例的所有所需 <span data-tex="inline">k</span> 上均严格成立。</p>
+<p>在 <span data-tex="inline">A_k</span> 上，除最大项外的 <span data-tex="inline">n-1</span> 项比各自的最小值 1 合计至多多出 <span data-tex="inline">k</span>，所以至少有 <span data-tex="inline">n-1-k</span> 项为 1。令 <span data-tex="inline">b_k=\binom{n-1-k}{j}/\binom nj</span>，并置 <span data-tex="inline">b_{n-j}=0</span>。给定排序后的权型，均匀抽 <span data-tex="inline">j</span> 个坐标全部为 1 的条件概率，在 <span data-tex="inline">A_k</span> 上至少是 <span data-tex="inline">b_k</span>。事件从小到大嵌套，<span data-tex="inline">b_k</span> 从大到小递减，故</p>
+<div data-tex="display">\Pr(W_i=1\text{ 对所有 }i\in J)
+ \ge \sum_{k=0}^{n-1-j}(b_k-b_{k+1})\Pr(A_k)
+ \ge \sum_{k=0}^{n-1-j}
+ b_k\left(\frac n{M-k}-\mathbf1_{\{k&gt;0\}}\frac n{M-k+1}\right).</div>
+<p>最后一步是有限和分部求和。直接把事件概率的下界相减并不能给差事件的下界。本例右端等于 <span data-tex="inline">1/5+6751/4637600</span>，与 (1) 在 <span data-tex="inline">r=j+1</span> 给出的失败概率至多 <span data-tex="inline">1/5</span> 矛盾。</p>
+<h2 id="s4">4　充分性的整数证书</h2>
+<p><a href="../advance/smallrep/weights.txt">证书</a>每行依次列出 <span data-tex="inline">n,K,p,w_1,\ldots,w_n</span>，最后 <span data-tex="inline">n</span> 项是实际复制数。固定 <span data-tex="inline">n</span> 后，按 <span data-tex="inline">p/10^6</span> 选择一行并均匀排列该行的复制数。程序检查每行全为正整数且总和为 <span data-tex="inline">K</span>，同一组概率分子之和为 <span data-tex="inline">10^6</span>。</p>
+<p>给定 <span data-tex="inline">j,r</span>，对每行穷举全部 <span data-tex="inline">\binom nj</span> 个下标组合。相等的复制数按下标分别计数。令 <span data-tex="inline">N_{w,j,r}</span> 为其中复制数之和至少为 <span data-tex="inline">r</span> 的个数。验证 (1) 等价于检查整数不等式</p>
+<div data-tex="display">r\sum_w p_w N_{w,j,r} \ \ge\ 10^6 j\binom nj .</div>
+<p><a href="../advance/smallrep/verify.py">验证程序</a>用 Python 任意精度整数与 Fraction 穷举 160 个权型、1478 个秩条件，独立核对八个临界前一维的严格排除。输出中的最小余量排除了 <span data-tex="inline">r=j</span> 和 <span data-tex="inline">j=n</span> 两类自动成立的端点。只需 Python 3 标准库，在本目录执行</p>
+<pre><code class="language-powershell">py -3.11 -B verify.py &gt; proof.txt
+</code></pre>
+<p><a href="../advance/smallrep/search.py">搜索程序</a>使用 NumPy 和 SciPy 线性规划找候选，并将概率舍入至百万分位。<span data-tex="inline">n\le9</span> 搜索了全部整数分拆，较大的两个 <span data-tex="inline">n</span> 只搜索两类简单权型。它将候选另写为 candidate.txt，不改动既有证书。证明不依赖线性规划器的容差、最优性或不可行性报告。</p>
+<p>复制比较借鉴<a href="advance--replicate--proof.html">三个真零的方案</a>。本目录给出该充分条件的小规模精确界和具体有理权重，尚未对这些门槛进行完整文献优先权调查或 Lean 形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

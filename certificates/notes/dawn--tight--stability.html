@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四维近最坏配置的定量刻画 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#four">四维精确值与等号</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　真零之间的夹角</a><a class="subitem" href="#s2">2　控制备择的末秩决定</a><a class="subitem" href="#s3">3　反向估计</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　四维精确值与等号</span><a href="../dawn/tight/stability.md">Markdown ↗</a></div><div class="source-path">dawn/tight/stability.md</div></div><section lang="zh-CN" data-source="dawn/tight/stability.md"><h1>四维近最坏配置的定量刻画</h1>
+<p>以下给出<a href="dawn--tight--proof.html">精确值</a>的稳定性版本。它说明搜索时哪一类配置才有机会逼近上界，也用于<a href="dawn--tight--spectral.html">相关矩阵有谱下界时的精确结构</a>。全节 <span data-tex="inline">0&lt;q\le0.10</span>，<span data-tex="inline">h=q/4</span>，<span data-tex="inline">a(u)=\Phi^{-1}(hu)</span>，<span data-tex="inline">a_j=a(j)</span>，<span data-tex="inline">m=h/\phi(a_1)</span>。允许 <span data-tex="inline">q</span> 趋零，常数不随 <span data-tex="inline">q</span> 改变。</p>
+<p><strong>定理。</strong> 考虑任意有至少一项备择的配置。用首秩箱的概率 <span data-tex="inline">h</span> 作为误差单位，记</p>
+<div data-tex="display">\Delta=\frac{15}{4}-\frac{\mathrm{FDR}}h .</div>
+<p>若 <span data-tex="inline">\Delta&lt;1/512</span>，必有三项真零。将三项真零潜变量记为 <span data-tex="inline">X_i</span>，备择潜变量反号后记为 <span data-tex="inline">Z=-Y</span>。由于单调性，有 <span data-tex="inline">D=\{A&gt;q\}=\{Z\le t\}</span> 几乎处处成立，允许无穷切点。记 <span data-tex="inline">\Theta</span> 为 <span data-tex="inline">X_1,X_2,X_3,Z</span> 中最大的两两夹角，即取相关系数的反余弦。对三真零配置有</p>
+<div data-tex="display">L=\frac{\Theta+|t-a_3|}{m},\qquad
+ \boxed{\ \frac1{1800}\min(1,L)\ \le\ \Delta\ \le\ 19\min(1,L).\ } \tag{1}</div>
+<p>所以当水平也变化时，仅仅让相关阵趋于秩一还不够。相对于最优值的损失趋零，当且仅当最终有三项真零，所有以上夹角和切点偏差都是 <span data-tex="inline">o(m)</span>。当 <span data-tex="inline">q\downarrow0</span> 时 <span data-tex="inline">m\sim1/\sqrt{2\log(4/q)}</span>。</p>
+<p>更直接地，若原相关阵的最小特征值至少为 <span data-tex="inline">\lambda\ge0</span>，则所有混合配置都满足</p>
+<div data-tex="display">\boxed{\ \Delta\ge
+ \min\left\{0.0034,\ \frac{0.28\sqrt{2\lambda}}{m}\right\}.\ } \tag{2}</div>
+<p>对任意 <span data-tex="inline">0&lt;\lambda\le1</span>，将上述四个已反号或未反号的坐标的两两相关都取为 <span data-tex="inline">1-\lambda</span>，取 <span data-tex="inline">t=a_3</span>，就有 <span data-tex="inline">\Delta\le19\min(1,\arccos(1-\lambda)/m)</span>。这样的末秩切点也可由正均值平移实现。因而式 (2) 中小损失时的平方根阶不可改小为更强的幂次下界。</p>
+<h2 id="s1">1　真零之间的夹角</h2>
+<p><a href="dawn--audit--fewer.html">少真零数的界</a>给出真零数至多 2 时 <span data-tex="inline">\Delta\ge1/16</span>。考虑三真零。沿用<a href="dawn--tight--proof.html">主文</a>的距离 <span data-tex="inline">d_{ij}</span> 和角度 <span data-tex="inline">\theta_{ij}</span>。若有 <span data-tex="inline">d_{ij}\ge0.02</span>，<a href="dawn--tight--verify.html">整数证书</a>给出</p>
+<div data-tex="display">\Delta\ge \frac{22500000000000-22479186003241}{6000000000000}&gt;0.0034 .</div>
+<p>其余情形每个角度至多为 <span data-tex="inline">m/16</span>。保留主文近重合证明中的稍强数字，</p>
+<div data-tex="display">12\exp(1/512-(16\cdot0.28)^2/2)&lt;0.001,
+ \qquad B&lt;0.002h d_{ij}\quad(d_{ij}&gt;0).</div>
+<p>代入增量 <span data-tex="inline">27B-6hd_{ij}</span>，再除以 <span data-tex="inline">24h</span>，可得</p>
+<div data-tex="display">\Delta\ge 0.24\sum_{i&lt;j}d_{ij},\qquad
+ d_{ij}\ge\phi(0)e^{-1/512}\frac{\theta_{ij}}m
+          &gt;0.397\frac{\theta_{ij}}m\quad(\theta_{ij}&gt;0). \tag{3}</div>
+<p>谱下界对坐标反号不变。用两个坐标之差作 Rayleigh 商可知 <span data-tex="inline">1-\cos\theta_{ij}\ge\lambda</span>，故 <span data-tex="inline">\theta_{ij}\ge\sqrt{2\lambda}</span>。三边相加得到式 (2)。</p>
+<h2 id="s2">2　控制备择的末秩决定</h2>
+<p>只需讨论 <span data-tex="inline">0&lt;\Delta&lt;1/512</span>，零损失由<a href="dawn--audit--fewer.html">等号条件</a>处理。由 (3)，每对真零间的角度小于 <span data-tex="inline">11m\Delta</span>。选一个真零 <span data-tex="inline">X</span> 作锚点，使它到另外两项的 <span data-tex="inline">d</span> 之和至多为全部三条边之和的 <span data-tex="inline">2/3</span>。</p>
+<p>用锚点临时替换另两项，不改变备择。在第 <span data-tex="inline">k</span> 个门槛，两真零通过事件的对称差概率至多为 <span data-tex="inline">2khd_{ij}</span>。事实上，若 <span data-tex="inline">F(v)=\Pr(P_i\le v,P_j\le v)</span>，则 <span data-tex="inline">F(v)/v</span> 非降，因为在 <span data-tex="inline">-1&lt;\rho&lt;1</span> 时</p>
+<div data-tex="display">F'(v)=2\Phi\!\left(\sqrt{\frac{1-\rho}{1+\rho}}\,\Phi^{-1}(v)\right)</div>
+<p>非降且 <span data-tex="inline">F(0)=0</span>。退化时按连续性处理。四个门槛合计，换一项使 FDP 改变的概率至多为 <span data-tex="inline">20h d_{ij}</span>。替换后的损失因此至多为 <span data-tex="inline">(1+20\cdot(2/3)/0.24)\Delta</span>。</p>
+<p>令 <span data-tex="inline">U=\Phi(X)</span>，并记</p>
+<div data-tex="display">b=\Pr(U\le3h,D^c)/h,\qquad c=\Pr(3h&lt;U\le4h,D)/h,\qquad w=b+c .</div>
+<p>三项重合时的恒等式给出</p>
+<div data-tex="display">w\le b+3c\le4(1+20\cdot(2/3)/0.24)\Delta&lt;227\Delta&lt;0.444 .</div>
+<p>这已排除无穷切点。若 <span data-tex="inline">r=\operatorname{corr}(X,Z)\le0</span>，给定 <span data-tex="inline">U</span> 时 <span data-tex="inline">D</span> 的条件概率非降，会有 <span data-tex="inline">b+3c\ge3</span>，矛盾。先设 <span data-tex="inline">0&lt;r&lt;1</span>，令 <span data-tex="inline">\theta=\arccos r</span>。给定 <span data-tex="inline">U=hu</span> 后</p>
+<div data-tex="display">p(u)=\Pr(D\mid U=hu)=\Phi((t-r a(u))/\sqrt{1-r^2})</div>
+<p>严格递减，并且 <span data-tex="inline">w&gt;0</span>。在 <span data-tex="inline">[3-2w,3]</span> 上积分 <span data-tex="inline">1-p</span>，在 <span data-tex="inline">[3,3+2w]</span> 上积分 <span data-tex="inline">p</span>，得到</p>
+<div data-tex="display">p(3-2w)\ge1-b/(2w),\qquad p(3+2w)\le c/(2w).</div>
+<p>故两值相差至少 <span data-tex="inline">1/2</span>，且中间有一点 <span data-tex="inline">u_*</span> 使 <span data-tex="inline">p(u_*)=1/2</span>。对于 <span data-tex="inline">1\le u\le4</span>，有 <span data-tex="inline">a'(u)=h/\phi(a(u))\le m</span> 和 <span data-tex="inline">|a(u)|\le1/m</span>。于是</p>
+<div data-tex="display">\theta\le\tan\theta\le 8\phi(0)wm&lt;3.2wm,\qquad
+ |t-a_3|\le |a(u_*)-a_3|+(1-r)|a(u_*)|
+ \le(2w+5.12w^2)m .</div>
+<p>若 <span data-tex="inline">r=1</span>，<span data-tex="inline">D</span> 已为 <span data-tex="inline">U</span> 的下半区间，<span data-tex="inline">w&lt;0.444</span> 直接给出 <span data-tex="inline">|\Phi(t)/h-3|=w</span>，前述两个弱界仍成立。用球面三角不等式，<span data-tex="inline">\Theta\le11m\Delta+3.2wm</span>。因此</p>
+<div data-tex="display">L\le 11\Delta+(5.2+5.12\cdot0.444)w&lt;1800\Delta .</div>
+<p>当 <span data-tex="inline">\Delta\ge1/512</span> 时式 (1) 左侧自动成立。</p>
+<h2 id="s3">3　反向估计</h2>
+<p>只需看 <span data-tex="inline">L&lt;1</span>。锚点取第一项。任意一对在首秩的距离不超过 <span data-tex="inline">\phi(0)\Theta/m</span>，这是角度积分的直接上界。把第二、三项换为第一项，FDP 变化概率至多为 <span data-tex="inline">40h\phi(0)\Theta/m</span>。对重合后的三项，只需比较 <span data-tex="inline">D</span> 与 <span data-tex="inline">\{X_1\le a_3\}</span>。先在 <span data-tex="inline">a_3</span> 比较两个坐标，按第 2 节的对称差界，概率至多 <span data-tex="inline">6h\phi(0)\Theta/m</span>。再移动切点得到</p>
+<div data-tex="display">|\Phi(t)-\Phi(a_3)|\le e\,\phi(a_3)|t-a_3|\le3e\, h|t-a_3|/m .</div>
+<p>第一步用了 <span data-tex="inline">|a_3|m\le1</span>，第二步用了正态逆 Mills 比的单调性。由于 <span data-tex="inline">46\phi(0)&lt;19</span> 且 <span data-tex="inline">3e&lt;19</span>，得到 (1) 的右侧。<span data-tex="inline">L\ge1</span> 时用 <span data-tex="inline">\Delta\le15/4</span> 即可。</p>
+<p><a href="../dawn/tight/stability.py">有理常数和 Arb 检查</a>列出证明所用的数值裕量。<a href="../dawn/tight/stability.log">输出</a>供逐项复核。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#four">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

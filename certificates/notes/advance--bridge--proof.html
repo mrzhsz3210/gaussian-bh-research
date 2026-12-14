@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维 5% 的四类中间角度证书 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　比较基准</a><a class="subitem" href="#s2">2　角度子域</a><a class="subitem" href="#s3">3　逐项验证</a><a class="subitem" href="#s4">4　期望上界和复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../advance/bridge/proof.md">Markdown ↗</a></div><div class="source-path">advance/bridge/proof.md</div></div><section lang="zh-CN" data-source="advance/bridge/proof.md"><h1>五维 5% 的四类中间角度证书</h1>
+<h2 id="s1">1　比较基准</h2>
+<p>令 <span data-tex="inline">q_0=1/20,\ h=q_0/5=1/100</span>。取两个真零高斯坐标，相关系数 <span data-tex="inline">-1/5</span>，令其均匀值为 <span data-tex="inline">U,V</span>，联合分布函数为 <span data-tex="inline">C</span>。五项全零向量取 <span data-tex="inline">U,U,V,V,V</span>。发生拒绝等价于下列事件之并</p>
+<div data-tex="display">\{U\le2h\}\ \cup\ \{V\le3h\}\ \cup\ \{U\le5h,\ V\le5h\}.</div>
+<p>容斥后得到</p>
+<div data-tex="display">s_5(q_0)\ge q_0+C(5h,5h)-C(2h,5h)-C(5h,3h)
+ &gt;0.05011532&gt;0.05010.</div>
+<p><a href="../advance/bridge/lower.py">程序</a>调用<a href="advance--rank2--proof.html">七维区间证明</a>中的二元高斯积分公式，以 112 位 Arb 计算。其<a href="../advance/bridge/lower.txt">输出</a>给出约 <span data-tex="inline">0.050115324389070720934</span>。这一比较使用允许奇异矩阵的原模型。</p>
+<h2 id="s2">2　角度子域</h2>
+<p>四个真零及一个单调备择。记两真零的距离为 <span data-tex="inline">32\arccos(\rho_{ij})/\pi</span>，每个真零三元组的三边按 <span data-tex="inline">a\le b\le c</span> 排序。四个真零的每一个三元组都分配到第一或第二组，按表中条件使用字母 A 至 D 之一。所有端点均包含。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>证书</th>
+<th>第一组三元组的条件</th>
+<th>第二组三元组的条件</th>
+<th>两组的参数盒数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td><span data-tex="inline">2\le a\le4,\ b\ge5</span></td>
+<td><span data-tex="inline">a\ge5</span></td>
+<td>678060、443008</td>
+</tr>
+<tr>
+<td>B</td>
+<td><span data-tex="inline">4\le a\le7,\ b\ge7</span></td>
+<td><span data-tex="inline">a\ge7</span></td>
+<td>933486、361736</td>
+</tr>
+<tr>
+<td>C</td>
+<td><span data-tex="inline">4\le a\le7</span></td>
+<td><span data-tex="inline">4\le a\le7</span></td>
+<td>194827、175695</td>
+</tr>
+<tr>
+<td>D</td>
+<td><span data-tex="inline">a\ge7</span></td>
+<td><span data-tex="inline">4\le a\le7,\ c\ge7</span></td>
+<td>127178、502613</td>
+</tr>
+</tbody>
+</table></div>
+<p>A、B、C 用两个二元组 <span data-tex="inline">X,Y</span> 划分四个真零。含整个 <span data-tex="inline">X</span> 的两个三元组归第一组，含整个 <span data-tex="inline">Y</span> 的两个归第二组。D 用三个叶子 <span data-tex="inline">X</span> 和一个中心 <span data-tex="inline">Y</span> 划分，第一组只有三个叶子的三元组，第二组为其余三个含中心的三元组。表格要求各组内每个三元组满足该行对应的条件。</p>
+<p><strong>结论。</strong> 只要存在表中任一合法划分，就有</p>
+<div data-tex="display">\mathrm{FDR}&lt;15029/300000&lt;0.05010&lt;s_5(q_0).</div>
+<h2 id="s3">3　逐项验证</h2>
+<p>每一项检验记为最早能通过 <span data-tex="inline">h,2h,\ldots,5h</span> 的箱号，均未通过记 6。令 <span data-tex="inline">D_2</span> 表示备择箱号大于 2。因备择是自身标准高斯坐标 <span data-tex="inline">Y_0</span> 的非降函数，几乎处处有 <span data-tex="inline">D_2=\mathbf1_{\{\Phi(-Y_0)\le p\}}</span>，其中 <span data-tex="inline">p\in[0,1]</span> 是所有项共用的确定常数。</p>
+<p>对每个字母，文件名前缀 first 和 second 分别给出两组三元表 <span data-tex="inline">F,G</span>，left 和 right 给出两组顶点的单项表 <span data-tex="inline">L,R</span>。格式与<a href="advance--one--proof.html">原对称表</a>一致。举例见 <a href="../advance/bridge/firstA.txt">firstA</a>、<a href="../advance/bridge/secondA.txt">secondA</a>、<a href="../advance/bridge/leftA.txt">leftA</a>、<a href="../advance/bridge/rightA.txt">rightA</a>。每个文件均含 8 行系数，前置行数。单项表前两项除以 <span data-tex="inline">10^6</span> 是 <span data-tex="inline">p</span> 的闭区间端点，所有行首尾衔接覆盖 <span data-tex="inline">[0,1]</span>。四个文件必须按相同行号使用。</p>
+<p>把四个真零看作四个顶点。横线表示在相应的顶点组或三元组内取算术平均，输入各自的实际箱号。A 到 D 均满足逐点比较</p>
+<div data-tex="display">48000\,\mathrm{FDP}\ \le\
+ \overline F+\overline G+D_2(\overline L+\overline R).</div>
+<p><a href="../advance/bridge/check.py">验证器</a>重新计算五项 BH 的最大通过秩和真零拒绝数，对整数交叉相乘。每个字母的每一行，前三类各有 <span data-tex="inline">21^2\cdot6=2646</span> 种组内有序状态，D 有 <span data-tex="inline">56\cdot6^2=2016</span> 种，共 <span data-tex="inline">8(3\cdot2646+2016)=79632</span> 个比较。即使箱号相同，仍按坐标个数重复计数。组内置换仅用于逐点枚举。</p>
+<h2 id="s4">4　期望上界和复算</h2>
+<p>文件每行末尾为上界 <span data-tex="inline">g_F,g_G,g_L,g_R</span>。对对应子域内的每一个三元组，验证 <span data-tex="inline">100\mathbb E F&lt;g_F</span> 或 <span data-tex="inline">100\mathbb E G&lt;g_G</span>，对每个真零与备择的二元分布验证 <span data-tex="inline">100\mathbb E(D_2 L)&lt;g_L</span> 或 <span data-tex="inline">100\mathbb E(D_2 R)&lt;g_R</span>。二元表无角度补偿，直接用<a href="advance--gate--proof.html">二元门槛程序</a>。三元表均完全对称、末箱全 6 时价格为零、相关补偿为零。使用<a href="advance--price--proof.html">三元整数程序</a>的同一积分表、扫描、导数和误差保护。验证器只替换文件路径、初始角度格限制及相应输入。每个替换前都检查原代码片段仅出现一次。</p>
+<p>初始分为 32 格。最小边要求 <span data-tex="inline">l\le a\le h'</span> 时取格号 <span data-tex="inline">l,\ldots,h'-1</span>，其余两边仅检查表中有要求的下端。保留排序、三角与周长必要条件，后续在通过不了的父盒内细分。对各行，严格可行点在相应多面体中稠密，因此闭盒覆盖包含等号和奇异边界。各行整数三阶差分绝对值和不超过 <span data-tex="inline">10^7</span>，其余整数范围与三元核相同。实际最深 2048 等分。</p>
+<p>取得上界后，逐点式取期望即得 FDR 严格小于</p>
+<div data-tex="display">(g_F+g_G+g_L+g_R)/4800000 .</div>
+<p><a href="../advance/bridge/all.txt">完整输出</a>中 32 行的最大值为 <span data-tex="inline">15029/300000</span>，共核对 3416603 个盒，计入细分前的父盒。盒的边界可以重合，不据此折算概率或独立实验次数。</p>
+<p>先按<a href="advance--price--proof.html">三元证明</a>生成并核对输入表，再在本目录运行。依赖 Python 3.11、python-flint 及支持 OpenMP 的 GCC。程序编译到临时目录。核对时启用 GCC 的有符号整数溢出陷阱。第二次<a href="../advance/bridge/trap.txt">复算输出</a>与首次完整输出逐字节一致。</p>
+<pre><code class="language-powershell">py -3.11 -B lower.py
+py -3.11 -B check.py
+</code></pre>
+<p><a href="../advance/bridge/search.py">候选搜索</a>另外使用线性规划及浮点三元积分，<a href="../advance/bridge/search2.txt">搜索记录</a>只解释系数的来源。搜索会改写系数表，应在副本内运行，严格验证不调用优化器。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

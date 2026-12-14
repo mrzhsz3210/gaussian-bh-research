@@ -1,0 +1,2 @@
+'BH.SymmetricSeven.price_bound' does not depend on any axioms
+PASS Lean 4.36.0 kernel, 10 x 10 x 8 finite cases only

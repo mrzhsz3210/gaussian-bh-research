@@ -1,0 +1,117 @@
+input bf5081f5e2d706c291a096a045e64cf5fdef5d7d8f4f82e9209f239929735ad9
+PASS graph counts [1, 10, 15, 998]
+PASS case 0 states 117649 max norm 4071584 target sum 143890
+row 1 box [2, 2, 2] [8, 8, 8] target 143890
+stage 32 boxes 53 children 330
+stage 64 boxes 330 children 2292
+stage 128 boxes 2292 children 3676
+stage 256 boxes 3676 children 276
+stage 512 boxes 276 children 0
+OK 1 upper 463477945165578 target 463502133166080
+PASS 1 rows denominator 3221225472 boxes 6627
+PASS case 1 states 117649 max norm 1833470 target sum 143890
+row 2 box [2, 2, 2] [8, 8, 8] target -31899
+stage 32 boxes 53 children 330
+stage 64 boxes 330 children 1072
+stage 128 boxes 1072 children 48
+stage 256 boxes 48 children 0
+OK 1 upper -102755021439388 target -102753871331328
+PASS 1 rows denominator 3221225472 boxes 1503
+row 3 box [2, 2, 2] [8, 8, 8] target 191472
+stage 32 boxes 53 children 330
+stage 64 boxes 330 children 2292
+stage 128 boxes 2292 children 9379
+stage 256 boxes 9379 children 768
+stage 512 boxes 768 children 0
+OK 1 upper 616772673540320 target 616774483574784
+PASS 1 rows denominator 3221225472 boxes 12822
+row 4 box [0, 2, 2] [2, 8, 8] target -15683
+stage 32 boxes 26 children 148
+stage 64 boxes 148 children 936
+stage 128 boxes 936 children 5888
+stage 256 boxes 5888 children 10486
+stage 512 boxes 10486 children 2410
+stage 1024 boxes 2410 children 424
+stage 2048 boxes 424 children 20
+stage 4096 boxes 20 children 0
+OK 1 upper -50519139355640 target -50518479077376
+PASS 1 rows denominator 3221225472 boxes 20338
+PASS case 2 states 117649 max norm 1038438 target sum 143890
+row 5 box [2, 2, 2] [8, 8, 8] target 160438
+stage 32 boxes 53 children 330
+stage 64 boxes 330 children 2292
+stage 128 boxes 2292 children 11148
+stage 256 boxes 11148 children 432
+stage 512 boxes 432 children 0
+OK 1 upper 516805636762395 target 516806972276736
+PASS 1 rows denominator 3221225472 boxes 14255
+row 6 box [0, 2, 2] [2, 8, 8] target -75505
+stage 32 boxes 26 children 148
+stage 64 boxes 148 children 936
+stage 128 boxes 936 children 286
+stage 256 boxes 286 children 14
+stage 512 boxes 14 children 0
+OK 1 upper -243229568737476 target -243218629263360
+PASS 1 rows denominator 3221225472 boxes 1410
+row 7 box [0, 2, 2] [2, 8, 8] target 58957
+stage 32 boxes 26 children 148
+stage 64 boxes 148 children 936
+stage 128 boxes 936 children 1696
+stage 256 boxes 1696 children 142
+stage 512 boxes 142 children 12
+stage 1024 boxes 12 children 0
+OK 1 upper 189912403148171 target 189913790152704
+PASS 1 rows denominator 3221225472 boxes 2960
+PASS case 3 states 117649 max norm 1380650 target sum 143890
+row 8 box [0, 0, 0] [2, 2, 4] target 38064
+stage 32 boxes 7 children 30
+stage 64 boxes 30 children 156
+stage 128 boxes 156 children 319
+stage 256 boxes 319 children 146
+stage 512 boxes 146 children 55
+stage 1024 boxes 55 children 4
+stage 2048 boxes 4 children 0
+OK 1 upper 122592189222873 target 122612726366208
+PASS 1 rows denominator 3221225472 boxes 717
+row 9 box [0, 0, 0] [4, 8, 8] target 15860
+stage 32 boxes 66 children 388
+stage 64 boxes 388 children 2568
+stage 128 boxes 2568 children 16534
+stage 256 boxes 16534 children 23859
+stage 512 boxes 23859 children 3183
+stage 1024 boxes 3183 children 151
+stage 2048 boxes 151 children 0
+OK 1 upper 51088551009313 target 51088635985920
+PASS 1 rows denominator 3221225472 boxes 46749
+row 10 box [0, 0, 1] [8, 8, 8] target 89966
+stage 32 boxes 85 children 504
+stage 64 boxes 504 children 2757
+stage 128 boxes 2757 children 1401
+stage 256 boxes 1401 children 587
+stage 512 boxes 587 children 294
+stage 1024 boxes 294 children 148
+stage 2048 boxes 148 children 32
+stage 4096 boxes 32 children 0
+OK 1 upper 289796149417163 target 289800770813952
+PASS 1 rows denominator 3221225472 boxes 5808
+PASS case 4 states 117649 max norm 895440 target sum 143890
+row 11 box [0, 0, 0] [3, 3, 3] target 47170
+stage 32 boxes 9 children 43
+stage 64 boxes 43 children 187
+stage 128 boxes 187 children 53
+stage 256 boxes 53 children 30
+stage 512 boxes 30 children 10
+stage 1024 boxes 10 children 0
+OK 1 upper 151937167251956 target 151945205514240
+PASS 1 rows denominator 3221225472 boxes 332
+row 12 box [0, 0, 0] [3, 10, 10] target 96720
+stage 32 boxes 69 children 399
+stage 64 boxes 399 children 2208
+stage 128 boxes 2208 children 2767
+stage 256 boxes 2767 children 1163
+stage 512 boxes 1163 children 231
+stage 1024 boxes 231 children 71
+stage 2048 boxes 71 children 0
+OK 1 upper 311553731488977 target 311556927651840
+PASS 1 rows denominator 3221225472 boxes 6908
+PASS all rows 12 central FDR < 14389/288000 uniform neighborhood

@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>单个备择给出的单项超额界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">严格计算两个一维上确界</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/excess.md">Markdown ↗</a></div><div class="source-path">night/six/excess.md</div></div><section lang="zh-CN" data-source="night/six/excess.md"><h1>单个备择给出的单项超额界</h1>
+<p>沿用<a href="night--six--proof.html">投影证明</a>第二节记号。固定任一个备择，省略其下标，<span data-tex="inline">X=c_3W_s,\ Y=c_2W_s</span>，其中 <span data-tex="inline">c_3\le c_2</span>。另一备择与它的相关性任意。写</p>
+<div data-tex="display">f(y)=\min(y,1)-\frac23\min(3y/4,1)-\frac13,\qquad
+ g(x)=-\frac16\min(x,1)+\min(x/2,1)-\min(x/3,1).</div>
+<p>则有如下逐残差上界。</p>
+<div data-tex="display">R\le\frac23+f(Y)+g(X).\tag{1}</div>
+<p><strong>证明。</strong> <span data-tex="inline">f(y)</span> 在 <span data-tex="inline">0\le y\le1</span> 上等于 <span data-tex="inline">y/2-1/3</span>，在 <span data-tex="inline">1\le y\le4/3</span> 上等于 <span data-tex="inline">2/3-y/2</span>，以后等于零。<span data-tex="inline">g(x)</span> 在 <span data-tex="inline">x\le1</span> 时等于零，在 <span data-tex="inline">x\ge1</span> 时等于 <span data-tex="inline">\phi_{23}(x)-1/6</span>。</p>
+<ul>
+<li>若 <span data-tex="inline">Y&lt;2/3</span>，则 <span data-tex="inline">w\le Y</span> 故 <span data-tex="inline">\phi_{12}(w)\le Y/2</span>。用 <span data-tex="inline">\phi_{23}(v)\le1/3</span> 和 <span data-tex="inline">X\le Y</span> 即得 (1)。</li>
+<li>若 <span data-tex="inline">X&gt;5/2</span>，则 <span data-tex="inline">v\ge X</span>，而 <span data-tex="inline">\phi_{23}</span> 在该区间非增。用 <span data-tex="inline">\phi_{12}(w)\le1/2</span> 和 <span data-tex="inline">Y\ge X</span> 即得 (1)。</li>
+<li>其余情形 <span data-tex="inline">f(Y),g(X)</span> 均非负。若 <span data-tex="inline">w=v</span>，则 <span data-tex="inline">R=\phi_{13}(v)\le2/3</span>。若 <span data-tex="inline">w&lt;v</span>，两个切点来自不同的备择。若所选备择给出 <span data-tex="inline">w=Y</span>，用 <span data-tex="inline">f(Y)\ge\phi_{12}(w)-1/3</span>。否则 <span data-tex="inline">v=X</span>，用 <span data-tex="inline">g(X)\ge\phi_{23}(v)-1/6</span>。两种情形均得 (1)。</li>
+</ul>
+<p>因此 <span data-tex="inline">G_i=\mathbb E R</span> 不超过</p>
+<div data-tex="display">2/3+F_*(s)+G_*(s),\qquad
+ F_*(s)=\sup_{u\in\mathbb R}\mathbb E f(e^uW_s),\qquad
+ G_*(s)=\sup_{u\in\mathbb R}\mathbb E g(e^uW_s).</div>
+<p>零和无穷切点用有界收敛取极限。对 <span data-tex="inline">s\ge t\ge0</span>，有分布恒等式 <span data-tex="inline">W_s\overset d=W_tW'_{\sqrt{s^2-t^2}}</span>，其中右边两因子独立。给定第二因子只改变 <span data-tex="inline">u</span>，故两个上确界函数均非增。可把 <span data-tex="inline">s</span> 换成任意下界，也可从两个备择中挑距离较大者。</p>
+<h2 id="s1">严格计算两个一维上确界</h2>
+<p>用 <span data-tex="inline">D(s,u)=\mathbb E\min(1,e^uW_s)</span>。固定 <span data-tex="inline">s&gt;0</span>，令 <span data-tex="inline">a=-u/s-s/2</span>，有 <span data-tex="inline">D_u=e^u\Phi(a)</span>。设 <span data-tex="inline">h=\log(4/3)/s,\ b=\log 2/s,\ c=\log 3/s</span>。两函数的导数符号分别由下式决定。</p>
+<div data-tex="display">2\Phi(a)-\Phi(a+h),\qquad
+ \big[\Phi(a+b)-\Phi(a)\big]-2\big[\Phi(a+c)-\Phi(a+b)\big].</div>
+<p>第一式等于在区间 <span data-tex="inline">(-\infty,0)</span> 与 <span data-tex="inline">(0,h)</span> 对密度 <span data-tex="inline">\varphi(a+t)</span> 积分的差。第二式等于在 <span data-tex="inline">(0,b)</span> 上的积分减去 <span data-tex="inline">(b,c)</span> 上积分的两倍。两者的左区间积分与右区间积分之比都随 <span data-tex="inline">a</span> 严格增加。事实上，当 <span data-tex="inline">a</span> 增加 <span data-tex="inline">\delta&gt;0</span>，密度的倍率为 <span data-tex="inline">\exp[-\delta(a+t)-\delta^2/2]</span>，在左区间内严格大于右区间内的倍率。因 <span data-tex="inline">a</span> 随 <span data-tex="inline">u</span> 递减，故每个导数至多从正到负变号一次。</p>
+<p><a href="../night/six/excess.py">核验程序</a>对每个 <span data-tex="inline">s=k/20,\ 1\le k\le120</span> 检查两导数在 <span data-tex="inline">u=-100,100</span> 的符号确实依次为正、负，再用 Arb 二分 46 次包围极大点。计算期望时，每个带正系数的 <span data-tex="inline">D</span> 用包围区间右端，负系数用左端。<span data-tex="inline">s=0</span> 时各自的峰值均为 <span data-tex="inline">1/6</span>，另可随时用无条件上界 <span data-tex="inline">G_i\le5/6</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>所选备择距离下界</th>
+<th><span data-tex="inline">G_i-2/3</span> 的上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>0.010736</td>
+</tr>
+<tr>
+<td>1.5</td>
+<td>0.001486</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0.000158</td>
+</tr>
+<tr>
+<td>2.5</td>
+<td>0.000013</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0.000001</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../night/six/excess.txt">日志</a>列出了部分节点的球算术结果。复算命令为 <code>py -3.11 -B -u excess.py</code>。程序中的 <code>excess(k)</code> 返回按 <span data-tex="inline">10^{-6}</span> 为单位向上取整的超额界。若距离超过 6，仍可使用 <code>excess(120)</code>。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

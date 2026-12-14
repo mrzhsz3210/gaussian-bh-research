@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>全零 Simes 概率的有限维上界及单信号比较区间 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　条件路径上的弱相关计数</a><a class="subitem" href="#s2">2　用末次通过控制此前的秩</a><a class="subitem" href="#s3">3　单信号比较的更长区间</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/audit/positive.md">Markdown ↗</a></div><div class="source-path">dawn/audit/positive.md</div></div><section lang="zh-CN" data-source="dawn/audit/positive.md"><h1>全零 Simes 概率的有限维上界及单信号比较区间</h1>
+<p>令 <span data-tex="inline">K</span> 个高斯真零具有任意半正定相关阵，边际标准正态。每项预先指定单侧 <span data-tex="inline">P_i=\bar\Phi(X_i)</span> 或双侧 <span data-tex="inline">P_i=2\bar\Phi(|X_i|)</span>。单侧方向可吸收到符号中。令</p>
+<div data-tex="display">z(p)=\bar\Phi^{-1}(p),\quad h=q/K,\quad H_K=\sum_{r=1}^K\frac1r,
+ \qquad S=\min_{1\le r\le K}\frac{K P_{(r)}}{r}.</div>
+<p><strong>定理。</strong> 对 <span data-tex="inline">0&lt;q\le\bar\Phi(2)</span>，若全部为单侧，</p>
+<div data-tex="display">\Pr(S\le q)\le q\{1+7q H_K z(h)^2\}. \tag{1}</div>
+<p>任意混合侧别有</p>
+<div data-tex="display">\Pr(S\le q)\le q\{1+14q H_K z(h/2)^2\}. \tag{2}</div>
+<p>系数 7 和 14 可乘改进因子 <span data-tex="inline">(K-1)/K</span>。特别地，<span data-tex="inline">\log K=O(\log(1/q))</span> 时上界为 <span data-tex="inline">q+O(q^2\log^2(1/q))</span>。这里的误差界依赖维数。对于固定的 <span data-tex="inline">K</span>，另一个<a href="dawn--audit--phase.html">路径界</a>第 2 节给出单侧的 <span data-tex="inline">q+(K-1)q^2</span>。</p>
+<h2 id="s1">1　条件路径上的弱相关计数</h2>
+<p>记 <span data-tex="inline">c_i=1</span> 或 2 为侧别，<span data-tex="inline">Z=\max_i z(h/c_i)\ge2</span>。用 <span data-tex="inline">R</span> 表示 BH 最大可行秩。在 <span data-tex="inline">R&gt;0</span> 时，恰好有 <span data-tex="inline">R</span> 项通过 <span data-tex="inline">Rh</span>，每项分到的份额为 <span data-tex="inline">1/R</span>。固定锚点 <span data-tex="inline">i</span>，将其 <span data-tex="inline">P</span> 值设为 <span data-tex="inline">th</span>，<span data-tex="inline">0&lt;t\le K</span>，对应有向正态分数为</p>
+<div data-tex="display">x(t)=z(th/c_i).</div>
+<p>单侧取正方向，双侧先独立等概率选定符号 <span data-tex="inline">\sigma_i</span>。固定该符号与对 <span data-tex="inline">X_i</span> 回归得到的一组残差，令所有其他分数随 <span data-tex="inline">x(t)</span> 线性改变。写 <span data-tex="inline">R(t)</span> 表示此时实际秩。锚点贡献为</p>
+<div data-tex="display">h\mathbb E I_i,\qquad
+ I_i=\int_0^K\frac{\mathbf 1\{i\text{ 被拒}\}}{\max(1,R(t))}\,dt ,</div>
+<p>因为 <span data-tex="inline">P_i</span> 均匀，与残差及符号独立，而 <span data-tex="inline">P_i&gt;q</span> 时不会被拒。锚点被拒必有 <span data-tex="inline">R(t)\ge t</span>，故 <span data-tex="inline">I_i\le 1+\log K</span>。</p>
+<p>各同伴 <span data-tex="inline">j\ne i</span> 的标准化残差记作 <span data-tex="inline">E_j</span>，方差为零的残差可另补独立标准正态。全为单侧时令 <span data-tex="inline">U_j=\bar\Phi(E_j)</span>，<span data-tex="inline">C=7/2</span>。混合侧别时令 <span data-tex="inline">U_j=2\bar\Phi(|E_j|)</span>，<span data-tex="inline">C=7</span>。则各 <span data-tex="inline">U_j</span> 都均匀，彼此不要求独立。令</p>
+<div data-tex="display">\delta=\max_{1\le r\le K}\frac{\#\{j\ne i:U_j\le C rh\}}r.</div>
+<p>最大值移至每一项计数内给出</p>
+<div data-tex="display">\mathbb E\delta\le \sum_{j\ne i}\mathbb E\max_r
+                 \frac{\mathbf1\{U_j\le C rh\}}{r}
+ \le C(K-1)h H_K. \tag{3}</div>
+<p>最后一步按 <span data-tex="inline">U_j</span> 首次通过的秩划分，每一箱概率至多 <span data-tex="inline">Ch</span>。</p>
+<p>以下证明在任意 <span data-tex="inline">1\le t\le K</span>、<span data-tex="inline">R(t)=r&gt;0</span> 且锚点被拒的样本上，至少 <span data-tex="inline">(1-\delta)r</span> 项通过者与锚点有足够大的同向斜率。此时 <span data-tex="inline">2\le x(t)\le Z</span>。记 <span data-tex="inline">\lambda(v)=\phi(v)/\bar\Phi(v)</span>。用到对 <span data-tex="inline">v\ge2</span> 的两个基本界</p>
+<div data-tex="display">\bar\Phi(2)e^{-2v^2/3}\le \bar\Phi(v),\qquad
+ v&lt;\lambda(v)&lt;v+1/v.</div>
+<p>第二式为 Mills 界。第一式由 <span data-tex="inline">\lambda(v)&lt;4v/3</span> 从 2 积分即得。</p>
+<p>在该时刻，令 <span data-tex="inline">y_j</span> 为同伴 <span data-tex="inline">j</span> 的有向分数，单侧取 <span data-tex="inline">X_j</span>，双侧取使分数非负的符号 <span data-tex="inline">\sigma_j</span>。固定此时所选符号，记</p>
+<div data-tex="display">y_j=\rho_j x(t)+\sigma_j\sqrt{1-\rho_j^2} E_j,\qquad
+ \rho_j=\sigma_i\sigma_j\operatorname{corr}(X_i,X_j),\quad
+ v_j=z(rh/c_j).</div>
+<p>称通过者 <span data-tex="inline">y_j\ge v_j</span> 中满足 <span data-tex="inline">\rho_j\ge1/(v_jZ)</span> 的为强相关通过者，锚点自身也计入。若未达这一斜率，则 <span data-tex="inline">\sigma_j E_j\ge v_j-1/v_j&gt;0</span>，退化的 <span data-tex="inline">|\rho_j|=1</span> 情形不可能是此类通过者。由 <span data-tex="inline">\lambda</span> 递增和 Mills 界，</p>
+<div data-tex="display">\frac{\bar\Phi(v_j-1/v_j)}{\bar\Phi(v_j)}
+ \le\exp(\lambda(v_j)/v_j)\le e^{5/4}&lt;7/2 .</div>
+<p>因此 <span data-tex="inline">U_j\le C rh</span>，这样的同伴至多有 <span data-tex="inline">\delta r</span> 个。这证明了所需的计数断言。</p>
+<h2 id="s2">2　用末次通过控制此前的秩</h2>
+<p>下证逐路径</p>
+<div data-tex="display">I_i\le 1+2\delta Z^2. \tag{4}</div>
+<p>若 <span data-tex="inline">\delta\ge1/3</span>，由 <span data-tex="inline">\log K=\log(q/h)\le\log(\bar\Phi(2)/\bar\Phi(Z))\le 2Z^2/3</span> 和粗界即得。否则，取锚点被拒的最后时刻 <span data-tex="inline">t_*</span>，记 <span data-tex="inline">r=R(t_*)</span>，则 <span data-tex="inline">1\le t_*\le r</span>。最后时刻存在，因为在 <span data-tex="inline">t=1</span> 锚点必被拒，而在紧区间 <span data-tex="inline">[1,K]</span> 上每个秩的可行性及锚点过该秩的条件均为闭条件。</p>
+<p>记 <span data-tex="inline">x_*=x(t_*)</span>，取</p>
+<div data-tex="display">A=Z\log(1/(1-\delta)),\qquad
+ t_0=\frac{c_i}h\bar\Phi(x_*+A).</div>
+<p>当 <span data-tex="inline">t\le t_0</span>，沿末时刻原定的各个符号，每个强相关通过者的有向分数至少提高 <span data-tex="inline">A/(v_j Z)</span>。另一方面，由 <span data-tex="inline">-dz(p)/d\log p=1/\lambda(z(p))</span> 得</p>
+<div data-tex="display">z((1-\delta)rh/c_j)-v_j
+ \le\frac{\log(1/(1-\delta))}{v_j}=\frac A{v_j Z}.</div>
+<p>故至少 <span data-tex="inline">(1-\delta)r</span> 项的 <span data-tex="inline">P</span> 值都不超过 <span data-tex="inline">(1-\delta)rh</span>。取向上取整的秩可知 <span data-tex="inline">R(t)\ge(1-\delta)r</span>。</p>
+<p>在 <span data-tex="inline">(0,t_*]</span> 中，以 <span data-tex="inline">t_0</span> 为界，前段被积函数至多 <span data-tex="inline">1/((1-\delta)r)</span>，后段至多 <span data-tex="inline">1/t</span>。因 <span data-tex="inline">\log(t_*/t_0)\ge x_* A\ge-\log(1-\delta)</span>，得</p>
+<div data-tex="display">I_i\le\frac{t_0}{(1-\delta)r}+\log(t_*/t_0)\le 1+\log(t_*/t_0).</div>
+<p>利用 <span data-tex="inline">2\le x_*\le Z</span> 和 <span data-tex="inline">\delta\le1/3</span>，</p>
+<div data-tex="display">\log(t_*/t_0)=\int_0^A\lambda(x_*+u)\,du
+ \le \frac54 ZA+\frac{A^2}2,\qquad
+ A\le\frac54\delta Z .</div>
+<p>这里用了 <span data-tex="inline">-\log(1-\delta)\le\delta+\delta^2/(2(1-\delta))</span>。汇总后 <span data-tex="inline">\delta Z^2</span> 的系数至多</p>
+<div data-tex="display">\left(\frac54\right)^2\left(1+\frac16\right)&lt;2.</div>
+<p>这就得到 (4)。代入 (3) 后对锚点求和，得 (1)、(2)。证明不依赖维数无关的 Simes 先验界。</p>
+<h2 id="s3">3　单信号比较的更长区间</h2>
+<p>沿用<a href="dawn--audit--phase.html">交点定理</a>的全部模型和记号。对任意固定</p>
+<div data-tex="display">0&lt;c&lt;\frac{\log2}{21\sqrt{6\pi}},</div>
+<p>例如 <span data-tex="inline">c=1/150</span>，其定理 2 的唯一交点及两侧严格比较在更长的</p>
+<div data-tex="display">0&lt;q\le\frac{c}{\sqrt n(\log n)^{5/2}}</div>
+<p>上也成立，交点展开不变。</p>
+<p>只需补上从原区间上端 <span data-tex="inline">0.1n^{-3/2}(\log n)^{-1/2}</span> 至新上端之间的比较。令 <span data-tex="inline">K=n+1</span>，<span data-tex="inline">z=z(h)</span>。在补充区间 <span data-tex="inline">z^2</span> 介于 <span data-tex="inline">(3+o(1))\log n</span> 与 <span data-tex="inline">(5+o(1))\log n</span> 之间。<a href="dawn--audit--phase.html">交点定理</a>的式 (9)、(10) 给出一致的</p>
+<div data-tex="display">\frac{f_n(q)-q}h\ge(1+o(1))\frac{\log2}{\sqrt{2\pi}}\frac{\sqrt n}{z},</div>
+<p>因为 <span data-tex="inline">1+nq=o(\sqrt n/z)</span>。由 (1)</p>
+<div data-tex="display">\frac{s_{n+1}(q)-q}{h}\le7(n+1) q H_{n+1} z^2 .</div>
+<p>将两侧各除以 <span data-tex="inline">\sqrt n/z</span>。因 <span data-tex="inline">d\log(q z^3)/d\log q=1-3/(z\lambda(z))&gt;0</span>，后一上界在归一化后至多为 <span data-tex="inline">7\cdot3^{3/2}c+o(1)</span>，只需代入新区间右端点。这严格小于 <span data-tex="inline">\log2/\sqrt{2\pi}</span>。故在整个补充区间 <span data-tex="inline">f_n(q)&gt;s_{n+1}(q)</span>，结论成立。</p>
+<p>此处只加强单信号与全零的比较范围，单信号那一侧仍要求真零相互独立或两两非正相关。没有证明更大水平上无其他交点，也未作端到端形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

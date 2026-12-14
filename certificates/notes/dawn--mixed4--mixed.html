@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四维双侧高斯 BH，非全零模型在 5% 的上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　一真和二真</a><a class="subitem" href="#s2">2　三真时沿一个真零的绝对值作积分</a><a class="subitem" href="#s3">3　一个方向单调，另一个方向允许任意选择</a><a class="subitem" href="#s4">4　合并</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/mixed4/mixed.md">Markdown ↗</a></div><div class="source-path">dawn/mixed4/mixed.md</div></div><section lang="zh-CN" data-source="dawn/mixed4/mixed.md"><h1>四维双侧高斯 BH，非全零模型在 5% 的上界</h1>
+<p>设 <span data-tex="inline">(X_1,\dots,X_4)</span> 联合高斯，各项方差为 1，均值为 <span data-tex="inline">\mu_i</span>，相关矩阵任意半正定，允许奇异。采用</p>
+<div data-tex="display">P_i=2\bar\Phi(|X_i|),\qquad q=1/20,\quad h=q/4,\quad z_j=\Phi^{-1}(1-jh/2).</div>
+<p>其中 <span data-tex="inline">\bar\Phi=1-\Phi</span>，当且仅当 <span data-tex="inline">\mu_i=0</span> 时该项为真零。设 <span data-tex="inline">n</span> 为真零数，采用最大越界秩定义 BH，未拒绝时 FDP 记零。以下证明</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>真零数</th>
+<th>FDR 上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td><span data-tex="inline">25q/48</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td><span data-tex="inline">239q/240</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span data-tex="inline">0.984q</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>这里只讨论混合模型。四个真零的证明须另行给出。三真一假的论证使用双侧高斯均值平移的绝对值结构。</p>
+<h2 id="s1">1　一真和二真</h2>
+<p>一真时，将其均匀 <span data-tex="inline">p</span> 值落在 <span data-tex="inline">((j-1)h,jh]</span> 的事件计价为 <span data-tex="inline">1/j</span>，相加得 <span data-tex="inline">25h/12</span>。</p>
+<p>二真时令 <span data-tex="inline">U,V</span> 为两个真零的 <span data-tex="inline">p</span> 值。照单侧的复制论证，考虑三种全零配置，分别用 <span data-tex="inline">c</span> 个 <span data-tex="inline">U</span> 和 <span data-tex="inline">4-c</span> 个 <span data-tex="inline">V</span>，其中 <span data-tex="inline">c=1,2,3</span>。若两者都不超过 <span data-tex="inline">q</span>，三种配置都拒绝。若较大者超过 <span data-tex="inline">q</span>，则混合配置只可能拒绝较小者这一个真零，且它必须不超过 <span data-tex="inline">3h</span>。若较小者落在第 <span data-tex="inline">j</span> 格，混合 FDP 至多为 <span data-tex="inline">1/j</span>，而三种配置中至少有 <span data-tex="inline">(4-j)/3\ge1/j</span> 的比例拒绝。因此混合 FDR 不超过三种复制配置的平均拒绝概率。</p>
+<p>下面直接证明每个复制配置的拒绝概率不超过 <span data-tex="inline">q</span>。记 <span data-tex="inline">a=ch,b=(4-c)h</span>。其拒绝事件为 <span data-tex="inline">U\le a</span>、<span data-tex="inline">V\le b</span>、两者均不超过 <span data-tex="inline">q</span> 三事件的并，故概率为</p>
+<div data-tex="display">a+b+C(q,q)-C(a,q)-C(q,b),\qquad C(s,t)=\Pr(U\le s,V\le t).</div>
+<p>给定第一个标准正态坐标的绝对值为 <span data-tex="inline">x\ge0</span>，第二个坐标的绝对值分布为 <span data-tex="inline">|r x+\sqrt{1-r^2}Z|</span>，其中 <span data-tex="inline">r</span> 为相关的绝对值，<span data-tex="inline">Z</span> 为标准正态。它超过任一正门槛的概率随 <span data-tex="inline">x</span> 非降，由正态密度关于零对称且在正半轴递减即得，<span data-tex="inline">r=1</span> 时直接成立。因此 <span data-tex="inline">\Pr(V\le q\mid U=u)</span> 随 <span data-tex="inline">u</span> 非增，<span data-tex="inline">C(a,q)\ge a C(q,q)/q</span>。同理 <span data-tex="inline">C(q,b)\ge b C(q,q)/q</span>。两者相加即得复制配置的比较。对 <span data-tex="inline">0&lt;r&lt;1</span>，任一正门槛的条件尾概率严格随 <span data-tex="inline">x&gt;0</span> 增加，故对应的复制比较也是严格的。</p>
+<p>还能给出与相关系数无关的余量。当 <span data-tex="inline">q/2&lt;U,V\le q</span>（即两者都落在 <span data-tex="inline">(q/2,q]</span>）时，三种复制都拒绝。混合模型若有真零被拒绝，拒绝秩至少为 3，故 FDP 至多 <span data-tex="inline">2/3</span>。设 <span data-tex="inline">r</span> 为真零相关的绝对值。必要时将其中一个潜变量反号后，联合分布可写成</p>
+<div data-tex="display">(\sqrt r\,Z+\sqrt{1-r}\,E_1,\ \sqrt r\,Z+\sqrt{1-r}\,E_2),</div>
+<p>其中 <span data-tex="inline">Z,E_1,E_2</span> 独立标准正态。因此两者在给定 <span data-tex="inline">Z</span> 后独立同分布，包括 <span data-tex="inline">r=1</span> 的退化情形。用 Jensen 不等式，该联合事件的概率至少为 <span data-tex="inline">(q/2)^2</span>。由逐点比较，混合 FDR 至多 <span data-tex="inline">q-q^2/12=239q/240</span>。</p>
+<h2 id="s2">2　三真时沿一个真零的绝对值作积分</h2>
+<p>固定真零 <span data-tex="inline">i</span>，令 <span data-tex="inline">R_i</span> 为将其 <span data-tex="inline">p</span> 值改成 0 后的最大拒绝秩，<span data-tex="inline">1\le R_i\le4</span>。原模型拒绝 <span data-tex="inline">i</span> 当且仅当 <span data-tex="inline">P_i\le hR_i</span>，此时拒绝秩等于 <span data-tex="inline">R_i</span>。因若原先拒绝了 <span data-tex="inline">i</span>，所有更高秩中它本就通过。反之，若还原 <span data-tex="inline">P_i</span> 后它在第 <span data-tex="inline">R_i</span> 秩通过，原来的最大可行秩保持不变。记 <span data-tex="inline">g_t(r)=\mathbf1_{\{t\le r\}}/r</span>，可写</p>
+<div data-tex="display">\frac{\mathrm{FDR}}h=\sum_{i\,\mathrm{真零}}\mathbb E I_i,
+ \qquad I_i=\int_0^4 g_t(R_i(t))\,dt . \tag{1}</div>
+<p>这里的随机路径按下法生成。独立选取等概率符号 <span data-tex="inline">S=\pm1</span> 和一组关于 <span data-tex="inline">X_i</span> 的联合高斯回归残差 <span data-tex="inline">\varepsilon</span>。在 <span data-tex="inline">0&lt;t\le4</span> 取</p>
+<div data-tex="display">X_i=S x(t),\quad x(t)=\Phi^{-1}(1-th/2),\qquad
+ X_j=\mu_j+\rho_{ij}Sx(t)+\varepsilon_j\quad (j\ne i).</div>
+<p>在这些值下计算 <span data-tex="inline">R_i(t)</span>。每一时刻的条件分布都是给定 <span data-tex="inline">P_i=th</span> 后的分布，故由均匀边缘的换元和 Tonelli 定理即得 (1)。残差之间任意相关，亦可退化。对任意路径都有 <span data-tex="inline">I_i\le\int_0^4 1/\lceil t\rceil\,dt=25/12</span>。</p>
+<h2 id="s3">3　一个方向单调，另一个方向允许任意选择</h2>
+<p>对每个真零同伴 <span data-tex="inline">j</span>，令 <span data-tex="inline">r=|\rho_{ij}|</span>，将其正态值乘以适当的符号使其成为 <span data-tex="inline">rx(t)+E</span>。给定 <span data-tex="inline">S</span> 时 <span data-tex="inline">E</span> 服从 <span data-tex="inline">N(0,1-r^2)</span>，符号选择不影响其绝对值。定义例外事件</p>
+<div data-tex="display">D_j=\{r z_4+E\le-z_4\}.</div>
+<p>在 <span data-tex="inline">D_j^c</span> 上该坐标不可能在负半轴通过任何秩，因此它在每个秩的通过指示随 <span data-tex="inline">t</span> 非增。记 <span data-tex="inline">D</span> 为两个同伴例外事件的并。对 <span data-tex="inline">r&lt;1</span>，</p>
+<div data-tex="display">\Pr(D_j)=\bar\Phi\left(z_4\sqrt{\frac{1+r}{1-r}}\right). \tag{2}</div>
+<p>给定所有残差，至少一个符号使备择的绝对值等于
+<span data-tex="inline">|\mu_j+\varepsilon_j|+|\rho_{ij}|x(t)</span>。若两符号都满足，预先选定其一。称这一符号为第一种，另一符号为第二种。两种符号在给定残差后各有概率 <span data-tex="inline">1/2</span>。当 <span data-tex="inline">D</span> 不发生时，第一种符号下全部同伴的通过指示非增，故 <span data-tex="inline">R_i(t)</span> 非增。令 <span data-tex="inline">T</span> 为 <span data-tex="inline">t\le R_i(t)</span> 的区间长度。该区间从 0 起，且在其内部 <span data-tex="inline">R_i(t)\ge T</span>，所以 <span data-tex="inline">I_i\le1</span>。</p>
+<p>在第二种符号下，对备择允许任意变化。仍设 <span data-tex="inline">D</span> 不发生。令 <span data-tex="inline">a(t)</span> 和 <span data-tex="inline">b(t)</span> 分别为备择 <span data-tex="inline">p</span> 值取 1 和 0 时的 <span data-tex="inline">R_i(t)</span>。二者都非增，且每时刻实际秩只能取二者之一。如果备择通过第 <span data-tex="inline">b(t)</span> 秩，则取 <span data-tex="inline">b(t)</span>。否则它在所有可能达到的秩上都不通过。记</p>
+<div data-tex="display">A=|\{t:t\le a(t)\}|,\quad B=|\{t:t\le b(t)\}|,\qquad 1\le A\le B\le4.</div>
+<p>在 <span data-tex="inline">t&lt;A</span> 时，实际秩至少为 <span data-tex="inline">\lceil A\rceil</span>。在 <span data-tex="inline">A&lt;t&lt;B</span> 时，只有取 <span data-tex="inline">b(t)</span> 才有正贡献，且 <span data-tex="inline">b(t)\ge B</span>。所以</p>
+<div data-tex="display">I_i\le \frac A{\lceil A\rceil}+1-\frac AB.</div>
+<p>若 <span data-tex="inline">A\ge2</span> 或 <span data-tex="inline">B\le2</span>，右边至多 <span data-tex="inline">3/2</span>。若 <span data-tex="inline">1&lt;A&lt;2</span>，右边至多 <span data-tex="inline">1+A/4&lt;3/2</span>。只剩 <span data-tex="inline">A=1,B&gt;2</span>，此时右边至多 <span data-tex="inline">7/4</span>。</p>
+<p>在最后一种情形，<span data-tex="inline">a(t)=1</span> 对 <span data-tex="inline">t&gt;1</span> 成立，故在 <span data-tex="inline">t=1</span> 两真零同伴都不能严格通过第 2 秩。又 <span data-tex="inline">b(2)\ge3</span>，至少一名真零同伴在 <span data-tex="inline">t=2</span> 通过第 4 秩。因此至少一名同伴满足</p>
+<div data-tex="display">H_j=\{z_4-rz_2\le E\le z_2-rz_1\}.</div>
+<p>这里上端用连续性，开闭对概率无影响。对 <span data-tex="inline">r&lt;1</span>，令 <span data-tex="inline">s=\sqrt{1-r^2}</span>，则</p>
+<div data-tex="display">\Pr(H_j)=\left[\Phi\left(\frac{z_2-rz_1}{s}\right)
+ -\Phi\left(\frac{z_4-rz_2}{s}\right)\right]_+. \tag{3}</div>
+<p>当 <span data-tex="inline">r=1</span> 时，<span data-tex="inline">D_j,H_j</span> 都不可能发生。</p>
+<h2 id="s4">4　合并</h2>
+<p>第一种符号下的基本上界为 1，第二种为 <span data-tex="inline">3/2</span>。发生 <span data-tex="inline">D</span> 时一律改用 <span data-tex="inline">25/12</span>，所需增量至多 <span data-tex="inline">13/12</span>。发生 <span data-tex="inline">H_j</span> 时另付 <span data-tex="inline">1/4</span>。即使这两个事件与符号选择相关，也可直接取并集上界</p>
+<div data-tex="display">\mathbb E I_i\le\frac54+\sum_{j\ne i,\,j\,\mathrm{真零}}
+ \left(\frac{13}{12}\Pr(D_j)+\frac14\Pr(H_j)\right).</div>
+<p><a href="../dawn/mixed4/mixed.py">常数核验</a>把 <span data-tex="inline">0\le r&lt;1</span> 等分为 256 格。在 <span data-tex="inline">[u,v]</span> 中，式 (2) 用 <span data-tex="inline">u</span> 代入。式 (3) 的两个分子分别取 <span data-tex="inline">z_2-u z_1</span> 和 <span data-tex="inline">z_4-v z_2</span>，分母按符号选取 <span data-tex="inline">\sqrt{1-u^2}</span> 或 <span data-tex="inline">\sqrt{1-v^2}</span>，使第一项最大而第二项最小。末格第一分子严格为负，第二项直接取零。96 位 Arb 球算术给出<a href="../dawn/mixed4/mixed.txt">每名同伴的费用严格小于 0.031</a>。因此</p>
+<div data-tex="display">\mathrm{FDR}/q&lt;\frac34(1.25+2\cdot0.031)=0.984.</div>
+<p>复算命令为从本目录运行 <code>py -3.11 -B mixed.py</code>，需要 python-flint 并保留断言。这个证明尚未经外部同行评审或 Lean 端到端形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,21 @@
+stage 32 boxes 1886 children 7759
+stage 64 boxes 7759 children 35210
+stage 128 boxes 35210 children 182058
+stage 256 boxes 182058 children 878415
+stage 512 boxes 878415 children 341168
+stage 1024 boxes 341168 children 43964
+stage 2048 boxes 43964 children 7390
+stage 4096 boxes 7390 children 862
+stage 8192 boxes 862 children 0
+OK 1 upper 393945434628581 target 397573311430656
+OK 2 upper 410277131123323 target 410857645277184
+OK 3 upper 433731541198503 target 434311387938816
+OK 4 upper 453582769164993 target 453690280378368
+OK 5 upper 461422227743622 target 462429465083904
+PASS 5 rows denominator 3221225472 boxes 1498712
+
+PASS separated 1 goal 123423 reduction 1126
+PASS separated 2 goal 127547 reduction 180
+PASS separated 3 goal 134828 reduction 180
+PASS separated 4 goal 140844 reduction 33
+PASS separated 5 goal 143557 reduction 312

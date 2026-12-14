@@ -1,0 +1,79 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维双备择分属两个有效极值簇时的首项 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　径向上界</a><a class="subitem" href="#s2">2　距离分类</a><a class="subitem" href="#s3">3　远距离下的单项和</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/split.md">Markdown ↗</a></div><div class="source-path">advance/critical/split.md</div></div><section lang="zh-CN" data-source="advance/critical/split.md"><h1>六维双备择分属两个有效极值簇时的首项</h1>
+<p>沿用<a href="next--seven--README.html">极值簇和有效分配的定义</a>及<a href="next--seven--two.html">径向路径约化</a>。<span data-tex="inline">K=6</span>，有四个真零、两个备择。<span data-tex="inline">h=q/6</span>，极限沿 <span data-tex="inline">q\downarrow0</span> 的收敛子列取，单个簇的贡献及下文所有积分都已除以 <span data-tex="inline">h</span>。</p>
+<p><strong>定理。</strong> 若两个备择分别有效分配给两个不同极值簇，则 <span data-tex="inline">\lim\mathrm{FDR}/q\le1</span>，不限制真零方向数。等号只可能是两个双真零簇且满足<a href="advance--critical--six_boundary.html">六维边界定理</a>的条件 (1)。因而在这种情形下最终有 <span data-tex="inline">\mathrm{FDR}&lt;s_6(q)</span>。</p>
+<p>每个获分配簇至多有两个方向时，<a href="next--seven--two.html">已有两方向定理</a>已给出结论。唯一未覆盖的情形是一个簇含三个不同的真零方向，另一个簇为单个真零。后者的贡献至多为 <span data-tex="inline">1+2/3</span>，由<a href="next--seven--repeated.html">强制端点界</a>式 (3) 得到。该簇获有效分配的备择必能在第 3 秩通过，故在三真零簇中它几乎处处能通过第 3 秩，见同一文稿的跨簇约束。下面证明三真零簇的贡献严格小于 <span data-tex="inline">3+4/3</span>。</p>
+<h2 id="s1">1　径向上界</h2>
+<p>在三真零簇内固定残差，三个真零的归一化值写为 <span data-tex="inline">t/w_i</span>，<span data-tex="inline">w_i&gt;0</span> 且 <span data-tex="inline">\mathbb E w_i=1</span>。本簇获分配的备择能通过的最小秩随 <span data-tex="inline">t</span> 非增，另一备择能通过的最小秩随 <span data-tex="inline">t</span> 非减且不超过 3。局部总秩至多为 5。分配项可使用秩 <span data-tex="inline">6,5,4,3,2</span>，这里 6 表示从未通过，第 1 秩可并到第 2 秩，因为备择单独被拒时 FDP 为零。外来备择用秩 <span data-tex="inline">1,2,3</span>。</p>
+<p>记 <span data-tex="inline">I</span> 为 FDP 对 <span data-tex="inline">t&gt;0</span> 的积分，<span data-tex="inline">I_i</span> 为只保留真零 <span data-tex="inline">i</span> 及原两个备择的 FDP 积分。由<a href="next--seven--two.html">单组切换界</a>第 3 节，令 <span data-tex="inline">s_i</span> 为第 <span data-tex="inline">i</span> 个真零到本簇反向备择的极值距离，则</p>
+<div data-tex="display">\mathbb E I_i-1\le\mathbb E\phi(cW_{s_i})\le2/3,\qquad
+ \phi(x)=\min(x,1)-\min(x/3,1),
+ \quad W_s=e^{sZ-s^2/2}.</div>
+<p>这里 <span data-tex="inline">Z</span> 为标准正态，<span data-tex="inline">c\in[0,\infty]</span> 是第 3 秩切点，<span data-tex="inline">\phi(\infty)=0</span>。采用该真零作锚点计算即可得到此式。外来备择总在第 3 秩通过，故存在新增真零拒绝时的最高秩必为 3。切换界在没有新增拒绝时也成立，因为这时增益非正。</p>
+<p>对 <span data-tex="inline">0&lt;u\le1</span> 令 <span data-tex="inline">B_u(x,y)=\min(\min(x,y),u\max(x,y))</span>。给定真零子集 <span data-tex="inline">S</span> 和 <span data-tex="inline">\mu\ge0</span>，以下三组有理系数给出逐残差上界</p>
+<div data-tex="display">I-\mu\sum_{i\in S}I_i
+ \le \frac53\left(\sum_i w_i-\mu\sum_{i\in S}w_i\right)
+ +\sum_{i&lt;j}\sum_u c_{\#(\{i,j\}\cap S),u} B_u(w_i,w_j). \tag{1}</div>
+<p>各行的系数字典见 <a href="../advance/critical/split.py">split.py</a>，字典中的键为 <span data-tex="inline">u</span>。未列的系数均为零。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>组</th>
+<th style="text-align:right"><span data-tex="inline">\#S</span></th>
+<th style="text-align:right"><span data-tex="inline">\mu</span></th>
+<th>与 <span data-tex="inline">S</span> 无交的对</th>
+<th>恰有一项属于 <span data-tex="inline">S</span></th>
+<th>两项都属于 <span data-tex="inline">S</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0</td>
+<td>small</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right"><span data-tex="inline">1/2</span></td>
+<td>near</td>
+<td>outer</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right"><span data-tex="inline">3/4</span></td>
+<td>—</td>
+<td>—</td>
+<td>far</td>
+</tr>
+</tbody>
+</table></div>
+<p>验证 (1) 时，将 <span data-tex="inline">t</span> 轴按 <span data-tex="inline">lw_i</span> 划段，<span data-tex="inline">1\le l\le5</span>。每段内真零所在箱不变，两个备择状态在各自上述有序列表中只能向后移动。用该段内达到左端收益最大值的状态替换整段，积分只增不减，单调性保留。于是可逐段做动态规划，每段按状态加上段长乘收益，再沿两个轴依次取前缀最大值。这一运算对应<a href="next--seven--two.html">已有路径算法</a>第 2 节，收益改为总 FDP 减去 <span data-tex="inline">\mu</span> 倍所选单项 FDP 的和。</p>
+<p>齐次归一化 <span data-tex="inline">\max w_i=1</span>。各切分面为 <span data-tex="inline">w_i=0</span> 或 <span data-tex="inline">w_i=u w_j</span>，其中 <span data-tex="inline">u</span> 的分子分母都在 1 至 5 之间。每块内段顺序固定，(1) 右边仿射，左边的路径最大值为有限个仿射函数的最大值，故只需检验各顶点。在一个顶点，任一正权重必须通过激活的等式链连接到权重 1。否则可将未连接的整组正权重同时按比例微调，违反极点性。因此从 1 开始，每次加入零或某个已有权重乘上一个允许比值，保留不超过 1 的结果，即覆盖所有顶点。对 <span data-tex="inline">S</span> 及其补集分别排序去重。<a href="../advance/critical/chamber.py">chamber.py</a> 中的整数动态规划使用公分母 60 及权重与 <span data-tex="inline">\mu</span> 的公分母，按 A、B、C 的顺序检验 145、413、145 个有理顶点，结果见<a href="../advance/critical/split.txt">运行日志</a>。</p>
+<h2 id="s2">2　距离分类</h2>
+<p>记 <span data-tex="inline">d_{ij}</span> 为真零对的极值距离。由
+<span data-tex="inline">B_u(x,y)=\min(x,uy)+\min(y,ux)-u\min(x,y)</span>，
+在锚点变换后，一对的期望贡献是</p>
+<div data-tex="display">g_c(d)=\sum_u c_u\big[2C(u,1;d)-u C(1,1;d)\big],
+ \quad C(u,1;d)=\Phi(\log(u)/d-d/2)+u\Phi(-\log(u)/d-d/2).</div>
+<p>在 <span data-tex="inline">d=0</span> 用连续极限 <span data-tex="inline">C(u,1;0)=u</span>。等式也可由相关高斯对的联合尾部概率取极限得到。所有列在 <span data-tex="inline">u&lt;1</span> 时系数均非正，</p>
+<div data-tex="display">\frac{g'_c(d)}{\partial_d C(1,1;d)}
+ =\sum_u c_u\left[2\sqrt u\,e^{-(\log u)^2/(2d^2)}-u\right]</div>
+<p>随 <span data-tex="inline">d</span> 非增，而分母为负。因此 <span data-tex="inline">g_c</span> 的区间上界可取两端点最大值，在无穷处取极限零。</p>
+<p>令 <span data-tex="inline">D=37/20</span>。按<a href="../advance/critical/split.txt">程序的 Arb 球算术核验</a>分三类。</p>
+<ol>
+<li>至少两对距离不超过 <span data-tex="inline">3/10</span> 时，三对均不超过 <span data-tex="inline">3/5</span>。A 组的 small 在 <span data-tex="inline">0,3/5</span> 的值均小于 <span data-tex="inline">-2/9</span>，因此 (1) 给出 <span data-tex="inline">\mathbb E I&lt;5-2/3</span>。</li>
+<li>其余情形若最近一对的距离不超过 <span data-tex="inline">D</span>，用 B 组，并把剩下的真零选为 <span data-tex="inline">S</span>。near 在 <span data-tex="inline">0,D</span> 两端均小于 <span data-tex="inline">-2/3</span>，outer 在 <span data-tex="inline">3/10</span> 处为负，故其余两对贡献均非正。利用 <span data-tex="inline">\mathbb E I_i\le5/3</span> 得同样的严格上界。</li>
+<li>若三对距离均大于 <span data-tex="inline">D</span>，C 组的 far 在 <span data-tex="inline">D</span> 处为负，故三对贡献均非正。只需证明 <span data-tex="inline">\sum_i(\mathbb E I_i-1)&lt;10/9</span>，因为此时 (1) 给出 <span data-tex="inline">\mathbb E I&lt;5-(3/4)(2-10/9)=5-2/3</span>。</li>
+</ol>
+<h2 id="s3">3　远距离下的单项和</h2>
+<p>对 <span data-tex="inline">0&lt;y&lt;2/3</span>，<span data-tex="inline">\phi(x)&gt;y</span> 等价于 <span data-tex="inline">3y/2&lt;x&lt;3(1-y)</span>。同长度的区间在正态密度的中心取得最大质量，故</p>
+<div data-tex="display">\mathbb E\phi(cW_s)\le
+ A(s)=\int_0^{2/3}\left[2\Phi\left(\frac{\log(2(1-y)/y)}{2s}\right)-1\right]dy,\qquad A(0)=2/3.</div>
+<p>该函数非增。令 <span data-tex="inline">a=\min(D/2,\min_i s_i)</span>。由三角不等式，另两项距离均不小于 <span data-tex="inline">D-a</span>。因此总增益至多 <span data-tex="inline">A(a)+2A(D-a)</span>。将 <span data-tex="inline">[0,D/2]</span> 等分为 50 份，每格 <span data-tex="inline">[l,r]</span> 上取 <span data-tex="inline">A(l)+2A(D-r)</span>。每次积分用 256 等分左和，上界由 Arb 计算，最大值小于 <span data-tex="inline">1.104&lt;10/9</span>。这就完成第三类与定理的证明。</p>
+<p>核验命令为 <code>py -3.11 split.py</code>。程序使用项目中已有的 python-flint、路径状态网格及正态分布函数。数值检查只需有限个有理数和带误差包围的实数函数评估。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

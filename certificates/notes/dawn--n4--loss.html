@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>利用两个真零的共同残差改进下移界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　有效秩上的损失</a><a class="subitem" href="#s2">2　同时计算旧名单里的真零</a><a class="subitem" href="#s3">3　每对同伴的价格</a><a class="subitem" href="#s4">4　合并</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n4/loss.md">Markdown ↗</a></div><div class="source-path">dawn/n4/loss.md</div></div><section lang="zh-CN" data-source="dawn/n4/loss.md"><h1>利用两个真零的共同残差改进下移界</h1>
+<p>沿用<a href="dawn--n5--change.html">六维水平变化</a>的记号和假设。令 <span data-tex="inline">f_{n,6}(q)</span> 表示六项检验中恰有 <span data-tex="inline">n</span> 项真零时的 FDR 上确界。则对 <span data-tex="inline">0.0499\le l&lt;u\le0.0501</span>，</p>
+<div data-tex="display">f_{n,6}(l)-f_{n,6}(u)\le D_n(u-l),\qquad
+ D_4=0.46,\quad D_5=0.3386 .</div>
+<p>与<a href="dawn--n4--sharp.html">四真两备择的中心界</a>、<a href="dawn--n5--proof.html">五真一备择的中心界</a>以及<a href="dawn--n5--rate.html">归一化上移界</a>结合，得到下列严格比较。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>真零数</th>
+<th>保证 <span data-tex="inline">f_{n,6}(q)&lt;s_6(q)</span> 的闭区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4</td>
+<td><span data-tex="inline">[0.0499633,0.050035]</span></td>
+</tr>
+<tr>
+<td>5</td>
+<td><span data-tex="inline">[0.0499616,0.050033]</span></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s1">1　有效秩上的损失</h2>
+<p>固定一个正定相关矩阵和一个真零锚点 <span data-tex="inline">i</span>。当水平变化时，照<a href="dawn--n5--change.html">水平变化第 1 节</a>放缩备择，使它们每个秩的通过状态不变。对 <span data-tex="inline">k=1,\ldots,6</span> 使用同一高斯回归残差向量，将锚点放在 <span data-tex="inline">p_i=kq/6</span>，只改变该点在第 <span data-tex="inline">k</span> 秩上的通过状态。记新旧 FDP 之差为 <span data-tex="inline">\Delta_{ik}</span>。沿用</p>
+<div data-tex="display">F'(q)=\frac16\sum_{i=1}^n\mathbb E\sum_{k=1}^6 k\Delta_{ik},</div>
+<p>其中 <span data-tex="inline">F</span> 表示这个放缩族的 FDR。用 <span data-tex="inline">m=6-n</span> 记备择数，<span data-tex="inline">N</span> 记同锚点负相关的其他真零数。除锚点外的真零按与锚点相关系数的符号分为 <span data-tex="inline">+</span> 和 <span data-tex="inline">-</span> 两组，零归入 <span data-tex="inline">+</span>。</p>
+<p>改变拒绝数的秩称为有效秩。在每个有效秩 <span data-tex="inline">k</span> 上，记新拒绝名单中备择与 <span data-tex="inline">-</span> 组的合计数量为 <span data-tex="inline">b_k</span>，其中备择有 <span data-tex="inline">g</span> 项。旧拒绝名单中有 <span data-tex="inline">s</span> 个真零与 <span data-tex="inline">a</span> 个备择，<span data-tex="inline">r=s+a</span>。若有损失，必满足</p>
+<div data-tex="display">1\le s\le n-1,\quad 1\le g\le m,\quad 0\le a\le g,\quad
+ s+1+g\le k\le n+g,\quad g\le b_k\le g+N,\quad b_k&lt;k.</div>
+<p>此时 <span data-tex="inline">k(-\Delta_{ik})=g-ka/r&gt;0</span>。旧名单的 <span data-tex="inline">s</span> 个真零均为同伴。依<a href="dawn--n5--change.html">有效秩严格递增引理</a>，每个 <span data-tex="inline">d=1,\dots,m</span> 至多出现一次 <span data-tex="inline">b_k=d</span>。其余 <span data-tex="inline">b_k&gt;m</span> 的有效秩至多有 <span data-tex="inline">M</span> 个，其中 <span data-tex="inline">M</span> 是在第六个样本中能通过第 6 秩的 <span data-tex="inline">-</span> 组同伴数。每个损失不超过 <span data-tex="inline">m</span>，且 <span data-tex="inline">\mathbb E M\le Nq</span>，故这些额外损失的期望至多为 <span data-tex="inline">mN\cdot0.0501</span>。<span data-tex="inline">b_k=0</span> 不会有损失。</p>
+<h2 id="s2">2　同时计算旧名单里的真零</h2>
+<p>对真零同伴 <span data-tex="inline">j</span>，令 <span data-tex="inline">\rho_j=\operatorname{corr}(X_i,X_j)</span>，</p>
+<div data-tex="display">V_j=\Phi\big((X_j-\rho_jX_i)/\sqrt{1-\rho_j^2}\big).</div>
+<p>在上述六个样本里使用同一个 <span data-tex="inline">V_j</span>。这些均匀变量的任意两个组成二元高斯 copula，其相关参数是残差标准化后的潜在相关，不要求彼此独立。若 <span data-tex="inline">j</span> 出现在旧名单，利用<a href="dawn--n5--change.html">水平变化第 3 节</a>的平方配方界，必有</p>
+<div data-tex="display">V_j\le p_{kr}^+=\Phi(-\sqrt{z_r(0.0501)^2-z_k(0.0499)^2})
+ \quad(+\text{ 组}),\qquad
+ V_j\le p_{kr}^-=\frac{0.0501r}6\quad(-\text{ 组}),</div>
+<p>其中 <span data-tex="inline">z_k(q)=-\Phi^{-1}(kq/6)</span>。</p>
+<p>对 <span data-tex="inline">N=0,1</span>，把同伴分箱。箱号用右端点表示，单位为 <span data-tex="inline">1/100000</span>。第一箱含零。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>右端点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四真零，<span data-tex="inline">+</span> 组</td>
+<td>6220，8501，10857，14088，14396，18025，20984，100000</td>
+</tr>
+<tr>
+<td>五真零，<span data-tex="inline">+</span> 组</td>
+<td>8501，14088，18025，20984，100000</td>
+</tr>
+<tr>
+<td>两种情形的 <span data-tex="inline">-</span> 组</td>
+<td>835，1670，2505，3340，100000</td>
+</tr>
+</tbody>
+</table></div>
+<p>写 <span data-tex="inline">I,J</span> 为两组箱号的非降序列。把 <span data-tex="inline">100000p_{kr}^+</span> 用 Arb 计算，取上表中严格大于它的首个结点 <span data-tex="inline">P_{kr}</span>。<span data-tex="inline">100000p_{kr}^-=835r</span>，已是结点。对每个 <span data-tex="inline">d=1,\dots,m</span> 令</p>
+<div data-tex="display">L_d(I,J)=\max\left(\{0\}\cup
+ \left\{g-\frac{ka}{r}:\ b_k=d,\ \text{第 1 节的整数约束成立},\
+ \#\{v\in I:v\le P_{kr}\}+\#\{v\in J:v\le835r\}\ge s
+ \right\}\right).</div>
+<p>序列中重复的同伴分别计数。一个秩有损失，必须至少有 <span data-tex="inline">s</span> 个同伴同时符合相应的残差界。因此 <span data-tex="inline">b_k\le m</span> 各秩上的总损失受 <span data-tex="inline">\sum_d L_d</span> 控制。这个上界保留了旧名单里的真零需要同时出现的条件。</p>
+<h2 id="s3">3　每对同伴的价格</h2>
+<p><a href="../dawn/n4/loss.py">loss.py</a>列出四套整数价格 <span data-tex="inline">W,B</span>。<span data-tex="inline">W</span> 按 <span data-tex="inline">+</span> 组无序箱号对的字典序存储，<span data-tex="inline">B</span> 按 <span data-tex="inline">+</span> 与 <span data-tex="inline">-</span> 的笛卡尔积字典序存储。逐个检查所有可能的 <span data-tex="inline">(I,J)</span>，要求</p>
+<div data-tex="display">1200\sum_d L_d(I,J)\le
+ \sum_{u&lt;v} W(I_u,I_v)+\sum_{u,v}B(I_u,J_v).</div>
+<p><span data-tex="inline">N\le1</span> 时没有 <span data-tex="inline">-</span> 组内的配对。浮点线性规划仅用于寻找候选价格。下表列出离散核验个数和连续角度核验给出的每对同伴的期望价格上界，已除以 1200。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">n</span></th>
+<th style="text-align:right"><span data-tex="inline">N</span></th>
+<th style="text-align:right">状态数</th>
+<th style="text-align:right"><span data-tex="inline">\mathbb E W/1200</span> 上界 <span data-tex="inline">A</span></th>
+<th style="text-align:right"><span data-tex="inline">\mathbb E B/1200</span> 上界 <span data-tex="inline">C</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">120</td>
+<td style="text-align:right">0.2299243</td>
+<td style="text-align:right">无</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">180</td>
+<td style="text-align:right">0.4104945</td>
+<td style="text-align:right">0.0440621</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">70</td>
+<td style="text-align:right">0.0676873</td>
+<td style="text-align:right">无</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">175</td>
+<td style="text-align:right">0.0580128</td>
+<td style="text-align:right">0.0383296</td>
+</tr>
+</tbody>
+</table></div>
+<p>对任一价格表 <span data-tex="inline">T</span>，写 <span data-tex="inline">H(t)</span> 为其未除以 1200 的期望，两个潜在残差的相关为 <span data-tex="inline">\cos(\pi t)</span>。在 <span data-tex="inline">t=0</span> 两个均匀变量相等，按各箱交集长度即可精确计算 <span data-tex="inline">H(0)</span>。在两维内部边界 <span data-tex="inline">u,v</span> 处的价格混合差分为 <span data-tex="inline">d=T_{ij}-T_{i+1,j}-T_{i,j+1}+T_{i+1,j+1}</span>。记 <span data-tex="inline">x=-\Phi^{-1}(u)</span> 和 <span data-tex="inline">y=-\Phi^{-1}(v)</span>，这里的 <span data-tex="inline">u,v</span> 已除以 <span data-tex="inline">100000</span>。由二次分部求和和 Plackett 公式，</p>
+<div data-tex="display">H(t)=H(0)-\sum_{u,v} d_{uv}\int_0^t w_{uv}(s)\,ds,\qquad
+ w_{uv}(s)=\frac12\exp\left(
+ -\frac{(x+y)^2}{4(1+\cos\pi s)}
+ -\frac{(x-y)^2}{4(1-\cos\pi s)}\right).</div>
+<p>相同与交换的边界对可以先合并系数。所有内部边界小于 <span data-tex="inline">1/2</span>，故 <span data-tex="inline">w(1)=0</span>，且 <span data-tex="inline">w(0)</span> 在 <span data-tex="inline">u=v</span> 时为 <span data-tex="inline">\exp(-x^2/2)/2</span>，其余情况为零。负指数的绝对值是 <span data-tex="inline">\cos(\pi s)</span> 的凸函数，故 <span data-tex="inline">w</span> 单峰或单调，且 <span data-tex="inline">0\le w\le1/2</span>，总变差至多 1。上述恒等式由连续性包含奇异端点。</p>
+<p>取等分数 <span data-tex="inline">M_0=65536</span> 当 <span data-tex="inline">N=0</span>，<span data-tex="inline">M_0=8192</span> 当 <span data-tex="inline">N=1</span>。用 96 位 Arb 在每个结点按梯形法累加 <span data-tex="inline">H</span>。对一步中任意点 <span data-tex="inline">s</span>，其函数值与两端函数值的平均数相差至多该步总变差的一半，故每个 <span data-tex="inline">w</span> 到任一结点的累积积分误差至多 <span data-tex="inline">1/(2M_0)</span>。任意角度到最近结点的剩余积分绝对值至多 <span data-tex="inline">1/(4M_0)</span>。因此将结点结果最大值增加</p>
+<div data-tex="display">\frac{3}{4M_0}\sum_{u,v}|d_{uv}|</div>
+<p>即可覆盖所有连续角度。程序对最终上界向上取整至 <span data-tex="inline">10^{-7}</span>。</p>
+<h2 id="s4">4　合并</h2>
+<p>对 <span data-tex="inline">N\le1</span>，第 1 节给出的额外损失和第 3 节的两类价格合起来，每个锚点的期望损失至多为</p>
+<div data-tex="display">\binom{n-1-N}{2} A+N(n-1-N)C+mN\cdot0.0501 .</div>
+<p>对 <span data-tex="inline">N\ge2</span>，直接用<a href="dawn--n5--change.html">原单个同伴估计</a>的 <span data-tex="inline">(n-1-N)A_n^++N(A_n^-+m\cdot0.0501)</span> 即可。将每一上界乘 <span data-tex="inline">n/6</span>，四真零的最大值为 <span data-tex="inline">2299243/5000000&lt;0.46</span>，五真零的最大值为 <span data-tex="inline">676873/2000000&lt;0.3386</span>。因此 <span data-tex="inline">-F'(q)\le D_n</span>，沿用正定逼近和两端模型缩放即得开头的上确界变化不等式。</p>
+<p>在 <span data-tex="inline">q_0=1/20</span> 处，四、五真零的中心上界分别取 <span data-tex="inline">U_4=0.050089916</span>、<span data-tex="inline">U_5=28853/576000</span>。同一固定六维全零模型的向左损失系数 <span data-tex="inline">21/20</span> 由<a href="dawn--n5--proof.html">全零密度估计</a>和<a href="../dawn/n5/levels.py">常数程序</a>覆盖至 <span data-tex="inline">0.0499</span>。取 <span data-tex="inline">\delta_4=0.0000367,\ \delta_5=0.0000384</span>，则</p>
+<div data-tex="display">0.05014534-U_n-(21/20+D_n)\delta_n
+ =
+ \begin{cases}
+ 7/1000000000 &amp; n=4,\\
+ 871/225000000000 &amp; n=5 .
+ \end{cases}</div>
+<p>两者为正。右端点沿用<a href="dawn--n5--rate.html">归一化估计</a>。</p>
+<p>在本目录完成<a href="dawn--n4--sharp.html">中心与上移核验</a>后，以下命令可复核本节所用的单个同伴常数、全零变化和二元价格。<a href="../dawn/n4/logs/loss.txt">运算记录</a>列出各组精确分数。此处未作 Lean 形式化。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B ../n5/change.py
+py -3.11 -B ../n5/levels.py
+py -3.11 -B loss.py
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

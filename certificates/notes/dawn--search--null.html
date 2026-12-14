@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六项全零的一个可核验下界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">一维化</a><a class="subitem" href="#s2">拒绝事件的复测度</a><a class="subitem" href="#s3">复算范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/search/null.md">Markdown ↗</a></div><div class="source-path">dawn/search/null.md</div></div><section lang="zh-CN" data-source="dawn/search/null.md"><h1>六项全零的一个可核验下界</h1>
+<p>单侧高斯模型中，取六个标准正态变量两两等相关 <span data-tex="inline">r=-68207/500000</span>。在 <span data-tex="inline">q=1/20</span>，这一项全零配置满足</p>
+<div data-tex="display">0.05014534687119 &lt; \mathrm{FDR} &lt; 0.05014534687121 .</div>
+<p>它因此给出六项全零上确界 <span data-tex="inline">s_6(1/20)&gt;0.05014534687119</span>。这里没有主张等相关结构在所有矩阵中最优。数值选择经搜索得到，严格不等式的依据仅是固定有理参数时的区间积分和解析尾界。</p>
+<h2 id="s1">一维化</h2>
+<p>令 <span data-tex="inline">d=2,3,6</span>，各代表元复制 <span data-tex="inline">6/d</span> 次。只有全部副本组的末秩需要考虑，因为这些重复值中只要有一个满足对应 BH 门槛，它所在组的末秩也满足。因此六项拒绝至少一项的概率等于 <span data-tex="inline">d</span> 项 BH 的相应概率。对 <span data-tex="inline">-1/(d-1)&lt;r\le0</span>，相关阵为 <span data-tex="inline">(1-r)I+r\mathbf 1\mathbf 1^T</span>，最小特征值 <span data-tex="inline">1+(d-1)r&gt;0</span>。</p>
+<p>记 <span data-tex="inline">\sigma=\sqrt{1-r},\ \beta=\sqrt{-r},\ c=1-d\beta^2/\sigma^2&gt;0</span>。对每个实数 <span data-tex="inline">t</span> 定义复值密度</p>
+<div data-tex="display">g_t(x)=(\sqrt{2\pi}\,\sigma)^{-1}\exp\left(-\frac{(x-i\beta t)^2}{2\sigma^2}\right).</div>
+<p>它在 <span data-tex="inline">(-\infty,z]</span> 上的积分为 <span data-tex="inline">\Phi((z-i\beta t)/\sigma)</span>，其中 <span data-tex="inline">\Phi</span> 用整函数 <span data-tex="inline">\operatorname{erf}</span> 延拓。沿水平直线的原函数在左无穷趋于零，这由垂直线段上的高斯衰减直接得到。全线积分为 1。</p>
+<p>对实 <span data-tex="inline">x=(x_1,\dots,x_d)</span>，</p>
+<div data-tex="display">\int_{\mathbb R}\phi(t)\prod_j g_t(x_j)\,dt =
+ \frac{\exp\{-\|x\|^2/(2\sigma^2)-\beta^2(\sum_j x_j)^2/(2c\sigma^4)\}}
+ {(2\pi)^{d/2}\sigma^d\sqrt c}.</div>
+<p>这是对 <span data-tex="inline">\exp(-ct^2/2+i\beta t\sum_j x_j/\sigma^2)</span> 使用高斯 Fourier 公式。右端正是所需的多元高斯密度，可沿 <span data-tex="inline">\mathbf1</span> 和其正交补检查。绝对值先对全部 <span data-tex="inline">x</span> 积分所得</p>
+<div data-tex="display">\phi(t)\int_{\mathbb R^d}\left|\prod_jg_t(x_j)\right|\,dx
+ =(2\pi)^{-1/2}\exp(-ct^2/2),</div>
+<p>因此可换序，且无论拒绝区域怎样，截到 <span data-tex="inline">|t|\le L</span> 的绝对误差不超过
+<span data-tex="inline">\operatorname{erfc}(L\sqrt{c/2})/\sqrt c</span>。</p>
+<h2 id="s2">拒绝事件的复测度</h2>
+<p>记 <span data-tex="inline">F_j(t)=\Phi((\Phi^{-1}(jq/d)-i\beta t)/\sigma)</span>。设 <span data-tex="inline">A_l</span> 为 <span data-tex="inline">d-l</span> 个变量在偏移 <span data-tex="inline">l</span> 的门槛下均未过线的乘积复测度，即第 <span data-tex="inline">j</span> 小值的 <span data-tex="inline">p</span> 值都大于 <span data-tex="inline">(l+j)q/d</span>，<span data-tex="inline">A_d=1</span>。按最后过线秩 <span data-tex="inline">k</span> 分割事件。有且仅有 <span data-tex="inline">k-l</span> 个变量的 <span data-tex="inline">p</span> 值不超过 <span data-tex="inline">kq/d</span>，其余变量不得在偏移 <span data-tex="inline">k</span> 的门槛上过线。于是</p>
+<div data-tex="display">A_l=1-\sum_{k=l+1}^d\binom{d-l}{k-l}F_k(t)^{k-l} A_k .</div>
+<p>该分割只用到了积测度及有限可加性。拒绝概率为</p>
+<div data-tex="display">\sqrt{2/\pi}\operatorname{Re}\int_0^L (1-A_0(t))e^{-t^2/2}\,dt
+ + \varepsilon,\qquad
+ |\varepsilon|\le\operatorname{erfc}(L\sqrt{c/2})/\sqrt c ,</div>
+<p>其中使用了相反 <span data-tex="inline">t</span> 的共轭对称性。</p>
+<h2 id="s3">复算范围</h2>
+<p><a href="../dawn/search/null_arb.py">程序</a>以 128 位精度用 python-flint 0.9.0 的 Acb 计算有限积分。回调对积分变量为整函数，所有实根选择都在进入回调前完成。将积分球实部按上式缩放后，加上以解析尾界上端点为半径的误差球。直接运行程序时还会核对三双副本 <span data-tex="inline">r=-0.167</span> 与六维 <span data-tex="inline">r=-0.1364</span> 的区间。</p>
+<p><a href="../dawn/search/benchmarks.py">基准表生成器</a>在 46 个指定水平调用浮点程序 <a href="../dawn/search/equi.py">equi.py</a> 选择 <span data-tex="inline">d,r</span>，随后只用有理化参数进入区间核验。表里 <span data-tex="inline">r=0</span> 时独立，<span data-tex="inline">r=-1</span> 时用 <span data-tex="inline">d=2</span> 的反向代表元 <span data-tex="inline">U,1-U</span>。后者在 <span data-tex="inline">1/2\le q\le2/3</span> 的事件是 <span data-tex="inline">[0,q/2]\cup[1-q,q]\cup[1-q/2,1]</span>，故概率为 <span data-tex="inline">3q-1</span>。实际输出以 <a href="../dawn/search/benchmarks.json">benchmarks.json</a> 的 floor14 除以 <span data-tex="inline">10^{14}</span> 为准，表中所有这些数都不超过 <span data-tex="inline">s_6(q)</span>。列表中搜索结果可能随浮点实现轻微变化，固定参数在 <a href="../dawn/search/recheck_null.py">recheck_null.py</a> 中从表读取并直接验证。这里没有给出这些离散水平之间的插值或全球最优性证明。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+$env:OPENBLAS_NUM_THREADS = &quot;1&quot;
+py -3.11 -B null_arb.py
+py -3.11 -B recheck_null.py
+</code></pre>
+<p>以上是内部计算核验，未做全面文献优先权审查或 Lean 形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

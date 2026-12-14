@@ -1,0 +1,4 @@
+PASS short fourth distance [-1.434422322 +/- 2.71e-10]
+PASS remote fourth distance 1842976 11102 26860 gain 1956862 / 1000000
+PASS 4 truths, v = 0 k = 3 mu = 0 vertices = 14301
+PASS 4 truths, v = 0 k = 3 mu = 1 vertices = 14301

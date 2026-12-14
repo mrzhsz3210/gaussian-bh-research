@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维三真二假，任意相关的连续证书延伸到 0.05 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 负相关邻项的精确修正</a><a class="subitem" href="#s2">2. 利用三元箱概率回收二元上界的余量</a><a class="subitem" href="#s3">3. 二元分布函数与中点误差</a><a class="subitem" href="#s4">4. 同时覆盖连续水平</a><a class="subitem" href="#s5">5. 算术、覆盖与复现</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../next/five/finite.md">Markdown ↗</a></div><div class="source-path">next/five/finite.md</div></div><section lang="zh-CN" data-source="next/five/finite.md"><h1>五维三真二假，任意相关的连续证书延伸到 0.05</h1>
+<p><strong>定理。</strong> 沿用 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 的单侧高斯模型</a>，真零联合相关矩阵及两个单调备择方向任意，允许退化。令 <span data-tex="inline">h=q/5</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。有</p>
+<div data-tex="display">\boxed{\quad 0&lt;q\le5\Phi(-2.325)
+\quad\Longrightarrow\quad
+f_{3,5}(q)\le\frac{4999}{5000}q.\quad}</div>
+<p>右端水平约为 <span data-tex="inline">0.05017990050137</span>，严格大于 <span data-tex="inline">0.05</span>。在 <span data-tex="inline">q=0.05</span> 得 <span data-tex="inline">f_{3,5}(q)\le0.04999</span>。这排除了相应水平上由三真二假产生的反例。一真、二真已由原文排除。一般相关下的四真一假仍需独立处理。</p>
+<p><a href="next--five--tail.html">尾部证书</a>证明了 <span data-tex="inline">z\ge10</span>。本文对 <span data-tex="inline">2.325\le z\le10</span> 建立同一上界。全程保留<a href="next--five--k5.html">三段耦合</a>和<a href="next--five--tail.html">尾部证书第 1–2 节</a>的逐点不等式。本节中角度改用 <span data-tex="inline">\pi</span> 为单位，分位数记为负数 <span data-tex="inline">Z_j=\Phi^{-1}(jh)</span>，<span data-tex="inline">1\le j\le5</span>。</p>
+<h2 id="s1">1. 负相关邻项的精确修正</h2>
+<p>记 <span data-tex="inline">C_{rs}^{ij}=\Pr(b_i\le r,b_j\le s)/h</span>。对真零 <span data-tex="inline">i</span>，<span data-tex="inline">K_i</span> 为第 1 箱条件样本中孤立条件成立的概率，<span data-tex="inline">p_i</span> 为三套耦合条件样本中都成立的概率。非负相关的邻项只会向较大的 <span data-tex="inline">p</span> 值移动。负相关邻项只会向较小的 <span data-tex="inline">p</span> 值移动，因此</p>
+<div data-tex="display">p_i\ge K_i-\sum_{j\ne i}\Delta_{ij},\qquad
+\Delta_{ij}=\begin{cases}
+\sum_{s=4,5}(C_{3s}^{ij}-C_{2s}^{ij}-C_{1s}^{ij}),&amp;\rho_{ij}&lt;0,\\
+0,&amp;\rho_{ij}\ge0 .
+\end{cases}</div>
+<p>每个括号恰为相应邻项在第 3 套不超过 <span data-tex="inline">sh</span> 的概率减去在第 1 套不超过 <span data-tex="inline">sh</span> 的概率，即向下跨界的概率。孤立条件消失要求至少有一个这样的跨界。用并集上界即可，无需独立。二元表对称，故 <span data-tex="inline">\Delta_{ij}=\Delta_{ji}</span>。程序将 <span data-tex="inline">20(t_i+t_j)\Delta_{ij}</span> 加至每条边的代价，非负相关半轴上直接取 0。网格格线含 <span data-tex="inline">1/2</span>，边界处两侧都为零。</p>
+<h2 id="s2">2. 利用三元箱概率回收二元上界的余量</h2>
+<p>记 <span data-tex="inline">B_i=\mathbf1\{b_i=1,C_i^c\}</span>，<span data-tex="inline">C_i</span> 为孤立条件。沿用尾部证明的 64 组整数权重，<span data-tex="inline">t\in\{0,1,2,5\}^3</span>。每个箱型 <span data-tex="inline">b</span> 都满足</p>
+<div data-tex="display">D_t(b)=\sum_{ij}W^t_{ij}(b_i,b_j)-120\left(H(b)-\sum_i H(b_i)\right)-20\sum_i t_i B_i\ge0.</div>
+<p>在已知每个三元箱归一化概率的下界 <span data-tex="inline">p^-(b)\le\Pr(b)/h</span> 时，得到改进的上界</p>
+<div data-tex="display">\begin{aligned}
+\frac{120\,\mathrm{FDR}}h\le{}&amp;
+660-20\sum_i t_i+
+\sum_{ij}\left(\mathbb E W^t_{ij}/h+20(t_i+t_j)\Delta_{ij}\right)\\
+&amp;+20\sum_i e_i(t_i)-120J-\sum_bD_t(b)p^-(b).\tag{1}
+\end{aligned}</div>
+<p>这里 <span data-tex="inline">e_i</span> 是单触发切换代价，<span data-tex="inline">J</span> 是双真零损失下界，详见<a href="next--five--tail.html">尾部证书</a>式 (2)–(3)。式 (1) 只是把 <span data-tex="inline">D_t</span> 的定义代回，且按非负性将三元概率替换为下界。程序为复用尾部代码还将第一行的 <span data-tex="inline">-20\sum t_i</span> 放宽成 <span data-tex="inline">-20(1-2/10^7)\sum t_i</span>。每个盒可选最好的 <span data-tex="inline">t</span>，也可以使用尾部证书中专门处理重合情形的上界。</p>
+<p><strong>三元下界。</strong> 对三个真零的一个循环排列 <span data-tex="inline">(i,j,k)</span>，记 <span data-tex="inline">u=\rho_{ij},v=\rho_{jk},w=\rho_{ki}</span>，<span data-tex="inline">d=1-u^2</span>。若 <span data-tex="inline">d&gt;0</span>，则给定 <span data-tex="inline">X_i=x,X_j=y</span> 后，<span data-tex="inline">X_k</span> 条件均值和方差为</p>
+<div data-tex="display">\mu=A x+B y,\qquad A=(w-uv)/d,\quad B=(v-uw)/d,\qquad
+\sigma^2=1-Aw-Bv.</div>
+<p>只在 <span data-tex="inline">d</span> 下界至少为 <span data-tex="inline">1/16</span> 且条件方差下界严格为正时应用，否则保留零下界。先固定 <span data-tex="inline">b_i,b_j\in\{2,3,4,5\}</span>，用两箱的有限边界和相关区间包住 <span data-tex="inline">\mu,\sigma</span>。令 <span data-tex="inline">b_k=r</span>，条件箱概率为</p>
+<div data-tex="display">\Phi\left(\frac{Z_r-\mu}{\sigma}\right)+
+\Phi\left(\frac{\mu-Z_{r-1}}{\sigma}\right)-1,\qquad
+Z_0=-\infty,\quad Z_6=+\infty.</div>
+<p>对两项分别给出下界，负结果截到零，再乘 <span data-tex="inline">\Pr(b_i,b_j)/h</span> 的下界。三个循环排列各自得到同一三元箱概率的下界，故逐箱取最大，不能相加。此步骤直接用于三边最长盒宽不超过 <span data-tex="inline">1/16</span> 的情形，其余盒可取 <span data-tex="inline">p^-=0</span>。</p>
+<h2 id="s3">3. 二元分布函数与中点误差</h2>
+<p>在每个水平端点，用 <span data-tex="inline">N=8192</span> 个等角网格。令 <span data-tex="inline">s=\arccos(\rho)/\pi</span>。对箱阈值下标 <span data-tex="inline">i,j</span>，Plackett 公式给出</p>
+<div data-tex="display">-C'_{ij}(s)=w(s)=\frac1{2h}\exp\left(
+-\frac{(Z_i+Z_j)^2}{4(1+\cos\pi s)}-
+\frac{(Z_i-Z_j)^2}{4(1-\cos\pi s)}\right).</div>
+<p>从 <span data-tex="inline">C_{ij}(0)=\min(i,j)</span> 累加中点积分。此处需比单峰性的一阶界更紧的二阶误差，以下直接控制导函数总变差。</p>
+<p>置 <span data-tex="inline">x=\tan(\pi s/2)</span>、<span data-tex="inline">a=(Z_i+Z_j)^2/8&gt;0</span>、<span data-tex="inline">b=(Z_i-Z_j)^2/8\ge0</span>、<span data-tex="inline">c=e^{-a-b}/(2h)</span>。则</p>
+<div data-tex="display">w=c\,e^{-ax^2-b/x^2},\qquad
+w'=\pi c\,(b/x^3+b/x-ax-ax^3)e^{-ax^2-b/x^2}.</div>
+<p>用 <span data-tex="inline">y^{1/2}e^{-y},y^{3/2}e^{-y}\le1/2</span>，分别估计正负两部分而取较大者，得</p>
+<div data-tex="display">|w'|\le M=\frac{\pi c}2
+\max_{r\in\{a,b\},\,r&gt;0}(\sqrt r+1/\sqrt r).</div>
+<p>令 <span data-tex="inline">P=b/x^3+b/x-ax-ax^3</span>，内部驻点由 <span data-tex="inline">P'+P(-2ax+2b/x^3)=0</span> 给出。乘 <span data-tex="inline">x^6</span> 后是 <span data-tex="inline">x^2</span> 的至多五次非零多项式，因此 <span data-tex="inline">w'</span> 至多有五个内部驻点。两端极限均为 0，包括 <span data-tex="inline">b=0</span>。故 <span data-tex="inline">\operatorname{Var}(w')\le10M</span>。</p>
+<p>在每个小格减去以中点为中心的一次 Taylor 多项式，其中线性项积分为零。对左、右半格分别用该半格内的 <span data-tex="inline">w'</span> 变差乘以距中点的距离上界余项。积分后每个半格的系数为 <span data-tex="inline">1/(8N^2)</span>，故任意前缀的中点误差至多 <span data-tex="inline">10M/(8N^2)</span>。<span data-tex="inline">C_{ij}</span> 关于角度非增，于是左端上界和右端下界包住整个闭格。</p>
+<h2 id="s4">4. 同时覆盖连续水平</h2>
+<p>在 <span data-tex="inline">z</span> 的每段以共同的 <span data-tex="inline">1/h</span> 坐标对 <span data-tex="inline">C_{ij}</span> 作线性插值。沿用<a href="../../research/round2/theory/range_proof.md">四维插值证明</a>式 (6)–(8)，其中推导只要求阈值 <span data-tex="inline">ih,jh</span> 和 <span data-tex="inline">Z_i,Z_j&lt;0</span>，同样适用于第 5 个阈值。具体地，令端点网格宽度 <span data-tex="inline">h_1\ge h_2</span>，<span data-tex="inline">D=\log(h_1/h_2)</span>，<span data-tex="inline">x_i=-\Phi^{-1}(ih_1)</span>，<span data-tex="inline">L=\sqrt{\lambda(x_i)\lambda(x_j)}</span>，<span data-tex="inline">\lambda=\phi/\bar\Phi</span>，<span data-tex="inline">X=(x_i+x_j)/2</span>，<span data-tex="inline">d=|x_i-x_j|</span>。每项两端的上下界向外扩张</p>
+<div data-tex="display">\frac{D^2}8\sqrt{\frac{ij}{2\pi e}}
+\left[\frac2{LX}+\frac{\max(2d,d^2/X)}{2L^3}\right].</div>
+<p>这些膨胀后的端点区间按共同权重插值即可包围整个水平段。因此程序先在两端分别作有符号线性组合，再取端点上界中较大者、下界中较小者。这适用于 <span data-tex="inline">W^t</span> 的期望、负相关修正、<span data-tex="inline">J</span> 中的各项，以及二元格概率。负相关修正截到非负时函数凸，概率下界截到非负时利用真实概率非负，两处仍有效。对给定角度格，两端截到非负的二元格概率下界取最小值，等于先取最小再截到非负。</p>
+<p>备择三种切换依次比较第 1 至 2 箱、第 2 至 3 箱和前 3 箱至第 4 箱。相应的平均正态分位数差为</p>
+<div data-tex="display">2e_1-e_2,\quad 2e_2-e_1-e_3,\quad 4e_3/3-e_4,\qquad
+e_i=\phi(\Phi^{-1}(ih))/h.</div>
+<p>每个差随 <span data-tex="inline">h</span> 非减，见 <a href="next--five--k5.html">k5.md 第 4 节</a>。因此只用 <span data-tex="inline">h_1</span> 端点和各角度的下界计算高斯切换概率上界。</p>
+<h2 id="s5">5. 算术、覆盖与复现</h2>
+<p><a href="../next/five/finite.py">finite.py</a> 以 100 位 Arb 计算所有超越函数和输入区间。真零三角度取 <span data-tex="inline">[0,1]</span>，备择最近角取 <span data-tex="inline">[0,1/2]</span>，最近角大于 <span data-tex="inline">1/2</span> 时所有不利切换概率为 0，仍被末段包住。真零三边排序、三角不等式、备择角最近点枚举与<a href="next--five--tail.html">尾部证书第 5 节</a>相同。区间分枝调用 <a href="../next/five/tail.cpp">tail.cpp</a> 的 <code>FINITE</code> 模式及 <a href="../next/five/finite.hpp">finite.hpp</a> 的三元概率下界。</p>
+<p>所有表以 <span data-tex="inline">S=10^7</span> 量化，上界向上取整、下界向下取整。条件均值与方差用整数区间运算，区间乘法对四个端点积取极值，除以 <span data-tex="inline">S</span> 向外取整。正分母倒数同理。方差转为标准差时用整数二分得下整平方根，并将上界加 1。<span data-tex="inline">\Phi</span> 下界表在 <span data-tex="inline">[-6,6]</span> 上步长为 <span data-tex="inline">1/8192</span>，自变量先向下取整到格点。左侧超出用 0，右侧超出用 <span data-tex="inline">\Phi(6)</span> 下界。条件概率与边际格概率相乘后向下取整。系数、表格和三元剩余均由整数检查。计算量级可用 <span data-tex="inline">|Z_i|\le11</span>、<span data-tex="inline">1/d\le16</span>、<span data-tex="inline">|A|,|B|&lt;33</span> 控制，区间中最大的单个乘积低于 <span data-tex="inline">400S^2</span>，表中最多 25 项混合差分系数各不超过 2000，三元累加的至多 216 项各不超过 <span data-tex="inline">2000S</span>。均远低于带符号 64 位上限。</p>
+<p>在装有 numpy、python-flint 和 g++ 的环境中，于本目录分别运行 <code>python finite.py</code> 与 <code>python tail.py</code>。每次使用两个进程。前者以千分之一为单位检查 <span data-tex="inline">z\in[2.325,10]</span>，后者检查 <span data-tex="inline">z\in[10,\infty)</span>。两者均对每个盒要求 <span data-tex="inline">120\,\mathrm{FDR}/h\le599.88</span>。任一最细盒未通过均报错。前者的<a href="../next/five/finite.txt">运行日志</a>含 241 段、706179 个真零盒和 121198435 个备择方向盒，计入曾细分的父盒。后者的<a href="../next/five/tail.txt">运行日志</a>含 58 段。两段结果在 <span data-tex="inline">z=10</span> 衔接。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

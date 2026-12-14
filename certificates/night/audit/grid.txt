@@ -1,0 +1,13 @@
+PASS raw 531441 geometric survivors 88212 orbits 4675
+PASS open.csv removed 1823 remaining 2852
+PASS remaining.csv removed 501 remaining 2351
+PASS uncleared.csv removed 1161 remaining 1190
+PASS residual.csv removed 167 remaining 1023
+PASS after_leaves.csv removed 140 remaining 883
+PASS after_radial.csv removed 37 remaining 846
+PASS after_single.csv removed 295 remaining 551
+PASS after_pairs.csv removed 103 remaining 448
+PASS after_x.csv removed 130 remaining 318
+PASS after_state.csv removed 315 remaining 3
+PASS 3 boxes, 36 prices per box, 14301 marked vertices each
+PASS final3 inputs match, unassigned classes 0

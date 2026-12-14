@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>两个备择同时分配给一个极值簇 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 单独一组的积分恒等式</a><a class="subitem" href="#s2">2. 两组大小不同的共同切点约束</a><a class="subitem" href="#s3">3. 区间验证的覆盖</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../next/seven/same.md">Markdown ↗</a></div><div class="source-path">next/seven/same.md</div></div><section lang="zh-CN" data-source="next/seven/same.md"><h1>两个备择同时分配给一个极值簇</h1>
+<p>沿用<a href="next--seven--one.html">单备择推导</a>、<a href="next--seven--two.html">径向积分推导</a>和<a href="next--seven--repeated.html">重复簇推导</a>。设 <span data-tex="inline">K\le7</span>，恰有两个备择，两者分配给同一个极值簇。其中只有两个不同真零方向，分别有 <span data-tex="inline">1\le a\le b</span> 个真零，<span data-tex="inline">a+b\le5</span>，距离为 <span data-tex="inline">0&lt;d&lt;\infty</span>。则该簇的极限贡献减去 <span data-tex="inline">a+b</span> 后严格小于 2。因此整个模型的 <span data-tex="inline">\lim\operatorname{FDR}/h&lt;K</span>。</p>
+<p>本节先证不等大小组以及 <span data-tex="inline">1+1</span>，最后的 <span data-tex="inline">2+2</span> 见 <a href="next--seven--equal.html">equal.md</a>。</p>
+<h2 id="s1">1. 单独一组的积分恒等式</h2>
+<p>将另一组真零暂置为 1，保留两个备择。以大小 <span data-tex="inline">a</span> 的组为锚点，备择 <span data-tex="inline">i=1,2</span> 在秩 <span data-tex="inline">a+1,a+2</span> 的通过时刻分别为</p>
+<div data-tex="display">X'_i=c'_i W_i,\qquad X_i=c_i W_i,\qquad 0\le c_i\le c'_i\le\infty .</div>
+<p>每个 <span data-tex="inline">W_i</span> 的对数服从 <span data-tex="inline">N(-s_i^2/2,s_i^2)</span>，<span data-tex="inline">s_i</span> 为该组到对应反向备择的距离。定义</p>
+<div data-tex="display">u=\min(X'_1,X'_2),\qquad v=\max(X_1,X_2),\qquad w=\min(u,v).</div>
+<p>当假想所有真零始终通过时，实际可达的最高秩随 <span data-tex="inline">t</span> 依次为 <span data-tex="inline">a,a+1,a+2</span>，在 <span data-tex="inline">w,v</span> 切换，允许空段。当真零值恢复为 <span data-tex="inline">t</span> 时，只需在每段加上 <span data-tex="inline">t</span> 不超过该秩的限制。定义</p>
+<div data-tex="display">\phi_{L,J}(x)=a[\min(x/L,1)-\min(x/J,1)].</div>
+<p>三段分别积分，记所得积分减去 <span data-tex="inline">a</span> 为 <span data-tex="inline">G_a</span>，则逐残差有</p>
+<div data-tex="display">G_a=\phi_{a,a+1}(w)+\phi_{a+1,a+2}(v)
+\le U_a=\frac a{a+1}+\frac a{a+2}. \tag{1}</div>
+<p>在 <span data-tex="inline">w=v</span> 时两项合并为 <span data-tex="inline">\phi_{a,a+2}(v)</span>。在 <span data-tex="inline">w&lt;v</span> 时，给出 <span data-tex="inline">w</span> 和 <span data-tex="inline">v</span> 的两个备择必不同，因为 <span data-tex="inline">X'_i\ge X_i</span>。因此另有</p>
+<div data-tex="display">G_a\le\psi_1+\psi_2,\qquad
+\psi_i=\max\big\{\phi_{a,a+1}(X'_i),\phi_{a,a+2}(X_i)\big\}. \tag{2}</div>
+<h2 id="s2">2. 两组大小不同的共同切点约束</h2>
+<p>在 (2) 中取 <span data-tex="inline">\mathbb E\psi_i</span> 较大的那个备择，删去下标，记其距离、切点为 <span data-tex="inline">s,c',c</span>。以 <span data-tex="inline">b</span> 组作锚点时，该备择的新距离 <span data-tex="inline">\tau\ge (d-s)_+</span>。由于 <span data-tex="inline">a+2\le b+1</span>，其在 <span data-tex="inline">b</span> 组秩 <span data-tex="inline">b+1</span> 的切点系数至多是 <span data-tex="inline">c</span>。两处系数的可比性来自它们均由同一备择原始通过阈值的上尾质量除以 <span data-tex="inline">h</span> 取极限得到，与锚点无关。记 <span data-tex="inline">W_s</span> 为对数服从 <span data-tex="inline">N(-s^2/2,s^2)</span> 的变量，令</p>
+<div data-tex="display">D(j,z,s)=\mathbb E\min(1,e^zW_s/j).</div>
+<p>由 <a href="next--seven--one.html">one.md</a> 的 <span data-tex="inline">C</span> 公式，该函数对 <span data-tex="inline">z</span> 非减，对 <span data-tex="inline">s</span> 非增。用 (1) 中 <span data-tex="inline">b</span> 组第一项不超过 <span data-tex="inline">\min(w,b)/(b+1)</span> 得</p>
+<div data-tex="display">\mathbb E(G_a+G_b)
+\le\min\{U_a,2\mathbb E\psi\}
++\frac b{b+2}+\frac b{b+1}D(b,\log c,(d-s)_+). \tag{3}</div>
+<p>这里的两个期望分别在各自的锚点下计算，等式与不等式均只用其数值。</p>
+<p>为了控制 <span data-tex="inline">\mathbb E\psi</span>，令 <span data-tex="inline">z=\log c</span> 和</p>
+<div data-tex="display">y=\frac{c'}{a+1}+\frac{2c}{a(a+2)},\qquad B=\frac{2(a+1)c}{a(a+2)}.</div>
+<p>若第一项 <span data-tex="inline">\phi_{a,a+1}(c' W_s)</span> 严格超过第二项 <span data-tex="inline">\phi_{a,a+2}(cW_s)</span>，则 <span data-tex="inline">cW_s&lt;a</span> 且 <span data-tex="inline">c'W_s&lt;a+1</span>。在这一区域两项之差为</p>
+<div data-tex="display">a\{\min(c'W_s/a,1)-yW_s\}
+\le (y-B)W_s ,</div>
+<p>且 <span data-tex="inline">yW_s&lt;1</span>。因此</p>
+<div data-tex="display">\mathbb E\psi\le
+a[D(a,z,s)-D(a+2,z,s)]
++(y-B)_+\Phi(-\log(y)/s-s/2). \tag{4}</div>
+<p>最后一项由 <span data-tex="inline">\mathbb E[W_s\mathbf1_{W_s&lt;1/y}]</span> 得到。<span data-tex="inline">s=0</span> 时取指标上界，<span data-tex="inline">c'=\infty</span> 时补项为 0。</p>
+<h2 id="s3">3. 区间验证的覆盖</h2>
+<p><a href="../next/seven/same.py">same.py</a> 用 <a href="../next/seven/two.py">two.py</a> 的径向算法，其中 <span data-tex="inline">v=0</span> 表示将两个状态轴均按最小通过秩递减排列。这样得到总增益的弦界和交互项的弦界。各方向单独积分的和加上交互项正是原始总积分。组大小 <span data-tex="inline">1+1</span> 与 <span data-tex="inline">1+2</span> 仅用总增益的严格直线界即可，其余情形按下表计算。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">(a,b)</span></th>
+<th>距离</th>
+<th style="text-align:right">单独两组的期望增益之和</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">(1,3),(1,4)</span></td>
+<td><span data-tex="inline">d\ge3</span></td>
+<td style="text-align:right"><span data-tex="inline">&lt;1.999</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">(2,3)</span></td>
+<td><span data-tex="inline">11/4\le d&lt;7/2</span></td>
+<td style="text-align:right"><span data-tex="inline">&lt;2.04</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">(2,3)</span></td>
+<td><span data-tex="inline">d\ge7/2</span></td>
+<td style="text-align:right"><span data-tex="inline">&lt;1.999</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>小于表中相应起点的距离直接检验总增益弦积分 <span data-tex="inline">&lt;2</span>。表内每格把表中上界加交互项的弦积分，逐格证其 <span data-tex="inline">&lt;2</span>。距离网格与 <a href="../next/seven/one.py">one.py</a> 一致。</p>
+<p>为核验表的最后一列，在 (3) 里只使用该行 <span data-tex="inline">d</span> 的下端点。以下先覆盖无穷区间。</p>
+<ul>
+<li>若 <span data-tex="inline">s\ge3</span>，用 (2) 中最大值至多为两项之和和对数正态的对数密度上界，得 <span data-tex="inline">\mathbb E\psi\le a\log((a+1)(a+2)/a^2)/(3\sqrt{2\pi})</span>。</li>
+<li>若 <span data-tex="inline">s\le3</span> 且 <span data-tex="inline">z\ge16</span>，由 <span data-tex="inline">a\le2</span> 有 <span data-tex="inline">\psi\le\mathbf1_{\{c W_s\le a+2\}}</span>，其期望至多为 <span data-tex="inline">\Phi((\log(a+2)-16)/3+3/2)</span>。</li>
+<li>若 <span data-tex="inline">z\le-1</span>，在 (3) 中用 <span data-tex="inline">U_a</span> 以及 <span data-tex="inline">D(b,z,\cdot)\le e^{-1}/b</span>。</li>
+<li>其余情形下，若 <span data-tex="inline">\log y&lt;-2</span>，则 <span data-tex="inline">y&lt;B</span>，补项为 0。若 <span data-tex="inline">\log y&gt;16</span>，补项至多为 <span data-tex="inline">y\,\mathbb E[W_s\mathbf1_{W_s&lt;1/y}]\le\Pr(W_s&lt;1/y)\le\Phi(-16/3+3/2)</span>。</li>
+</ul>
+<p>在 <span data-tex="inline">[0,3]\times[-1,16]\times[-2,16]</span> 上对 <span data-tex="inline">(s,\log c,\log y)</span> 做二分。每个盒中按已知单调性选择 <span data-tex="inline">D</span> 和乘数的端点。对固定 <span data-tex="inline">u=\log y</span>，若 <span data-tex="inline">u&gt;0</span> 则 <span data-tex="inline">\Phi(-u/s-s/2)</span> 在 <span data-tex="inline">s=\sqrt{2u}</span> 处取最大，限制到盒内时将该点截至最近端点。若 <span data-tex="inline">u\le0</span> 则取 <span data-tex="inline">s</span> 的下端点。始终用 <span data-tex="inline">u</span> 的下端点。每个盒的补项都与上述 <span data-tex="inline">\log y&gt;16</span> 的尾界取较大者，因此覆盖全部 <span data-tex="inline">y</span>。盒端点由精确二进有理数二分形成，所有非有理函数和验收比较均用 Arb。未能判定的过小盒会触发异常。<a href="../next/seven/same.txt">运行记录</a>显示所有情形通过。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+py -3.11 same.py
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

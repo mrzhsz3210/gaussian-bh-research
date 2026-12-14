@@ -1,0 +1,1 @@
+PASS isolated sum 1952070 interaction 32406 gain 1984476 / 1000000

@@ -1,0 +1,59 @@
+truth counts 3 4 5 6
+PASS n 3 states 372 min margin 1400
+PASS n 4 states 1716 min margin 5040
+PASS n 5 states 6672 min margin 11760
+PASS n 6 states 22716 min margin 22400
+checking K 7 level 17/25 341/500 A 8192
+grid 32 tested 2434 pending 16945
+grid 64 tested 16945 pending 34609
+grid 128 tested 34609 pending 46876
+grid 256 tested 46876 pending 18783
+grid 512 tested 18783 pending 4097
+grid 1024 tested 4097 pending 2274
+grid 2048 tested 2274 pending 0
+PASS boxes 126018 upper 6258380727133209 target 6258380917028571
+PASS n 3 states 372 min margin 2520
+PASS n 4 states 1716 min margin 9240
+PASS n 5 states 6672 min margin 21840
+PASS n 6 states 22716 min margin 29400
+checking K 7 level 341/500 137/200 A 4096
+grid 32 tested 2434 pending 16660
+grid 64 tested 16660 pending 26972
+grid 128 tested 26972 pending 23937
+grid 256 tested 23937 pending 3463
+grid 512 tested 3463 pending 1585
+grid 1024 tested 1585 pending 276
+grid 2048 tested 276 pending 0
+PASS boxes 75327 upper 6276787233860683 target 6276787919725714
+PASS n 3 states 372 min margin 1960
+PASS n 4 states 1716 min margin 6720
+PASS n 5 states 6672 min margin 15120
+PASS n 6 states 22716 min margin 28000
+checking K 7 level 137/200 86/125 A 4096
+grid 32 tested 2434 pending 15764
+grid 64 tested 15764 pending 15766
+grid 128 tested 15766 pending 1857
+grid 256 tested 1857 pending 545
+grid 512 tested 545 pending 0
+PASS boxes 36366 upper 6304348682948197 target 6304398423771428
+PASS n 3 states 372 min margin 1820
+PASS n 4 states 1716 min margin 5460
+PASS n 5 states 6672 min margin 10920
+PASS n 6 states 22716 min margin 18200
+checking K 7 level 86/125 173/250 A 4096
+grid 32 tested 2434 pending 14082
+grid 64 tested 14082 pending 8883
+grid 128 tested 8883 pending 807
+grid 256 tested 807 pending 0
+PASS boxes 26206 upper 6331999037932317 target 6332008927817142
+PASS n 3 states 372 min margin 910
+PASS n 4 states 1716 min margin 3640
+PASS n 5 states 6672 min margin 9030
+PASS n 6 states 22716 min margin 17920
+checking K 7 level 173/250 7/10 A 4096
+grid 32 tested 2434 pending 10823
+grid 64 tested 10823 pending 1731
+grid 128 tested 1731 pending 96
+grid 256 tested 96 pending 0
+PASS boxes 15084 upper 6368814483718614 target 6368822933211428
+PASS K 7 from 17/25 to 7/10 segments 5 boxes 279001

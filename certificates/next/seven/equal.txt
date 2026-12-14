@@ -1,0 +1,3 @@
+far lower grid index 246
+weighted upper bound [-0.0348832488465 +/- 2.72e-14]
+PASS, two groups of size two

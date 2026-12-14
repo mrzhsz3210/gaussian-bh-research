@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>双侧四维证明中经 Lean 4 检验的部分 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">已覆盖的内容</a><a class="subitem" href="#s2">路径和收缩的整数化</a><a class="subitem" href="#s3">仍由数学证明和数值程序承担的内容</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/audit/TwoSided.md">Markdown ↗</a></div><div class="source-path">dawn/audit/TwoSided.md</div></div><section lang="zh-CN" data-source="dawn/audit/TwoSided.md"><h1>双侧四维证明中经 Lean 4 检验的部分</h1>
+<p><a href="../dawn/audit/TwoSided.lean">TwoSided.lean</a> 独立实现四项检验的离散秩定义，并检验<a href="dawn--twoside--paper.html">四维双侧研究稿</a>的若干步骤。只使用 Lean 自带的 Init，实测版本为 4.36.0。在此目录运行 <code>lean TwoSided.lean</code> 即可复核。<a href="../dawn/audit/TwoSided.log">运行日志</a>列出每条定理的公理依赖，全部处于 Lean 的标准基础之内，范围至多为 propext、Classical.choice 和 Quot.sound。代码未使用 sorry、native_decide 或外加公理。</p>
+<h2 id="s1">已覆盖的内容</h2>
+<p>每个 <span data-tex="inline">p</span> 值的编码是它在四道门槛中未能通过的门槛数 <span data-tex="inline">j\in\{0,1,2,3,4\}</span>。第 <span data-tex="inline">k</span> 秩通过等价于 <span data-tex="inline">j&lt;k</span>。等于门槛时算通过。<span data-tex="inline">j=0</span> 包括被强制置零的项，<span data-tex="inline">j=4</span> 包括取值为 1 的项。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>定理名</th>
+<th>实际检验的内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>maximal</td>
+<td>递归从高向低找出的秩可行，且不小于任何可行秩。</td>
+</tr>
+<tr>
+<td>force</td>
+<td>全部 <span data-tex="inline">5^4</span> 个状态的最终计数等于秩，置零后的拒绝判别等价，拒绝时实际秩与置零秩相等。</td>
+</tr>
+<tr>
+<td>telescope、path</td>
+<td>任意有限跳跃序列的计分恒等式，各段端点用共同分母 <span data-tex="inline">d</span> 表示。</td>
+</tr>
+<tr>
+<td>entry</td>
+<td>对一次 <span data-tex="inline">k\to l</span> 的上升，检查式 (3) 中相关的两条价格限制足以给出每升一秩的权重下界。</td>
+</tr>
+<tr>
+<td>crossing</td>
+<td>单个同伴跨过任一门槛 <span data-tex="inline">2,3,4</span> 的 <span data-tex="inline">3\cdot5^2</span> 个状态。包括实际跳跃的终点、伙伴首次进入时的旧门槛限制和式 (4) 的例外事件计数。</td>
+</tr>
+<tr>
+<td>pair、trio、four</td>
+<td>类大小为 2、3、4 时逐一证明式 (6) 的确定性不等式，共 <span data-tex="inline">3\cdot5^4</span> 个状态。</td>
+</tr>
+<tr>
+<td>repeated</td>
+<td>复制项分别位于锚点、移动项和第三项，共 <span data-tex="inline">3\cdot3\cdot5</span> 个状态，检验附录 A 中的跃迁和无贡献的边界。</td>
+</tr>
+<tr>
+<td>twoNulls</td>
+<td>附录 B 二真零的复制比较，含两个真零均在 <span data-tex="inline">(q/2,q]</span> 时的额外 <span data-tex="inline">1/3</span> 扣减，共 <span data-tex="inline">5^4</span> 个状态。</td>
+</tr>
+<tr>
+<td>oneSignal</td>
+<td>置零一个真零后，信号的任意取值所给出的秩必与信号取 0 或 1 时之一相同，共 <span data-tex="inline">5^3</span> 个状态。</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="s2">路径和收缩的整数化</h2>
+<p>对 <span data-tex="inline">p=m/d</span>，<span data-tex="inline">d&gt;0</span>，从 0 到 <span data-tex="inline">p</span> 积分 <span data-tex="inline">\mathbf1_{t\le k}/k</span>，乘以 <span data-tex="inline">12d</span> 后是 <span data-tex="inline">\min(12d,(12/k)m)</span>，因为 <span data-tex="inline">1,2,3,4</span> 都整除 12。这是 primitive 的值。按 <span data-tex="inline">p</span> 递减排列跳跃，每次 <span data-tex="inline">(l,m)</span> 表示在 <span data-tex="inline">m/d</span> 处变为秩 <span data-tex="inline">l</span>。share 逐段累加有向积分，balance 按原始积分之差累计跳跃计分。telescope 由对跳跃列表的归纳证明，恒等式对于任意列表均成立。应用到路径时，各段秩须处于 1 至 4 且切点有序。path 从 <span data-tex="inline">p=4</span> 开始，给出两者之和为 <span data-tex="inline">12d</span>。</p>
+<p>对 <span data-tex="inline">a/d\le m/d\le b/d</span>，entry 检查整数价格 <span data-tex="inline">C</span>。如 <span data-tex="inline">kC\le3a</span> 且 <span data-tex="inline">(l-1)C+(12/l)b\le12d</span>，则该次收益至少为 <span data-tex="inline">(l-k)C</span>。两条条件除以 <span data-tex="inline">12d</span> 就是式 (3) 对应 <span data-tex="inline">k,l</span> 的两条约束。对有理端点可选公分母同时容纳价格，或把所有整数再放大统一倍数。这些代数公式对实端点的延拓可由连续性得到，延拓步骤没有写入 Lean。</p>
+<p>对收缩，记类内通过第 <span data-tex="inline">l</span> 秩的项数为 <span data-tex="inline">n_l</span>，类大小为 <span data-tex="inline">c</span>。当外部没有项通过第 4 秩时，式 (6) 中 <span data-tex="inline">A</span> 的有序对总数为 <span data-tex="inline">n_c(c-n_c)</span>，否则为零。<span data-tex="inline">B</span> 的有序对总数为 <span data-tex="inline">\sum_{l=1}^3 n_l(c-n_{l+1})</span>。将式 (6) 乘以 <span data-tex="inline">c-1</span>，把负项移到另一边，即为 contract。代码对每个代表项直接重复 <span data-tex="inline">c</span> 次并重新计算 BH 秩，故允许不同项恰好相等。</p>
+<h2 id="s3">仍由数学证明和数值程序承担的内容</h2>
+<p>高斯回归和条件概率、连续路径变元替换、积分与期望互换、正态尾界、相关参数的连续覆盖、奇异协方差的极限，以及 python-flint 的球算术证书均未在该文件中形式化。仅凭 Lean 日志不能判定整条概率定理已形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

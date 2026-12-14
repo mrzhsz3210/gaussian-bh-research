@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>七维反例的区间、极限与光滑备择 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　一个精确到剩余项的公式</a><a class="subitem" href="#s3">3　固定矩阵的连续区间证书</a><a class="subitem" href="#s4">4　无界尾端</a><a class="subitem" href="#s5">5　允许矩阵变化时的更大差距</a><a class="subitem" href="#s6">6　正定矩阵和逐点占优的实解析备择</a><a class="subitem" href="#s7">复核</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/rank2/proof.md">Markdown ↗</a></div><div class="source-path">advance/rank2/proof.md</div></div><section lang="zh-CN" data-source="advance/rank2/proof.md"><h1>七维反例的区间、极限与光滑备择</h1>
+<h2 id="s1">1　结论</h2>
+<p>在 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 的单侧模型</a> 中，<span data-tex="inline">s_K</span> 是全零 FDR 的上确界，<span data-tex="inline">f_{n,K}</span> 是恰有 <span data-tex="inline">n</span> 个真零的上确界，均可分别优化所有允许的高斯相关矩阵。以下给出三个结论。</p>
+<ul>
+<li>对每个 <span data-tex="inline">0&lt;q\le3\cdot10^{-7}</span>，有 <span data-tex="inline">f_{5,7}(q)&gt;s_7(q)</span>。可固定一张秩二矩阵，仅让两个单调备择随 <span data-tex="inline">q</span> 变化。</li>
+<li>若矩阵也可调整，则 <span data-tex="inline">\liminf_{q\downarrow0}(f_{5,7}(q)-s_7(q))/q&gt;0.003785</span>。</li>
+<li>这两个结论都能要求相关矩阵正定、备择实解析且严格递增，并要求每个备择在每一点严格小于同一潜坐标的真零值。此加强允许按水平重新选择正定矩阵。这仍保留了比高斯均值平移更多的自由度。</li>
+</ul>
+<p>第一项给出了全水平等式的反例，没有判定 5% 的七维情形。另一份<a href="advance--critical--seven.html">无需数值积分的短证明</a>独立给出了更靠近零的反例。与早期复核资料有重合，见<a href="advance--comparison.html">来源说明</a>。</p>
+<h2 id="s2">2　一个精确到剩余项的公式</h2>
+<p>令 <span data-tex="inline">X,Y,T</span> 联合标准高斯，<span data-tex="inline">U=\Phi(X),V=\Phi(Y),W=\Phi(T)</span>，<span data-tex="inline">h=q/7</span>，<span data-tex="inline">c&gt;7h</span>。五个真零为 <span data-tex="inline">U,U,V,V,W</span>，另两个潜坐标为 <span data-tex="inline">-X,-Y</span>，备择分别为</p>
+<div data-tex="display">A=\begin{cases}1&amp;U\le2h,\\4h&amp;2h&lt;U\le c,\\2h&amp;U&gt;c,\end{cases}
+ \qquad B=\begin{cases}1&amp;V\le2h,\\4h&amp;V&gt;2h.\end{cases}</div>
+<p>写 <span data-tex="inline">D=\mathbf1_{\{U&gt;c\}}</span>，<span data-tex="inline">g(u)=(\mathbf1_{\{u\le2h\}}+\mathbf1_{\{u\le4h\}})/2</span>。令 <span data-tex="inline">[i,j]_{PQ}=\mathbf1_{\{P\le ih,Q\le jh\}}</span>。用下表中三元组 <span data-tex="inline">(i,j,w)</span> 定义 <span data-tex="inline">H_{PQ}=\sum w[i,j]_{PQ}/60</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>项</th>
+<th>三元组</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">H_{UV}</span></td>
+<td><span data-tex="inline">(2,2,4),(2,5,-12),(5,2,-12),(2,6,-10),(6,2,-10),(4,6,-30),(6,4,-30),(6,6,40)</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">H_{UW}</span></td>
+<td><span data-tex="inline">(2,4,-15),(2,5,-6),(4,5,-30),(5,1,-60),(5,5,36)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>有逐点展开</p>
+<div data-tex="display">\begin{aligned}
+ \mathrm{FDP}={}&amp;g(U)+g(V)+(1-D)\mathbf1_{\{W\le h\}}
+ +\tfrac12 D\mathbf1_{\{W\le 2h\}}-\tfrac13D\mathbf1_{\{V\le2h\}}\\
+ &amp;+H_{UV}+H_{UW}+E,\qquad |E|\le\tfrac54[7,7]_{VW}. \tag{1}
+\end{aligned}</div>
+<p>把 <span data-tex="inline">U</span> 按 <span data-tex="inline">h,\ldots,7h,c</span> 分成九箱，<span data-tex="inline">V,W</span> 各分八箱。以 <span data-tex="inline">R</span> 为七项实际最后交叉秩，乘 <span data-tex="inline">60\max(1,R)</span> 即为 576 个整数比较。可从只有一项小的情形算出首行，再令 <span data-tex="inline">W</span> 或 <span data-tex="inline">V</span> 取 1，将剩余二元格得分取混合相邻差得到上表。完整逐格证明由 <a href="../advance/rank2/Seven.lean">Lean 4.36</a> 的 BH.Seven.expansion 给出，<a href="../advance/rank2/lean.txt">编译日志</a>报告此定理不依赖任何公理。<a href="../advance/rank2/verify.py">Python 验证器</a>还直接用分数重算。连续概率和极限部分未在 Lean 中形式化。</p>
+<p>记 <span data-tex="inline">M_{P}(i)=\Pr(U&gt;c,P\le ih)/h</span>。取期望后</p>
+<div data-tex="display">(\mathrm{FDR}-q)/h=M_W(2)/2-M_W(1)-M_V(2)/3
+ +\mathbb E(H_{UV}+H_{UW}+E)/h . \tag{2}</div>
+<p>第一个差是第五个真零在早一档门槛上得到的额外收益。虽然备择帮助了它，也会降低原来一整对错误拒绝所占的比例，第三项正是这笔损失。全零方面只需用<a href="advance--critical--seven.html">短证明式 (6)</a> 的 <span data-tex="inline">s_7(q)/q\le1+36q</span>。</p>
+<h2 id="s3">3　固定矩阵的连续区间证书</h2>
+<p>令 <span data-tex="inline">a=0.41,b=0.14,d=0.45,c=\Phi(d)</span>。取独立标准正态 <span data-tex="inline">X,Z</span>，令</p>
+<div data-tex="display">Y=aX+\sqrt{1-a^2}Z,\qquad T=bX-\sqrt{1-b^2}Z .</div>
+<p>故 <span data-tex="inline">\operatorname{corr}(Y,T)&lt;0</span>。本节也适用于任意保留 <span data-tex="inline">a,b</span> 且 <span data-tex="inline">\operatorname{corr}(Y,T)\le0</span> 的合法矩阵。此时 <span data-tex="inline">\Pr(V,W\le q)\le q^2</span>，因为给定 <span data-tex="inline">V=v</span> 后 <span data-tex="inline">W\le q</span> 的概率随 <span data-tex="inline">v</span> 非减，其前段平均不超过总体平均。</p>
+<p>写 <span data-tex="inline">Q=1-\Phi</span>，<span data-tex="inline">z=Q^{-1}(h)</span>，<span data-tex="inline">x_j=Q^{-1}(jh)</span>，<span data-tex="inline">m=Q/\phi</span>。若 <span data-tex="inline">P=V</span> 或 <span data-tex="inline">W</span>，对应相关 <span data-tex="inline">r=a</span> 或 <span data-tex="inline">b</span>，则</p>
+<div data-tex="display">M_P(i)=\int_0^i Q\left(\frac{d+r Q^{-1}(ht)}{\sqrt{1-r^2}}\right)dt</div>
+<p>随 <span data-tex="inline">h</span> 非减。另有 <span data-tex="inline">\mathbb E[i,j]_{UP}/h</span> 随 <span data-tex="inline">h</span> 非减。交换阈值可设 <span data-tex="inline">i\le j</span>，此量是</p>
+<div data-tex="display">\int_0^i \Phi\left(\frac{r Q^{-1}(ht)-x_j}{\sqrt{1-r^2}}\right)dt .</div>
+<p>分子关于 <span data-tex="inline">\log h</span> 的导数为 <span data-tex="inline">m(x_j)-r m(Q^{-1}(ht))\ge0</span>，因为 <span data-tex="inline">m</span> 递减。这一步仅对归一化的每个单项使用单调性。</p>
+<p>去掉 (2) 中的余项，剩余各正项之和记为 <span data-tex="inline">P(z)</span>，各负项绝对值之和为 <span data-tex="inline">N(z)</span>。则在任意 <span data-tex="inline">l\le z\le r</span> 上，</p>
+<div data-tex="display">\mathrm{FDR}/q-1 \ge \big[P(r)-N(l)-245Q(l)/4\big]/7 . \tag{3}</div>
+<p><span data-tex="inline">245/4</span> 来自 <span data-tex="inline">(5/4)q^2/h</span>。端点概率用 Plackett 恒等式</p>
+<div data-tex="display">\Pr(S&gt;x,T'&gt;y)=Q(x)Q(y)+\frac1{2\pi}\int_0^\rho
+ \frac{\exp\{-(x^2+y^2-2txy)/(2(1-t^2))\}}{\sqrt{1-t^2}}\,dt</div>
+<p>计算，<span data-tex="inline">S,T'</span> 为相关 <span data-tex="inline">\rho</span> 的标准正态。对 <span data-tex="inline">M_P</span> 使用相关 <span data-tex="inline">-r</span> 与阈值 <span data-tex="inline">x_i,d</span>。全部根号在复球求积中显式检查解析性。</p>
+<p><a href="../advance/rank2/verify.txt">证书</a>用 112 位 Arb 检查 <span data-tex="inline">3\cdot10^{-7}&lt;7Q(5.34)&lt;4\cdot10^{-7}</span>，以二分法将 <span data-tex="inline">[5.34,8]</span> 覆盖为 79 段，最大深度为 11。每一段 (3) 右端都严格大于 <span data-tex="inline">0.000015</span>，而 <span data-tex="inline">36q&lt;0.0000144</span>。举例说，<span data-tex="inline">q=10^{-7}</span> 时这张矩阵满足</p>
+<div data-tex="display">1.00014786 &lt; \mathrm{FDR}/q &lt; 1.00014812 .</div>
+<p>不需要假设哪个矩阵在全零时最优。</p>
+<h2 id="s4">4　无界尾端</h2>
+<p>设 <span data-tex="inline">z\ge8</span>。用<a href="advance--critical--seven.html">短证明</a>式 (1) 和 (2) 的粗略逐点下界与积分换序法，这次收益为</p>
+<div data-tex="display">G/h=\frac{b}{2\sqrt{1-b^2}}\int_0^2
+ \frac{\min(t,2-t)}{t}\,\phi\left(\frac{d+b x_t}{\sqrt{1-b^2}}\right)m(x_t)\,dt .</div>
+<p>由 <span data-tex="inline">x&lt;1/m(x)&lt;x+1/x</span> 积分，可得 <span data-tex="inline">x_7\ge0.95z</span>、<span data-tex="inline">x_2\ge0.98z</span> 且 <span data-tex="inline">x_{1/4}\le z+2/z</span>。例如 <span data-tex="inline">Q(0.95z)/Q(z)&gt;\exp((1-0.95^2)z^2/2)&gt;7</span>，其余同理。限制到 <span data-tex="inline">[1/4,2]</span>，权重积分为 <span data-tex="inline">2\log 2-1/4&gt;1.12</span>，密度参数不超过 <span data-tex="inline">0.21z</span>，<span data-tex="inline">1/m(x_t)\le z+3/z</span>，得</p>
+<div data-tex="display">zG/h&gt;0.07\phi(0.21z).</div>
+<p>对相关 <span data-tex="inline">r</span> 的两均匀值，按较小的反号高斯坐标积分，联合不超过 <span data-tex="inline">q</span> 的概率至多 <span data-tex="inline">2qQ(x_7\sqrt{(1-r)/(1+r)})</span>。三对相关均不大于 <span data-tex="inline">a</span>，故总重叠扣减除以 <span data-tex="inline">h</span> 至多 <span data-tex="inline">84Q(0.6z)</span>。切换损失除以 <span data-tex="inline">h</span> 至多 <span data-tex="inline">(2/3)Q(0.44z)</span>，因为 <span data-tex="inline">(d+a x_2)/\sqrt{1-a^2}&gt;0.44z</span>。再加全零余量 <span data-tex="inline">1764h</span>，乘以 <span data-tex="inline">z</span> 并用 Mills 上界后，总和小于</p>
+<div data-tex="display">\frac{2\phi(0.44z)}{3\cdot0.44}+\frac{84\phi(0.6z)}{0.6}+1764\phi(z)
+ &lt;0.02\phi(0.21z).</div>
+<p>各密度比在 <span data-tex="inline">z\ge8</span> 递减，最后一步在 8 的严格验证见 <a href="../advance/rank2/verify.py">verify.py</a>。故尾端差距大于 <span data-tex="inline">0.05h\phi(0.21z)/z</span>。这就补齐全部所述水平。</p>
+<h2 id="s5">5　允许矩阵变化时的更大差距</h2>
+<p>还是取独立标准正态 <span data-tex="inline">X,Z</span>，取 <span data-tex="inline">\alpha=6.93,\beta=9.49,L=\exp(45.34)</span>，在第 3 节构造中改取 <span data-tex="inline">a=\cos(\alpha/z), b=\cos(\beta/z),c=Lh</span>。只考察充分小的 <span data-tex="inline">q</span>，所以 <span data-tex="inline">7h&lt;c&lt;1</span>，三对角度分别为 <span data-tex="inline">\alpha/z,\beta/z,(\alpha+\beta)/z</span>。对固定 <span data-tex="inline">i,j&gt;0</span>，夹角为 <span data-tex="inline">r/z</span> 的两坐标都有</p>
+<div data-tex="display">\lim_{q\downarrow0}\Pr(P\le ih,P'\le jh)/h=C_r(i,j)
+ =iQ\left(\frac r2+\frac{\log(i/j)}r\right)
+ +jQ\left(\frac r2+\frac{\log(j/i)}r\right).</div>
+<p>事实上 <span data-tex="inline">Q^{-1}(th)=z-\log(t)/z+o(1/z)</span>。在 <span data-tex="inline">P=th</span> 处条件化，积分极限为 <span data-tex="inline">\int_0^i\Phi(\log(j/t)/r-r/2)\,dt</span>，由支配收敛和分部积分即得上式。</p>
+<p>将表中每项的期望除以 <span data-tex="inline">h</span> 后取极限，分别以 <span data-tex="inline">C_\alpha,C_\beta</span> 替代指示，所得两表值记为 <span data-tex="inline">H_1,H_2</span>。由 (2) 及 <span data-tex="inline">s_7/q\to1</span>，</p>
+<div data-tex="display">\liminf_{q\downarrow0}\frac{f_{5,7}(q)-s_7(q)}q\ \ge\
+ \frac{C_\beta(1,L)-C_\beta(2,L)/2-(2-C_\alpha(2,L))/3+
+ H_1+H_2-5C_{\alpha+\beta}(7,7)/4}{7}
+ &gt;0.003785 .</div>
+<p><a href="../advance/rank2/limit.py">常数核验</a>给出的下界约为 <a href="../advance/rank2/limit.txt">0.00378560009</a>，未主张是最优值。</p>
+<h2 id="s6">6　正定矩阵和逐点占优的实解析备择</h2>
+<p>对于第 3 至 4 节，改用 <span data-tex="inline">\operatorname{corr}(Y,T)=0</span>。因 <span data-tex="inline">1-a^2-b^2&gt;0</span>，三元矩阵正定，所用全部区间界仍成立。第 5 节中，充分小的 <span data-tex="inline">q</span> 使三对真零的相关都为正。两种情形现在都是真零两两非负相关。</p>
+<p>将各备择改为原值与其潜坐标的 <span data-tex="inline">\Phi</span> 值之最小值。例如 <span data-tex="inline">A</span> 改成 <span data-tex="inline">\min(A,1-U)</span>。阶梯最高档原为 1，当 <span data-tex="inline">U\le2h</span> 时改后仍大于 <span data-tex="inline">q</span>。其他档只有在 <span data-tex="inline">U&gt;1-4h</span> 时可能改变。若没有真零不超过 <span data-tex="inline">q</span>，FDP 恒为 0。因此因 <span data-tex="inline">A</span> 改变而可能损失的事件包含于 <span data-tex="inline">\{U&gt;1-4h,\min(V,W)\le q\}</span>，其概率至多 <span data-tex="inline">8hq</span>，因为非负相关给出反向尾的乘积上界。<span data-tex="inline">B</span> 同理，总损失至多 <span data-tex="inline">16hq</span>。在第 3 节有 <span data-tex="inline">q\le3\cdot10^{-7}</span>，相对损失至多 <span data-tex="inline">16q/7</span>，小于已证的 <span data-tex="inline">0.000015-36q</span>。这里使用定理端点 <span data-tex="inline">3\cdot10^{-7}</span>，扣除二者后仍有 <span data-tex="inline">0.000015-(36+16/7)q&gt;0.000003</span>。第 3 节的 <span data-tex="inline">4\cdot10^{-7}</span> 只用于包围积分网格的外端点。第 4 节的尾界加此损失仍成立，因为 <span data-tex="inline">112\phi(z)&lt;0.01\phi(0.21z)</span> 对 <span data-tex="inline">z\ge8</span> 成立。第 5 节相对损失趋零。</p>
+<p>将截短后的备择写成 <span data-tex="inline">m(u)</span>，<span data-tex="inline">u=\Phi(Y_{\rm alt})</span>，故 <span data-tex="inline">0\le m(u)\le u</span>。令 <span data-tex="inline">B_n m</span> 为它的 Bernstein 多项式。该多项式非降且 <span data-tex="inline">0\le B_nm(u)\le u</span>。取</p>
+<div data-tex="display">m_n(u)=(1-n^{-1/4})B_nm(u)+n^{-1/2}u,\qquad n&gt;1 .</div>
+<p>则 <span data-tex="inline">m_n</span> 严格递增，在 <span data-tex="inline">0&lt;u&lt;1</span> 上严格小于 <span data-tex="inline">u</span>。在阶梯切点以外的每个固定点，<span data-tex="inline">m</span> 局部为常数或线性，故 <span data-tex="inline">B_nm(u)-m(u)=O(n^{-1/2})</span>，由二项分布的方差与切比雪夫不等式即得。若原值恰好等于正的 BH 门槛，<span data-tex="inline">m_n</span> 最终在门槛以下，保留通过状态。这一点绕开了直接光滑化可能破坏等号的问题。于是几乎处处所有通过状态收敛，FDR 由支配收敛而收敛。复合 <span data-tex="inline">\Phi</span> 后得到所需实解析备择。</p>
+<p>最后对固定水平与已选定的光滑备择，令潜变量向量变成 <span data-tex="inline">\sqrt{1-\eta}X_{\rm all}+\sqrt\eta Z_{\rm all}</span>，其中 <span data-tex="inline">Z_{\rm all}</span> 是独立标准正态向量。协方差正定，<span data-tex="inline">\eta\downarrow0</span> 时收敛回原构造。每个单项碰到某个门槛的概率均为 0，故 FDR 收敛。每个水平可将最后两步误差选得小于已有严格差距的一半且为 <span data-tex="inline">o(q)</span>，三个结论得证。</p>
+<h2 id="s7">复核</h2>
+<p>在本目录运行以下命令，需要 python-flint 和 Lean 4.36.0。<a href="../advance/rank2/search.py">参数搜索</a>另需 NumPy、SciPy，浮点搜索不参与证书。</p>
+<pre><code class="language-powershell">py -3.11 -B verify.py
+py -3.11 -B limit.py
+py -3.11 -B check.py
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

@@ -1,0 +1,24 @@
+mesh 1 4 1 5 pad 6008
+mesh 4 20 2 5 pad 888
+mesh 20 80 5 2 pad 1124
+mesh 80 2400 10 1 pad 1180
+T 240 peak 1441909
+T 220 peak 1441909
+T 200 peak 1441909
+T 180 peak 1441909
+T 160 peak 1441909
+T 140 peak 1441909
+T 120 peak 1441909
+T 100 peak 1441909
+T 80 peak 1441909
+T 60 peak 1441909
+T 40 peak 1441909
+T 20 peak 1441909
+T 0 peak 1441909
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 5
+PASS factor 3 /4 excluded 110 largest upper margin -4445 / 12000000
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 3
+PASS factor 4 /4 excluded 30 largest upper margin -9020 / 12000000
+remaining 883 [  5   0  40 320 481  37]

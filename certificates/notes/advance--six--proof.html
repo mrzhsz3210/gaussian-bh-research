@@ -1,0 +1,228 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维五真一假的首项上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 极限模型</a><a class="subitem" href="#s2">2. 带扣减的确定性比较</a><a class="subitem" href="#s3">3. 单变量包络和两项扣减</a><a class="subitem" href="#s4">4. 有一对距离至多 1/4</a><a class="subitem" href="#s5">5. 所有距离均至少 1/4</a><a class="subitem" href="#s6">6. 如何严格计算单变量上界</a><a class="subitem" href="#s7">7. 复核与结果</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../advance/six/proof.md">Markdown ↗</a></div><div class="source-path">advance/six/proof.md</div></div><section lang="zh-CN" data-source="advance/six/proof.md"><h1>六维五真一假的首项上界</h1>
+<p>在 Lyu–Wang 单侧高斯模型中，记 <span data-tex="inline">f_{5,6}</span> 为五真零、一个备择时 BH 的最坏 FDR。本文给出计算机辅助证明</p>
+<div data-tex="display">\limsup_{q\downarrow0} f_{5,6}(q)/q\le 5999/6000&lt;1 .</div>
+<p>真零之间的相关矩阵允许任意半正定结构并随 <span data-tex="inline">q</span> 变化。结论只处理趋零水平的一个混合情形。它没有给出有限 <span data-tex="inline">q</span> 的适用范围，也不涉及两个及以上备择。数值部分使用 Arb 和整数穷举，尚未经 Lean 形式化或外部审稿。</p>
+<h2 id="s1">1. 极限模型</h2>
+<p>令 <span data-tex="inline">h=q/6</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。对任意模型序列抽取子列，使真零潜变量及备择潜变量 <span data-tex="inline">Y,-Y</span> 的两两距离</p>
+<div data-tex="display">d(X,X')=\lim z\sqrt{2(1-\operatorname{corr}(X,X'))}</div>
+<p>在 <span data-tex="inline">[0,\infty]</span> 存在。沿用<a href="../../research/next/general/one5.md">五维证明第 1 节</a>的径向极限推导。其论证只用秩有有限上界，这里上界为 6。不同有限距离簇同时出现小真零 <span data-tex="inline">p</span> 值的概率为 <span data-tex="inline">o(h)</span>。不含 <span data-tex="inline">-Y</span> 的簇对 <span data-tex="inline">\mathrm{FDR}/h</span> 的极限贡献至多等于该簇真零数。若含 <span data-tex="inline">-Y</span> 的簇有至多四个真零，五维证明第 2 至 5 节给出增益严格小于 1，原因是簇内只用到秩 <span data-tex="inline">1,\ldots,n+1</span>，其中 <span data-tex="inline">n</span> 为簇内真零数。</p>
+<p>以下处理五个真零都与 <span data-tex="inline">-Y</span> 有限距离的情形。以 <span data-tex="inline">-Y</span> 为锚点，令 <span data-tex="inline">v_i=d(X_i,-Y)</span>，<span data-tex="inline">d_{ij}=d(X_i,X_j)</span>。存在欧氏向量 <span data-tex="inline">a_i</span> 使 <span data-tex="inline">v_i=\|a_i\|</span>，<span data-tex="inline">d_{ij}=\|a_i-a_j\|</span>。事实上 <span data-tex="inline">z(X_i+Y)</span> 的协方差矩阵极限即为这些向量的 Gram 矩阵。若 <span data-tex="inline">Z</span> 为标准高斯向量，定义</p>
+<div data-tex="display">W_i=\exp(\langle Z,a_i\rangle-v_i^2/2).</div>
+<p>每个 <span data-tex="inline">\mathbb E W_i=1</span>。在径向坐标 <span data-tex="inline">t</span> 上，归一化真零 <span data-tex="inline">p</span> 值为 <span data-tex="inline">t/W_i</span>。备择在秩 <span data-tex="inline">j+1</span> 的通过条件为 <span data-tex="inline">t\ge c_j</span>，其中 <span data-tex="inline">\infty\ge c_1\ge\cdots\ge c_5\ge0</span> 为确定切点。极限贡献等于 <span data-tex="inline">\mathbb E I</span>，其中 <span data-tex="inline">I=\int_0^\infty\mathrm{FDP}(t)\,dt</span>。目标是 <span data-tex="inline">\mathbb E I&lt;6</span>。</p>
+<p>以下 <span data-tex="inline">w_1\ge\cdots\ge w_5</span> 是 <span data-tex="inline">W_i</span> 的降序排列。原始编号仍用大写 <span data-tex="inline">W_i</span> 表示。令</p>
+<div data-tex="display">A_j=(j+1)w_j,\qquad M=\max_j jw_j=m w_m,\qquad J(t)=\max(\{0\}\cup\{j:A_j\ge t\}).</div>
+<p>若 <span data-tex="inline">J(t)\ge1</span> 且 <span data-tex="inline">t\ge c_{J(t)}</span>，实际 FDP 为 <span data-tex="inline">J(t)/(J(t)+1)</span>，否则为 <span data-tex="inline">\mathbf1_{\{t\le M\}}</span>。这是因为在可通过备择的秩中，最大的可行真零数正是 <span data-tex="inline">J</span>，若备择在此处未通过，则更低秩也不能通过。</p>
+<h2 id="s2">2. 带扣减的确定性比较</h2>
+<p>定义</p>
+<div data-tex="display">g_j(x)=\left[\min\left(\frac{c_j}{j(j+1)},x-\frac{c_j}{j+1}\right)\right]_+,\qquad G_j=jg_j(w_j).</div>
+<p>无限切点对应零函数。记 <span data-tex="inline">D_l^+=\sum_{i\le l}(w_i-w_l)</span>，<span data-tex="inline">D_l^-=\sum_{i&gt;l}w_i</span>。关键是存在 <span data-tex="inline">l=m</span> 或 <span data-tex="inline">l=m+1\le5</span>，满足</p>
+<div data-tex="display">I-\sum_i w_i\le G_l-\frac38(D_l^++D_l^-). \tag{1}</div>
+<p><strong>从 <span data-tex="inline">m</span> 出发。</strong> 在 <span data-tex="inline">0&lt;t\le A_m</span> 上暂用 <span data-tex="inline">m</span> 代替 <span data-tex="inline">J</span>，积分为 <span data-tex="inline">M+G_m</span>。在 <span data-tex="inline">t&gt;A_m</span> 上只可能 <span data-tex="inline">J&lt;m</span>，把实际正贡献均分给前 <span data-tex="inline">J</span> 项，每项分得 <span data-tex="inline">1/(J+1)</span>。对于前 <span data-tex="inline">m</span> 项中的一项 <span data-tex="inline">i</span>，若它有贡献，取 <span data-tex="inline">i\le j&lt;m</span> 实现 <span data-tex="inline">\max_{i\le r&lt;m}A_r</span>，则在其贡献区间 <span data-tex="inline">J\ge j</span>。该项支出至多</p>
+<div data-tex="display">w_j-\frac{A_m}{j+1}\le \frac12(w_j-w_m)\le\frac12(w_i-w_m).</div>
+<p>第一个不等式由 <span data-tex="inline">w_j\le mw_m/j</span> 及 <span data-tex="inline">j\ge1</span> 得到。</p>
+<p>若 <span data-tex="inline">c_m\le M</span>，在 <span data-tex="inline">t\le A_m</span> 上替换造成的正差至多 <span data-tex="inline">(J-m)/[(J+1)(m+1)]</span>。均分给 <span data-tex="inline">m&lt;i\le J</span>，仿照上段取 <span data-tex="inline">j</span> 实现 <span data-tex="inline">\max_{r\ge i} A_r</span>，每项支出至多 <span data-tex="inline">w_i/(m+1)</span>。因此 <span data-tex="inline">l=m</span> 可行，且两项扣减系数均可取 <span data-tex="inline">1/2</span>。</p>
+<p>若 <span data-tex="inline">c_m&gt;M</span>，正差只能发生在 <span data-tex="inline">M&lt;t\le A_m</span> 且 <span data-tex="inline">J&gt;m</span>、<span data-tex="inline">c_J\le t</span> 的位置。令</p>
+<div data-tex="display">S=\{j&gt;m:A_j&gt;M,\quad c_j\le A_j\}.</div>
+<p>当 <span data-tex="inline">S</span> 为空时仍取 <span data-tex="inline">l=m</span>。否则取 <span data-tex="inline">k=\max S</span>，<span data-tex="inline">p\in S</span> 实现 <span data-tex="inline">\max_{j\in S} A_j</span>。正差的积分至多 <span data-tex="inline">k(A_p-M)/(k+1)\le k w_p/(k+1)</span>。若 <span data-tex="inline">p\ge m+2</span>，用 <span data-tex="inline">D_m^-/2</span> 可支付。若 <span data-tex="inline">p=m+1&lt;k</span>，由 <span data-tex="inline">w_k\ge p w_p/(k+1)</span> 及 <span data-tex="inline">p(k-p)\ge k-1</span> 得</p>
+<div data-tex="display">D_m^-\ge w_p+(k-p)w_k\ge 2k w_p/(k+1).</div>
+<p>这些情形均取 <span data-tex="inline">l=m</span>。</p>
+<p><strong>唯一需要更换核心的情形。</strong> 余下 <span data-tex="inline">p=k=m+1</span>。写 <span data-tex="inline">M=(k+r)w_k</span>，<span data-tex="inline">0\le r&lt;1</span>。正差积分至多 <span data-tex="inline">k(1-r)w_k/(k+1)</span>。若 <span data-tex="inline">r\ge r_k=(3k-5)/(8k)</span>，此数不超过 <span data-tex="inline">5w_k/8</span>，取 <span data-tex="inline">l=m</span>。</p>
+<p>现设 <span data-tex="inline">r&lt;r_k</span>。改在 <span data-tex="inline">0&lt;t\le A_k</span> 用 <span data-tex="inline">k</span> 代替 <span data-tex="inline">J</span>，临时积分为</p>
+<div data-tex="display">\min(M,c_k)+k(A_k-c_k)_+/(k+1)
+ \le kw_k+G_k+r w_k .</div>
+<p>当 <span data-tex="inline">t\le M</span> 时正差至多 <span data-tex="inline">(J-k)/[(J+1)(k+1)]</span>，由 <span data-tex="inline">D_k^-/(k+1)</span> 支付。当 <span data-tex="inline">M&lt;t\le A_k</span> 时，<span data-tex="inline">J&gt;k</span> 不可能通过备择，否则违背 <span data-tex="inline">k=\max S</span>，故没有正差。</p>
+<p>在 <span data-tex="inline">t&gt;A_k</span> 如有正贡献，必有 <span data-tex="inline">J\le m</span>。同样均分，取 <span data-tex="inline">i\le j\le m</span> 实现 <span data-tex="inline">\max_{i\le u\le m}A_u</span>。若第 <span data-tex="inline">i</span> 项有贡献，支出至多 <span data-tex="inline">w_j-A_k/(j+1)</span>。因 <span data-tex="inline">w_j\le(k+r)w_k/j</span>，</p>
+<div data-tex="display">\frac58(w_i-w_k)-\left(w_j-\frac{A_k}{j+1}\right)-\frac r m w_k
+ \ge w_k\left(\frac{k-j}{j+1}-\frac{3(k-j+r)}{8j}-\frac{r}{k-1}\right)\ge0 .</div>
+<p>右括号在 <span data-tex="inline">r=r_k</span> 时对 <span data-tex="inline">1\le j&lt;k</span> 的最小值，依 <span data-tex="inline">k=2,3,4,5</span> 分别为 <span data-tex="inline">5/128,1/32,19/768,13/640</span>。若第 <span data-tex="inline">i</span> 项没有贡献，仍有 <span data-tex="inline">5(w_i-w_k)/8\ge r w_k/m</span>，因为 <span data-tex="inline">w_i\ge w_m=(k+r)w_k/m</span>。总和扣除 <span data-tex="inline">r w_k</span>，恰好抵消临时积分中的附加项。于是取 <span data-tex="inline">l=k</span> 得 (1)。</p>
+<h2 id="s3">3. 单变量包络和两项扣减</h2>
+<p>若 <span data-tex="inline">c_1&lt;2</span>，由 (1) 立得增益至多 <span data-tex="inline">c_1/2&lt;1</span>。以下设 <span data-tex="inline">c_1\ge2</span>，采用三个切点范围，重合边界任取覆盖的一项。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>组别</th>
+<th>切点条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td><span data-tex="inline">c_2\le5/2</span></td>
+</tr>
+<tr>
+<td>1</td>
+<td><span data-tex="inline">c_2\ge5/2,\ c_3\le7/2</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td><span data-tex="inline">c_3\ge7/2</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>取常数 <span data-tex="inline">b&gt;0,\ 0&lt;\gamma\le3/8</span>。对 <span data-tex="inline">r=1,2</span> 写</p>
+<div data-tex="display">F_r(x)=\max\left\{-\gamma x,-b/5,\ \max_{r\le j\le5}\min(u_j,x-s_j)\right\},
+\qquad
+ u_j=\frac{c_j}{j(j+1)}-\frac bj,\quad s_j=\frac{c_j}{j+1}+\frac bj .</div>
+<p>无限切点跳过。把 (1) 中 <span data-tex="inline">G_l-b</span> 均分给前 <span data-tex="inline">l</span> 项，利用 <span data-tex="inline">w_i\ge w_l</span> 和 <span data-tex="inline">F_1\ge-b/5</span>，其余项用 <span data-tex="inline">F_1\ge-\gamma x</span>，得到</p>
+<div data-tex="display">I-\sum_i w_i\le b+\sum_i F_1(W_i)-\frac38D_l^+-\left(\frac38-\gamma\right)D_l^- .\tag{2}</div>
+<p>记 <span data-tex="inline">U_r(v)</span> 是同组切点下 <span data-tex="inline">b+5\mathbb E F_r(W)</span> 的统一上界，<span data-tex="inline">\log W\sim N(-v^2/2,v^2)</span>。组 0 单独用 <span data-tex="inline">b=38/80,\gamma=3/8</span> 就足够。其余两组按下表使用，计算细节见第 6 节。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>用途</th>
+<th style="text-align:right">组 1 的 <span data-tex="inline">80b</span></th>
+<th style="text-align:right">组 2 的 <span data-tex="inline">80b</span></th>
+<th style="text-align:right"><span data-tex="inline">\gamma</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>两近邻半径均不小</td>
+<td style="text-align:right">32</td>
+<td style="text-align:right">26</td>
+<td style="text-align:right"><span data-tex="inline">3/8</span></td>
+</tr>
+<tr>
+<td>有一个近邻半径小</td>
+<td style="text-align:right">34</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right">分别 <span data-tex="inline">1/8,3/20</span></td>
+</tr>
+<tr>
+<td>没有近邻</td>
+<td style="text-align:right">22</td>
+<td style="text-align:right">18</td>
+<td style="text-align:right"><span data-tex="inline">3/20</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>设 <span data-tex="inline">x\ge y</span>，定义 <span data-tex="inline">B_s(x,y)=\min(y,sx)</span>，并作对称延拓。记</p>
+<div data-tex="display">C(s,d)=\Phi(\log(s)/d-d/2)+s\Phi(-\log(s)/d-d/2)</div>
+<p>在 <span data-tex="inline">d=0</span> 取 <span data-tex="inline">\min(1,s)</span>。对第 <span data-tex="inline">i</span> 个权重作大小偏置后 <span data-tex="inline">\log(W_j/W_i)\sim N(-d_{ij}^2/2,d_{ij}^2)</span>。由此及 <span data-tex="inline">B_s=\min(x,sy)+\min(y,sx)-s\min(x,y)</span> 得</p>
+<div data-tex="display">\mathbb E B_s(W_i,W_j)=2C(s,d_{ij})-s C(1,d_{ij}).</div>
+<p>再记 <span data-tex="inline">D(x,y)=\min(x,y,|x-y|)</span>，则 <span data-tex="inline">\mathbb ED(W_i,W_j)=H(d_{ij})</span>，其中 <span data-tex="inline">H(d)=4C(1/2,d)-2C(1,d)</span>。由</p>
+<div data-tex="display">\frac{\partial_d C(s,d)}{\partial_d C(1,d)}
+ =\sqrt{s}\exp(-(\log s)^2/(2d^2)),\qquad \partial_d C(1,d)&lt;0 ,</div>
+<p><span data-tex="inline">H</span> 在区间上的最小值可取端点。</p>
+<h2 id="s4">4. 有一对距离至多 <span data-tex="inline">1/4</span></h2>
+<p>取这样一对，记为 <span data-tex="inline">i,j</span>。</p>
+<p>若 <span data-tex="inline">v_i,v_j\ge0.14</span>，将 (2) 中这一对改用 <span data-tex="inline">F_2</span>。仅当 <span data-tex="inline">l=1</span> 且最大权重在这一对中时会有损失，此时 <span data-tex="inline">m=1</span>，故最大权重至少是另一个的两倍。若最大者为 <span data-tex="inline">W_i</span>，分配给它的金额 <span data-tex="inline">G_1-b</span> 至多为 <span data-tex="inline">F_2(W_i)+W_i/2</span>。所以期望误差至多</p>
+<div data-tex="display">\frac12\mathbb E[W_i\mathbf1_{W_i\ge2W_j}+W_j\mathbf1_{W_j\ge2W_i}]
+ \le\Phi(1/8-4\log2).</div>
+<p>于是总增益上界为 <span data-tex="inline">(3\sup U_1+2\sup_{v\ge0.14}U_2)/5</span> 加上此误差。</p>
+<p>若有一者半径低于 <span data-tex="inline">0.14</span>，按三角不等式可令 <span data-tex="inline">v_i&lt;0.14,\ v_j&lt;0.39</span>。令 <span data-tex="inline">\beta=3/8-\gamma</span>。从 (2) 中再扣</p>
+<div data-tex="display">\frac{\beta}3\sum_{a\in\{i,j\}}\sum_{k\notin\{i,j\}}D(W_a,W_k).</div>
+<p>即用该式替代 (2) 的两项负扣减。理由是两个权重均在前 <span data-tex="inline">l</span> 项时，<span data-tex="inline">D</span> 由较大者的 <span data-tex="inline">w_u-w_l</span> 支付，否则由尾部某个权重支付。每项最多连接三条边。若其余某个 <span data-tex="inline">v_k\in[L,R]</span>，相应的两条边期望分别至少为</p>
+<div data-tex="display">\min\{H((L-e)_+),H(R+e)\},\quad e=0.14,\ 0.39 .</div>
+<p>由此逐段验证，<span data-tex="inline">\ge4.4</span> 的无穷尾段直接用零扣减。</p>
+<h2 id="s5">5. 所有距离均至少 <span data-tex="inline">1/4</span></h2>
+<p>这里用 <span data-tex="inline">\gamma=3/20</span>。令</p>
+<div data-tex="display">P(x,y)=\frac1{10^5}\sum_{a=0}^6 t_a B_{(5/8)^a}(x,y),\qquad
+ t=(14519,-20562,0,-1508,-339,0,-4172).</div>
+<p><a href="../advance/six/check.py">验证器</a>中的整数穷举证明，对所有 <span data-tex="inline">1\le l\le5</span>，</p>
+<div data-tex="display">\sum_{i&lt;j}P(W_i,W_j)\ \ge\ -\frac38D_l^+-\frac9{40}D_l^- . \tag{3}</div>
+<p>证明穷举足够的方法如下。齐次归一化 <span data-tex="inline">w_1=1</span>，按任意两正权重之比穿过 <span data-tex="inline">(5/8)^a</span> 时分割单纯形。每块内 (3) 是仿射不等式。顶点处全部正权重须被等式边连到 <span data-tex="inline">w_1</span>，否则未连通的一组可按比例微调。故正权重均为 <span data-tex="inline">(5/8)</span> 的整数幂，相邻正权重的指数差在 <span data-tex="inline">0,\ldots,6</span>，否则这两侧不能连通。再允许尾部变零，<span data-tex="inline">8^4</span> 个组合覆盖全部顶点。代码用任意精度整数作精确比较。</p>
+<p>写 <span data-tex="inline">p(d)=\mathbb E P(W_i,W_j)</span>，由第 3 节按 <span data-tex="inline">d=d_{ij}</span> 计算。各 <span data-tex="inline">a&gt;0</span> 的系数非正，所以 <span data-tex="inline">p'/\partial_d C(1,d)</span> 非增，<span data-tex="inline">p</span> 在任何区间上的最大值可取端点。由 <span data-tex="inline">p(1/4)&lt;0,\ p(\infty)=0</span> 可知此处 <span data-tex="inline">p\le0</span>。</p>
+<p>当 <span data-tex="inline">0&lt;v_i&lt;4.4</span>，令 <span data-tex="inline">e_i=a_i/v_i</span>，否则令 <span data-tex="inline">e_i=0</span>。对每对权重令</p>
+<div data-tex="display">T_{ij}=\langle e_i,e_j\rangle+(\|e_i\|^2+\|e_j\|^2)/8.</div>
+<p>则 <span data-tex="inline">\sum_{i&lt;j}T_{ij}=\|\sum_i e_i\|^2/2\ge0</span>。组 1 取 <span data-tex="inline">\eta=0.05</span>，组 2 取 <span data-tex="inline">\eta=0.041</span>。验证器逐对证明</p>
+<div data-tex="display">\frac{U_1(v_i)+U_1(v_j)}2+10p(d_{ij})+\eta T_{ij}&lt;1 . \tag{4}</div>
+<p>对十对取平均并用 (2)、(3) 即得所需结论。</p>
+<p>具体地，若某个半径达到 <span data-tex="inline">4.4</span>，直接用 <span data-tex="inline">T_{ij}\le1/8</span> 及 <span data-tex="inline">p\le0</span>。否则以第 6 节的半径区间和距离区间组成盒。距离在 <span data-tex="inline">[0.25,0.5]</span> 用 <span data-tex="inline">0.01</span> 步长，在 <span data-tex="inline">[0.5,8.8]</span> 用 <span data-tex="inline">0.02</span> 步长，删去违反三角不等式的盒。以距离左端代入余弦定理，计算</p>
+<div data-tex="display">\frac{x^2+y^2-d^2}{2xy}.</div>
+<p>它对每个半径变量单独取最大值都可用端点，因为导数符号至多从负变正。遍历矩形四角并用 1 截顶，有零半径端点时直接用 1。各项向上取整数界，保留尺度 <span data-tex="inline">10^8</span>。最大平方差与 <span data-tex="inline">10^8</span> 的乘积小于 <span data-tex="inline">10^{16}</span>，角度截到 <span data-tex="inline">[-1,1]</span> 后再乘系数，所有数组运算均在有符号 64 位整数内。</p>
+<h2 id="s6">6. 如何严格计算单变量上界</h2>
+<p><a href="../advance/six/radial.py">radial.py</a> 计算固定 <span data-tex="inline">v</span> 的结点上界，<a href="../advance/six/check.py">check.py</a> 处理结点之间的连续参数、方差两端、近邻扣减和远距离价格。这里以 <span data-tex="inline">C_v(x)</span> 表示看涨期权函数，与前述两变量重叠量 <span data-tex="inline">C(s,d)</span> 分开。</p>
+<div data-tex="display">C_v(x)=\mathbb E(W-x)_+
+ =\Phi(v/2-\log(x)/v)-x\Phi(-v/2-\log(x)/v).</div>
+<h3>6.1 面积层和负值区</h3>
+<p>从底线 <span data-tex="inline">F_0(w)=\max(-\gamma w,-b/5)</span> 出发。对 <span data-tex="inline">y\ge-b/5</span> 且 <span data-tex="inline">F_0(W)\le y</span>，若 <span data-tex="inline">F_r(W)&gt;y</span>，则必有 <span data-tex="inline">j\ge r</span> 满足 <span data-tex="inline">u_j&gt;y</span> 且 <span data-tex="inline">W&gt;s_j+y</span>。只需取满足 <span data-tex="inline">u_j&gt;y</span> 的最大 <span data-tex="inline">j</span>，因为 <span data-tex="inline">s_j</span> 随 <span data-tex="inline">j</span> 非增。自右向左保留严格高于底线 <span data-tex="inline">-b/5</span> 及后面所有平顶的 <span data-tex="inline">u_j</span>，按下标从小到大排成子序列。令 <span data-tex="inline">u_{\rm next}</span> 为下一平顶，末项则取 <span data-tex="inline">-b/5</span>。定义</p>
+<div data-tex="display">A(s,y)=\int_y^\infty\Pr\{W&gt;\max(s+t,-t/\gamma)\}\,dt
+ =\begin{cases}
+ C_v(s+y),&amp;y\ge-\gamma s/(1+\gamma),\\
+ (1+\gamma)C_v(s/(1+\gamma))-\gamma C_v(-y/\gamma),&amp;y&lt;-\gamma s/(1+\gamma).
+ \end{cases}</div>
+<p>在两直线交点拆开积分即得公式。由面积层积分严格得到</p>
+<div data-tex="display">\mathbb E F_r(W)=-\gamma+\gamma C_v\left(\frac b{5\gamma}\right)
+ +\sum_{j\ {\rm 保留}}[A(s_j,u_{\rm next})-A(s_j,u_j)] . \tag{5}</div>
+<p>正负两项均采用分段式。特别地，若自身平顶低于交点，负号项也须用第二分支。</p>
+<h3>6.2 截断和有序舍入</h3>
+<p>对 <span data-tex="inline">0.01\le v\le4.4</span> 的每个结点，以满足 <span data-tex="inline">\log(2^L/6)&gt;v^2/2+4.5v</span> 的最小整数 <span data-tex="inline">L\ge4</span> 截顶切点。若因此损失某个原有正贡献或负贡献，必有 <span data-tex="inline">W&gt;2^L/6</span>。在 <span data-tex="inline">W</span> 的大小偏置下 <span data-tex="inline">\log W\sim N(v^2/2,v^2)</span>，每项损失不超过 <span data-tex="inline">\mathbb E W\mathbf1_{\{W&gt;2^L/6\}}&lt;1/250000</span>。这里被截短的原折线若能高于新折线，只能处于新折线的平顶以上。把小于 <span data-tex="inline">1/4</span> 的切点提高到 <span data-tex="inline">1/4</span> 也不会降低包络。事实上 <span data-tex="inline">b\ge18/80</span>，故新平顶不超过 <span data-tex="inline">-\gamma/(4j)</span>。当 <span data-tex="inline">W\le1/(4j)</span> 时底线已足够，当 <span data-tex="inline">W\ge1/(4j)</span> 时新平顶不低于原值。两次截断均保序。</p>
+<p>在每个二倍区间 <span data-tex="inline">[2^p,2^{p+1}]</span> 取 <span data-tex="inline">N</span> 等分。<span data-tex="inline">v</span> 依 <span data-tex="inline">0.08,0.32,1.25</span> 分段，<span data-tex="inline">N</span> 依次为 <span data-tex="inline">160,64,32,16</span>。<span data-tex="inline">2,5/2,7/2</span> 均在网格上。固定原保留子序列，用同一个均匀随机数把其切点无偏舍入到相邻格点，保留切点次序。式 (5) 按原子序列作为切点的解析表达式延伸到舍入后的取值。即使平顶排序变化也可使用该表达式，因为只对原值要求面积层恒等式，而格上优化允许所有子序列。</p>
+<p>下述界给出舍入误差。<span data-tex="inline">x^2 C_v''(x)\le0.4/v</span>，由对数正态密度直接得出。<span data-tex="inline">A</span> 在分支交点连续可微，故沿原切点到舍入后切点的线段可分段使用二阶余项。</p>
+<ul>
+<li><span data-tex="inline">-A(s_j,u_j)</span> 只须控制负曲率。第一分支对应 <span data-tex="inline">-C_v(c_j/j)</span>，第二分支只需保留 <span data-tex="inline">-(1+\gamma)C_v(s_j/(1+\gamma))</span> 的负曲率。二者合用系数至多 <span data-tex="inline">1+\gamma\le11/8</span>。</li>
+<li><span data-tex="inline">A(s_j,u_k)</span> 的第一分支为凸函数。第二分支只需控制 <span data-tex="inline">-\gamma C_v(-u_k/\gamma)</span>。此时 <span data-tex="inline">k&gt;j</span> 且 <span data-tex="inline">-u_k\ge \gamma s_j/(1+\gamma)</span>，故</li>
+</ul>
+<div data-tex="display">\gamma\left(\frac{c_k}{k(k+1)(-u_k)}\right)^2
+ \le\frac{(1+\gamma)^2}{\gamma}\left(\frac{j+1}{k(k+1)}\right)^2
+ \le\frac98.</div>
+<p>末项 <span data-tex="inline">u_{\rm next}</span> 固定时没有这一误差。</p>
+<p>这里的系数乘以 <span data-tex="inline">0.4/v</span> 和相应切点变化量平方除以该切点所在区间左端平方，即界住线段方向二阶导数的负部。舍入无偏，单个舍入误差方差至多为格宽平方的 <span data-tex="inline">1/4</span>。所以每一对正负项的总误差不超过 <span data-tex="inline">(5/2)0.4/(8vN^2)</span>。</p>
+<p>离散优化自 <span data-tex="inline">j=5</span> 递减到 1。对于每个当前格点 <span data-tex="inline">c_j</span>，枚举所有更晚下标 <span data-tex="inline">k</span> 及格点 <span data-tex="inline">c_k\le c_j</span>，也可直接结束。把本项的 <span data-tex="inline">A</span> 差与后缀上界相加，取最大值。允许空子序列。处理完 <span data-tex="inline">j=2</span> 时保存 <span data-tex="inline">U_2</span>，再处理 <span data-tex="inline">j=1</span> 保存 <span data-tex="inline">U_1</span>。包含看涨函数底线的常数项只支付一次。最终对五个变量、至多五个折线项计入上述全部余项。</p>
+<h3>6.3 计算方向和数值范围</h3>
+<p>使用 96 位二进制精度 Arb 球，切点整单位 <span data-tex="inline">1/76800</span>，函数值整单位 <span data-tex="inline">10^{-8}</span>。负号项用下界，正号项用上界。公共的 <span data-tex="inline">C_v(s+y)</span> 表用凸函数弦插值，插值系数朝较小横坐标向下舍入到 <span data-tex="inline">1/256</span> 的倍数。因 <span data-tex="inline">C_v</span> 非增，仍得上界。正号项处于第二分支时两个函数直接由 Arb 取相反方向的整数界，再向上整除。查表时横坐标暂时截到 <span data-tex="inline">1/32</span>，这只可能影响之后由第二分支覆盖的位置。第一分支必有 <span data-tex="inline">s+y\ge s/(1+\gamma)\ge(1/24+b/5)/(1+\gamma)&gt;1/32</span>，另在辅助的 <span data-tex="inline">b=0</span> 计算中 <span data-tex="inline">y\ge0</span>。第二分支只可能在 <span data-tex="inline">s\le9b/2</span> 发生，代码判断时把过大的 <span data-tex="inline">s</span> 截到 8，避免乘法溢出。</p>
+<p>切点最大指数 <span data-tex="inline">L\le46</span>，<span data-tex="inline">76800\cdot2^{46}&lt;2^{63}</span>，函数表相邻横坐标之差乘 256 不超过该值。正负项和底线舍入均取外向界，算法没有依赖浮点比较。输出中的十进制近似只供阅读。</p>
+<h3>6.4 半径区间和两端</h3>
+<p>固定原始切点时，式 (5) 的子序列及分支与 <span data-tex="inline">v</span> 无关。由</p>
+<div data-tex="display">\partial_v C_v(x)=\phi(v/2-\log(x)/v),\qquad
+ |\partial_{vv} C_v(x)|\le0.3/v+0.25</div>
+<p>可得每段 <span data-tex="inline">[L,R]</span> 的插值余项至多</p>
+<div data-tex="display">5\cdot18\,(R-L)^2(0.3/L+0.25)/8.</div>
+<p>这里式 (5) 中看涨函数系数的绝对值和至多 <span data-tex="inline">10(1+2\gamma)+\gamma\le18</span>。还有一个独立的余项界。取同一标准正态变量生成 <span data-tex="inline">W(v)</span> 和 <span data-tex="inline">W(v')</span>，则 <span data-tex="inline">\mathbb E(W(v)-W(v'))_+=2\Phi(|v-v'|/2)-1\le0.4|v-v'|</span>。因包络斜率在 <span data-tex="inline">[-\gamma,1]</span>，到最近端点的额外上界至多 <span data-tex="inline">5(1+\gamma)0.4(R-L)/2\le11(R-L)/8</span>。程序取两界之小。该论证针对同一组原始切点，因此结点上可以分别取所有切点的上界。</p>
+<p>对于 <span data-tex="inline">v\le0.01</span>，以上述耦合取 <span data-tex="inline">v'=0</span>。<span data-tex="inline">F_r(1)</span> 的第一项因 <span data-tex="inline">c_1\ge2</span> 无贡献，其他项用 <span data-tex="inline">1/(j+1)-b/j</span>，并在有切点下界 <span data-tex="inline">L_j</span> 时同时使用 <span data-tex="inline">1-L_j/(j+1)-b/j</span>。再加 <span data-tex="inline">5(1+\gamma)0.4\cdot0.01</span>。</p>
+<p>对于 <span data-tex="inline">v\ge V=4.4</span>，先把 <span data-tex="inline">F_r</span> 上界为 <span data-tex="inline">\max_{j\ge r}g_j</span>。在组 0、1 中分别取 <span data-tex="inline">m=2,3</span>。对 <span data-tex="inline">r\le j&lt;m</span> 用和代替最大值。按 <span data-tex="inline">W</span> 大小偏置后，用 <span data-tex="inline">\log W</span> 的密度上界 <span data-tex="inline">1/(v\sqrt{2\pi})</span>，以及代换 <span data-tex="inline">y=c_j/W</span>，</p>
+<div data-tex="display">\int_0^{j+1}\min\{y/[j(j+1)],1-y/(j+1)\}\frac{dy}{y}
+ =\log((j+1)/j).</div>
+<p>对 <span data-tex="inline">j\ge m</span>，<span data-tex="inline">g_j(W)\le \min(W,1+1/(2m))/(m+1)</span>。故</p>
+<div data-tex="display">U_r\le b+5\left\{\frac{\log(m/r)}{V\sqrt{2\pi}}+\frac{1-C_V(1+1/(2m))}{m+1}\right\}</div>
+<p>可作统一上界。</p>
+<p>组 2 另作一次 <span data-tex="inline">b=0</span>、<span data-tex="inline">v=V</span>、无切点限制的辅助计算。对 <span data-tex="inline">v\ge V</span> 分解 <span data-tex="inline">W(v)</span> 为独立的 <span data-tex="inline">W(V)W(\sqrt{v^2-V^2})</span>，条件于后一因子。由 <span data-tex="inline">g_j</span> 对切点和权重同时齐次，辅助计算对所有切点的上界可直接沿用。辅助计算将切点下端截到 <span data-tex="inline">1/4</span>，损失至多 <span data-tex="inline">\mathbb E\min(W(V),1/4)/2</span>，因为所有被改变的原函数都受该同一上界控制。验证器另加这一项及原 <span data-tex="inline">b</span>。</p>
+<h2 id="s7">7. 复核与结果</h2>
+<p>在当前目录用 PowerShell 运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+py -3.11 radial.py | Set-Content -Encoding utf8 radial.txt
+py -3.11 check.py
+</code></pre>
+<p><a href="../advance/six/radial.txt">结点记录</a>首列为 <span data-tex="inline">1000v</span>，后面按脚本 CASES 顺序依次记录每组的 <span data-tex="inline">U_2,U_1</span>，单位均为 <span data-tex="inline">10^{-8}</span>。最后一行首列 <span data-tex="inline">-1</span> 表示辅助计算。<a href="../advance/six/check.txt">验收记录</a>中各分支得到下列外向上界。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th style="text-align:right">组 0</th>
+<th style="text-align:right">组 1</th>
+<th style="text-align:right">组 2</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>直接用单变量包络</td>
+<td style="text-align:right">0.981667</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td>近邻对且两个半径均至少 0.14</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">0.996163</td>
+<td style="text-align:right">0.987856</td>
+</tr>
+<tr>
+<td>近邻对且有一个半径小于 0.14</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">0.997525</td>
+<td style="text-align:right">0.966751</td>
+</tr>
+<tr>
+<td>无近邻对，包含无穷尾部</td>
+<td style="text-align:right"></td>
+<td style="text-align:right">0.994497</td>
+<td style="text-align:right">0.990510</td>
+</tr>
+</tbody>
+</table></div>
+<p>因此当 <span data-tex="inline">c_1\ge2</span> 时增益严格小于 <span data-tex="inline">0.998</span>。若 <span data-tex="inline">c_1&lt;2</span>，仅将 <span data-tex="inline">c_1</span> 提高到 2。改变前后的 FDP 只可能在 <span data-tex="inline">J=1</span> 且 <span data-tex="inline">c_1\le t\le2</span> 的区间不同，绝对差至多为 <span data-tex="inline">1/2</span>。结合第 3 节的直接界，原增益至多</p>
+<div data-tex="display">\min\{c_1/2,\ 0.998+(2-c_1)/2\}\le0.999 .</div>
+<p>同样比较适用于锚点簇有一至四个真零的情形，因为<a href="../../research/next/general/one5.md">五维单备择证明</a>在 <span data-tex="inline">c_1\ge2</span> 时给出小于 <span data-tex="inline">0.983</span> 的界。空簇的增益为零。因此所有上述子列的 <span data-tex="inline">\mathrm{FDR}/h</span> 极限均不超过 <span data-tex="inline">5.999</span>。对近极大序列取子列即得 <span data-tex="inline">\limsup f_{5,6}(q)/q\le5999/6000</span>。</p>
+<p>本证明依赖五维工作中的高斯径向极限和单变量切点递推。主要新增步骤包括 (1) 的带扣减比较、负截顶分支的面积层公式、近邻项的剔除以及 (3) 与欧氏角度的联合使用。该来源说明不构成对全球文献的优先权认定。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

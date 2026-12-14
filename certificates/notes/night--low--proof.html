@@ -1,0 +1,144 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维小水平的统一结论 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　思路</a><a class="subitem" href="#s2">2　距离与分组</a><a class="subitem" href="#s3">3　每个分支上的计算</a><a class="subitem" href="#s4">4　复验</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../night/low/proof.md">Markdown ↗</a></div><div class="source-path">night/low/proof.md</div></div><section lang="zh-CN" data-source="night/low/proof.md"><h1>五维小水平的统一结论</h1>
+<p><strong>定理。</strong> 采用 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 论文第 2.1 节</a> 的单侧高斯模型。在真零数为四、假设总数为五时，</p>
+<div data-tex="display">0&lt;q\le0.05\quad\Longrightarrow\quad
+ f_{4,5}(q)\le\frac{29990667044214}{30000000000000}\,q&lt;0.999689q.</div>
+<p>允许任意半正定相关矩阵和任意单调非降 Borel 备择函数，二者可随水平改变。一真、二真、三真情形由<a href="advance--mid--proof.html">原文和三真证明</a>及其两端结论给出 <span data-tex="inline">f_{n,5}\le s_5</span>。五个真零可全部取相同的标准正态坐标，得到全零值 <span data-tex="inline">q</span>，故 <span data-tex="inline">s_5(q)\ge q</span>。于是整个区间上 <span data-tex="inline">f_5(q)=s_5(q)</span>。</p>
+<p>例如 <span data-tex="inline">q=0.05</span> 时，四真一假不超过 <span data-tex="inline">0.04998444507369</span>，而<a href="advance--strong--proof.html">全零的具体构造</a>超过 <span data-tex="inline">0.05014615</span>。这个比较说明，最坏的配置可以在全零中找，仍然可能超过检验水平。这一节的二元方法独立于原先的<a href="advance--five.html">五维 5% 三元证明</a>。</p>
+<h2 id="s1">1　思路</h2>
+<p>保留四个真零分别能通过哪一道门槛，另外只问备择能否通过某一道门槛。两两概率本身不足以约束这五项的联合分布。<a href="../../research/next/five4/README.md">已有数值障碍</a>展示了这一点。本次另外利用联合高斯分布中的条件移动。把一个真零的 <span data-tex="inline">p</span> 值从一档移到相邻的下一档，保留其他坐标的回归残差，其他箱号能向哪边移动有明确的方向。给它们的组合状态标上整数，每次逆向移动所需的上界仍可由二元正态概率算出。这提供了原本只列两两边缘时没有使用的信息。</p>
+<p>为避免在 <span data-tex="inline">q</span> 趋于零时无限增加水平格，引入一个由第一档共同通过概率确定的距离。对两个正相关变量，固定该距离后，其余各档的归一化共同通过概率随 <span data-tex="inline">q</span> 变化有一致的方向。<a href="night--low--order.html">交点引理</a>说明了这个性质，并把有任意切点的备择也纳入同一方法。</p>
+<h2 id="s2">2　距离与分组</h2>
+<p>记 <span data-tex="inline">h=q/5</span>，对真零定义</p>
+<div data-tex="display">d_{ij}=100\,\Pr(P_i\le h,\ P_j&gt;h)/h
+       =100\{1-C_{h,\rho_{ij}}(1,1)\}.</div>
+<p>各点的第一档事件具有相同概率，因此距离对称。这等于第一档事件对称差概率乘 <span data-tex="inline">50/h</span>。事件包含关系立即给出三角不等式，允许两点之间距离为零。</p>
+<p>把最短边标成 12。先取第一个适用的分支。表中的“组间”指所有跨组的真零对，范围均为闭区间，门槛指 <span data-tex="inline">D=\mathbf1_{\{A&gt;\text{门槛}\}}</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>分组</th>
+<th>第一组内</th>
+<th>组间</th>
+<th>第二组内</th>
+<th>门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>任意三点与剩余一点</td>
+<td><span data-tex="inline">[0,50]</span></td>
+<td><span data-tex="inline">[0,100]</span></td>
+<td>无</td>
+<td><span data-tex="inline">2h</span></td>
+</tr>
+<tr>
+<td>F</td>
+<td>四点同组</td>
+<td><span data-tex="inline">[60,100]</span></td>
+<td>无</td>
+<td>无</td>
+<td><span data-tex="inline">2h</span></td>
+</tr>
+<tr>
+<td>A</td>
+<td>12 与 34</td>
+<td><span data-tex="inline">[0,15]</span></td>
+<td><span data-tex="inline">[35,100]</span></td>
+<td><span data-tex="inline">[0,60]</span></td>
+<td><span data-tex="inline">3h</span></td>
+</tr>
+<tr>
+<td>B</td>
+<td>12 与 34</td>
+<td><span data-tex="inline">[0,15]</span></td>
+<td><span data-tex="inline">[35,100]</span></td>
+<td><span data-tex="inline">[60,100]</span></td>
+<td><span data-tex="inline">2h</span></td>
+</tr>
+<tr>
+<td>C</td>
+<td>12 与 34</td>
+<td><span data-tex="inline">[15,25]</span></td>
+<td><span data-tex="inline">[25,100]</span></td>
+<td><span data-tex="inline">[15,100]</span></td>
+<td><span data-tex="inline">2h</span></td>
+</tr>
+<tr>
+<td>D</td>
+<td>12 与 34</td>
+<td><span data-tex="inline">[25,35]</span></td>
+<td><span data-tex="inline">[25,100]</span></td>
+<td><span data-tex="inline">[25,100]</span></td>
+<td><span data-tex="inline">2h</span></td>
+</tr>
+<tr>
+<td>E</td>
+<td>12 与 34</td>
+<td><span data-tex="inline">[35,47]</span></td>
+<td><span data-tex="inline">[35,100]</span></td>
+<td><span data-tex="inline">[35,100]</span></td>
+<td><span data-tex="inline">2h</span></td>
+</tr>
+<tr>
+<td>G</td>
+<td>12 与 34</td>
+<td><span data-tex="inline">[47,60]</span></td>
+<td><span data-tex="inline">[47,100]</span></td>
+<td><span data-tex="inline">[47,100]</span></td>
+<td><span data-tex="inline">2h</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>证明覆盖只需考虑 T 和 F 都不适用。如果 <span data-tex="inline">d_{12}\le15</span>，则 <span data-tex="inline">13,23</span> 中至少一条超过 50，三角不等式迫使另一条超过 35。<span data-tex="inline">14,24</span> 同理，再按 <span data-tex="inline">d_{34}</span> 分类。若 <span data-tex="inline">d_{12}\le25</span>，同样论证给出跨组距离超过 25。其余只需最短边的定义。</p>
+<p>对于 <a href="../night/low/Transport.lean">Lean 4 文件</a>，先把每条实距离向上取整。三角不等式仍成立，对整数上端的判断不变。若整数标签严格大于整数下端，则原距离也严格大于该下端。形式化代码中的区间端点可重叠，上面的实数证明处理边界。该文件还证明了任意有向图上路径的逆向代价界、四层合计恒等式、整数质量交叉和单个事件的三角不等式，见 <a href="../night/low/lean.txt">Lean 记录</a>。形式化范围未包括高斯回归、实数积分和 C++ 程序。</p>
+<h2 id="s3">3　每个分支上的计算</h2>
+<p><a href="night--low--transport.html">整数定价证明</a> 说明如何从 <a href="../night/low/weights.json">315 份整数表</a> 导出二元价格。<a href="night--low--integral.html">连续参数证明</a> 说明如何比较检验水平、相关系数和备择门槛的全部取值，包括奇异矩阵和不设上界的门槛比值。门槛区间与分组由 <a href="../night/low/layout.py">layout.py</a> 固定，其余代码不必猜测区间选择。</p>
+<p>每种分组都有 5 个水平段。A 使用 6 个门槛区间，B 使用 9 个，另外六种分组各使用 8 个，所以共有 <span data-tex="inline">5(6+9+6\cdot8)=315</span> 表。共检查 243600 个按组排序的真零状态及门槛指示，每个状态枚举所有相容的备择箱。每份表的水平段再分成四份分别合并二元贡献，共 1260 行。下表为各段全部配置中 <span data-tex="inline">\mathrm{FDR}/h</span> 的最大证书上界乘以 <span data-tex="inline">600000\cdot10^7</span> 后的整数值。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>水平区间，零端不取</th>
+<th style="text-align:right">最大整数上界</th>
+<th>所在行</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">0</span> 到 <span data-tex="inline">10^{-8}</span></td>
+<td style="text-align:right">29837592359910</td>
+<td>0B50</td>
+</tr>
+<tr>
+<td><span data-tex="inline">10^{-8}</span> 到 <span data-tex="inline">10^{-4}</span></td>
+<td style="text-align:right">29828517005078</td>
+<td>1B50</td>
+</tr>
+<tr>
+<td><span data-tex="inline">10^{-4}</span> 到 <span data-tex="inline">0.005</span></td>
+<td style="text-align:right">29844763859688</td>
+<td>2B53</td>
+</tr>
+<tr>
+<td><span data-tex="inline">0.005</span> 到 <span data-tex="inline">0.02</span></td>
+<td style="text-align:right">29865528094036</td>
+<td>3B53</td>
+</tr>
+<tr>
+<td><span data-tex="inline">0.02</span> 到 <span data-tex="inline">0.05</span></td>
+<td style="text-align:right">29990667044214</td>
+<td>4B83</td>
+</tr>
+</tbody>
+</table></div>
+<p>最大者小于 <span data-tex="inline">30000000000000</span>，即 <span data-tex="inline">5</span> 个单位。除以 <span data-tex="inline">5</span> 后就得到定理。这些整数是上界，无须它们能在同一组概率参数处取到。</p>
+<h2 id="s4">4　复验</h2>
+<p>完整复验在本目录中运行下列第一条命令。需要安装 Python 3.11、python-flint 及支持 C++17 的 g++。第二条只重做整数表和现有 1260 行结果的汇总，不能替代积分复算。最后一条使用 Lean 4.36.0 的 Init。</p>
+<pre><code class="language-powershell">py -3.11 -B prove.py
+py -3.11 -B prove.py --summary
+lean Transport.lean
+</code></pre>
+<p><a href="../night/low/finalverify.txt">完整复验的合计</a> 与 <a href="../night/low/caps.txt">逐行价格上界</a> 均已保留。每一行的标识依次为从零编号的水平段、分支字母、门槛子段、水平四分段。最后两列为整数总上界与用于阅读的小数，判断只用整数。复验程序生成的临时表和可执行文件保存在本目录的 run 子目录。证明不依赖线性规划求解器。</p>
+<p>另有<a href="night--low--audit.html">保留全部编号的整数复查与条件正态积分抽查</a>，其中包含重找候选整数表的程序。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

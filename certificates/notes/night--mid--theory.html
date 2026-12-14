@@ -1,0 +1,76 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维四真一假的连续水平比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 模型和目标</a><a class="subitem" href="#s2">2. 用两个真零和一个潜变量给备择约束加权</a><a class="subitem" href="#s3">3. 三种角度情形与整数分数</a><a class="subitem" href="#s4">4. 高斯分箱期望沿仿射概率阈值的二阶导数</a><a class="subitem" href="#s5">5. 积分误差的显式上界</a><a class="subitem" href="#s6">6. 全零下界和比较</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../night/mid/theory.md">Markdown ↗</a></div><div class="source-path">night/mid/theory.md</div></div><section lang="zh-CN" data-source="night/mid/theory.md"><h1>五维四真一假的连续水平比较</h1>
+<p>本文件说明 <a href="../night/mid/proof.py">离散判据</a> 与 <a href="../night/mid/interp.py">水平插值</a> 的证明。每个 JSON 文件描述一个闭区间。只有全部离散不等式、插值比较和两端的连续角验证均通过时，才能推出该区间的结论。<a href="night--mid--angles.html">角度计算</a> 单独给出。这里不对高于五维的模型作推论。</p>
+<h2 id="s1">1. 模型和目标</h2>
+<p>按 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 的单侧模型</a>，四个真零为 <span data-tex="inline">P_i=\Phi(X_i)</span>，一个备择为 <span data-tex="inline">A=a(W)</span>，五个坐标联合中心高斯、方差均为 1，相关矩阵可以奇异，<span data-tex="inline">a</span> 是取值于 <span data-tex="inline">[0,1]</span> 的 Borel 非降函数。分布和函数可随水平 <span data-tex="inline">q</span> 而变。取 <span data-tex="inline">h=q/5</span>。目标是</p>
+<div data-tex="display">f_{4,5}(q)&lt;s_5(q).</div>
+<p>其中左侧对所有四真一假模型的 FDR 取上确界，右侧是全零模型的 FDR 上确界。与<a href="advance--five.html">已得的一至三真零比较</a>合用即可在相同水平上得到五维的全局零最不利性。这个结论不表示 BH 在该模型下将 FDR 控制在 <span data-tex="inline">q</span> 之内。</p>
+<h2 id="s2">2. 用两个真零和一个潜变量给备择约束加权</h2>
+<p>把各 <span data-tex="inline">p</span> 值按通过的最小秩减一分箱，程序从 0 开始编号，箱号为 <span data-tex="inline">0,\ldots,5</span>，最后一箱表示超过 <span data-tex="inline">5h</span>。记四个真零箱号为 <span data-tex="inline">t=(t_1,\ldots,t_4)</span>，备择箱号为 <span data-tex="inline">s</span>。第 <span data-tex="inline">k</span> 秩通过等价于箱号严格小于 <span data-tex="inline">k</span>。故</p>
+<div data-tex="display">R=\max\{k\in\{0,\ldots,5\}:\ \#\{i:t_i&lt;k\}+[s&lt;k]\ge k\},\qquad
+ D=\frac{\#\{i:t_i&lt;R\}}{\max(R,1)} .</div>
+<p>这里 <span data-tex="inline">D</span> 是逐样本 FDP。<span data-tex="inline">R&gt;0</span> 时通过项恰好有 <span data-tex="inline">R</span> 项，否则下一秩也会通过。此式包含等号和任意并列。</p>
+<p>固定秩 <span data-tex="inline">r</span>，设 <span data-tex="inline">c=\Pr(A&gt;rh)</span>，<span data-tex="inline">U=\Phi(-W)</span>。单调性给出 <span data-tex="inline">\{s\ge r\}=\{U\le c\}</span> 几乎处处成立，包括 <span data-tex="inline">c=0,1</span>。以一组从 0 至 1 的断点分割 <span data-tex="inline">c</span> 的可能范围。若 <span data-tex="inline">c</span> 落在闭区间 <span data-tex="inline">[L,H]</span>，则</p>
+<ul>
+<li><span data-tex="inline">U\le L</span> 时只允许 <span data-tex="inline">s\ge r</span>。</li>
+<li><span data-tex="inline">U&gt;H</span> 时只允许 <span data-tex="inline">s&lt;r</span>。</li>
+<li><span data-tex="inline">L&lt;U\le H</span> 时允许全部六个箱号。</li>
+</ul>
+<p>按 <span data-tex="inline">L,H</span> 对 <span data-tex="inline">U</span> 分箱，略去 0 或 1 产生的空箱，所得箱号为 <span data-tex="inline">u</span>。真零和 <span data-tex="inline">-W</span> 的潜变量仍联合高斯。于是三真零的组合和两个真零加 <span data-tex="inline">U</span> 的组合都可调用同一组三元概率界。每个 <span data-tex="inline">q</span> 下只用一个门槛条件，保留其他秩的全部自由度仍能给出有效上界。</p>
+<h2 id="s3">3. 三种角度情形与整数分数</h2>
+<p>以 <span data-tex="inline">\pi</span> 为单位，令真零间的夹角为 <span data-tex="inline">\arccos(\rho_{ij})/\pi</span>。取分割点 <span data-tex="inline">\tau=\text{cut}/32</span>。三元分数 <span data-tex="inline">C(i,j,k)</span> 的第一、三箱可交换，称这两个坐标连成的边为指定边。中间坐标既可表示真零，也可表示 <span data-tex="inline">U</span>。以下“平均”均为算术平均，所列几项相加后统一除以整数 <span data-tex="inline">S</span>。</p>
+<ol>
+<li>情形 U。全部真零边至少为 <span data-tex="inline">\tau</span>。在四个真零三元组上平均全对称分数 <span data-tex="inline">C_0</span>，再在六对真零上平均 <span data-tex="inline">C_1(t_i,u,t_j)</span>。真零三元组的三边均至少为 <span data-tex="inline">\tau</span>，含 <span data-tex="inline">U</span> 的三元组只限制指定边至少为 <span data-tex="inline">\tau</span>。取 <span data-tex="inline">r=2</span>。</li>
+<li>情形 M。四点可分为两对 <span data-tex="inline">X,Y</span>，两条指定边都不超过 <span data-tex="inline">\tau</span>。对每对真零，分别把另一对的两点之一置于中间，在得到的四个三元组上平均 <span data-tex="inline">C_0</span>。另在两条指定边上平均 <span data-tex="inline">C_1</span>，中间放 <span data-tex="inline">u</span>。所有分数都只要求指定边不超过 <span data-tex="inline">\tau</span>。取 <span data-tex="inline">r=3</span>。</li>
+<li>情形 P。一对 <span data-tex="inline">X</span> 的边不超过 <span data-tex="inline">\tau</span>，另一对 <span data-tex="inline">Y</span> 的边至少为 <span data-tex="inline">\tau</span>。对 <span data-tex="inline">X</span> 中间加一个 <span data-tex="inline">Y</span> 的坐标，在两种选择上平均 <span data-tex="inline">C_0</span>。交换两对后平均 <span data-tex="inline">C_1</span>。再加指定对为 <span data-tex="inline">X,Y</span> 且中间为 <span data-tex="inline">u</span> 的 <span data-tex="inline">C_2,C_3</span>。四个分数只约束各自的指定边。取 <span data-tex="inline">r=2</span>。</li>
+</ol>
+<p>若不属 U，取任意一条短边为 <span data-tex="inline">X</span>，余下的一对即 <span data-tex="inline">Y</span>。按 <span data-tex="inline">Y</span> 长短落入 M 或 P。分支允许重合，完全相关与完全反向都包括在内。选择分支和 <span data-tex="inline">c</span> 的区间时只用模型参数。</p>
+<p>每个分数按 <span data-tex="inline">(i,k)</span> 字典序列出 <span data-tex="inline">0\le i\le k&lt;6</span> 的 21 对，内层遍历 <span data-tex="inline">j</span>。程序按两对真零各 21 种取值、每个 <span data-tex="inline">u</span> 和每个许可的 <span data-tex="inline">s</span> 枚举，检验加权分数之和至少为 <span data-tex="inline">S D</span>。两对内部取有序箱号不失一般性，因上述每个总分都允许交换任一对的两个真零。乘以 60 同时消去秩分母与平均分母。价格允许为负，算术均为整数。</p>
+<p>假定每个分数的期望在同一行的两端已有上界 <span data-tex="inline">h_e g_{je}</span>，且对中间水平有</p>
+<div data-tex="display">\mathbb E C_j(t)\le (1-t)h_0g_{j0}+t h_1g_{j1}+B_j,\qquad 0\le t\le1.</div>
+<p>上式中的 <span data-tex="inline">t</span> 现在指插值参数，<span data-tex="inline">q=(1-t)q_0+tq_1</span>。逐样本不等式取期望后，上界是这些期望上界之和除以 <span data-tex="inline">S</span>。同一分数在几个三元组上取平均，不会使统一上界增大。这里的 <span data-tex="inline">B_j</span> 由下一节给出。</p>
+<h2 id="s4">4. 高斯分箱期望沿仿射概率阈值的二阶导数</h2>
+<p>每个真零的五个概率阈值取 <span data-tex="inline">ih</span>。备择辅助变量的分割点按两个端点给出的数值作仿射插值。每个分支在两个端点都有同样数量的严格递增断点且首尾为 0 与 1，中间水平仍有同样的分割。真实 <span data-tex="inline">c</span> 不必随 <span data-tex="inline">t</span> 仿射变化。给定任意一个中间模型，选出它落入的那一行，固定该模型的相关矩阵，在两个端点计算该行分数的期望以作插值。无需端点备择模型也选择相同行号。</p>
+<p>先固定正定相关矩阵，取两个坐标的一对有限概率阈值 <span data-tex="inline">p(t),r(t)</span>。写</p>
+<div data-tex="display">x=\Phi^{-1}(p),\quad y=\Phi^{-1}(r),\quad v=p'/\phi(x),\quad w=r'/\phi(y).</div>
+<p>对三元下矩形概率求一阶导，得到各坐标的概率阈值斜率乘以给定该坐标在阈值处的条件矩形概率之和。再求导时，固定坐标 <span data-tex="inline">i</span> 后，坐标 <span data-tex="inline">j</span> 的条件残差阈值是 <span data-tex="inline">y-\rho x</span>，导数为 <span data-tex="inline">w-\rho v</span>。把顺序 <span data-tex="inline">i,j</span> 与 <span data-tex="inline">j,i</span> 的贡献相加，并对下矩形作有限差分，得到该对阈值对 <span data-tex="inline">\frac{d^2}{dt^2}\mathbb E C</span> 的贡献</p>
+<div data-tex="display">\phi_2(x,y;\rho)\bigl(2vw-\rho(v^2+w^2)\bigr)
+ \ \mathbb E\bigl[\delta C(K)\mid X_i=x,\ X_j=y\bigr].
+ \tag{1}</div>
+<p>这里 <span data-tex="inline">\delta C(k)=C(i,j,k)+C(i+1,j+1,k)-C(i+1,j,k)-C(i,j+1,k)</span>，两个阈值下标在此代表各分界左侧的箱号，余下坐标的箱号为 <span data-tex="inline">K</span>，按实际坐标位置放回。对三条边和各自全部有限阈值对相加。式 (1) 也适用于斜率为零的阈值。括号并无固定符号。</p>
+<p>置 <span data-tex="inline">\lambda=\sqrt{(1-\rho)/(1+\rho)}</span>。式 (1) 中条件期望之前的因子等于</p>
+<div data-tex="display">H(x,y,\lambda)-H(x,-y,1/\lambda),\quad
+ H(x,y,\lambda)=
+ \frac{\lambda(v+w)^2}{4\pi}
+ \exp\!\left(-\frac{x^2+y^2}4
+ -\frac{\lambda^2(x+y)^2}8-\frac{(x-y)^2}{8\lambda^2}\right),</div>
+<p>其中反射 <span data-tex="inline">y</span> 时同时反射导数 <span data-tex="inline">w</span>。对二阶可微函数 <span data-tex="inline">F</span>，</p>
+<div data-tex="display">F(u)=(1-u)F(0)+uF(1)-\int_0^1 G(u,t)F''(t)\,dt,\qquad
+ G(u,t)=\min(u,t)(1-\max(u,t)).</div>
+<p>所以第一项 <span data-tex="inline">H</span> 的积分上界乘 <span data-tex="inline">(-\min_k\delta C(k))_+</span>，反射后的 <span data-tex="inline">H</span> 的积分上界乘 <span data-tex="inline">(\max_k\delta C(k))_+</span>。所有阈值对的结果相加给出 <span data-tex="inline">B_j</span>。这一步允许不同行的差分异号。</p>
+<h2 id="s5">5. 积分误差的显式上界</h2>
+<p>考虑未反射的 <span data-tex="inline">H</span>，反射后把 <span data-tex="inline">r</span> 替为 <span data-tex="inline">1-r</span> 即可。若 <span data-tex="inline">\lambda\le T&lt;\infty</span>，定义</p>
+<div data-tex="display">g=(v+w)^2\exp(-(x^2+y^2)/4-(x-y)^2/(8T^2)).</div>
+<p>若无有限上限则略去最后一项。<span data-tex="inline">T</span> 可取允许的最大角度 <span data-tex="inline">\theta</span> 对应的 <span data-tex="inline">\tan(\pi\theta/2)</span>，反射后最大角度是 <span data-tex="inline">1-\theta_{\min}</span>。设 <span data-tex="inline">A=p(0)+r(0)-1,\ B=p(1)+r(1)-1</span>。若 <span data-tex="inline">A=B=0</span>，则恒有 <span data-tex="inline">v+w=0</span>。若两个斜率都为零，也直接给 0。</p>
+<p><strong>同号且非零。</strong> 利用 <span data-tex="inline">\int G\,dt\le1/8</span> 及</p>
+<div data-tex="display">\lambda e^{-\lambda^2(x+y)^2/8}
+ \le\min\{T,\,2/(\sqrt e\,|x+y|)\},</div>
+<p>得到 <span data-tex="inline">\int GH\,dt</span> 的上界为</p>
+<div data-tex="display">\frac1{32\pi}\sup_t g\min\{T,\,2/(\sqrt e\,|x+y|)\}.</div>
+<p>由 <span data-tex="inline">\Phi</span> 的导数至多 <span data-tex="inline">1/\sqrt{2\pi}</span>，还有 <span data-tex="inline">|x+y|\ge\sqrt{2\pi}|p+r-1|</span>。故可用 <span data-tex="inline">\sqrt{2\pi}\min(|A|,|B|)</span> 作为分母中绝对值的统一正下界。</p>
+<p><strong>异号或端点为零。</strong> 记 <span data-tex="inline">g_*=\sup g</span>。仍有有限 <span data-tex="inline">T</span> 时的上界 <span data-tex="inline">g_*T/(32\pi)</span>。另外，<span data-tex="inline">G\le1/4</span>，使用上一段的绝对值不等式并作高斯积分，</p>
+<div data-tex="display">\int_0^1\lambda e^{-\pi\lambda^2(A+t(B-A))^2/4}\,dt\le\frac2{|A-B|}.</div>
+<p>故误差不超过 <span data-tex="inline">g_*/(8\pi|A-B|)</span>。若一个端点恰为零，还可用 <span data-tex="inline">\int G(u,t)/t\,dt=-u\log u\le1/e</span> 或其反射，给出上界</p>
+<div data-tex="display">\frac{g_*}{2\pi\sqrt{2\pi}\,e^{3/2}|A-B|}.</div>
+<p>各适用界取最小值。程序在 <span data-tex="inline">t</span> 的八个等长子区间内，以分位数的两个端点包住整段，用 Arb 区间算术计算各上界，以绝对值区间的非负下端处理分母和指数。对奇异矩阵可用同一角度域中的正定矩阵取极限，见 <a href="night--mid--angles.html">角度计算</a>。边缘连续，分箱事件的边界概率为零。</p>
+<h2 id="s6">6. 全零下界和比较</h2>
+<p>取两个标准高斯变量，相关系数 <span data-tex="inline">\rho\le0</span>，第一变量重复两次，第二变量重复三次。令 <span data-tex="inline">C_\rho</span> 是其均匀边缘联合分布函数。至少拒绝一次的事件是第一变量的 <span data-tex="inline">p</span> 值不超过 <span data-tex="inline">2q/5</span>、第二变量的不超过 <span data-tex="inline">3q/5</span>、两者都不超过 <span data-tex="inline">q</span> 这三个事件的并。因此</p>
+<div data-tex="display">L_\rho(q)=q+C_\rho(q,q)-C_\rho(2q/5,q)-C_\rho(3q/5,q)\le s_5(q).</div>
+<p>对 <span data-tex="inline">-1&lt;\rho\le0</span>，程序在两个端点用 Plackett 公式从相关 0 到 <span data-tex="inline">\rho</span> 积分，用 Arb/ACB 的区间积分包围。负号前的两个二元项按式 (1) 均凸，其相反数至少为端点弦。对角项关于 <span data-tex="inline">q</span> 的二阶导数为</p>
+<div data-tex="display">2\sqrt{\frac{1-\rho}{1+\rho}}\exp\{\rho(\Phi^{-1}(q))^2/(1+\rho)\}.</div>
+<p>以该式在段上的上界乘 <span data-tex="inline">(q_1-q_0)^2/8</span> 得 <span data-tex="inline">B_L</span>。当 <span data-tex="inline">\rho=-1</span> 时，<span data-tex="inline">C_{-1}(a,b)=(a+b-1)_+</span>，程序只在 <span data-tex="inline">q_0\ge1/2</span> 时使用。此时对角项仿射，两项带负号的函数仍为凹函数，故取 <span data-tex="inline">B_L=0</span>。</p>
+<p>在每行的两个端点 <span data-tex="inline">e=0,1</span> 分别检验</p>
+<div data-tex="display">\frac{h_e\sum_j g_{je}+\sum_j B_j}{S}
+ &lt;
+ L_\rho(q_e)-B_L .</div>
+<p>对两式以同一权重插值，左侧控制混合 FDR，右侧不超过全零下界。每个水平段的行数有限，所有上界均与真实相关矩阵及备择函数无关，因此对四真一假模型取上确界后仍保留严格不等式。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

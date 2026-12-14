@@ -1,0 +1,90 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四真两备择的较紧证书 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　改动的上界</a><a class="subitem" href="#s2">2　无标号门槛右端的薄层</a><a class="subitem" href="#s3">3　水平变化</a><a class="subitem" href="#s4">4　复算顺序</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n4/sharp.md">Markdown ↗</a></div><div class="source-path">dawn/n4/sharp.md</div></div><section lang="zh-CN" data-source="dawn/n4/sharp.md"><h1>四真两备择的较紧证书</h1>
+<p>在本节基础上，<a href="dawn--n4--loss.html">共同残差下移界</a>将四真两备择的左端点进一步扩至 <span data-tex="inline">0.0499633</span>。</p>
+<p>本节采用<a href="dawn--n4--proof.html">基准证明</a>全部记号和单侧高斯模型，允许奇异相关和两个任意非降 Borel 备择。固定 <span data-tex="inline">q_0=1/20</span>。</p>
+<p><strong>结论。</strong> 对四真两备择全族，</p>
+<div data-tex="display">f_{4,6}(q_0)\le U=\frac{1512664784295149}{30198988800000000}
+ &lt;0.050089916 .</div>
+<p>因此在 <span data-tex="inline">0.049968\le q\le0.050035</span> 上有 <span data-tex="inline">f_{4,6}(q)&lt;s_6(q)</span>。这里只需要六维全零下界，无须定位全零最优相关矩阵。</p>
+<h2 id="s1">1　改动的上界</h2>
+<p>沿用基准证明的 12 张整数价格表、离散核对、几何划分、反向费用及所列不等式，仅替换表中以下上界。无标号行号从 1 开始，对应各备择依次先第 2 秩、后第 3 秩。同类备择共享两行。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>备择类别</th>
+<th style="text-align:right">式 (9) 第一对的 <span data-tex="inline">U_0</span></th>
+<th style="text-align:right">式 (5) 变动的无标号行</th>
+<th style="text-align:right">该行新 <span data-tex="inline">V_g</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA</td>
+<td style="text-align:right">83308</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2912</td>
+</tr>
+<tr>
+<td>BB</td>
+<td style="text-align:right">84476</td>
+<td style="text-align:right">1、2</td>
+<td style="text-align:right">22755、36781</td>
+</tr>
+<tr>
+<td>CC</td>
+<td style="text-align:right">92702</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">38811</td>
+</tr>
+<tr>
+<td>AB</td>
+<td style="text-align:right">87995</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">552</td>
+</tr>
+<tr>
+<td>AC</td>
+<td style="text-align:right">91159</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">3216</td>
+</tr>
+<tr>
+<td>BC</td>
+<td style="text-align:right">94078</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">10398</td>
+</tr>
+</tbody>
+</table></div>
+<p>逐行相加后，六种类别的式 (6) 分子均为 <span data-tex="inline">360647</span>，式 (11) 分子均为 <span data-tex="inline">216388</span>。因此无标号分支有共同上界 <span data-tex="inline">360647/7200000</span>，分对分支有共同上界 <span data-tex="inline">216388/4320000</span>。连同基准证明第 7 节的三个旧分支，最大值来自旧两对比较，即 <span data-tex="inline">U</span>。</p>
+<p><a href="../dawn/n4/sharp.py">强化程序</a>重新编译核验器，在新的临时目录重建 Arb 积分表并复算上表所涉的 13 个比较。第一对三角形总是把最短边作为内部边。6 项三元检查共 <span data-tex="inline">45731</span> 个角盒，最细角格分母 <span data-tex="inline">2048</span>。7 项门槛检查覆盖 <span data-tex="inline">1071</span> 个结点，共 <span data-tex="inline">12737978</span> 个角盒，最细角格分母 <span data-tex="inline">8192</span>。其余比较仍取基准日志中的原值。</p>
+<h2 id="s2">2　无标号门槛右端的薄层</h2>
+<p>保留<a href="dawn--n4--proof.html">基准证明第 6 节</a>给出的端点估计，对 <span data-tex="inline">119996/120000\le v\le1</span> 再取下述上界与其较小者。沿用已整体乘 2 的 <span data-tex="inline">W,\sigma</span>，记 <span data-tex="inline">s_b=\sum_{i=b}^5\sigma_i</span>，<span data-tex="inline">s_6=0</span>。令 <span data-tex="inline">x,y</span> 表示两项真零与 <span data-tex="inline">Z</span> 的相关系数。将切点从 <span data-tex="inline">119996/120000</span> 增至 <span data-tex="inline">v</span>，发生变动的薄层内，箱号 <span data-tex="inline">b,b'</span> 的积分增量由</p>
+<div data-tex="display">W(b,b')+\mathbf1_{\{x&lt;0\}}s_b+\mathbf1_{\{y&lt;0\}}s_{b'}</div>
+<p>给出。相关为零时反向代价整体为零，可以省略对应项。定义</p>
+<div data-tex="display">A=\max\bigl(0,\max_{b,b'}\{W(b,b')+s_b+s_{b'}\}\bigr),\qquad
+ D=\max(0,\max_b(-s_b)).</div>
+<p>当 <span data-tex="inline">x\ge0</span>，条件于薄层内任意 <span data-tex="inline">Z=z&gt;0</span>，对应真零的正态条件均值 <span data-tex="inline">xz\ge0</span>、方差 <span data-tex="inline">1-x^2\le1</span>。其落在前六箱的概率至多 <span data-tex="inline">6h=1/20</span>，包括方差为零的情形。因此先统一加入 <span data-tex="inline">s_b</span> 再扣回，扣回的期望至多 <span data-tex="inline">D/20</span>，因第七箱的 <span data-tex="inline">s_6=0</span>。对第二项真零同理，合计至多 <span data-tex="inline">D/10</span>，无需条件独立。薄层概率至多 <span data-tex="inline">4/120000</span>，除以 <span data-tex="inline">h</span> 后至多 <span data-tex="inline">1/250</span>，故额外上界为</p>
+<div data-tex="display">\frac{A+\lceil D/10\rceil}{250}.</div>
+<p>门槛常数 <span data-tex="inline">\nu</span> 项在右端已饱和。此估计只用于无标号分支，没有 <span data-tex="inline">H</span> 项。</p>
+<p>其他改动只涉及误差大小。在 AC 第 3 行额外插入 22 个候选切点，去重并按顺序重算每个相邻区间的误差。若当前角格分母为 <span data-tex="inline">n</span>、两个门槛角的格号之差至多 <span data-tex="inline">n/32</span>，统一从退化平面的上端扫描。两个扫描方向的包围公式和余项界均见基准证明第 6 节。</p>
+<h2 id="s3">3　水平变化</h2>
+<p>设 <span data-tex="inline">G</span> 为全零等相关 <span data-tex="inline">-68207/500000</span> 下的拒绝概率，基准证明给出 <span data-tex="inline">G(q_0)&gt;0.05014534</span>。沿用其第 7 节的负等相关密度界，把左端点换为 <span data-tex="inline">0.049968</span> 重新代入有理数求和，仍有 <span data-tex="inline">G(q_0-\delta)&gt;0.05014534-(21/20)\delta</span>。结合<a href="dawn--n5--change.html">四真零水平变化</a>所证的向下系数 <span data-tex="inline">0.68</span>，得到</p>
+<div data-tex="display">0.05014534-U-(0.68+21/20)\cdot0.000032
+ =\frac{78428683}{1207959552000000}&gt;0.</div>
+<p>向右有两条证明。直接使用<a href="dawn--n5--change.html">水平变化</a>的系数 <span data-tex="inline">5</span> 与全零增长系数 <span data-tex="inline">3/4</span>，便可覆盖 <span data-tex="inline">q\le0.050013</span>，终点余量为 <span data-tex="inline">5282605843/30198988800000000</span>。进一步采用<a href="dawn--n5--rate.html">归一化水平变化</a>的系数 <span data-tex="inline">229/150</span> 与全零增长系数 <span data-tex="inline">19/20</span>，令 <span data-tex="inline">U'=0.050089916</span>，则</p>
+<div data-tex="display">f_{4,6}(q_0+\delta)\le U'
+ +\delta\left(\frac{U'}{q_0}+\frac{0.0501}{q_0}\frac{229}{150}\right).</div>
+<p>这里用到 <span data-tex="inline">\log(1+\delta/q_0)\le\delta/q_0</span>。取 <span data-tex="inline">\delta=0.000035</span>，从 <span data-tex="inline">0.05014534+(19/20)\delta</span> 扣除上界后余量为 <span data-tex="inline">177147/2500000000000&gt;0</span>，故整个区间成立。</p>
+<h2 id="s4">4　复算顺序</h2>
+<p>先按<a href="dawn--n4--proof.html">基准证明第 8 节</a>完成基准核验，再从本目录运行以下命令。最后一条逐行检查两份随附的强化日志，前两条则重算被替换的积分界。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+$env:OMP_NUM_THREADS=&quot;1&quot;
+py -3.11 -B sharp.py triple
+py -3.11 -B sharp.py gate
+py -3.11 -B sharp.py levels
+py -3.11 -B ../n5/change.py
+py -3.11 -B ../n5/rate.py
+py -3.11 -B sharp.py audit
+</code></pre>
+<p>核验记录包括<a href="../dawn/n4/logs/sharp_triple.txt">三元</a>、<a href="../dawn/n4/logs/sharp_gate.txt">门槛</a>、<a href="../dawn/n4/logs/sharp_audit.txt">日志覆盖</a>、<a href="../dawn/n4/logs/sharp_levels.txt">有理数比较</a>、<a href="../dawn/n4/logs/change.txt">水平变化</a>、<a href="../dawn/n4/logs/rate.txt">归一化变化</a>。本加强版依赖数学论证和计算机辅助核验，沿用的 Lean 结构性引理仅覆盖基准证明所列范围。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

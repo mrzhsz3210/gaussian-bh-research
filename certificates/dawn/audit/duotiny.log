@@ -1,0 +1,9 @@
+PASS normal and rational constants
+PASS 3 gate prices and 5544 monotone sums
+oracle 8400 cells, peak -287342408 scale 536870912
+PASS gate 7/5 3 23 1803
+PASS gate 3 4 24 353
+PASS gate 4 6 25 441
+PASS gate 6 10 25 1541
+PASS gate 10 14 25 5131
+PASS gate 14 20 25 26629

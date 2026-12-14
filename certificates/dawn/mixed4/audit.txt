@@ -1,0 +1,3 @@
+PASS contraction 1875 labelled states
+PASS pivot 75 labelled states
+PASS mesh 812 cells, endpoints, breakpoints and weight signs

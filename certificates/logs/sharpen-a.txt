@@ -1,0 +1,25 @@
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+target a AA 241533
+target a CC 305379
+target a BC 301973
+Revised triple AA 241497
+Revised triple CC 305343
+Revised triple BC 301937
+sha256 bf5081f5e2d706c291a096a045e64cf5fdef5d7d8f4f82e9209f239929735ad9
+stage 32 boxes 2035 children 10741
+stage 64 boxes 10741 children 36606
+stage 128 boxes 36606 children 145378
+stage 256 boxes 145378 children 207365
+stage 512 boxes 207365 children 128333
+stage 1024 boxes 128333 children 3928
+stage 2048 boxes 3928 children 0
+OK 1 upper 776273874831548 target 777916287811584
+OK 2 upper 983578356317670 target 983578649296896
+OK 3 upper 972607106256000 target 972607155339264
+PASS 3 rows denominator 3221225472 boxes 534386
+PASS improved triple rows 3 nodes 0 boxes 534386 depth 2048

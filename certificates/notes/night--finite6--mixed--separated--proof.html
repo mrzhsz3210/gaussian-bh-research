@@ -1,0 +1,222 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维五真零的分簇定理 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　为何恰有七种分簇</a><a class="subitem" href="#s2">2　可在不同秩截取备择</a><a class="subitem" href="#s3">3　价格及其证明</a><a class="subitem" href="#s4">4　连续核验和小切点</a><a class="subitem" href="#s5">5　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/mixed/separated/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/mixed/separated/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/mixed/separated/proof.md"><h1>六维五真零的分簇定理</h1>
+<p>设五个真零值为 <span data-tex="inline">\Phi(X_i)</span>，第六个值为 <span data-tex="inline">a(Y)</span>，其中 <span data-tex="inline">a</span> 为 Borel 可测非降函数。潜变量联合中心高斯，边缘方差一，允许奇异相关阵。令</p>
+<div data-tex="display">t_{ij}=\arccos(\operatorname{corr}(X_i,X_j))/\pi,\qquad 1\le i&lt;j\le5.</div>
+<p><strong>定理。</strong> 若每一对真零都满足</p>
+<div data-tex="display">t_{ij}\in [0,5/32]\ \cup\ [7/16,1],
+ \tag{1}</div>
+<p>则在 <span data-tex="inline">0.04999\le q\le0.050002</span>，该族的 FDR 上确界严格小于六维全零上确界 <span data-tex="inline">s_6(q)</span>。等价地，在合法相关阵中，条件 (1) 要求每条真零相关系数都落在</p>
+<div data-tex="display">[-1,\cos(7\pi/16)]\ \cup\ [\cos(5\pi/32),1].</div>
+<p>因此在这些水平下，若五真一假存在反例，就有某条相关系数严格处于约 <span data-tex="inline">0.19509</span> 与 <span data-tex="inline">0.88192</span> 之间。这里不限制真零与备择潜变量的相关。</p>
+<h2 id="s1">1　为何恰有七种分簇</h2>
+<p>将 <span data-tex="inline">t_{ij}\le5/32</span> 的边称为短边，其余称为长边。在单位 Gram 向量之间，角距离满足三角不等式。两条相邻短边的另两个端点距离至多 <span data-tex="inline">10/32&lt;7/16</span>，由 (1) 也必须是短边。因此把每点也视为与自身相邻后，短边关系是等价关系，等价类称为簇。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>簇大小</th>
+<th style="text-align:right">带标号划分数</th>
+<th>适用结论</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1+1+1+1+1</td>
+<td style="text-align:right">1</td>
+<td><a href="night--finite6--wide--proof.html">全部分离</a></td>
+</tr>
+<tr>
+<td>2+1+1+1</td>
+<td style="text-align:right">10</td>
+<td><a href="night--finite6--mixed--pair--proof.html">单对分支</a></td>
+</tr>
+<tr>
+<td>3+1+1</td>
+<td style="text-align:right">10</td>
+<td>下文 T</td>
+</tr>
+<tr>
+<td>3+2</td>
+<td style="text-align:right">10</td>
+<td>下文 D</td>
+</tr>
+<tr>
+<td>2+2+1</td>
+<td style="text-align:right">15</td>
+<td>下文 M</td>
+</tr>
+<tr>
+<td>4+1</td>
+<td style="text-align:right">5</td>
+<td>下文 Q</td>
+</tr>
+<tr>
+<td>5</td>
+<td style="text-align:right">1</td>
+<td><a href="night--finite6--near--proof.html">小直径结果</a>，<span data-tex="inline">5/32&lt;23/128</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../night/finite6/mixed/separated/verify_cluster.py">状态核验程序</a>也从全部 <span data-tex="inline">2^{10}</span> 张图直接检查得到 52 个等价关系。对剩余四种划分，在每行内按下表的次序给三元组、二元组分类。记三元组、二元组的类型集合分别为 <span data-tex="inline">\mathcal T_j,\mathcal E_j</span>，相应基数为 <span data-tex="inline">m_j,n_j</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>划分</th>
+<th>点的标记</th>
+<th>三元组类型</th>
+<th><span data-tex="inline">m_j</span></th>
+<th>二元组类型</th>
+<th><span data-tex="inline">n_j</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td>两个单点同记 <span data-tex="inline">A</span>，三点簇记 <span data-tex="inline">B</span></td>
+<td><span data-tex="inline">BBB,ABB,AAB</span></td>
+<td>1,6,3</td>
+<td><span data-tex="inline">BB,AB,AA</span></td>
+<td>3,6,1</td>
+</tr>
+<tr>
+<td>D</td>
+<td>两点簇记 <span data-tex="inline">A</span>，三点簇记 <span data-tex="inline">B</span></td>
+<td><span data-tex="inline">BBB,ABB,AAB</span></td>
+<td>1,6,3</td>
+<td><span data-tex="inline">BB,AB,AA</span></td>
+<td>3,6,1</td>
+</tr>
+<tr>
+<td>M</td>
+<td>两个二点簇分别记 <span data-tex="inline">A,B</span>，单点记 <span data-tex="inline">C</span></td>
+<td><span data-tex="inline">ABC</span>、<span data-tex="inline">AAC</span> 或 <span data-tex="inline">BBC</span>、<span data-tex="inline">AAB</span> 或 <span data-tex="inline">ABB</span></td>
+<td>4,2,4</td>
+<td><span data-tex="inline">AB</span>、<span data-tex="inline">AC</span> 或 <span data-tex="inline">BC</span>、<span data-tex="inline">AA</span> 或 <span data-tex="inline">BB</span></td>
+<td>4,4,2</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>单点记 <span data-tex="inline">A</span>，四点簇记 <span data-tex="inline">B</span></td>
+<td><span data-tex="inline">BBB,ABB</span></td>
+<td>4,6</td>
+<td><span data-tex="inline">BB,AB</span></td>
+<td>6,4</td>
+</tr>
+</tbody>
+</table></div>
+<p>每类三元组只有三种可能的角度范围。它的三个点处于三个簇时三边均长，处于两个簇时一短两长，处于同一簇时三边均短。二元组只区分长短。</p>
+<h2 id="s2">2　可在不同秩截取备择</h2>
+<p>取 <span data-tex="inline">q_*=1/20</span>，<span data-tex="inline">h=1/120</span>，箱号 <span data-tex="inline">b_i=\min(\{j\in\{0,\ldots,5\}:p_i\le(j+1)h\}\cup\{6\})</span>。对于 <span data-tex="inline">s=2,3,5</span>，令</p>
+<div data-tex="display">c_s=\Pr(b_6\ge s),\qquad D_s=\mathbf1_{\{b_6\ge s\}}.</div>
+<p>由非降性和高斯边缘的无原子性，<span data-tex="inline">D_s=\mathbf1_{\{\Phi(-Y)\le c_s\}}</span> 几乎处处。另记 <span data-tex="inline">D_{-s}=1-D_s=\mathbf1_{\{\Phi(Y)\le1-c_s\}}</span> 几乎处处。故有序参数 <span data-tex="inline">c_2\ge c_3\ge c_5</span>。对任一有符号下标 <span data-tex="inline">s</span> 写 <span data-tex="inline">D_s=\mathbf1_{\{\Phi(Z_s)\le d_s\}}</span>。</p>
+<p>将 <span data-tex="inline">[0,120000]</span> 依次切为</p>
+<div data-tex="display">I_1=[0,2400],\quad I_2=[2400,3600],\quad I_3=[3600,12000],\quad
+ I_4=[12000,114000],\quad I_5=[114000,120000].</div>
+<p>下表中符号 <span data-tex="inline">s:I</span> 表示 <span data-tex="inline">120000c_s\in I</span>，由 <span data-tex="inline">D_s</span> 计价。若 <span data-tex="inline">I=I_5</span> 则改用 <span data-tex="inline">D_{-s}</span> 计价。区间均按原切点 <span data-tex="inline">c_s</span> 列出。表中从左至右列出价格套次，同一对括号中的两个条件共用一套双门槛价格。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>划分</th>
+<th style="text-align:right">价格套数</th>
+<th>按套列出的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td style="text-align:right">5</td>
+<td><span data-tex="inline">2:I_1</span>，<span data-tex="inline">2:I_2</span>，<span data-tex="inline">2:I_3</span>，<span data-tex="inline">2:I_4</span>，<span data-tex="inline">2:I_5</span></td>
+</tr>
+<tr>
+<td>D</td>
+<td style="text-align:right">5</td>
+<td><span data-tex="inline">3:I_1</span>，<span data-tex="inline">3:I_2</span>，<span data-tex="inline">3:I_3</span>，<span data-tex="inline">3:I_4</span>，<span data-tex="inline">3:I_5</span></td>
+</tr>
+<tr>
+<td>M</td>
+<td style="text-align:right">7</td>
+<td><span data-tex="inline">2:I_1</span>，<span data-tex="inline">2:I_2</span>，<span data-tex="inline">3:I_3</span>，<span data-tex="inline">3:I_4</span>，<span data-tex="inline">3:I_5</span>，<span data-tex="inline">(2:I_3\cup I_4,\ 3:I_1\cup I_2)</span>，<span data-tex="inline">(2:I_5,\ 3:I_1\cup I_2)</span></td>
+</tr>
+<tr>
+<td>Q</td>
+<td style="text-align:right">6</td>
+<td><span data-tex="inline">2:I_1</span>，<span data-tex="inline">2:I_2</span>，<span data-tex="inline">2:I_3</span>，<span data-tex="inline">2:I_4</span>，<span data-tex="inline">5:I_5</span>，<span data-tex="inline">(2:I_5,\ 5:I_1\cup I_2\cup I_3\cup I_4)</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>例如 M 只剩 <span data-tex="inline">c_2&gt;0.03&gt;c_3</span> 时需要同时使用两项门槛，最后两套恰好覆盖。Q 仅在 <span data-tex="inline">c_2&gt;0.95&gt;c_5</span> 时需要两项。程序在所有切点和相邻端点中点组成的有序网格上独立检查覆盖性。每个开段内条件恒定，同段内两个有序取值可以一起替换为中点。公共边界任选。</p>
+<h2 id="s3">3　价格及其证明</h2>
+<p>每种划分各有两张表，分别为 <a href="../night/finite6/mixed/separated/T_truth.txt">T 三元</a>与<a href="../night/finite6/mixed/separated/T_gate.txt">门槛</a>、<a href="../night/finite6/mixed/separated/D_truth.txt">D 三元</a>与<a href="../night/finite6/mixed/separated/D_gate.txt">门槛</a>、<a href="../night/finite6/mixed/separated/M_truth.txt">M 三元</a>与<a href="../night/finite6/mixed/separated/M_gate.txt">门槛</a>、<a href="../night/finite6/mixed/separated/Q_truth.txt">Q 三元</a>与<a href="../night/finite6/mixed/separated/Q_gate.txt">门槛</a>。表内先按上节的套次排列。每套三元价格依次列各类型，门槛价格按上节内出现的门槛次序分块，每块依次列各二元组类型。每一行的格式见<a href="night--finite6--mixed--pair--proof.html">单对分支第 2 节</a>。其中门槛表的前两列是对应事件概率 <span data-tex="inline">120000d_s</span> 的范围。</p>
+<p>一套价格中，令 <span data-tex="inline">J</span> 为使用的有符号下标集合，三元价格和目标为 <span data-tex="inline">C_j,U_j</span>，门槛价格和目标为 <span data-tex="inline">W_{sj},V_{sj}</span>。用整数逐一检查每套的 <span data-tex="inline">7^6</span> 个带标号状态，右端用 12 清除分母，得到</p>
+<div data-tex="display">24000\,\mathrm{FDP}\le
+ \sum_j\frac1{m_j}\sum_{T\in\mathcal T_j}C_j(b_T)
+ +\sum_{s\in J}D_s\sum_j\frac1{n_j}\sum_{e\in\mathcal E_j}W_{sj}(b_e).
+ \tag{2}</div>
+<p>计算时取排序后第 <span data-tex="inline">r</span> 小箱号小于 <span data-tex="inline">r</span> 的最大秩为拒绝总数，空集取零。</p>
+<p>设 <span data-tex="inline">u_i^s=\arccos(\operatorname{corr}(X_i,Z_s))/\pi</span>，<span data-tex="inline">x_i^s=\cos(\pi u_i^s)</span>。按<a href="night--finite6--proof.html">六维单备择证明</a>定义</p>
+<div data-tex="display">M(x,y,r)=\tfrac12[(1-x^2)x_+^4+(1-y^2)y_+^4]+4x_+^2y_+^2(r-xy).</div>
+<p>角度函数 <span data-tex="inline">P_j,L_{sj},A_{sj}</span> 均在 <span data-tex="inline">i/32</span> 的结点之间线性插值。对每种允许的三元组 <span data-tex="inline">T</span> 和二元组 <span data-tex="inline">e=\{i,l\}</span>，逐行严格核验</p>
+<div data-tex="display">120\,\mathbb E C_j(b_T)-\tfrac13\sum_{e\subset T,\ |e|=2} P_j(t_e)&lt;U_j,
+ \tag{3}</div>
+<div data-tex="display">120\,\mathbb E[D_s W_{sj}(b_i,b_l)]
+  + L_{sj}(t_e)+\tfrac12[A_{sj}(u_i^s)+A_{sj}(u_l^s)]
+  + k_{sj}M(x_i^s,x_l^s,\rho_{il})&lt;V_{sj}.
+ \tag{4}</div>
+<p>对每条 <span data-tex="inline">e\in\mathcal E_h</span>，程序在其允许区间的全部结点检查</p>
+<div data-tex="display">\sum_j\frac{\#\{T\in\mathcal T_j:e\subset T\}}{3m_j} P_j(t_e)
+ =\frac1{n_h}\sum_{s\in J}L_{sh}(t_e).</div>
+<p>对每个 <span data-tex="inline">s</span> 和顶点 <span data-tex="inline">i</span>，在全部结点检查</p>
+<div data-tex="display">\sum_j\frac{\#\{e\in\mathcal E_j:i\in e\}}{n_j} A_{sj}(u_i^s)=0.</div>
+<p>因此式 (3)、(4) 取与 (2) 相同的平均后，这些角度项抵消。又 <span data-tex="inline">k_{sj}/n_j</span> 对每个 <span data-tex="inline">s</span> 固定为非负的 <span data-tex="inline">\lambda_s</span>。取对应的单位 Gram 向量 <span data-tex="inline">v_i,z_s</span>，余项是</p>
+<div data-tex="display">\sum_{s\in J}2\lambda_s\left\|\sum_i(x_i^s)_+^2(v_i-x_i^s z_s)\right\|^2\ge0.</div>
+<p>这个论证允许不同门槛使用相反的 <span data-tex="inline">Z_s</span>。不需要假设两个事件相互独立。</p>
+<p>每一套均有 <span data-tex="inline">\sum_j U_j+\sum_{s\in J,j}V_{sj}=144265</span>。因此在中心水平，FDR 严格低于 <span data-tex="inline">28853/576000</span>。这个界高于名义水平。按<a href="night--finite6--wide--proof.html">真零分离证明</a>取三次重复的 <span data-tex="inline">U</span> 和三次重复的 <span data-tex="inline">V</span>，两潜变量相关 <span data-tex="inline">-1/5</span>，以其全零错误率作比较。按<a href="advance--variation.html">水平变化引理</a>，中心左、右两段的上界分别为 <span data-tex="inline">721469/14400000</span> 与 <span data-tex="inline">144313/2880000</span>，均小于各自左端的全零下界。切点分段只用在中心水平，水平变化时保持真零相关不变。</p>
+<h2 id="s4">4　连续核验和小切点</h2>
+<p><a href="../night/finite6/mixed/separated/replay.py">复算程序</a>使用<a href="night--finite6--wide--proof.html">三元整数核及局部条件插值界</a>。初始 32 等分时，短边保留格号 0 至 4，长边保留格号 14 至 31，三元组按角度非降排列。门槛核上的两条与 <span data-tex="inline">Z_s</span> 相连的边不作新限制。每个区域都是排序、角度区间、三角不等式和周长上界的交，且含严格内点。以 <span data-tex="inline">32t</span> 为单位，三种三元组可分别取 <span data-tex="inline">(15,16,17)</span>、<span data-tex="inline">(3,15,16)</span>、<span data-tex="inline">(2,3,4)</span>。门槛核可令两条未限制的边取 15 和 16，真零边取 3 或 17。所有严格内点均被格网覆盖，闭包包括奇异阵。三元和门槛核分别取 32768 与 16384 个微格，其他预算、取整保护及导数计算同引用证明。</p>
+<p>除以下两行外，切点下端为零时从 <span data-tex="inline">10/120000</span> 开始，以原核的首段绝对价格预算覆盖更小的切点。M 的门槛第 24、26 行从 <span data-tex="inline">9/120000</span> 开始。对 <span data-tex="inline">0\le d_s\le9/120000</span>，这两行均有 <span data-tex="inline">k_{sj}=0</span>，可用</p>
+<div data-tex="display">120\,\mathbb E[D_sW_{sj}]\le \tfrac9{1000}\max(0,\max W_{sj}).</div>
+<p>再加上各自适用角度内的 <span data-tex="inline">\max L_{sj}+\max A_{sj}</span>，所得上界依次为 <span data-tex="inline">3771.552&lt;3894</span>、<span data-tex="inline">150.957&lt;173</span>。离散核验和记录审计各自检查这两个有理数不等式。其余相邻切点均用闭段插值，所有端点及各行目标见随附记录。</p>
+<h2 id="s5">5　复算</h2>
+<p>在本目录使用 Python 3.11、python-flint 和支持 OpenMP 的 GCC，保留全部断言及有符号溢出陷阱。以下命令分别重算分组、逐点价格和角度恒等式，再为每个划分重新生成积分表并验证式 (3)、(4)。最后一条对随附记录核对初始格计数、各层衔接、切点闭段覆盖和每项严格余量。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;1&quot;
+py -3.11 -B verify_cluster.py
+foreach ($case in &quot;T&quot;,&quot;D&quot;,&quot;M&quot;,&quot;Q&quot;) {
+    py -3.11 -B replay.py truth $case
+    py -3.11 -B replay.py gate $case
+}
+py -3.11 -B audit.py
+</code></pre>
+<p>每条命令均应正常退出。非零返回码表示该次复算失败。<a href="../night/finite6/mixed/separated/states.txt">状态记录</a>和<a href="../night/finite6/mixed/separated/audit.txt">审计记录</a>给出四个划分合计的 2705927 次带标号状态核验。63 行三元价格共检查 457209 个角度盒，71 行门槛价格共访问 2299 个行与切点的组合，检查 12844378 个角度盒。计数包含细分前的父盒。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>划分</th>
+<th>三元记录</th>
+<th>门槛记录</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T</td>
+<td><a href="../night/finite6/mixed/separated/truthT.txt">15 行</a></td>
+<td><a href="../night/finite6/mixed/separated/gateT.txt">381 次</a></td>
+</tr>
+<tr>
+<td>D</td>
+<td><a href="../night/finite6/mixed/separated/truthD.txt">15 行</a></td>
+<td><a href="../night/finite6/mixed/separated/gateD.txt">388 次</a></td>
+</tr>
+<tr>
+<td>M</td>
+<td><a href="../night/finite6/mixed/separated/truthM.txt">21 行</a></td>
+<td><a href="../night/finite6/mixed/separated/gateM.txt">958 次</a></td>
+</tr>
+<tr>
+<td>Q</td>
+<td><a href="../night/finite6/mixed/separated/truthQ.txt">12 行</a></td>
+<td><a href="../night/finite6/mixed/separated/gateQ.txt">572 次</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>M、Q 的门槛记录逐次保存，按最终价格、核源码、积分表和相邻切点参数校验并汇总。上述复算命令在临时目录中从头重建积分表和验证程序，独立于探索时的缓存。</p>
+<p>复算不需要浮点优化程序。表中候选值来自有限网格线性规划，变量为每行的价格与补偿函数结点及目标。网格上的期望不等式按当前解最违反的行逐批加入，另加混合差分绝对值之和的轻微惩罚以减少区间误差。浮点解只用于提出整数表。严格性由整数枚举、Arb 误差预算和角度闭盒核验建立，未经 Lean 端到端验证或外部独立审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

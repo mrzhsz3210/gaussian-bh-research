@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>从任意六维混合配置到一个相关系数 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结果与适用条件</a><a class="subitem" href="#s2">2　上确界、误差尺度及基线</a><a class="subitem" href="#s3">3　为什么任何小偏差都会损失</a><a class="subitem" href="#s4">4　由子列推出统一结论，刻画所有最大点</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/limit6.md">Markdown ↗</a></div><div class="source-path">night/limit6.md</div></div><section lang="zh-CN" data-source="night/limit6.md"><h1>从任意六维混合配置到一个相关系数</h1>
+<h2 id="s1">1　结果与适用条件</h2>
+<p>写 <span data-tex="inline">m_6(q)=\max_{0\le n&lt;6}f_{n,6}(q)</span>，即六个检验中至少有一个备择时 FDR 的最大值。用 <span data-tex="inline">h=q/6</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。本篇采用<a href="night--small6.html">首项分类</a>的如下结论。</p>
+<blockquote>
+<p>若 <span data-tex="inline">q\downarrow0</span>，一列混合配置满足 <span data-tex="inline">\mathrm{FDR}\ge q</span>，则可以取子列并重标号，恰有四个真零和两个备择，且满足下文条件 (1)。</p>
+</blockquote>
+<p><strong>定理。</strong> 存在常数 <span data-tex="inline">q_0&gt;0</span>，使得对所有 <span data-tex="inline">0&lt;q&lt;q_0</span>，</p>
+<div data-tex="display">m_6(q)=f_{4,6}(q)=q+\max_{-1\le\rho\le1}E_q(\rho),
+ \qquad
+ 0&lt;m_6(q)-q\le\tfrac23\big(s_6(q)-q\big).</div>
+<p><span data-tex="inline">E_q(\rho)</span> 是<a href="night--optimal.html">一参数模型</a>的超额。取联合标准正态 <span data-tex="inline">X_1,X_2</span>、相关系数 <span data-tex="inline">\rho</span>，令 <span data-tex="inline">U_i=\Phi(X_i)</span>。四个真零值为 <span data-tex="inline">U_1,U_1,U_2,U_2</span>。两个备择分别为</p>
+<div data-tex="display">A_i^*=\begin{cases}1,&amp;U_i\le2h,\\4h,&amp;U_i&gt;2h.\end{cases}</div>
+<p>更强的是，充分小水平时，每个最坏混合配置经重标号后都具备上述精确复制结构，两个备择的高斯坐标分别为 <span data-tex="inline">-X_1,-X_2</span>，<span data-tex="inline">\rho</span> 是<a href="night--optimal.html">唯一的最优相关系数</a>。备择输出可以变化，但在零测集外必须满足</p>
+<div data-tex="display">U_i\le2h\ \Longrightarrow\ A_i&gt;6h,\qquad
+ U_i&gt;2h\ \Longrightarrow\ 3h&lt;A_i\le4h.</div>
+<p>在原模型的非降要求下，这些条件也充分。这里全局约化的适用水平没有给出可计算的下端邻域大小。仅对一参数模型求极值时，唯一性可证明到 <span data-tex="inline">q=1/2</span>。</p>
+<h2 id="s2">2　上确界、误差尺度及基线</h2>
+<p>固定 <span data-tex="inline">0&lt;q&lt;1</span>。相关矩阵在单位对角线的半正定矩阵紧集上取值。对每个备择，只需记录六个递增或相等的数 <span data-tex="inline">p_r=\Pr(A\le rh)</span>。由于输出是自身标准正态潜变量 <span data-tex="inline">Y</span> 的非降函数，这些事件在零测集外即 <span data-tex="inline">\{\Phi(Y)\le p_r\}</span>。反过来，给任一 <span data-tex="inline">0\le p_1\le\cdots\le p_6\le1</span>，可在 <span data-tex="inline">\Phi(Y)\in(p_{r-1},p_r]</span> 上输出 <span data-tex="inline">rh</span>，在剩余上尾输出 1，其中 <span data-tex="inline">p_0=0</span>。因此这也是一个紧的参数空间。对收敛的参数列用正半定平方根作用于同一个独立标准高斯向量，各边缘在极限阈值没有原子，所有秩判断几乎处处最终不变。由有界收敛，FDR 连续。包括奇异矩阵在内，每个真零数的上确界都能取到。</p>
+<p>一参数模型的 <span data-tex="inline">\rho=-1</span> 在 <span data-tex="inline">q\le1/2</span> 时给出 FDR 恰为 <span data-tex="inline">q</span>，因为两主元同时不超过 <span data-tex="inline">q</span> 的概率为零，其余状态如下文的基线。因此任取 <span data-tex="inline">q\downarrow0</span> 的混合最大点序列，都可用本篇开头的首项结论。</p>
+<p>重标号后，写四个真零为 <span data-tex="inline">U_i=\Phi(X_i),U'_i=\Phi(X'_i)</span>，备择为 <span data-tex="inline">A_i=a_i(Y_i)</span>。令 <span data-tex="inline">V_i=\Phi(-Y_i)</span>，并用 <span data-tex="inline">c_i=\Pr(A_i&gt;4h)/h</span> 表示第四秩失败切点，于是 <span data-tex="inline">\{A_i&gt;4h\}=\{V_i\le c_i h\}</span> 几乎处处。以 <span data-tex="inline">\theta</span> 表示生成两个均匀变量的高斯坐标夹角。所得子列满足</p>
+<div data-tex="display">z\theta(U_1,U_2)\to\infty,\qquad
+ \epsilon=\max_{i=1,2}\{z\theta(U_i,U'_i),\,z\theta(U_i,V_i),\,|c_i-2|\}\longrightarrow0. \tag{1}</div>
+<p>再取子列使 <span data-tex="inline">\epsilon</span> 恒为零或恒为正。后一情况下可令所有除以 <span data-tex="inline">\epsilon</span> 的偏差收敛。设</p>
+<div data-tex="display">\begin{aligned}
+ C&amp;=\{U_1\le6h,U_2\le6h\},\qquad
+ g(u)=(\mathbf1_{\{u\le2h\}}+\mathbf1_{\{u\le4h\}})/2,\\
+ L&amp;=\tfrac12\sum_{i=1}^2(g(U_i)+g(U'_i)),\quad
+ L^*=g(U_1)+g(U_2),\\
+ D_i&amp;=|\mathbf1_{\{U_i\le2h\}}-\mathbf1_{\{U'_i\le2h\}}|
+      +|\mathbf1_{\{U_i\le2h\}}-\mathbf1_{\{A_i&gt;4h\}}|.
+\end{aligned}</div>
+<p>两种基线期望都是 <span data-tex="inline">q</span>。下文 <span data-tex="inline">\mathrm{FDP}^*</span> 使用<strong>同一对</strong>主元 <span data-tex="inline">U_1,U_2</span>，只将副本和备择换成定理中的构造，因此比较时保持两主元实际的相关系数。</p>
+<p><a href="night--audit--Family.html">Lean 4 有限表</a>核对了精确副本及第四秩切点已对齐时的各箱上界、五项恒等式和整数权重的比较。下面近似情形的误差仍需概率分析。</p>
+<h2 id="s3">3　为什么任何小偏差都会损失</h2>
+<p>用<a href="advance--critical--six_boundary.html">边界估计第 2、3 节</a>的式 (2)、(4)、(8)。原文为反证从 <span data-tex="inline">\mathrm{FDR}\ge s_6(q)</span> 出发，但到式 (8) 为止只在推导式 (5) 时使用了 <span data-tex="inline">\mathrm{FDR}\ge q</span>。当偏差为正时，这些估计给出</p>
+<div data-tex="display">\frac{\sum_i\mathbb E D_i}{h\epsilon}\to\kappa&gt;0,\qquad
+ \mathbb E[(\mathrm{FDP}-L)\mathbf1_{C^c}]
+ \le-\frac1{24}\sum_i\mathbb E D_i+o(h\epsilon). \tag{2}</div>
+<p>关键是先用粗误差 <span data-tex="inline">o(h)</span> 得到 <span data-tex="inline">\Pr(U_i\le2h,A_j\le3h)=o(h)</span>，再对两个真零在同一秩两侧的窄带计算条件概率，误差才可提升至 <span data-tex="inline">o(h\epsilon)</span>。这里不能单用 <span data-tex="inline">\Pr(C)=o(h)</span>。特殊构造在 <span data-tex="inline">C^c</span> 上的 FDP 恰为 <span data-tex="inline">L^*</span>，所以右边无需再为它付出误差。</p>
+<p>现在在 <span data-tex="inline">C</span> 上比较。对每组的 <span data-tex="inline">2h,4h,5h,6h</span> 四个阈值，副本和主元出现不同判断的概率与 <span data-tex="inline">C</span> 取交后都是 <span data-tex="inline">o(h\epsilon)</span>。对 <span data-tex="inline">\{A_i&gt;4h\}</span> 与 <span data-tex="inline">\{U_i\le2h\}</span> 的差异同理。理由是<a href="advance--critical--six_boundary.html">边界估计</a>第 2 节推论 2 中可取 <span data-tex="inline">B=\{U_j\le6h\}</span>，<span data-tex="inline">j\ne i</span>，条件 (1) 保证其条件概率在所需的紧区间一致趋零。有限次求并仍为 <span data-tex="inline">o(h\epsilon)</span>。在其余状态，<span data-tex="inline">L=L^*</span>。按两个主元的大小记 <span data-tex="inline">u\le v</span>，有下表。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">C</span> 上的条件</th>
+<th>对原模型的强制约束</th>
+<th style="text-align:right">FDP 上界</th>
+<th style="text-align:right">特殊构造的拒绝数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">v\le2h</span></td>
+<td>用平凡上界</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+</tr>
+<tr>
+<td><span data-tex="inline">u\le2h&lt;v\le5h</span></td>
+<td>四个真零和至少一个备择通过第 5 秩</td>
+<td style="text-align:right"><span data-tex="inline">4/5</span></td>
+<td style="text-align:right">5</td>
+</tr>
+<tr>
+<td><span data-tex="inline">u\le2h,\ 5h&lt;v\le6h</span></td>
+<td>用平凡上界</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+</tr>
+<tr>
+<td><span data-tex="inline">2h&lt;u\le v\le6h</span></td>
+<td>四个真零与两个备择全通过第 6 秩</td>
+<td style="text-align:right"><span data-tex="inline">2/3</span></td>
+<td style="text-align:right">6</td>
+</tr>
+</tbody>
+</table></div>
+<p>特殊构造逐行达到上界，故</p>
+<div data-tex="display">\mathbb E[(\mathrm{FDP}-L)\mathbf1_C]
+ \le \mathbb E[(\mathrm{FDP}^*-L^*)\mathbf1_C]+o(h\epsilon).</div>
+<p>结合式 (2)，</p>
+<div data-tex="display">\mathrm{FDR}\le\mathbb E\mathrm{FDP}^*-\frac1{24}\sum_i\mathbb E D_i+o(h\epsilon). \tag{3}</div>
+<p>若 <span data-tex="inline">\epsilon&gt;0</span>，右边沿子列最终严格小于 <span data-tex="inline">\mathbb E\mathrm{FDP}^*</span>，与原配置最大矛盾。这个严格损失只需相对自身的 <span data-tex="inline">h\epsilon</span> 尺度，因而允许 <span data-tex="inline">\epsilon</span> 比任意给定的 <span data-tex="inline">q</span> 幂次都小。</p>
+<p>若 <span data-tex="inline">\epsilon=0</span>，副本、反向坐标和第四秩切点都精确吻合，上表无需例外。在 <span data-tex="inline">C^c</span> 上两主元都大于 <span data-tex="inline">6h</span> 时 FDP 为零。若仅一个不超过 <span data-tex="inline">6h</span>，它在 <span data-tex="inline">(0,2h]</span> 时 FDP 至多 1，在 <span data-tex="inline">(2h,4h]</span> 时两个备择和两个真零均通过第 4 秩，FDP 为 <span data-tex="inline">1/2</span>，在 <span data-tex="inline">(4h,6h]</span> 时不能拒绝真零。所以上界 <span data-tex="inline">L^*</span> 仍成立。由此式 (3) 无误差，而且在整个样本空间上逐点有 <span data-tex="inline">\mathrm{FDP}\le\mathrm{FDP}^*</span>。</p>
+<h2 id="s4">4　由子列推出统一结论，刻画所有最大点</h2>
+<p>若任意小的水平上都有某个混合最大点不能通过任何重标号实现 <span data-tex="inline">\epsilon=0</span>，选取这样的序列，按上节抽子列就会落到 <span data-tex="inline">\epsilon&gt;0</span> 的矛盾。因此存在统一的 <span data-tex="inline">q_0&gt;0</span>，在这个范围内每个混合最大点都能重标号实现 <span data-tex="inline">\epsilon=0</span>。可将 <span data-tex="inline">q_0</span> 缩小至不超过 <span data-tex="inline">1/2</span>。逐点上界和构造的可行性给出一参数约化。由<a href="night--optimal.html">一参数最优化</a>第 2、3 节，超额严格为正，最优的 <span data-tex="inline">\rho_q\in(-1,0)</span> 唯一，并且上界不超过全零超额的 <span data-tex="inline">2/3</span>。</p>
+<p>还需说明最优备择能取什么值。因极值相关在开区间内，<span data-tex="inline">(U_1,U_2)</span> 在 <span data-tex="inline">(0,1)^2</span> 的联合密度处处为正。<span data-tex="inline">\epsilon=0</span> 意味着 <span data-tex="inline">-Y_i=X_i</span> 几乎处处，故 <span data-tex="inline">A_i</span> 只依赖 <span data-tex="inline">U_i</span> 且非增，第四秩通过状态已经确定。达到最大值要求逐点比较几乎处处取等。</p>
+<ul>
+<li>若在 <span data-tex="inline">U_i\le2h</span> 的某个正测度集合上 <span data-tex="inline">A_i\le6h</span>，让另一主元落在 <span data-tex="inline">(2h,5h]</span>，原模型就通过第 6 秩，损失 <span data-tex="inline">4/5-2/3</span>。故 <span data-tex="inline">U_i\le2h</span> 时 <span data-tex="inline">A_i&gt;6h</span> 几乎处处。</li>
+<li>若在 <span data-tex="inline">U_i&gt;6h</span> 的某个正测度集合上 <span data-tex="inline">A_i\le3h</span>，让另一主元不超过 <span data-tex="inline">2h</span>，第 3 秩可行且最多两个真零能被拒，损失至少 <span data-tex="inline">1/3</span>。因此 <span data-tex="inline">A_i&gt;3h</span> 在 <span data-tex="inline">U_i&gt;6h</span> 上几乎处处，非增性把这一要求推到整个 <span data-tex="inline">U_i&gt;2h</span> 区间。第四秩条件又给 <span data-tex="inline">A_i\le4h</span>。</li>
+</ul>
+<p>反过来，这两条要求使每个秩的备择比较与特殊构造一致，故充分。每个最坏混合配置的六维潜变量相关矩阵秩恰为 2。它的 FDR 与最优相关系数的精确渐近式由<a href="night--optimal.html">一参数分析</a>第 4 节直接得到。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

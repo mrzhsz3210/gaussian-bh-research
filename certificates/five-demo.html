@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>五项检验 · 混合情形什么时候能追平？</title>
+<style>
+:root{--ink:#102f36;--teal:#05665f;--dim:#415f60;--rust:#984227;--line:#c8d6cf;--bg:#f8f7f2;--pale:#e4efeb;--paper:#fffefa;--warm:#f8eade}
+*{box-sizing:border-box}
+body{max-width:1170px;margin:0 auto;background:var(--bg);color:var(--ink);font:16px/1.7 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;padding:0 4.3% 25px;font-variant-numeric:tabular-nums}
+a{color:var(--teal);text-underline-offset:4px}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #2e69c5;outline-offset:4px}
+header,footer,.line,.presets,nav,.ends{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);font-size:.78rem;letter-spacing:.11em;color:var(--teal);font-weight:700;padding:19px 0}
+nav{gap:.3rem .95rem;letter-spacing:0}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(1.7rem,3.45vw,2.65rem);line-height:1.3;letter-spacing:-.03em;margin:23px 0 8px}
+.intro{font-size:1.04rem;max-width:53em;color:var(--dim)}
+.layout{display:grid;grid-template-columns:1.84fr 1fr;gap:18px;margin:22px 0}
+.panel,aside{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:20px 24px}
+label,.line b{font-size:1.03rem;font-weight:700}output{font-weight:650;color:var(--teal);font-size:1.18rem}
+input[type=range]{display:block;width:100%;margin:4px 0 2px;accent-color:var(--teal);height:31px;cursor:ew-resize}
+.presets{gap:7px;justify-content:flex-start}
+button{font-family:inherit;font-size:.93rem;font-weight:650;padding:8px 13px;min-height:39px;color:var(--teal);cursor:pointer;border:1px solid #9ebcb4;background:var(--paper);border-radius:6px}
+button[aria-pressed=true]{color:white;background:var(--teal);border-color:var(--teal)}
+button:hover{box-shadow:inset 0 0 0 1px var(--teal)}
+.detail,small,.ends,footer{font-size:.86rem;line-height:1.55;color:var(--dim)}
+.detail{margin-top:9px}.controls{border-bottom:1px solid var(--line);padding-bottom:16px}
+.ruler{position:relative;margin:14px 0 0;display:grid;gap:10px}
+.row{--tone:var(--teal)}.row.mix{--tone:var(--rust)}
+.row strong{color:var(--tone);font-size:1.1rem}
+.track{background:#e6e8e3;height:21px;position:relative;margin:7px 0 0;border-radius:3px}
+.fill{background:var(--tone);position:absolute;top:0;bottom:0}
+.pointer{position:absolute;top:-5px;height:31px;border-left:2px solid #0c2332;box-shadow:1px 0 0 white;z-index:2}
+.pointer::after{content:"";display:block;position:absolute;top:-3px;left:-5px;border-left:4px solid transparent;border-right:4px solid transparent;border-top:6px solid #0c2332}
+.ends{font-size:.75rem;margin-bottom:2px}
+.footrow{display:flex;flex-wrap:wrap;justify-content:space-between;color:var(--dim);gap:.2rem .7rem;font-size:.87rem}
+.footrow b{color:var(--tone)}
+.draw{padding:13px 0 0;margin-top:13px;border-top:1px solid var(--line)}
+.draw input{accent-color:var(--ink)}
+#story{background:var(--pale);padding:10px 13px;margin-top:6px;border-radius:5px;font-size:.94rem}
+aside{display:flex;flex-direction:column;background:#e4efeb;border-color:#cbdfd9}
+.eyebrow{font-weight:bold;letter-spacing:.06em;font-size:.8rem;color:var(--teal)}
+h2{font-size:1.36rem;line-height:1.45;margin:6px 0 12px}
+aside p{font-size:.96rem}
+.metric{margin:18px 0;padding:14px 0;border-block:1px solid #b1ccc3}
+#gap{font-family:Georgia,"Times New Roman",serif;font-size:clamp(2rem,3.4vw,2.68rem);letter-spacing:-.03em;line-height:1.4;display:block;color:#064942}
+.metric b{font-size:.92rem;font-weight:600}
+aside small{display:block;margin:9px 0}
+.links{margin-top:auto;padding-top:15px;font-size:.91rem}
+details{border-top:1px solid var(--line);padding:15px 0}
+details p{font-size:.96rem;max-width:55em;padding-top:.65em}
+summary{font-weight:700;cursor:pointer}footer{border-top:1px solid var(--line);padding:15px 0;gap:.4rem .9rem}
+@media(max-width:860px){.layout{grid-template-columns:1fr}.panel,aside{padding:16px 19px}.metric{margin:10px 0}.layout{gap:12px}}
+@media(max-width:520px){header{padding:11px 0;gap:4px}body{font-size:15px}.intro{font-size:.96rem}h1{margin-top:15px}.layout{margin:16px 0}.panel,aside{padding:14px}button{font-size:.84rem;min-height:38px;padding:7px 9px}.line{gap:.2rem .7rem}label,.line b{font-size:.97rem}.line output{font-size:1rem}.presets{gap:6px}#gap{font-size:2.08rem}}
+</style>
+</head>
+<body>
+<header><span>GAUSSIAN BH &nbsp; / &nbsp; 05</span><nav aria-label="项目导览"><a href="reader.html#guide">中文导读</a><a href="reader.html#gap">差距证明</a><a href="six-demo.html">六项例子 →</a></nav></header>
+<main>
+<h1>混合情形什么时候能追平？</h1>
+<p class="intro">同时做五项检验。把筛查门槛逐渐放宽，看看两种安排下，有多大机会至少误选一项。试试 <b>5/7</b> 和 <b>5/6</b> 这两个分界点。</p>
+<div class="layout">
+<section class="panel" aria-label="两组具体例子">
+<div class="controls">
+<div class="line"><label for="level">名义检验水平 q</label><output id="levelText" for="level"></output></div>
+<input id="level" type="range" min="1" max="9999" value="7800" step="1">
+<div class="presets" aria-label="演示位置">
+<button data-n="10500" data-u="9750">5%</button><button data-n="128940" data-u="4500">61.4%</button><button data-n="150000" data-u="3200">5/7</button><button data-n="163800" data-u="3400">78%</button><button data-n="175000" data-u="3400">5/6</button>
+</div>
+<div class="detail">按钮同时选好一轮示例。拖动上方滑块只改变检验水平。</div>
+</div>
+<div class="ruler">
+<div class="row">
+<div class="line"><b>甲 · 五项全无效</b><strong id="nullRate"></strong></div>
+<div class="track" id="nullBar" aria-hidden="true"></div>
+<div class="ends"><span>0</span><span>0.5</span><span>1</span></div>
+<div class="footrow"><span>U，U，1−U，1−U，1−U</span><b id="nullHit"></b></div>
+</div>
+<div class="row mix">
+<div class="line"><b>乙 · 四项无效</b><strong id="mixRate"></strong></div>
+<div class="track" id="mixBar" aria-hidden="true"></div>
+<div class="ends"><span>0</span><span>0.5</span><span>1</span></div>
+<div class="footrow"><span>U，U，1−U，1−U，1</span><b id="mixHit"></b></div>
+</div>
+</div>
+<p class="detail">把 0 到 1 之间等可能的随机数 U 排成一条线。彩色段会误选，灰色段无人入选，黑线标出这一轮的 U。两组只差最后一项。</p>
+<div class="draw">
+<div class="line"><label for="point">这一轮的 U</label><output for="point" id="pointText"></output></div>
+<input type="range" id="point" min="0" max="10000" value="3400" step="1">
+<p id="story" aria-live="polite"></p>
+</div>
+</section>
+<aside aria-live="polite">
+<div class="eyebrow">研究结论 &nbsp; / &nbsp; 比较各自的最坏值</div>
+<h2 id="headline"></h2>
+<p id="reason"></p>
+<div class="metric"><b id="gapLabel"></b><strong id="gap"></strong><b>个百分点</b></div>
+<p id="method"></p>
+<small id="round"></small>
+<div class="links"><a href="reader.html#gap">核对分段估计与证明 →</a></div>
+</aside>
+</div>
+<details open>
+<summary>为什么彩色段的总长度就是这里的错误发现率？</summary>
+<p>这两个例子中，乙组唯一的备择项恒为 1，检验水平又小于 1，所以这一项永远落选。其余各项都属于真零假设。只要有入选，错的比例就是 100%，没人入选就记 0。把所有轮次平均起来，错误发现率就等于彩色段占整条线的比例。</p>
+<p>甲的彩色段由 U ≤ 2q/5、1−q ≤ U ≤ q、U ≥ 1−3q/5 三段合并得到。乙把中段改为 1−4q/5 ≤ U ≤ 4q/5，右段改为 U ≥ 1−2q/5，左段不变。较低的水平下，中段可能为空。恰好缩成一个点的中段，仍能入选，概率为零。图上百分数为舍入值。</p>
+</details>
+<details>
+<summary>两个例子与完整证明有什么关系？</summary>
+<p>图中每条线只用一种相关结构。完整问题允许两边分别寻找最容易误报的相关结构，备择也可取规定范围内的其他函数。举一个例子只能给出该类最坏值的下界。例如在 5% 时，甲、乙两行相差 1 个百分点，不能据此声称两类最坏值也相差 1 个百分点。</p>
+<p>5/7 以上，甲已铺满整条线，达到 100% 的上限。证明还要排除任意其他混合安排在 5/6 之前提前追平的可能。达到 5/6 后，乙也铺满整条线，两个例子都达到了各自的最坏值。</p>
+</details>
+</main>
+<footer><span>Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang</span><span>AI 辅助研究稿 · v1.4.0 · <a href="../index.html">研究首页</a></span></footer>
+<noscript>请启用 JavaScript 使用滑块，或直接阅读<a href="README.zh-CN.md">中文说明</a>。</noscript>
+<script>
+'use strict';
+const by=id=>document.getElementById(id),D=210000,T=5*D;
+let n=163800;
+const percent=x=>Number((100*x).toFixed(6))+'%';
+const showq=x=>x===150000?'5/7 ≈ 71.428571%':x===175000?'5/6 ≈ 83.333333%':percent(x/D);
+function fill(id,k,u){
+ const edge=k*n,intervals=[[0,2*n],[T-edge,edge],[T-(k-2)*n,T]];
+ const bar=by(id+'Bar');
+ bar.replaceChildren();
+ const segments=[];
+ for(const [a,b] of intervals.filter(z=>z[0]<=z[1]).sort((a,b)=>a[0]-b[0])){
+  if(segments.length&&a<=segments.at(-1)[1])segments.at(-1)[1]=Math.max(segments.at(-1)[1],b);
+  else segments.push([a,b]);
+ }
+ let total=0;
+ for(const [l,r]of segments){
+  total+=r-l;
+  const el=document.createElement('span');el.className='fill';
+  el.style.left=100*l/T+'%';el.style.width=100*(r-l)/T+'%';bar.append(el)
+ }
+ const mark=document.createElement('span');mark.className='pointer';mark.style.left=100*u/T+'%';bar.append(mark);
+ const spots=[u,u,...Array(k-2).fill(T-u),...Array(5-k).fill(T)].sort((a,b)=>a-b);
+ let picked=0;
+ for(let i=0;i<5;i++)if(spots[i]<=(i+1)*n)picked=i+1;
+ if((picked>0)!==segments.some(([a,b])=>a<=u&&u<=b))throw Error('rank vs segment');
+ by(id+'Rate').textContent='FDR '+percent(total/T);
+ by(id+'Hit').textContent=picked?'误选 '+picked+' 项':'无人入选';
+ return picked;
+}
+function guarantee(x){
+ // Result in 10^(-8) percentage points, rounded down. All products remain safe integers.
+ const whole=(p,d)=>Math.floor(p/d);
+ const a=x<=10500?whole(x*1e10,5000*D):0;
+ const b=x>=10500&&x<=128940?Math.max(300000,whole(600000*x,D)):0;
+ const c=x>=128100&&x<=150000?200000:0;
+ const d=x>=150000&&x<175000?whole((175000-x)*1e10,5000*D):0;
+ return Math.max(a,b,c,d);
+}
+function draw(){
+ const tick=Number(by('point').value),u=tick*(T/10000);
+ by('pointText').textContent=(tick/10000).toFixed(4);
+ by('levelText').textContent=showq(n);by('level').setAttribute('aria-valuetext',showq(n));
+ by('point').setAttribute('aria-valuetext',by('pointText').textContent);
+ for(const b of document.querySelectorAll('button'))b.setAttribute('aria-pressed',String(+b.dataset.n===n));
+ const a=fill('null',5,u),b=fill('mix',4,u);
+ by('story').textContent=a?b?'这一轮两组都误选了。入选数量可以不同，错的比例都是 100%。':'这一轮只有甲误选。甲错的比例为 100%，乙无人入选，记 0。':'这一轮两组都无人入选，错的比例都记作 0。';
+ const tie=n>=175000,full=n>=150000,g=guarantee(n);
+ by('headline').textContent=tie?'两边都达到 100%':full?'甲已经到顶，乙还没追平':'全零最坏值严格更高';
+ by('reason').textContent=tie?'两组的彩色段都已经铺满。无论 U 取什么值，都会误选。':full?'甲的灰色空隙已经消失。研究稿给出了统一的估计，在这个水平，任何混合安排都还达不到 100%。':'甲乙两行只是两个例子。把允许的安排分别考虑在内，仍能证明全零最坏值更高。';
+ by('gapLabel').textContent=tie?'两类最坏值的差距':'两类最坏值至少相差';
+ by('gap').textContent=(g/1e8).toFixed(8).replace(/\.?0+$/,'')||'0';
+ by('method').textContent=tie?'乙的最后一项不会入选，另外四项却总有入选。这样就实现了并列。':full?'从 5/6 减去当前水平，再除以 5,000，就是这里的差距下界。':n>128940?'用高水平的分段估计。每一段都检查了秩的变化和连续的相关结构。':n>=10500?'用 5% 到 61.4% 的区间估计。差距至少为 0.003 个百分点，超过 50% 后还可以提高。':'用小水平的估计，差距至少为名义水平的五千分之一。';
+ by('round').textContent=tie?'此时差距恰好为零。':'下界已向下取整到小数点后八位。它来自研究稿的分段证明，不能用甲乙两行直接相减得到。';
+}
+by('level').oninput=()=>{n=+by('level').value*21;draw()};
+by('point').oninput=draw;
+for(const b of document.querySelectorAll('button'))b.onclick=()=>{n=+b.dataset.n;by('level').value=Math.round(n/21);by('point').value=b.dataset.u;draw()};
+draw();
+</script></body></html>

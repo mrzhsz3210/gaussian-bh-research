@@ -1,0 +1,87 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>备择很少时，最坏错误发现率的一阶项退回到全零量级 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">结论</a><a class="subitem" href="#s2">1　秩的分割</a><a class="subitem" href="#s3">2　大秩与小秩共用同一个条件样本</a><a class="subitem" href="#s4">3　首达高度和小秩的衔接</a><a class="subitem" href="#s5">4　同一真零能对应多少个小秩</a><a class="subitem" href="#s6">5　合并与限制</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/theory/sparse.md">Markdown ↗</a></div><div class="source-path">dawn/theory/sparse.md</div></div><section lang="zh-CN" data-source="dawn/theory/sparse.md"><h1>备择很少时，最坏错误发现率的一阶项退回到全零量级</h1>
+<h2 id="s1">结论</h2>
+<p>沿用<a href="night--dimension--paper.html">联合增长研究稿</a>的单侧高斯模型。为方便把所有高斯坐标取反，真零为 <span data-tex="inline">\bar\Phi(X_i)</span>，备择为自身标准高斯坐标 <span data-tex="inline">Y_j</span> 的非增 Borel 函数。设 <span data-tex="inline">K=n+s</span>，真零数 <span data-tex="inline">n</span>，备择数 <span data-tex="inline">s\ge1</span>，水平 <span data-tex="inline">q</span>，<span data-tex="inline">h=q/K,\ a=nh</span>。允许相关矩阵奇异或随参数改变。<span data-tex="inline">f</span> 表示在这些限制下取 FDR 上确界，<span data-tex="inline">g</span> 还要求正定、真零间严格正相关、严格单调解析备择逐点小于其真零变换。</p>
+<p><strong>定理。</strong> 若 <span data-tex="inline">n\to\infty,\ q\to0</span>，且</p>
+<div data-tex="display">s^2\log(2s)=o(\sqrt{\log n}),</div>
+<p>则</p>
+<div data-tex="display">g_{n,K}(q)\sim f_{n,K}(q)\sim a\sim q .</div>
+<p>不对 <span data-tex="inline">q</span> 趋零的速度加限制。这个结论只给一阶项，不能据此判断 <span data-tex="inline">f_K(q)=s_K(q)</span>，其中 <span data-tex="inline">s_K</span> 为全零上确界。</p>
+<p>例如 <span data-tex="inline">s\to\infty,\ n=\lceil\exp(s^5)\rceil,\ q=1/s</span>。这时 <span data-tex="inline">M=\min(s,1/a)=s</span>，上述定理给 <span data-tex="inline">f_{n,K}/(a\log M)\to0</span>。因此<a href="night--dimension--counts.html">规定真假数目的联合极限</a>中的增长限制不能直接删去。该例对原高斯逐坐标模型本身成立，即使不要求备择严格占优也成立。</p>
+<h2 id="s2">1　秩的分割</h2>
+<p>下界很直接。取独立的均匀真零及恒为 1 的备择，得到真零样本在水平 <span data-tex="inline">a</span> 的通常独立 Simes 拒绝概率 <span data-tex="inline">a</span>。要求逐点占优时，把所有备择改成同一个独立均匀值，仅计它大于 <span data-tex="inline">q</span> 的情形，给 <span data-tex="inline">(1-q)a</span>。将各备择乘以 <span data-tex="inline">1-\varepsilon</span>，再把相关阵与一个正定等正相关阵按 <span data-tex="inline">\varepsilon</span> 混合，令 <span data-tex="inline">\varepsilon\downarrow0</span>。极限中每个坐标命中某一固定门槛的概率为零，故 FDR 收敛。由此得到 <span data-tex="inline">g</span> 的下界。</p>
+<p>令 <span data-tex="inline">N=\log n</span>。取整数 <span data-tex="inline">T\ge2</span> 使</p>
+<div data-tex="display">s=o(T),\qquad T^2\log(2T)=o(\sqrt N).</div>
+<p>例如可取 <span data-tex="inline">T=\lceil s\,(\sqrt N/[s^2\log(2s)])^{1/4}\rceil</span>。设 <span data-tex="inline">\alpha=a/(1-s/T)</span>，则 <span data-tex="inline">\alpha\to0,\ \alpha\sim a,\ T&lt;K</span> 且 <span data-tex="inline">\alpha\ge q</span>。充分大 <span data-tex="inline">n</span> 时 <span data-tex="inline">z=\bar\Phi^{-1}(Th)</span> 满足 <span data-tex="inline">z^2\ge N</span>，这是因为 <span data-tex="inline">Th\le T/n</span>，而 <span data-tex="inline">\bar\Phi(\sqrt N)</span> 至少为常数乘 <span data-tex="inline">n^{-1/2}/\sqrt N</span>。</p>
+<p>使用<a href="../../research/next/records2/proof.md">全零记录证明</a>第 2 至 6 节，以 <span data-tex="inline">n,\alpha</span> 替代该文的 <span data-tex="inline">K,q</span>。这里真零都是单侧，故各方向权重系数均为 1。记</p>
+<div data-tex="display">L=\log(1/\alpha),\quad \delta=(\alpha L^2)^{1/3},\quad \kappa=1/\delta,\quad
+ A=e^{-2\delta}/\alpha,\quad B=e^{-\delta}/\alpha,\quad
+ w(v)=\min(v^{-\delta},v^{-\kappa}).</div>
+<p>只保留满足 <span data-tex="inline">t_j=\alpha e^{-j\delta}\ge Th</span> 的网格点，从 <span data-tex="inline">j=0</span> 开始。定义</p>
+<div data-tex="display">D_j=\frac1{nt_j}\sum_{i=1}^n w(P_i/t_j),\qquad
+ \mathcal H_u=\{\max_jD_j\ge u\},\quad A\le u\le B.</div>
+<p>若实际 BH 的拒绝数 <span data-tex="inline">R\ge T</span>，则至少 <span data-tex="inline">R-s</span> 个真零通过 <span data-tex="inline">Rh</span>。取不小于 <span data-tex="inline">Rh</span> 且最接近它的网格点，有</p>
+<div data-tex="display">D_j\ge\frac{R-s}{n e^\delta Rh}\ge B.</div>
+<p>所以每个 <span data-tex="inline">u\in[A,B]</span> 都有 <span data-tex="inline">\mathcal H_u^c\subset\{R&lt;T\}</span>。对下式的右端在 <span data-tex="inline">[A,B]</span> 上均匀取平均</p>
+<div data-tex="display">\mathrm{FDR}\le \Pr(\mathcal H_u)+\mathbb E[\mathbf1_{\mathcal H_u^c}\mathrm{FDP}].\tag{1}</div>
+<p>下面把两项合在同一份概率预算内，避免分别估计带来系数 2。</p>
+<h2 id="s3">2　大秩与小秩共用同一个条件样本</h2>
+<p>固定真零 <span data-tex="inline">i</span>。把其他真零和所有备择潜变量写成对 <span data-tex="inline">X_i</span> 的回归，残差向量独立于 <span data-tex="inline">X_i</span>，允许各残差相关和退化。给定 <span data-tex="inline">v&gt;0</span>，对全部 <span data-tex="inline">j</span> 用同一残差向量，令锚点 <span data-tex="inline">X_i</span> 等于 <span data-tex="inline">\xi_j=\bar\Phi^{-1}(t_jv)</span>，忽略 <span data-tex="inline">t_jv\ge1</span> 的项。<span data-tex="inline">D_j(\xi)</span> 表示在锚点为 <span data-tex="inline">\xi</span> 的整组样本上计算的分数。</p>
+<p>具体地，令 <span data-tex="inline">z_j=\bar\Phi^{-1}(t_j)</span>。在网格点 <span data-tex="inline">j</span>，称 <span data-tex="inline">k</span> 属于中段若
+<span data-tex="inline">-z_j^2/4\le\log(t_j/P_k)\le z_j^2</span>。
+称 <span data-tex="inline">i</span> 有效，若它在中段且</p>
+<div data-tex="display">\sum_{k\ {\rm 在中段}}(\operatorname{corr}(X_i,X_k))_+ w(P_k/t_j)
+ \ge \alpha nt_j A/z_j^2 .</div>
+<p>令 <span data-tex="inline">I_j</span> 是 <span data-tex="inline">[A,B]</span> 中所有满足下述条件的高度 <span data-tex="inline">u</span> 所成的集合。样本取 <span data-tex="inline">\xi_j</span>，<span data-tex="inline">i</span> 有效，且 <span data-tex="inline">j</span> 是按从 0 开始的顺序首个满足 <span data-tex="inline">D_j\ge u</span> 的下标。定义</p>
+<div data-tex="display">H_i(v)=\frac{1}{B-A}\sum_j|I_j|.</div>
+<p>由<a href="../../research/next/records2/proof.md">记录证明第 3 节</a>，除去概率 <span data-tex="inline">O(\alpha\delta)</span> 的一个事件，凡 <span data-tex="inline">D_j\ge A</span>，有效项的权重总和至少为 <span data-tex="inline">(1-3\delta)nt_j A</span>。该事件界对网格的任一子集仍成立。在 (1) 的平均中按首达下标拆分第一项，用变量替换 <span data-tex="inline">P_i=t_jv</span>，得到</p>
+<div data-tex="display">\frac1{B-A}\int_A^B\Pr(\mathcal H_u)\,du
+ \le O(\alpha\delta)+\frac1{(1-3\delta)A}
+       \frac1n\sum_i\int_0^\infty w(v)\mathbb E H_i(v)\,dv.\tag{2}</div>
+<p>对 <span data-tex="inline">0&lt;v&lt;1</span>，再用同一残差，给每个 <span data-tex="inline">1\le r&lt;T</span> 配置 <span data-tex="inline">\zeta_r=\bar\Phi^{-1}(rhv)</span>。令</p>
+<div data-tex="display">C_i(v,u)=\#\{r&lt;T:R(\zeta_r)=r,\ \max_jD_j(\zeta_r)&lt;u\},\quad
+ C_i(v)=\frac1{B-A}\int_A^B C_i(v,u)\,du ,</div>
+<p>秩从 1 开始。对 <span data-tex="inline">v\ge1</span> 置为 0。变量替换 <span data-tex="inline">P_i=rhv</span> 抵消 FDP 的分母 <span data-tex="inline">r</span>，故第二项的平均恰为</p>
+<div data-tex="display">\frac1{B-A}\int_A^B\mathbb E[\mathbf1_{\mathcal H_u^c}\mathrm{FDP}]\,du
+ =\frac{a}{n}\sum_i\int_0^1\mathbb E C_i(v)\,dv.\tag{3}</div>
+<p>以下两节给 (2)、(3) 的联合上界。</p>
+<h2 id="s4">3　首达高度和小秩的衔接</h2>
+<p>对 <span data-tex="inline">0&lt;v&lt;1</span> 写 <span data-tex="inline">\mathcal R_i=\{r&lt;T:R(\zeta_r)=r\}</span>，并令</p>
+<div data-tex="display">U_i(v)=\frac1{B-A}\int_A^B\mathbf1_{\{C_i(v,u)&gt;0\}}\,du.</div>
+<p>若 <span data-tex="inline">\mathcal R_i</span> 非空，取其中使 <span data-tex="inline">\max_jD_j(\zeta_r)</span> 最小的秩，记对应锚点为 <span data-tex="inline">\zeta</span>。于是</p>
+<div data-tex="display">(B-A)U_i(v)=B-\operatorname{clip}_{[A,B]}(\max_jD_j(\zeta)).</div>
+<p>若无秩，或 <span data-tex="inline">v\ge1</span>，则 <span data-tex="inline">U_i=0</span>。声称一致有</p>
+<div data-tex="display">\mathbb E[H_i(v)+U_i(v)]\le1+O(\delta).\tag{4}</div>
+<p>为证此式，按顺序列出 <span data-tex="inline">|I_j|&gt;0</span> 的下标。对相邻保留下标 <span data-tex="inline">l\to j</span>，用第一个锚点的高度上限减去在下一个锚点复算的高度下限，这就是<a href="../../research/next/records2/proof.md">记录证明式 (7)</a>的望远镜求和。若 <span data-tex="inline">U_i&gt;0</span>，在末尾追加锚点 <span data-tex="inline">\zeta</span>。它不小于所有 <span data-tex="inline">\xi_j</span>，因为 <span data-tex="inline">rh&lt;Th\le t_j</span>。追加的高度长度由 <span data-tex="inline">B-\operatorname{clip}(D_l(\zeta))</span> 控制，其中 <span data-tex="inline">l</span> 是最后一条原记录。若原列表为空，(4) 直接成立。否则总长度满足</p>
+<div data-tex="display">(B-A)(H_i+U_i)\le B-A+
+ \sum_{l\to j}[\min(B,D_l^-(\xi_l))-\min(B,D_l^-(\xi_j))].\tag{5}</div>
+<p>最后一个 <span data-tex="inline">\xi_j</span> 可以是 <span data-tex="inline">\zeta</span>。<span data-tex="inline">D_l^-</span> 只含与锚点负相关的真零。因为其余部分随锚点增加，裁切后总分的下降不超过右侧的负相关部分损失。追加的锚点无需有效。</p>
+<p>检查跨度。若列表含至少两个锚点，第一个下标为 <span data-tex="inline">l</span>，最后锚点为 <span data-tex="inline">\xi'</span>，则 <span data-tex="inline">D_l(\xi')&lt;B</span>。最后若是追加锚点，由 <span data-tex="inline">U_i&gt;0</span> 保证，否则由最后一条记录的首达性保证。第一个锚点有效，所以 <span data-tex="inline">\xi_l\ge z_l/2</span>。如<a href="../../research/next/records2/proof.md">记录证明第 5 节</a>，对 <span data-tex="inline">\xi\ge\xi_l</span>，正向部分的导数几乎处处至少为 <span data-tex="inline">\delta\alpha A/(2z_l)</span>。故 <span data-tex="inline">\log(\xi'/\xi_l)=O(L)</span>。对负向部分，第 6 节的同一组标准化回归残差给出一个共同随机变量 <span data-tex="inline">M_*</span>，<span data-tex="inline">\Pr(M_*&gt;y)\le 2e/y</span>，且</p>
+<div data-tex="display">-(\min(B,D_l^-(\xi)))'\le
+ \frac{2\kappa}\xi\{\min(3M_*,B)+B\log_+(3M_*/B)\}</div>
+<p>几乎处处成立。花括号的期望为 <span data-tex="inline">O(L)</span>，相邻区间内部不交。因此 (5) 右端额外部分期望为 <span data-tex="inline">O(\kappa L^2)</span>。除以 <span data-tex="inline">B-A\asymp\delta/\alpha</span> 即得 (4)。选择 <span data-tex="inline">\zeta</span> 时允许看全部残差，因为此导数估计对所有端点同时成立。</p>
+<h2 id="s5">4　同一真零能对应多少个小秩</h2>
+<p>先排除贴近某个反向备择的真零。若某个备择满足 <span data-tex="inline">\operatorname{corr}(X_i,Y_j)=-d&lt;0</span> 且 <span data-tex="inline">\sigma^2 z^2\le N/64</span>，其中 <span data-tex="inline">\sigma^2=1-d^2</span>，则称 <span data-tex="inline">i</span> 为近项，并为它选定这样一个 <span data-tex="inline">j</span>。令</p>
+<div data-tex="display">b=z-N/(8z),\qquad \mathcal B=\{\exists j:-Y_j\ge b\}.</div>
+<p>由 Mills 界 <span data-tex="inline">\bar\Phi(b)/\bar\Phi(z)\le 3e^{N/8}</span>，所以
+<span data-tex="inline">\Pr(\mathcal B)\le3sTh e^{N/8}=o(a)</span>。在 <span data-tex="inline">X_i\ge z</span> 条件下，给定 <span data-tex="inline">X_i</span> 的 <span data-tex="inline">-Y_j</span> 的均值至少 <span data-tex="inline">dz\ge z-N/(64z)</span>，标准差至多 <span data-tex="inline">\sqrt N/(8z)</span>。故 <span data-tex="inline">-Y_j&lt;b</span> 的条件概率至多 <span data-tex="inline">e^{-49N/128}</span>，退化时为 0。小秩有拒绝时，近项若被拒必有 <span data-tex="inline">P_i\le Th</span>。在 <span data-tex="inline">\mathcal B</span> 上所有近项的 FDP 合计至多 1，在其外忽略 FDP 分母，故近项对 (3) 的总贡献至多</p>
+<div data-tex="display">\Pr(\mathcal B)+nTh e^{-49N/128}=o(a).\tag{6}</div>
+<p>考察其余真零 <span data-tex="inline">i</span>。按 <span data-tex="inline">r=T-1,\ldots,1</span> 的顺序，<span data-tex="inline">\zeta_r</span> 单调上升。锚点变化的总长度至多</p>
+<div data-tex="display">\bar\Phi^{-1}(hv)-\bar\Phi^{-1}(Thv)\le \log T/z ,</div>
+<p>因为正态风险率至少为自变量。对每个坐标及每一道秩 <span data-tex="inline">1,\dots,T-1</span> 的门槛，记录是否通过。与锚点非负相关的坐标通过指标非减，负相关者的指标至多从 1 降至 0 一次。定义 <span data-tex="inline">J_i</span> 为下降的指标个数。这里按坐标和门槛编号计数。全部备择函数只需单调，常值也允许。</p>
+<p><strong>秩计数。</strong> 在 <span data-tex="inline">\mathcal R_i</span> 的两个相邻命中之间，总有至少一个指标下降。事实上先命中的较大秩可行，后命中时这个秩不可行，否则末秩不能更小。因此</p>
+<div data-tex="display">C_i(v,u)\le\mathbf1_{\{C_i(v,u)&gt;0\}}+J_i,\qquad C_i(v)\le U_i(v)+J_i.\tag{7}</div>
+<p>命中之间的区间可取左开右闭，避免重复计数。不需要假设未命中的样本满足任何大秩约束。</p>
+<p><strong>备择下降。</strong> 每个反向备择每道门槛是一个半直线或常值。条件残差标准差 <span data-tex="inline">\sigma</span> 满足 <span data-tex="inline">\sigma z&gt;\sqrt N/8</span>。由标准正态密度上界，单个指标下降概率至多 <span data-tex="inline">8\log T/\sqrt{2\pi N}</span>，合计为 <span data-tex="inline">O(sT\log T/\sqrt N)=o(1)</span>。</p>
+<p><strong>真零下降。</strong> 若另一真零的相关为 <span data-tex="inline">-d&lt;0</span>，<span data-tex="inline">d&lt;1</span>，它要通过秩小于 <span data-tex="inline">T</span> 的某门槛，标准化残差至少为 <span data-tex="inline">(1+d)z/\sqrt{1-d^2}</span>。变化区间长度至多 <span data-tex="inline">d\log T/(z\sqrt{1-d^2})</span>。注意</p>
+<div data-tex="display">\frac{d}{\sqrt{1-d^2}}\phi\left(\frac{(1+d)z}{\sqrt{1-d^2}}\right)
+ \le\phi(z)\frac{d}{1-d}\exp\left(-\frac{d z^2}{1-d}\right)
+ \le\frac{\phi(z)}{e z^2}.</div>
+<p>若 <span data-tex="inline">d=1</span>，此真零从未通过，亦无下降。由 <span data-tex="inline">\phi(z)\le(z+1/z)Th</span>，全部真零的下降概率之和为 <span data-tex="inline">O(aT^2\log T/N)=o(1)</span>。故对非近项 <span data-tex="inline">\mathbb E J_i=o(1)</span>，一致于 <span data-tex="inline">0&lt;v&lt;1</span>。</p>
+<h2 id="s6">5　合并与限制</h2>
+<p>由 (6) 和 (7)，(3) 至多为 <span data-tex="inline">o(a)+(a/n)\sum_i\int_0^1\mathbb E U_i(v)\,dv</span>。其中已将近项的非负 <span data-tex="inline">U_i</span> 加回。由于 <span data-tex="inline">w(v)\ge1</span> 于 <span data-tex="inline">(0,1]</span>，且 <span data-tex="inline">1/((1-3\delta)A)\ge a</span>，结合 (2) 和 (4)，</p>
+<div data-tex="display">\mathrm{FDR}\le o(a)+\frac{1+O(\delta)}{(1-3\delta)A}
+         \int_0^\infty w(v)\,dv
+ =o(a)+\alpha(1+O(\delta))=a(1+o(1)).</div>
+<p>全部误差与相关矩阵及备择函数无关，故对上确界仍成立。</p>
+<p>该结论表明，哪怕 <span data-tex="inline">s</span> 也趋于无穷，若真零数相对于备择足够庞大，逐坐标高斯单调备择在一阶上无法产生对数放大。本证明未确定过渡尺度。较粗的一步是逐个计入 <span data-tex="inline">s(T-1)</span> 道备择门槛的变化。依赖的外部数学输入与<a href="../../research/next/records2/proof.md">全零证明</a>一致，包括 Wei 的双侧界和高斯等周不等式。这里为研究稿，未作端到端形式化或外部审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

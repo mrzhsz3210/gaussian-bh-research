@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>两份七维构造合用后的统一差距 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">有界段</a><a class="subitem" href="#s2">尾段</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/rank2/margin.md">Markdown ↗</a></div><div class="source-path">advance/rank2/margin.md</div></div><section lang="zh-CN" data-source="advance/rank2/margin.md"><h1>两份七维构造合用后的统一差距</h1>
+<p>令 <span data-tex="inline">\Delta=(f_{5,7}-s_7)/q</span>，各函数都在 <span data-tex="inline">q</span> 处取值。即使把混合一侧限制到正定高斯矩阵、实解析严格递增且逐点严格小于 <span data-tex="inline">\Phi</span> 的备择，也有</p>
+<div data-tex="display">\Delta(q)&gt;
+\begin{cases}
+ 0.00017 &amp; 0&lt;q\le10^{-7},\\
+ 0.000003 &amp; 10^{-7}&lt;q\le3\cdot10^{-7}.
+\end{cases}</div>
+<p>两个数字都是下界。这里以早期复核稿第 2、15 页为参照，保留其第一组参数，并调整第二组参数及阶梯门槛。使用<a href="advance--rank2--proof.html">本次的展开式</a>和不同区间证书。与复核稿的范围比较见<a href="advance--comparison.html">来源核对</a>。</p>
+<h2 id="s1">有界段</h2>
+<p>采用<a href="advance--rank2--proof.html">固定矩阵证明</a>的记号。<span data-tex="inline">z\le8</span> 时，<span data-tex="inline">q\le3\cdot10^{-7}</span> 已有 <span data-tex="inline">\mathrm{FDR}/q-1&gt;0.000015</span>。若进一步 <span data-tex="inline">q\le10^{-7}</span>，取复核稿参数 <span data-tex="inline">a=9/20,b=1/6,c=1/2</span>，并取 <span data-tex="inline">\operatorname{corr}(Y,T)=0</span>。三个高斯坐标可实现，因为 <span data-tex="inline">a^2+b^2&lt;1</span>。对 <span data-tex="inline">5.549\le z\le8</span> 以同一公式 (3) 和这组参数重新验证，108 个闭区间全部得到 <span data-tex="inline">\mathrm{FDR}/q-1&gt;0.000177</span>。左端的 <span data-tex="inline">7Q(5.549)&gt;10^{-7}</span>。两组参数都可减去 <span data-tex="inline">36q</span> 的全零余量以及 <span data-tex="inline">16q/7</span> 的备择截短代价，恰得所需严格界。</p>
+<h2 id="s2">尾段</h2>
+<p>取 <span data-tex="inline">z\ge8</span>。令 <span data-tex="inline">a=1-32/z^2,\ b=1-54/z^2,\ c=\Phi(-bz+4/z)</span>。取独立标准高斯 <span data-tex="inline">X,Z_1,Z_2</span>，<span data-tex="inline">Y=aX+\sqrt{1-a^2}Z_1</span> 和 <span data-tex="inline">T=bX+\sqrt{1-b^2}Z_2</span>。此时 <span data-tex="inline">\operatorname{corr}(Y,T)=ab\le b</span>，所有真零相关非负。</p>
+<p>写 <span data-tex="inline">x_t=Q^{-1}(ht)</span>。如前用 Mills 界积分可知 <span data-tex="inline">x_7\ge z-2/z</span>，<span data-tex="inline">x_2\ge z-1/z</span>，<span data-tex="inline">x_{1/4}\le z+2/z</span>，故 <span data-tex="inline">c&gt;q</span>。令 <span data-tex="inline">s=\sqrt{54(2-54/64)}</span>。当 <span data-tex="inline">1/4\le t\le2</span> 时，</p>
+<div data-tex="display">\frac{b}{z\sqrt{1-b^2}}\ge\frac{1-54/64}{s},\qquad
+ \left|\frac{b(x_t-z)+4/z}{\sqrt{1-b^2}}\right|\le6/s,\qquad
+ \frac{\phi(x_t)}{Q(x_t)}\le z+3/z\le1.05z .</div>
+<p>第一式用了 <span data-tex="inline">b/\sqrt{1+b}</span> 在当前范围递增。代入<a href="advance--rank2--proof.html">收益积分</a>得相对收益至少</p>
+<div data-tex="display">\frac{(1-54/64)\phi(6/s)(2\log 2-1/4)}{14\cdot1.05s}&gt;0.000457 .</div>
+<p>切换时，高斯尾分位数 <span data-tex="inline">(a x_2-bz+4/z)/\sqrt{1-a^2}</span> 至少为 <span data-tex="inline">25/8</span>。用<a href="advance--critical--seven.html">短证明</a>的每对扣 2 及<a href="advance--rank2--proof.html">二元对角界</a>，三对的正态尾参数至少为 <span data-tex="inline">4,5,5</span>。这来自 <span data-tex="inline">x_7\ge z-2/z</span> 及 <span data-tex="inline">(1-2/z^2)^2\ge1-j/(2z^2)</span>，其中 <span data-tex="inline">j=32,54</span>。加上全零和备择截短余量，相对代价至多</p>
+<div data-tex="display">\tfrac{2}{21}Q(25/8)+4Q(4)+8Q(5)+(36+16/7)7Q(8)&lt;0.000214.</div>
+<p>差额大于 <span data-tex="inline">0.00024</span>。两段都留有严格余量，按<a href="advance--rank2--proof.html">第 6 节</a>对每个水平光滑化和扰动即可。<a href="../advance/rank2/margin.py">程序</a>用 Arb 核对有界段和全部常数，输出见<a href="../advance/rank2/margin.txt">复核日志</a>。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

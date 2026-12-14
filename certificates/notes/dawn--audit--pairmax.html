@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四维两真零的小水平最优构型、唯一相关系数与次项 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　逼近最优时必须对准首秩</a><a class="subitem" href="#s2">2　第三秩判断有误时，其他两种事件只占低阶比例</a><a class="subitem" href="#s3">3　逐样本替换</a><a class="subitem" href="#s4">4　唯一的最优相关系数</a><a class="subitem" href="#s5">5　非整数幂的次项</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/audit/pairmax.md">Markdown ↗</a></div><div class="source-path">dawn/audit/pairmax.md</div></div><section lang="zh-CN" data-source="dawn/audit/pairmax.md"><h1>四维两真零的小水平最优构型、唯一相关系数与次项</h1>
+<p>在<a href="dawn--audit--pairlead.html">两真零首项定理</a>的同一单侧高斯模型下，令 <span data-tex="inline">h=q/4</span>，<span data-tex="inline">z_j=\bar\Phi^{-1}(jh)</span>，<span data-tex="inline">z=z_1</span>，<span data-tex="inline">w=z_4</span>。真零 <span data-tex="inline">P</span> 值写作 <span data-tex="inline">U_i=\bar\Phi(X_i)</span>，<span data-tex="inline">i=1,2</span>，只为方便而将真零高斯坐标反号。两项备择各为自身标准高斯潜变量的非降函数。</p>
+<p><strong>定理。</strong> 存在 <span data-tex="inline">q_0&gt;0</span>，对所有 <span data-tex="inline">0&lt;q&lt;q_0</span>，两真零的最坏 FDR 由下列配置取得，取等必有这一形式，允许交换编号及修改零测集。</p>
+<ol>
+<li>两真零相关为唯一的 <span data-tex="inline">\rho_q\in(-1,0)</span>，其一元确定方程见式 (5)。</li>
+<li>第 <span data-tex="inline">i</span> 项备择的潜变量为 <span data-tex="inline">X_i</span>。在 <span data-tex="inline">U_i\le h</span> 时该备择 <span data-tex="inline">P</span> 值大于 <span data-tex="inline">4h</span>，其余时候属于 <span data-tex="inline">(2h,3h]</span>。</li>
+</ol>
+<p>特别地，可取两个备择各自在上述两段等于 <span data-tex="inline">1,3h</span>。令 <span data-tex="inline">P_{ij}(\rho)=\Pr(U_1\le ih,U_2\le jh)</span>，相关系数为 <span data-tex="inline">\rho</span>。则</p>
+<div data-tex="display">\begin{aligned}
+ f_{2,4}(q)&amp;=\frac{5q}{6}+\frac{J(\rho_q)}6,\\
+ J(\rho)&amp;=P_{11}(\rho)-4P_{13}(\rho)-2P_{14}(\rho)
+            -4P_{34}(\rho)+3P_{44}(\rho).
+ \end{aligned} \tag{1}</div>
+<p>有常数 <span data-tex="inline">p_*,b_*,C_*</span> 满足</p>
+<div data-tex="display">\begin{aligned}
+ \frac1{1+\rho_q}&amp;=p_*+\frac{b_*}{w^2}+O(w^{-4}),\\
+ f_{2,4}(q)&amp;=\frac{5q}{6}+(C_*+o(1))\,\frac{e^{-p_* w^2}}{w^4}.
+ \end{aligned} \tag{2}</div>
+<p>其中 <span data-tex="inline">p_*\approx1.603371064771</span>，<span data-tex="inline">b_*\approx1.747641037508</span>，<span data-tex="inline">C_*\approx0.002813858473</span>，<span data-tex="inline">\rho_q\to-0.376314053576\ldots</span>。常数定义见第 5 节。<strong>此处没有给出 <span data-tex="inline">q_0</span> 的显式数值，不能直接将公式用于固定的 5% 或 10%。</strong></p>
+<h2 id="s1">1　逼近最优时必须对准首秩</h2>
+<p>设某列模型满足 <span data-tex="inline">q\downarrow0</span>、<span data-tex="inline">\mathrm{FDR}\ge5q/6</span>。通过提取子列，下文逐步限制它的结构。令</p>
+<div data-tex="display">A_i=\{U_i\le h\},\quad B_i=\{h&lt;U_i\le2h\},\quad
+ E_i=\{2h&lt;U_i\le3h\},\quad H_i=\{U_i\le4h\}.</div>
+<p>写 <span data-tex="inline">M_l</span>、<span data-tex="inline">C_l</span> 分别为第 <span data-tex="inline">l</span> 个备择通过第 2、第 3 秩的事件，<span data-tex="inline">M=M_1\cup M_2</span>，<span data-tex="inline">C=C_1\cap C_2</span>。记备择潜变量为 <span data-tex="inline">Y_l</span>。单调性给出 <span data-tex="inline">M_l=\{Y_l\le a_l\}</span>、<span data-tex="inline">C_l=\{Y_l\le y_l\}</span>，<span data-tex="inline">a_l\le y_l</span>，允许无穷端点。</p>
+<p>记 <span data-tex="inline">\rho=\operatorname{corr}(X_1,X_2)</span>。必有 <span data-tex="inline">z\arccos\rho\to\infty</span>。否则取有限极限子列，<a href="dawn--audit--pairlead.html">首项证明</a>的 (2) 在两段都是严格不等式。有限盒核验直接用严格比较，<span data-tex="inline">d\ge10</span> 的估计也有严格余量。连同该文 (1)、(3) 给出 <span data-tex="inline">\limsup 6\,\mathrm{FDR}/h&lt;20</span>，矛盾。特别地，<span data-tex="inline">\Pr(H_1\cap H_2)=o(h)</span>。</p>
+<p>再取子列使每个 <span data-tex="inline">z\arccos\operatorname{corr}(X_i,Y_l)</span>、<span data-tex="inline">\bar\Phi(a_l)/h</span> 及 <span data-tex="inline">\bar\Phi(y_l)/h</span> 都有广义极限。<a href="dawn--audit--pairlead.html">首项证明第 2 节</a>用 <span data-tex="inline">D=M</span>。若有某项 <span data-tex="inline">M_l</span> 的缩放夹角对某真零有界且 <span data-tex="inline">\bar\Phi(a_l)/h</span> 有界，则 <span data-tex="inline">\mathbb E[S\mathbf1_M]\le-h+o(h)</span>，其中 <span data-tex="inline">S=\sum_i(\mathbf1_{B_i}-3\mathbf1_{A_i})</span>，与假设矛盾。其余情形有 <span data-tex="inline">\Pr(B_i,M)\le\Pr(A_i,M)+o(h)</span>。由该文 (1) 第二式，必有</p>
+<div data-tex="display">\Pr(A_i,M)+\Pr(B_i,M)=o(h)\qquad(i=1,2).</div>
+<p>这里与下文概率中的逗号表示事件取交集。</p>
+<p>在 <span data-tex="inline">H_i\setminus H_j</span>，<span data-tex="inline">j\ne i</span>，且 <span data-tex="inline">M</span> 不发生的样本上，若 <span data-tex="inline">C</span> 发生则末秩为 3 当且仅当 <span data-tex="inline">U_i\le3h</span>，此时 FDP 为 <span data-tex="inline">1/3</span>。若 <span data-tex="inline">C</span> 不发生，则只有在 <span data-tex="inline">A_i</span> 才能拒绝真零，且此时 FDP 为 1。在 <span data-tex="inline">E_i</span> 和 <span data-tex="inline">H_i\setminus(A_i\cup B_i\cup E_i)</span> 上 <span data-tex="inline">M</span> 不影响真零的拒绝份额。与计分 <span data-tex="inline">\mathbf1_{A_i}+(\mathbf1_{B_i}+\mathbf1_{E_i})/3</span> 比较，排除的交集和 <span data-tex="inline">M</span> 在前两箱成本都是 <span data-tex="inline">o(h)</span>。故</p>
+<div data-tex="display">\Pr(A_i,C)+\Pr(B_i,C^c)=o(h). \tag{3}</div>
+<p>对每个 <span data-tex="inline">i</span> 至少有一个 <span data-tex="inline">l</span> 使 <span data-tex="inline">\Pr(C_l^c\mid A_i)</span> 不趋零，再取子列使其有正极限。由 (3) 必有 <span data-tex="inline">\Pr(C_l^c\mid B_i)\to0</span>。这迫使</p>
+<div data-tex="display">z\arccos\operatorname{corr}(X_i,Y_l)\to0 .</div>
+<p>确实，相关非正时，<span data-tex="inline">C_l^c</span> 在第一箱的条件概率不超过第二箱。相关为正且缩放夹角趋向无穷时，两箱差由<a href="dawn--audit--pairlead.html">首项证明第 2 节</a>的回归估计得到 <span data-tex="inline">o(1)</span>。在缩放夹角趋向有限正数时，若 <span data-tex="inline">\bar\Phi(y_l)/h\to0</span>，第一箱概率也趋零。若该比值趋向正数，有限时由二元尾极限的严格正密度可知第二箱概率有正极限，无穷时第二箱概率趋于 1。</p>
+<p>因此两个真零所选的 <span data-tex="inline">l</span> 互不相同，否则球面角的三角不等式与 <span data-tex="inline">z\arccos\rho\to\infty</span> 矛盾。重新标号为 <span data-tex="inline">l=i</span>。另一备择与该真零的缩放夹角必趋向无穷，故其失败事件在第一箱的条件概率也趋于零。由 (3) 知 <span data-tex="inline">\Pr(C_i^c\mid A_i)\to1</span>。再用缩放夹角为零的尾极限，<span data-tex="inline">C_i^c</span> 对应的分位必须满足</p>
+<div data-tex="display">\bar\Phi(y_i)/h\to1,\qquad z(y_i-z)\to0.</div>
+<p>第二式用正态分位数对对数概率的导数得到。</p>
+<h2 id="s2">2　第三秩判断有误时，其他两种事件只占低阶比例</h2>
+<p>令 <span data-tex="inline">D_i=A_i\triangle C_i^c</span>，<span data-tex="inline">e_i=\Pr(D_i)</span>。对 <span data-tex="inline">i\ne j</span> 证明</p>
+<div data-tex="display">\Pr\!\left(D_i\cap
+    \big((A_i\cup B_i)^c\cup H_j\cup (B_i\cap M_j)\big)\right)=o(e_i).
+ \tag{4}</div>
+<p>若 <span data-tex="inline">e_i=0</span>，左侧也为零，按零处理。这里的相对误差对 <span data-tex="inline">e_i</span> 趋零的速率没有要求。</p>
+<p>以 <span data-tex="inline">X_i</span> 为锚点，表示 <span data-tex="inline">Y_i=rX_i+sE</span>，<span data-tex="inline">r=\operatorname{corr}(X_i,Y_i)\to1</span>，<span data-tex="inline">s=\sqrt{1-r^2}</span>。<span data-tex="inline">E</span> 是标准正态且独立于 <span data-tex="inline">X_i</span>，<span data-tex="inline">s=0</span> 时另补一个独立标准正态。令 <span data-tex="inline">v=y_i-rz</span>，<span data-tex="inline">b=|v|+s</span>。由第 1 节 <span data-tex="inline">zb\to0</span>。给定所有回归残差，<span data-tex="inline">D_i</span> 对应 <span data-tex="inline">X_i</span> 在 <span data-tex="inline">z</span> 与 <span data-tex="inline">z+(v-sE)/r</span> 之间。该区间的高斯概率至多为</p>
+<div data-tex="display">C\phi(z)b(1+|E|)e^{1+|E|}.</div>
+<p>这是因为区间长度至多 <span data-tex="inline">2b(1+|E|)</span>，且 <span data-tex="inline">\phi(z+x)/\phi(z)\le e^{z|x|}</span>。同时 <span data-tex="inline">e_i\ge c\phi(z)b</span>，只须将 <span data-tex="inline">E</span> 限在与 <span data-tex="inline">v</span> 反号的 <span data-tex="inline">[1,2]</span> 或 <span data-tex="inline">[-2,-1]</span>，<span data-tex="inline">v=0</span> 时任选，区间长度至少为 <span data-tex="inline">b</span>，密度至少为 <span data-tex="inline">\phi(z)/2</span>。因此对任意概率趋零的残差事件，其与 <span data-tex="inline">D_i</span> 的交的概率均为 <span data-tex="inline">o(e_i)</span>，不要求残差间独立。也可先只看 <span data-tex="inline">|E|\le B</span>，再让固定 <span data-tex="inline">B</span> 趋于无穷，所舍部分的相对成本趋零。</p>
+<p>固定 <span data-tex="inline">B</span> 后，在 <span data-tex="inline">D_i</span> 内 <span data-tex="inline">|X_i-z|=o(1/z)</span>，故必在 <span data-tex="inline">A_i\cup B_i</span>。若此时 <span data-tex="inline">H_j</span> 发生，<span data-tex="inline">X_j</span> 的标准化残差必超过趋于无穷的门槛。对 <span data-tex="inline">\rho\le0</span> 可用 <span data-tex="inline">z_4</span> 作下界，完全反向则不可能发生。对 <span data-tex="inline">\rho&gt;0</span>，门槛至少为</p>
+<div data-tex="display">z\sqrt{\frac{1-\rho}{1+\rho}}
+   -O\!\left(\frac1{z\sqrt{1-\rho^2}}\right)\longrightarrow\infty</div>
+<p>因为缩放夹角趋于无穷，且 <span data-tex="inline">z-z_4=O(1/z)</span>。</p>
+<p>最后，写 <span data-tex="inline">r'=\operatorname{corr}(Y_j,X_i)</span>。在 <span data-tex="inline">B_i</span> 内，<span data-tex="inline">M_j</span> 的条件概率一致趋零。若 <span data-tex="inline">r'\le0</span>，它随 <span data-tex="inline">X_i</span> 非降，故不超过 <span data-tex="inline">\Pr(M_j\mid A_i)=o(1)</span>。若 <span data-tex="inline">r'&gt;0</span>，则 <span data-tex="inline">z\sqrt{1-(r')^2}\to\infty</span>，因 <span data-tex="inline">Y_j</span> 与 <span data-tex="inline">X_i</span> 的缩放夹角趋于无穷。在 <span data-tex="inline">X_i=\bar\Phi^{-1}(h/2)</span> 处的条件概率至多为 <span data-tex="inline">2\Pr(M_j\mid A_i)=o(1)</span>，由单调性在 <span data-tex="inline">U_i\in[h/2,h]</span> 上积分即可。将 <span data-tex="inline">X_i</span> 移到 <span data-tex="inline">B_i</span> 内任一点，移动距离 <span data-tex="inline">O(1/z)</span>，所引起的条件概率变化为 <span data-tex="inline">o(1)</span>。故在 <span data-tex="inline">B_i</span> 内，<span data-tex="inline">M_j</span> 发生要求 <span data-tex="inline">Y_j</span> 的标准化残差落在一个概率趋零的固定下尾中，退化时事件为空。应用本节前述残差估计即得 (4)。</p>
+<h2 id="s3">3　逐样本替换</h2>
+<p>保持真零不动，将第 <span data-tex="inline">i</span> 项备择改成 <span data-tex="inline">A_i</span> 上取 1、其余取 <span data-tex="inline">3h</span>，称为基准配置。若两项均无错位 <span data-tex="inline">D_i</span>，原 FDP 不超过基准配置的 FDP。这是固定两个第三秩状态后，对其余门槛枚举的<a href="../dawn/audit/pairmax.py">有限不等式</a>，不依赖其他门槛的分布。</p>
+<p>若至少一项错位，排除 (4) 左侧的两个事件。此时恰一项 <span data-tex="inline">i</span> 错位，它属于 <span data-tex="inline">A_i\cup B_i</span>，另一项 <span data-tex="inline">j</span> 在 <span data-tex="inline">H_j</span> 之外，且 <span data-tex="inline">C_j</span> 发生。</p>
+<ul>
+<li>若在 <span data-tex="inline">A_i</span>，则 <span data-tex="inline">C_i</span> 也发生，原末秩为 3，原 FDP 比基准低 <span data-tex="inline">2/3</span>。</li>
+<li>若在 <span data-tex="inline">B_i</span>，则 <span data-tex="inline">C_i</span> 不发生，故 <span data-tex="inline">M_i</span> 也不发生。由排除条件 <span data-tex="inline">M_j</span> 不发生。原样本无法拒绝真零，比基准低 <span data-tex="inline">1/3</span>。</li>
+</ul>
+<p>两个错位事件的并的概率至少为 <span data-tex="inline">(e_1+e_2)/2</span>。排除项概率为 <span data-tex="inline">o(e_1+e_2)</span>，FDP 始终在 <span data-tex="inline">[0,1]</span> 内。故一旦 <span data-tex="inline">e_1+e_2&gt;0</span>，在上述子列充分靠后处原 FDR 严格劣于基准。</p>
+<p>对每个 <span data-tex="inline">q</span>，用有限秩的单调切点和相关阵参数化，允许切点为无穷并允许奇异相关阵，参数域紧。所有门槛比较的概率连续，因为边缘高斯无原子，故存在最大值。将前述论证用于任一趋零序列的最大化配置，<a href="dawn--audit--pairlead.html">首项证明的下界</a>保证其 FDR 至少为 <span data-tex="inline">5q/6</span>。若任意小的 <span data-tex="inline">q</span> 仍有一个最大化配置不满足任一种配对的 <span data-tex="inline">e_1=e_2=0</span>，取这样的序列和前述子列即矛盾。因此对充分小的所有 <span data-tex="inline">q</span>，最大值可用基准配置求出，且任何取等配置经过配对都有 <span data-tex="inline">C_i^c=A_i</span> 几乎处处。这也迫使 <span data-tex="inline">Y_i=X_i</span>，因为非完全正相关的两个标准高斯的非平凡上半空间事件不可能几乎处处相同。</p>
+<h2 id="s4">4　唯一的最优相关系数</h2>
+<p>在基准配置上，从 <span data-tex="inline">6\,\mathrm{FDP}</span> 扣去<a href="dawn--audit--pairlead.html">首项证明</a>的基本分 <span data-tex="inline">b''_{b_1}+b''_{b_2}</span>，得到第 5 行、列均为零的价格表，左上角为</p>
+<div data-tex="display">W_*=\begin{pmatrix}
+ -6&amp;-4&amp;-4&amp;0\\
+ -4&amp;-1&amp;-1&amp;1\\
+ -4&amp;-1&amp;-1&amp;1\\
+ 0&amp;1&amp;1&amp;3
+ \end{pmatrix}.</div>
+<p>展开矩形后向差分即得 (1) 的 <span data-tex="inline">J</span>。若 <span data-tex="inline">\rho\ge0</span>，记 <span data-tex="inline">p_{ij}=\Pr(b_1=i,b_2=j)</span>。<a href="dawn--audit--fewer.html">等长箱的同入概率</a>给出 <span data-tex="inline">p_{44}\le p_{11}</span> 及 <span data-tex="inline">2p_{i4}\le p_{ii}+p_{44}</span>，故 <span data-tex="inline">J\le-6p_{11}+5p_{44}&lt;0</span>。而 <span data-tex="inline">\rho=-1</span> 时 <span data-tex="inline">J=0</span>。</p>
+<p>对 <span data-tex="inline">-1&lt;\rho&lt;0</span> 取 <span data-tex="inline">p=1/(1+\rho)&gt;1</span>。以下求和符号均用 (1) 的五对下标及其系数 <span data-tex="inline">c_{ij}</span>。写</p>
+<div data-tex="display">A_{ij}=(z_i+z_j)^2/4-w^2,\qquad B_{ij}=(z_i-z_j)^2/4,\qquad
+ D_q(p)=\sum c_{ij}\exp[-p A_{ij}-p B_{ij}/(2p-1)].</div>
+<p>则唯一的最优相关系数由下式确定，</p>
+<div data-tex="display">\boxed{D_q(p_q)=0,\qquad \rho_q=1/p_q-1.} \tag{5}</div>
+<p>事实上，Plackett 导数公式给出</p>
+<div data-tex="display">\frac{d}{dp}J(1/p-1)=
+ -\frac{e^{-p w^2}}{2\pi p\sqrt{2p-1}}D_q(p).</div>
+<p>写 <span data-tex="inline">r_i=\phi(z_i)/\phi(w)</span>，有 <span data-tex="inline">i/4\le r_i\le1</span>，因为正态风险率递增。于是 <span data-tex="inline">D_q(1)=r_1^2-4r_1r_3-2r_1-4r_3+3&lt;0</span>，无穷处极限为 3。</p>
+<p>每个指数项的对数导数为 <span data-tex="inline">-A_{ij}+B_{ij}/(2p-1)^2\le-(z_i z_j-w^2)</span>。在 <span data-tex="inline">D_q</span> 中唯一可能贡献负导数的项是 <span data-tex="inline">11</span>。<span data-tex="inline">13</span> 的指数项至少和 <span data-tex="inline">11</span> 一样大，因为 <span data-tex="inline">A_{13}+B_{13}\le A_{11}</span>。又 <span data-tex="inline">4(z_1 z_3-w^2)&gt;z_1^2-w^2</span>，用 <span data-tex="inline">z_3\ge w</span> 和充分小水平下的 <span data-tex="inline">z_1&lt;3w</span> 即可。故 <span data-tex="inline">D_q'(p)&gt;0</span>，(5) 给出唯一最大点，且 <span data-tex="inline">J(\rho_q)&gt;0</span>。</p>
+<p>由于 <span data-tex="inline">\rho_q</span> 严格介于 <span data-tex="inline">-1</span> 和零，真零的联合密度处处为正。若最大值配置在第三秩已对准，但某个 <span data-tex="inline">M_i</span> 有正概率，则在 <span data-tex="inline">M_i\cap H_i^c\cap A_j</span> 上原 FDP 严格降低。该事件有正概率，因为 <span data-tex="inline">M_i</span> 是 <span data-tex="inline">X_i</span> 的非空下半直线。若某个备择能在 <span data-tex="inline">A_i</span> 的正概率子集上通过第 4 秩，与 <span data-tex="inline">B_j</span> 相交时原 FDP 从 <span data-tex="inline">2/3</span> 降至 <span data-tex="inline">1/2</span>，也有正概率。结合第 3 节无错位时的逐点比较，即得定理所列全部取等条件。</p>
+<h2 id="s5">5　非整数幂的次项</h2>
+<p>记 <span data-tex="inline">\ell_i=\log(4/i)</span>，<span data-tex="inline">s_{ij}=\ell_i+\ell_j</span>，<span data-tex="inline">d_{ij}=(\ell_i-\ell_j)^2/4</span>。正态尾的 Mills 展开给出</p>
+<div data-tex="display">z_i=w+\ell_i/w-(\ell_i+\ell_i^2/2)/w^3+O(w^{-5}).</div>
+<p>例如在 <span data-tex="inline">\ell_i=\int_w^{z_i}\phi(v)/\bar\Phi(v)\,dv</span> 中代入 <span data-tex="inline">\phi(v)/\bar\Phi(v)=v+1/v+O(v^{-3})</span> 逐次比较即可。因此</p>
+<div data-tex="display">A_{ij}=s_{ij}-(s_{ij}+d_{ij})/w^2+O(w^{-4}),
+ \qquad B_{ij}=d_{ij}/w^2+O(w^{-4}).</div>
+<p>在 <span data-tex="inline">p\ge1</span> 的任意紧区间有 <span data-tex="inline">D_q(p)=D_0(p)+D_1(p)/w^2+O(w^{-4})</span>，其中</p>
+<div data-tex="display">\begin{aligned}
+ D_0(p)&amp;=3+16^{-p}-4(3/16)^p-2(1/4)^p-4(3/4)^p,\\
+ D_1(p)&amp;=\sum c_{ij}e^{-p s_{ij}}
+ \{p s_{ij}+(p-p/(2p-1))d_{ij}\}.
+ \end{aligned}</div>
+<p>对 <span data-tex="inline">p\ge1</span>，<span data-tex="inline">D_0</span> 导数严格为正，因为 <span data-tex="inline">4\log(16/3)&gt;\log16</span> 且 <span data-tex="inline">(3/16)^p\ge16^{-p}</span>。在 1、2 处异号。令 <span data-tex="inline">p_*</span> 为其唯一零点，<span data-tex="inline">b_*=-D_1(p_*)/D_0'(p_*)</span>。由 (5) 与展开即得 (2) 的第一式。</p>
+<p>将 <span data-tex="inline">J</span> 的导数从 <span data-tex="inline">p_q</span> 积到无穷，换元 <span data-tex="inline">p=p_q+x/w^2</span>。对固定 <span data-tex="inline">x\ge0</span>，<span data-tex="inline">w^2D_q(p_q+x/w^2)\to xD_0'(p_*)</span>，且绝对值至多为 <span data-tex="inline">Cx</span>，因为全部 <span data-tex="inline">p\ge1</span> 上导数一致有界。因此支配收敛和 <span data-tex="inline">\int_0^\infty x e^{-x}dx=1</span> 证明 (2) 的第二式，其中</p>
+<div data-tex="display">C_*=\frac{D_0'(p_*)e^{-b_*}}{12\pi p_*\sqrt{2p_*-1}} .</div>
+<p><a href="../dawn/audit/pairmax.py">独立复算程序</a>枚举箱号、核对矩形系数，用 144 位 Arb 和 96 次有理二分检查三个常数及相关极限。<a href="../dawn/audit/pairmax.log">运行记录</a>附在本目录。复算时在本目录执行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B pairmax.py
+</code></pre>
+<p>本结果依赖<a href="dawn--audit--pairlead.html">两真零首项证明</a>的区间核验。尚未作端到端形式化、专门的完整文献优先权核查或外部同行评审。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

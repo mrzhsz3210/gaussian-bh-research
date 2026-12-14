@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>一个双副本项和三个单项的联合上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　路径证书</a><a class="subitem" href="#s2">2　只依赖两个备择的双副本上界</a><a class="subitem" href="#s3">3　按共同上界分组</a><a class="subitem" href="#s4">4　细分原距离格</a><a class="subitem" href="#s5">5　结果</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/hub.md">Markdown ↗</a></div><div class="source-path">night/six/hub.md</div></div><section lang="zh-CN" data-source="night/six/hub.md"><h1>一个双副本项和三个单项的联合上界</h1>
+<p>这里使用<a href="night--six--leaves.html">三单项</a>、<a href="night--six--radial.html">最近距离分析</a>及<a href="night--paths--proof.html">近对核验</a>的符号。输入为 <a href="../night/paths/after_single.csv">551 个旧距离格</a>。在每个格中可以任选一个真零为中心，重标成 1，其余三个为单项。这里的“中心”只指定在不等式中使用哪一项，不要求它是某个几何中心。</p>
+<h2 id="s1">1　路径证书</h2>
+<p>记 <span data-tex="inline">J_i</span> 为<a href="night--six--repeats.html">双副本积分</a>，<span data-tex="inline">R_i=\mathbb E J_i-2</span>。给定非负整数 <span data-tex="inline">u</span> 和正整数 <span data-tex="inline">k</span>，取 <span data-tex="inline">\delta=u/4,\nu=k/4</span>。每行<a href="../night/six/hubprices.csv">系数表</a>前两个数是 <span data-tex="inline">u,k</span>。后 138 个整数定义<a href="night--six--independent.html">六边定价</a>的 <span data-tex="inline">P</span>。逐路径验证</p>
+<div data-tex="display">I-\frac{\delta}2 J_1-\nu\sum_{i=2}^4 I_i
+ \le \left(\frac{11}6-\delta\right)w_1+\frac{11}6(1-\nu)
+      \sum_{i=2}^4 w_i+P(w).
+ \tag{1}</div>
+<p>这里允许 <span data-tex="inline">\delta&gt;1</span>。这是路径上界的系数，不要求解释为概率。令 <span data-tex="inline">H</span> 为六条边定价期望之和的上界，则</p>
+<div data-tex="display">\mathbb E I-6\le\frac43-\frac52\nu+\frac\delta2 R_1
+               +\nu\sum_{i=2}^4G_i+H.
+ \tag{2}</div>
+<p><a href="../night/six/independent.py">路径程序</a>对每组系数的全部 3729 个顶点以及 24 种标签排列核验 (1)。<span data-tex="inline">u=0</span> 时用原来的<a href="night--six--leaves.html">三单项算法</a>。当 <span data-tex="inline">u&gt;0</span> 时，将分段收益乘 480。设 <span data-tex="inline">D_0</span> 为权重公分母，扣除</p>
+<div data-tex="display">D_0\left[(880-220k)\sum_iw_i+(220k-120u)w_1\right].</div>
+<p>各边基函数以 <span data-tex="inline">60D_0</span> 计，乘系数后再乘 8。比较前路径收益乘 <span data-tex="inline">10^6</span>。这些整数比较与六边定价的数值范围相同。</p>
+<h2 id="s2">2　只依赖两个备择的双副本上界</h2>
+<p>给定一个真零锚点，设到两反向备择的距离为 <span data-tex="inline">s_1,s_2</span>，备择之间的距离为 <span data-tex="inline">T</span>。记 <span data-tex="inline">Y_\ell=c_{3\ell}W_\ell,\ X_\ell=c_{4\ell}W_\ell</span>，有 <span data-tex="inline">X_\ell\le Y_\ell</span>。令 <span data-tex="inline">v=\max(X_1,X_2)</span>，<span data-tex="inline">w=\min(v,Y_1,Y_2)</span>，<span data-tex="inline">Z=\min(Y_1,Y_2)</span>。由<a href="night--six--repeats.html">副本公式</a>有</p>
+<div data-tex="display">\begin{aligned}
+ R_i&amp;=2\mathbb E[\phi_{23}(w)+\phi_{34}(v)]\\
+ &amp;\le \frac13\mathbb E\min(2,Z)
+       +\frac16\mathbb E\min(3,\max(Y_1,Y_2))\\
+ &amp;\le \frac16\mathbb E\left[\min(3,Y_1)+\min(3,Y_2)+\min(2,Z)\right].
+\end{aligned}</div>
+<p>最后一步用 <span data-tex="inline">\min(3,\max(Y_1,Y_2))=\min(3,Y_1)+\min(3,Y_2)-\min(3,Z)</span>。</p>
+<p>前两项各为 <span data-tex="inline">\frac12D(s_\ell,\log(c_{3\ell}/3))</span>。最后一项可以分别用 <span data-tex="inline">\frac13D(s_\ell,\log(c_{3\ell}/2))</span> 和 <span data-tex="inline">\frac16\mathbb E Z</span> 控制。若两秩 3 切点系数都是有限正数 <span data-tex="inline">c_1,c_2</span>，倾斜后有</p>
+<div data-tex="display">\mathbb E Z=c_1\Phi\left(\frac{\log(c_2/c_1)}T-\frac T2\right)
+             +c_2\Phi\left(\frac{\log(c_1/c_2)}T-\frac T2\right).</div>
+<p>确切地说，用 <span data-tex="inline">W_1</span> 倾斜后 <span data-tex="inline">\log(W_2/W_1)</span> 的均值为 <span data-tex="inline">-T^2/2</span>，方差为 <span data-tex="inline">T^2</span>。交换两者也成立。右侧与真零锚点无关，随两系数增加而增加，随 <span data-tex="inline">T</span> 增加而减小。后一个结论也可由 <span data-tex="inline">\mathbb E Z=c_1D(T,\log(c_2/c_1))</span> 得到。<span data-tex="inline">T=0</span> 时取较小系数。当一个系数没有有限上端时，可用另一个系数的上端代替该期望。两者都没有有限上端时只用 <span data-tex="inline">\min(2,Z)\le2</span>。以上所有上界都可在秩 3 切点类别上端取值。</p>
+<p>再与<a href="night--six--repeats.html">双副本投影</a>中离轴层积分上界及两距离格的分段函数上界取最小值。所得上界只随距离下界和投影有效标准差下界增加而降低。现将所有距离乘 20，设轴面板下端为 <span data-tex="inline">T_0</span>。任取锚点，把它沿垂线移至轴上再截到线段内，则两端距离都不增加；离轴有效标准差可放宽到零高度时的值。若原点投影在线段外，截到端点时投影有效标准差下界为零，仍然有效。将轴上两距离非负地缩短至和为 <span data-tex="inline">T_0</span>，仍可用缩短后的两端距离和调和斜率作下界。故 <span data-tex="inline">T_0&gt;0</span> 时用</p>
+<div data-tex="display">i=0,\ldots,T_0-1,\qquad j=T_0-1-i</div>
+<p>枚举两距离下界即可。若 <span data-tex="inline">T_0=0</span>，取 <span data-tex="inline">i=j=0</span>。在调和斜率中用这两个下端，查单项表时把距离格号截到 120。对所有位置取最大，得到一个适用于任意锚点的共同双副本上界 <span data-tex="inline">V</span>。</p>
+<h2 id="s3">3　按共同上界分组</h2>
+<p>用<a href="night--six--radial.html">最近距离分析</a>的切点类别、轴向面板和单项分数，外部截断改为 80。面板和切点类别是四个真零共用的，因此上一步算出的 <span data-tex="inline">V</span> 也对四个中心的选法共用。以百万分之一为整数单位，令</p>
+<div data-tex="display">m=\min\left(116,\left\lfloor \frac{10^6 V}{10000}\right\rfloor\right).</div>
+<p>由于原始双副本增益至多 <span data-tex="inline">2/3+1/2=7/6</span>，即使在最后一档，任意 <span data-tex="inline">R_i</span> 也不超过 <span data-tex="inline">(m+1)/100</span>。对每档同时求任意三个单项之和的上界 <span data-tex="inline">U_m</span>，允许该档保留更高档的组合。</p>
+<p><a href="../night/six/hub.cpp">整数几何程序</a>按<a href="night--six--leaves.html">三单项算法</a>选取三个格。三条边分别使用下端</p>
+<div data-tex="display">(30,36,40,44,50,55,62,70,80,90).</div>
+<p>若有任一边更短，改用 <span data-tex="inline">5/2</span>。表中固定档内的上界对三条边的格号逐个非增，对三边排列对称。每次更新某档某三元组时，将所有不大于本档的档位和逐坐标不大于该三元组的下端一并更新。已有上界高于当前三项之和时，无需再向下更新。初始统一上界 <span data-tex="inline">1.39</span> 用于截断搜索，所有较小上界均放宽到该值。</p>
+<h2 id="s4">4　细分原距离格</h2>
+<p><a href="../night/six/fineprice.py">核算程序</a>将每条边的可用下端细分为</p>
+<div data-tex="display">(0,6,12,16,20,23,26,28,30,33,36,38,40,42,44,47,50,53,55,58,62,66,70,75,80,85,90).</div>
+<p>最后一个区间的上端为无穷。每个子区间的单边期望上界按<a href="night--six--independent.html">六边定价</a>在两端取较大值。程序对每个 <span data-tex="inline">\mathbb E B_t</span> 用 Arb 计算并包围至 <span data-tex="inline">10^{-9}</span>，每个正系数使用上端，每个负系数使用下端。以 <span data-tex="inline">10^{-6}</span> 为单位，乘积绝对值之和至多 <span data-tex="inline">12\cdot10^7(10^9+1)</span>，在带符号 64 位整数范围内。每条边最终向上取整。</p>
+<p>对每个子格，若三角不等式或托勒密不等式不可能成立，则直接排除。检验时使用左侧距离下端及右侧距离上端。源码中的 5000 只表示无穷上端。有限下端至多为 90，子区间的上端至少为 6，因此所有含 5000 的右侧项都已大于可能的左侧。单边期望在无穷端取零。</p>
+<p>对其余子格，在每个 <span data-tex="inline">m=0,\ldots,116</span> 上分别允许选择不同的路径系数和标签排列。令 <span data-tex="inline">C</span> 为六条边的期望费用之和上界，<span data-tex="inline">S</span> 为对应的三项表值，均以百万分之一为单位。只要每一档都可使</p>
+<div data-tex="display">(32-15k)10^6+3u(m+1)10000+6kS+24C&lt;0,</div>
+<p>即由 (2) 得严格负上界，分母为 <span data-tex="inline">24\cdot 10^6</span>。选择中心可以随 <span data-tex="inline">m</span> 变化，理由是同一分面的各个中心都可用共同上界 <span data-tex="inline">V</span>。对实际的 <span data-tex="inline">m</span> 只用到其中一条不等式。</p>
+<p>若尚不能通过，就将所跨细分格数最多的一边在中间断点一分为二，两个闭区间都必须通过。某边的上下端已相邻时不再细分该边。每个旧格尝试次数限制为 512，任何未完成的旧格均保留。这一限制只影响排除数量。</p>
+<h2 id="s5">5　结果</h2>
+<p><a href="../night/six/hub.txt">几何核验日志</a>显示 117000 个格档组合的上界在 1390000 至 1915636 之间。<a href="../night/six/hubcheck.txt">路径和区间核验日志</a>显示全部 42 行价格通过，679 个实际参与判定的子格共同排除 195 个旧格。最大上界为 <span data-tex="inline">-568/24000000</span>。程序还逐行遍历 24 种标签，与分组加速后的逐格上界核对相同。独立路径程序见<a href="night--six--state.html">第三秩分档附录 B</a>。<a href="../night/six/after_hub.csv">剩余表</a>含 356 个旧格，按最短格号 0 至 4 依次为 5、0、3、63、285 个。</p>
+<p>本目录用 Python 3.11 运行 <code>py -3.11 -B -u hub.py</code> 可复核上述两份日志对应的计算。程序重制球算术表，调用 g++ 以 <code>-ftrapv</code> 编译，完成几何、路径、子区间及已有剩余表的比较，无需预存的二进制几何表。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

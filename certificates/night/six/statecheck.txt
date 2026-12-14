@@ -1,0 +1,84 @@
+rank 3 fee 0 /8 singleton 0 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 6
+rank 3 fee 0 /8 singleton 3 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 0 /8 singleton 0 /4 leaves 7 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 0 /8 singleton 4 /4 leaves 8 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 2
+rank 3 fee 0 /8 singleton 0 /4 leaves 9 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 8
+rank 3 fee 0 /8 singleton 0 /4 leaves 12 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 1 /8 singleton 3 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 1 /8 singleton 4 /4 leaves 8 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 3
+rank 3 fee 1 /8 singleton 0 /4 leaves 9 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 9
+rank 3 fee 2 /8 singleton 3 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 2
+rank 3 fee 2 /8 singleton 4 /4 leaves 8 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 5
+rank 3 fee 2 /8 singleton 0 /4 leaves 9 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 8
+rank 3 fee 3 /8 singleton 0 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 3 /8 singleton 3 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 2
+rank 3 fee 3 /8 singleton 0 /4 leaves 7 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 2
+rank 3 fee 3 /8 singleton 4 /4 leaves 8 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 3
+rank 3 fee 3 /8 singleton 0 /4 leaves 9 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 3 /8 singleton 0 /4 leaves 12 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 4 /8 singleton 0 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 2
+rank 3 fee 4 /8 singleton 3 /4 leaves 6 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 2
+rank 3 fee 4 /8 singleton 4 /4 leaves 8 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 4 /8 singleton 0 /4 leaves 9 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 2
+rank 3 fee 5 /8 singleton 0 /4 leaves 7 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 5 /8 singleton 4 /4 leaves 8 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 5 /8 singleton 0 /4 leaves 12 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 6 /8 singleton 4 /4 leaves 8 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+rank 3 fee 6 /8 singleton 0 /4 leaves 9 /12
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+PASS direct comparison over all 24 labellings
+PASS 69 rows 963 verified subboxes 315 excluded largest upper margin -1180 / 24000000
+remaining 3 [0 0 0 0 3]

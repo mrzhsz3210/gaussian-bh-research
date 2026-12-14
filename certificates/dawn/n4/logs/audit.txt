@@ -1,0 +1,28 @@
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+PASS wide triple bounds 6 boxes 995234 depth 4096 minimum raw gap 4516509
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+PASS wide gate bounds 2245 boxes 34304762 depth 8192 minimum raw gap 1070514
+finite paired AA bound 72161/1440000
+finite paired BB bound 3383/67500
+finite paired CC bound 7217/144000
+finite paired AB bound 216503/4320000
+finite paired AC bound 8019/160000
+finite paired BC bound 18043/360000
+PASS paired triple bounds 24 boxes 264207 depth 2048 minimum raw gap 172128271
+finite paired AA bound 72161/1440000
+finite paired BB bound 3383/67500
+finite paired CC bound 7217/144000
+finite paired AB bound 216503/4320000
+finite paired AC bound 8019/160000
+finite paired BC bound 18043/360000
+PASS paired gate bounds 7018 boxes 45601111 depth 2048 minimum raw gap 938439

@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维临界特征值的精细估计与组间相关定位 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结果</a><a class="subitem" href="#s2">2　单组锐下界</a><a class="subitem" href="#s3">3　两组同时入尾时的误差</a><a class="subitem" href="#s4">4　锁定组间相关</a><a class="subitem" href="#s5">5　消除一次额外的 z</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../dawn/audit/sixwindow.md">Markdown ↗</a></div><div class="source-path">dawn/audit/sixwindow.md</div></div><section lang="zh-CN" data-source="dawn/audit/sixwindow.md"><h1>六维临界特征值的精细估计与组间相关定位</h1>
+<p>沿用<a href="dawn--audit--sixnoise.html">六维谱下界定理</a>记号，<span data-tex="inline">q\downarrow0</span>，<span data-tex="inline">h=q/6</span>，<span data-tex="inline">a_j=\Phi^{-1}(jh)</span>，<span data-tex="inline">z=-a_1</span>，<span data-tex="inline">w=-a_6</span>，<span data-tex="inline">\sigma=\sqrt\lambda</span>，<span data-tex="inline">b=\sigma z</span>。记</p>
+<div data-tex="display">d=\frac{M(q,0)-q}{q}&gt;0,\qquad
+ \rho_q=\arg\max_\rho E_q(\rho).</div>
+<p>由<a href="night--optimal.html">无约束一参数分析</a>，<span data-tex="inline">z\sim w</span>，
+<span data-tex="inline">d\asymp w^{-3}\exp[-(p_*-1/2)w^2]</span>，其中 <span data-tex="inline">p_*=1.49420739\ldots</span>。</p>
+<h2 id="s1">1　结果</h2>
+<p>本篇给出在</p>
+<div data-tex="display">0&lt;b,\qquad b z^3\longrightarrow0 \tag{1}</div>
+<p>下的统一估计。该范围含<a href="dawn--audit--sixnoise.html">前文临界值</a>两侧任意固定倍数，且允许比临界值大任意固定对数幂倍的噪声。</p>
+<p>令 <span data-tex="inline">X,X',Z</span> 为三个等相关 <span data-tex="inline">1-\sigma^2</span> 的标准正态。定义</p>
+<div data-tex="display">\begin{aligned}
+ Q_0(t)&amp;=3h+\tfrac12\Phi(t)
+ -\Pr(X,X'\le a_2,\ Z\le t)
+ -\tfrac12\Pr(X,X'\le a_4),\\
+ t_0&amp;=\arg\min_{t\in\mathbb R} Q_0(t),\qquad Q_0=Q_0(t_0).
+ \end{aligned}</div>
+<p>三元和二元概率均可条件于共同的一个标准正态而用一维积分计算。</p>
+<p><strong>定理。</strong> 在 (1) 下，</p>
+<div data-tex="display">\boxed{\displaystyle M(q,\lambda)=M(q,0)-2Q_0+O(q b z^2 d).} \tag{2}</div>
+<p>对任一最优配置，按前文的两组三元组重新标号。组内任一相关系数 <span data-tex="inline">r</span>、该组的反号备择切点 <span data-tex="inline">t_i=\Phi^{-1}(\Pr(A_i&gt;4h))</span> 以及任意两个跨组坐标的相关系数 <span data-tex="inline">\rho</span> 满足</p>
+<div data-tex="display">0\le1-\lambda-r=O(\lambda z^2 d),\qquad
+ t_i=t_0+O(\sigma z\sqrt d),\qquad
+ \rho=\rho_q+O(\sqrt b/z).
+ \tag{3}</div>
+<p>这里仍以反号后的备择潜变量计相关。</p>
+<p>令 <span data-tex="inline">D_*=\mathbb E|\max(G_1,G_2)-G_3-m_*|</span>，用<a href="dawn--audit--sixnoise.html">前文</a>定义的独立标准正态及中位数。置</p>
+<div data-tex="display">\mathcal T(q)=
+ \frac{\phi(a_2)+\phi(a_4)}{\sqrt\pi}+\phi(a_2)D_* .</div>
+<p>则标称水平的唯一交点有下列更精确的表示，</p>
+<div data-tex="display">\boxed{\displaystyle
+ \lambda_*(q)=
+ \left(\frac{M(q,0)-q}{\mathcal T(q)}\right)^2
+ [1+O(z^2 d)].} \tag{4}</div>
+<p>相比只取首项，这里保留了 <span data-tex="inline">\phi(a_2),\phi(a_4)</span> 及无约束一参数最大值对 <span data-tex="inline">q</span> 的依赖。因 <span data-tex="inline">z^2 d</span> 比 <span data-tex="inline">1/\log(1/q)</span> 的任意正幂都小，(4) 给出相应精度的近似。此处的 <span data-tex="inline">O</span> 常数未数值化，不构成固定水平的区间证书。</p>
+<h2 id="s2">2　单组锐下界</h2>
+<p>记 <span data-tex="inline">I_i,I'_i,J_i,J'_i,D_i</span> 为<a href="dawn--audit--sixnoise.html">前文第 2 节</a>的五个指示量。该文的准确损失可以展开为</p>
+<div data-tex="display">Q_i=\frac{I_i+I'_i+J_i+J'_i}{4}
+       +D_i/2-I_i I'_i D_i-J_iJ'_i/2 . \tag{5}</div>
+<p>因 <span data-tex="inline">\operatorname{Corr}\succeq\sigma^2 I</span>，每个非对角相关最多为 <span data-tex="inline">1-\sigma^2</span>。将本组三元边际沿线段插值到该等相关阵，(5) 的期望只会下降，因为两个矩形概率对相关的偏导非负，其他项不变。故 <span data-tex="inline">\mathbb E Q_i\ge Q_0(t_i)</span>。</p>
+<p>设 <span data-tex="inline">P(t)=\Pr(X,X'\le a_2\mid Z=t)</span>，则 <span data-tex="inline">Q_0'(t)=\phi(t)(1/2-P(t))</span>，<span data-tex="inline">P</span> 从 1 严格下降到 0。给定 <span data-tex="inline">Z=t</span> 时，</p>
+<div data-tex="display">(X,X')=(1-\sigma^2)t(1,1)+
+ \sigma\big(G_1+\sqrt{1-\sigma^2}\,G_3,\,
+             G_2+\sqrt{1-\sigma^2}\,G_3\big).</div>
+<p>在 <span data-tex="inline">t=a_2+\sigma u</span>、<span data-tex="inline">u</span> 有界时，<span data-tex="inline">P</span> 关于 <span data-tex="inline">u</span> 的函数及其一阶导数一致等于 <span data-tex="inline">\Pr(W\le -u)</span> 及其导数加 <span data-tex="inline">O(b)</span>，其中 <span data-tex="inline">W=\max(G_1,G_2)-G_3</span>。这是因为条件于 <span data-tex="inline">G_3</span> 后只需比较 <span data-tex="inline">\Phi</span> 的平方及其导数，平移误差为 <span data-tex="inline">O(b+\sigma^2|G_3|)</span>。故 <span data-tex="inline">t_0</span> 唯一且</p>
+<div data-tex="display">t_0=a_2-\sigma m_*+O(\sigma b).</div>
+<p>由<a href="dawn--audit--sixnoise.html">前文定理</a>及分位数导数，每个最优配置满足 <span data-tex="inline">t_i=a_2+O(\sigma)</span>，所有组三元边际的 <span data-tex="inline">1-r</span> 在 <span data-tex="inline">\sigma^2</span> 与 <span data-tex="inline">C\sigma^2</span> 之间。令</p>
+<div data-tex="display">\mathcal D=\sum_{i=1}^2\left[
+ \Big(\frac{t_i-t_0}{\sigma}\Big)^2+
+ \sum_{r\ \mathrm{in\ group}\ i}\frac{1-\lambda-r}{\lambda}\right].</div>
+<p>有常数 <span data-tex="inline">c&gt;0</span> 保证</p>
+<div data-tex="display">\mathbb E(Q_1+Q_2)\ge 2Q_0+c h b\,\mathcal D. \tag{6}</div>
+<p>确实，<span data-tex="inline">-P'(t)\ge c/\sigma</span> 且 <span data-tex="inline">\phi(t)\ge c h z</span> 在上述有界 <span data-tex="inline">u</span> 区间内一致成立，积分给出切点项。对相关项，三元矩形概率的每个 Plackett 导数至少为 <span data-tex="inline">chz/\sigma</span>。两个固定坐标的门槛都在 <span data-tex="inline">a_2+O(\sigma)</span>，条件标准差在 <span data-tex="inline">\sigma</span> 与 <span data-tex="inline">C\sigma</span> 之间，二元密度至少为 <span data-tex="inline">chz/\sigma</span>。余下一维的条件均值为 <span data-tex="inline">a_2+O(\sigma)</span>，这是把两个回归系数改写成和与差后，由其和为 <span data-tex="inline">1+O(\sigma^2)</span>、差有界得到的。条件方差的谱下界由 Schur 补保留，上界由用一个坐标直接预测另一坐标得到。故条件通过概率至少为 <span data-tex="inline">c</span>。将导数沿前述线段积分即证 (6)。</p>
+<p>同样可将等相关三元组表示为 <span data-tex="inline">\sqrt{1-\sigma^2}\,G_0+\sigma G_j</span>，其中 <span data-tex="inline">G_0</span> 独立于三项。于是 <span data-tex="inline">X,X'</span> 在 <span data-tex="inline">a_r</span> 的判断不同时，其概率为</p>
+<div data-tex="display">\sigma\phi(a_r)\mathbb E|G_1-G_2|+O(hb^2),\qquad r=2,4 .</div>
+<p>第 2 秩两项均通过的事件与 <span data-tex="inline">\{Z\le t_0\}</span> 的差异概率为 <span data-tex="inline">\sigma\phi(a_2)D_*+O(hb^2)</span>。两式只需在给定三个 <span data-tex="inline">G_j</span> 后比较 <span data-tex="inline">G_0</span> 的两个门槛，将 <span data-tex="inline">\Phi</span> 在 <span data-tex="inline">a_r</span> 处展开一次。门槛改变量的绝对值至多 <span data-tex="inline">C\sigma(1+\sum|G_j|)</span>，二阶余项由 <span data-tex="inline">C h b^2(1+\sum|G_j|)^3 e^{C b\sum|G_j|}</span> 控制。代回 <span data-tex="inline">Q_i</span> 的绝对值表达式可得</p>
+<div data-tex="display">2Q_0=\sigma\mathcal T(q)+O(h b^2). \tag{7}</div>
+<h2 id="s3">3　两组同时入尾时的误差</h2>
+<p>设 <span data-tex="inline">\rho</span> 暂指两个主元相关，<span data-tex="inline">p=1/(1+\rho)</span>。由<a href="dawn--audit--sixnoise.html">前文</a>，最优构型的 <span data-tex="inline">z\arccos\rho\to\infty</span>。另考虑同文第 4 节的构造，将备择的切点改为 <span data-tex="inline">t_0</span>。该构造的两主元相关为 <span data-tex="inline">\rho_q</span>，且 <span data-tex="inline">\mathcal D=0</span>。以下先同时处理这两类配置。</p>
+<p>令</p>
+<div data-tex="display">\rho'=\max(\rho,-1/2),\quad
+ T=w\sqrt{\frac{1-\rho'}{1+\rho'}},\quad P=\bar\Phi(T).</div>
+<p>有 <span data-tex="inline">T\to\infty</span>。对 <span data-tex="inline">\rho\ge-1/2</span>，</p>
+<div data-tex="display">\Pr(U_1\le q,U_2\le q)\asymp hP. \tag{8}</div>
+<p>确实，给定 <span data-tex="inline">X_i=-w</span> 时另一主元入尾的条件概率正好是 <span data-tex="inline">P</span>，在 <span data-tex="inline">X_i=-w+O(1/w)</span> 时也在固定常数倍内，因为标准化门槛的变化为 <span data-tex="inline">O(1/T)</span>。对整个半直线的上界可直接积分联合密度，见下节。<span data-tex="inline">\rho&lt;-1/2</span> 时只有上界需要保留，由矩形概率随相关递增即可得到。此时 <span data-tex="inline">P=o(d)</span>。</p>
+<p>记 <span data-tex="inline">F_i</span> 为本组主元与副本在六道门槛中至少有一个判断不同，或 <span data-tex="inline">I_i\ne D_i</span>。记 <span data-tex="inline">H_j=\{U_j\le6h\}</span>，<span data-tex="inline">A_j^0=\{A_j\le3h\}</span>，<span data-tex="inline">p_{ij}=\Pr(I_i=1,A_j^0)/h</span>，<span data-tex="inline">p_0=\max_{i\ne j}p_{ij}</span>。下面证明</p>
+<div data-tex="display">\Pr(F_i,H_j\cup A_j^0)\le C h b z(P+p_{ij})+O(h b d^2),
+ \qquad i\ne j . \tag{9}</div>
+<p>概率中的逗号均取交集。对 <span data-tex="inline">F_i</span> 中各阈值 <span data-tex="inline">r</span>，按 <span data-tex="inline">X_i=a_r+\sigma x</span> 条件化。<a href="dawn--audit--sixnoise.html">前文第 3 节</a>证明了差异概率的被积函数含密度因子后至多为 <span data-tex="inline">C h b \exp(-c x^2)</span>，其中 <span data-tex="inline">c&gt;0</span>。因此可把积分截到 <span data-tex="inline">|x|\le K z</span>，取固定 <span data-tex="inline">K</span> 充分大，代价 <span data-tex="inline">O(h b d^2)</span>。在此范围 <span data-tex="inline">X_i=-w+O(1/w)</span>，利用了 (1)。于是 <span data-tex="inline">H_j</span> 的条件概率至多为 <span data-tex="inline">CP</span>，这在 <span data-tex="inline">\rho&lt;-1/2</span> 时也成立，因为对给定负值 <span data-tex="inline">X_i</span>，负相关时的条件通过概率随相关递增。</p>
+<p>再设 <span data-tex="inline">\alpha=\operatorname{corr}(X_i,-Y_j)</span>。若 <span data-tex="inline">\alpha\le0</span>，<span data-tex="inline">A_j^0</span> 在给定 <span data-tex="inline">U_i</span> 后的条件概率非增，且上述范围有 <span data-tex="inline">U_i\ge h/2</span>，故其条件概率至多 <span data-tex="inline">2p_{ij}</span>。若 <span data-tex="inline">\alpha&gt;0</span>，则 <span data-tex="inline">\rho\ge-1/2</span>，且</p>
+<div data-tex="display">z\sqrt{1-\alpha^2}\asymp T .</div>
+<p>这是因为组内夹角 <span data-tex="inline">O(\sigma)</span>，主元夹角与 <span data-tex="inline">1/z</span> 之比趋于无穷。将条件位置从积分点移到 <span data-tex="inline">U_i\in[h,2h]</span>，<span data-tex="inline">A_j^0</span> 的标准化上尾门槛变化为 <span data-tex="inline">O(1/T)</span>。原门槛若不小于 <span data-tex="inline">T</span>，其概率至多为 <span data-tex="inline">P</span>。否则移动后的上尾概率至少是原来的固定倍数，由高斯风险率在 <span data-tex="inline">(-\infty,T+1]</span> 上至多为 <span data-tex="inline">C T</span> 可知。因此原概率至多 <span data-tex="inline">C p_{ij}</span>。沿长度 <span data-tex="inline">2Kz</span> 的 <span data-tex="inline">x</span> 区间积分，密度因子至多 <span data-tex="inline">C h b</span>，得到 (9)。</p>
+<p>在<a href="dawn--audit--sixnoise.html">前文第 2 节</a>的排除项中，固定间隔逆序在此有概率 <span data-tex="inline">O(hb d^2)</span>。证法是对较小的阈值条件化，另一坐标的条件均值与较大阈值间距至少为 <span data-tex="inline">c/z</span>，条件标准差为 <span data-tex="inline">O(\sigma)</span>，故代价至多 <span data-tex="inline">C h e^{-c/b^2}</span>，用 (1) 即可。其余排除项均由 (9) 控制。所以该文余项 <span data-tex="inline">B</span> 有</p>
+<div data-tex="display">\mathbb E B_-\le C h b z(P+p_0)+O(hb d^2).</div>
+<p>另一方面，在 <span data-tex="inline">I_i=1,A_j^0</span>、<span data-tex="inline">H_j</span> 不发生且没有两组差异时，<span data-tex="inline">B\ge1/3</span>，因为至少通过第 3 秩且至多可拒绝两个真零。用 (8)、(9) 控制例外，即得</p>
+<div data-tex="display">\mathbb E B_+\ge (h/3)
+ [p_0-CP-C b z(P+p_0)-C b d^2]_+ .</div>
+<p>对后一式，组 <span data-tex="inline">j</span> 的差异与 <span data-tex="inline">H_i</span> 取交时直接使用 (9)。如果 <span data-tex="inline">p_0\le C'(P+b d^2)</span>，第一式足够，若超过该值且 <span data-tex="inline">C'</span> 足够大，则第二式吸收第一式中的 <span data-tex="inline">p_0</span> 项。故</p>
+<div data-tex="display">-\mathbb E B\le C h b z P+O(h b d^2). \tag{10}</div>
+<p>在上述构造中 <span data-tex="inline">p_0=0</span>，所有非排除项均有 <span data-tex="inline">B=0</span>，故 (10) 对 <span data-tex="inline">|\mathbb E B|</span> 也成立。</p>
+<h2 id="s4">4　锁定组间相关</h2>
+<p>记 <span data-tex="inline">p_q=1/(1+\rho_q)</span>。对 <span data-tex="inline">\rho\ge-1/2</span> 有 <span data-tex="inline">1/2\le p\le2</span>。在 <span data-tex="inline">X_i=-w-u_i/w</span>、<span data-tex="inline">u_i\ge0</span> 处，联合概率元素等于</p>
+<div data-tex="display">\frac{e^{-p w^2}}{2\pi w^2\sqrt{1-\rho^2}}\,
+ \exp\left[-p(u_1+u_2)-
+ \frac{u_1^2-2\rho u_1u_2+u_2^2}{2w^2(1-\rho^2)}\right]du_1du_2 .</div>
+<p>因 <span data-tex="inline">w^2(1-\rho^2)\to\infty</span>，后面的积分为 <span data-tex="inline">1/p^2+o(1)</span>，由 Mills 比即得 (8)。对于 <span data-tex="inline">0&lt;s,t\le1</span> 的固定阈值 <span data-tex="inline">sq,tq</span>，将 <span data-tex="inline">u_i</span> 的下限换为 <span data-tex="inline">-\log s+O(w^{-2})</span> 和 <span data-tex="inline">-\log t+O(w^{-2})</span>。因此相应矩形概率与 <span data-tex="inline">(q,q)</span> 矩形概率之比为 <span data-tex="inline">(st)^p+o(1)</span>。在 <span data-tex="inline">\rho</span> 还远离 1 时，误差为 <span data-tex="inline">O(w^{-2})</span>，因 <span data-tex="inline">1-e^{-x}\le x</span> 适用于非负二次项。由<a href="night--optimal.html">一参数恒等式</a>第 2、4 节，</p>
+<div data-tex="display">\frac{E_q(\rho)}{\Pr(H_1,H_2)}=J(p)+o(1),
+ \qquad J(p)=\tfrac23-\tfrac13(1/3)^p-(2/3)^p
+       +\tfrac1{15}(1/3)^{2p}-\tfrac25(5/18)^p.</div>
+<p>在 <span data-tex="inline">[1/2,2]</span> 上 <span data-tex="inline">J</span> 严格递增，唯一零点为 <span data-tex="inline">p_*</span>。</p>
+<p>令 <span data-tex="inline">P_q</span> 为 <span data-tex="inline">\rho=\rho_q</span> 时的 <span data-tex="inline">P</span>。由 <span data-tex="inline">p_q=p_*+O(z^{-2})</span> 和 Mills 比有 <span data-tex="inline">P_q\asymp z^2 d</span>。比较任一最大化配置与第 3 节的构造，用 (6)、(10) 及 <span data-tex="inline">M(q,0)=q+E_q(\rho_q)</span>，得</p>
+<div data-tex="display">E_q(\rho_q)-E_q(\rho)+c h b\,\mathcal D
+       \le C h b z(P+P_q)+O(h b d^2). \tag{11}</div>
+<p>由 (1)，右侧中 <span data-tex="inline">h b z P_q=o(hd)</span>。若 <span data-tex="inline">\rho&lt;-1/2</span>，总右侧为 <span data-tex="inline">o(hd)</span>，而 <span data-tex="inline">E_q(\rho)=O(hP)=o(hd)</span>，矛盾。若 <span data-tex="inline">p</span> 的子列极限低于 <span data-tex="inline">p_*</span>，<span data-tex="inline">E_q(\rho)\le-c hP</span>，由 <span data-tex="inline">bz=o(1)</span> 矛盾。若高于 <span data-tex="inline">p_*</span>，则 <span data-tex="inline">P=o(d)</span>，同样矛盾。故 <span data-tex="inline">p\to p_*</span>。</p>
+<p>进一步有 <span data-tex="inline">z^2(p-p_q)=O(1)</span>。若该量趋于负无穷，则上述 <span data-tex="inline">O(w^{-2})</span> 误差和 <span data-tex="inline">J'(p_*)&gt;0</span> 给出 <span data-tex="inline">E_q(\rho)\le -c hP(p_q-p)</span>，而 <span data-tex="inline">bz=o(z^{-2})</span>，矛盾。若趋于正无穷，则 <span data-tex="inline">P=o(P_q)</span>，由 (11) 必有 <span data-tex="inline">E_q(\rho_q)-E_q(\rho)=o(hd)</span>。但在 <span data-tex="inline">|p-p_q|\le z^{-2}</span> 上，<a href="night--optimal.html">一参数导数公式与展开</a>给出</p>
+<div data-tex="display">\left| \frac{d}{dp} E_q(1/p-1)\right|
+ \ge c e^{-p_q w^2}|p-p_q| .</div>
+<p>确实，该文式 (5) 的 <span data-tex="inline">G_w</span> 在根附近导数一致趋于 <span data-tex="inline">J'(p_*)&gt;0</span>。由最大点两侧的单调性，积分得对全部 <span data-tex="inline">p\ge1</span> 有</p>
+<div data-tex="display">E_q(\rho_q)-E_q(\rho)\ge c h d\,
+           \min(1,z^4(p-p_q)^2), \tag{12}</div>
+<p>从而排除了趋于正无穷。于是 <span data-tex="inline">P\asymp P_q</span>，(11)、(12) 给出</p>
+<div data-tex="display">\mathcal D=O(z^3d),\qquad z^2|p-p_q|=O(\sqrt{b z^3}).</div>
+<h2 id="s5">5　消除一次额外的 <span data-tex="inline">z</span></h2>
+<p>在最优配置和构造中，<span data-tex="inline">\rho</span> 现在都在 <span data-tex="inline">(-1,0)</span> 的固定紧区间内，且 <span data-tex="inline">\mathcal D=O(z^3 d)</span>。于是 (9) 右侧可改为</p>
+<div data-tex="display">C h b(P+p_{ij})+O(hb d^2). \tag{13}</div>
+<p>为证，仍先截到 <span data-tex="inline">|x|\le K z</span>，给定 <span data-tex="inline">X_i=a_r+\sigma x</span>，再给定另一组的 <span data-tex="inline">X_j</span> 或 <span data-tex="inline">-Y_j</span>，分别处理 <span data-tex="inline">H_j</span> 或 <span data-tex="inline">A_j^0</span>。后一标量的绝对值超过 <span data-tex="inline">K'z</span> 的条件概率可令为 <span data-tex="inline">O(d^3)</span>，只需取常数 <span data-tex="inline">K'</span> 充分大。对其余值，组 <span data-tex="inline">i</span> 的标准化差向量</p>
+<div data-tex="display">((X'_i-X_i)/\sigma,(-Y_i-X_i)/\sigma)</div>
+<p>在给定这两个标量后的条件均值一致有界，协方差也有界。事实上，对 <span data-tex="inline">X_i</span> 的协方差为 <span data-tex="inline">O(\sigma)</span>，对另一组任一坐标的协方差为 <span data-tex="inline">O(\sqrt{\mathcal D})</span>，后一界直接用表示 <span data-tex="inline">PG+\sigma E</span> 中两行之差的范数除以 <span data-tex="inline">\sigma</span> 得到。两标量相关远离奇异，故均值至多为 <span data-tex="inline">C z(\sigma+\sqrt{\mathcal D})=o(1)</span>。因此相应阈值差异的条件概率至多 <span data-tex="inline">C e^{-c x^2}</span>。将该界乘上 <span data-tex="inline">H_j</span> 或 <span data-tex="inline">A_j^0</span> 在仅给定 <span data-tex="inline">X_i</span> 时的概率上界再积分，便得到 (13)，因为此时高斯权重在 <span data-tex="inline">x</span> 轴上可积。</p>
+<p>代回 (10)、(11) 并去掉右侧 <span data-tex="inline">P,P_q</span> 前多余的 <span data-tex="inline">z</span>，得</p>
+<div data-tex="display">E_q(\rho_q)-E_q(\rho)+c h b\,\mathcal D=O(h b z^2 d).</div>
+<p>连同 (12) 得到 (3) 对两主元的结论。任意跨组两坐标的相关与两主元的相关相差至多 <span data-tex="inline">C\sigma</span>，而 <span data-tex="inline">\sigma=b/z\le\sqrt b/z</span>，故其余跨组相关也满足 (3)。比较上下界即得 (2)。临界值处 <span data-tex="inline">b\asymp d</span>，因而 (2)、(7) 给出</p>
+<div data-tex="display">\sigma\mathcal T(q)=q d[1+O(z^2 d)].</div>
+<p>平方即为 (4)。本稿为解析推导，尚未形式化或外审。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

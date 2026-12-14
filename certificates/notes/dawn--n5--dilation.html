@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>用高斯径向缩放加宽六维的比较区间 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　只用真零空间，并同时移动所有备择切点</a><a class="subitem" href="#s2">2　径向项的上下界</a><a class="subitem" href="#s3">3　秩跳跃项的上下界</a><a class="subitem" href="#s4">4　从微分不等式得到统一上界</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/dilation.md">Markdown ↗</a></div><div class="source-path">dawn/n5/dilation.md</div></div><section lang="zh-CN" data-source="dawn/n5/dilation.md"><h1>用高斯径向缩放加宽六维的比较区间</h1>
+<p>设 <span data-tex="inline">n</span> 个真零与 <span data-tex="inline">m=6-n</span> 个备择服从<a href="dawn--n5--proof.html">六维单侧高斯模型</a>，允许奇异相关矩阵和非降 Borel 备择。记最坏 FDR 为 <span data-tex="inline">f_{n,6}(q)</span>，全零最坏值为 <span data-tex="inline">s_6(q)</span>。有</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">真零数</th>
+<th style="text-align:right"><span data-tex="inline">q_0=0.05</span> 的中心上界 <span data-tex="inline">U_n</span></th>
+<th style="text-align:right">已证明 <span data-tex="inline">f_{n,6}(q)&lt;s_6(q)</span> 的闭区间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><a href="dawn--n5--stronger.html">47989/960000</a></td>
+<td style="text-align:right"><span data-tex="inline">[0.049819,0.050139]</span></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><a href="dawn--n4--center.html">180223/3600000</a></td>
+<td style="text-align:right"><span data-tex="inline">[0.049900,0.050095]</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>下文取 <span data-tex="inline">a=0.0498,\ b=0.0502</span>，只在 <span data-tex="inline">a\le q\le b</span> 中计算。使用的全零配置为六项负等相关，已知其<a href="dawn--audit--hermite.html">中心值</a>大于 <span data-tex="inline">B=0.05014534</span>，在整段中其<a href="dawn--audit--slope.html">导数</a>在 <span data-tex="inline">1.0065</span> 与 <span data-tex="inline">1.00667</span> 之间。结果仍受表中中心证书和全零构造的验证范围限制。</p>
+<h2 id="s1">1　只用真零空间，并同时移动所有备择切点</h2>
+<p>先在要估计的端点 <span data-tex="inline">q_*</span> 固定模型。按真零单位方向的张成空间和正交补分解标准高斯向量。给定正交补后，真零保留原分布，每个备择仍是一个标准高斯投影的非降函数，投影长度与正交补的取值并入该函数。投影为零的备择是常数。对每个固定的正交补样本给出统一上界后即可取平均。因此只需用 <span data-tex="inline">n</span> 维标准高斯 <span data-tex="inline">G</span>，在较低维数时补上独立坐标。这一步是原论文备择投影归约的直接应用。</p>
+<p>记各项的单位方向为 <span data-tex="inline">v_i</span>，<span data-tex="inline">X_i=\langle v_i,G\rangle</span>。先假设任意两个方向均不平行。最后可在同一 <span data-tex="inline">n</span> 维空间内对全部方向作任意小扰动，得到这一性质。各个原潜变量在门槛边界上均无原子，因此扰动趋零时有限箱状态的概率收敛。这里不要求六维相关矩阵正定。</p>
+<p>给定参数 <span data-tex="inline">\alpha&gt;0</span>，取 <span data-tex="inline">\lambda=(q/q_*)^{-\alpha}</span>。将每个备择函数 <span data-tex="inline">A</span> 改成</p>
+<div data-tex="display">A_q(y)=\min\{1,(q/q_*) A(y/\lambda)\}.</div>
+<p>于是备择在各秩的有限切点随 <span data-tex="inline">q</span> 统一乘以 <span data-tex="inline">\lambda</span>。令 <span data-tex="inline">F(q)</span> 为此族模型的 FDR。记</p>
+<div data-tex="display">z_t(q)=-\Phi^{-1}(tq/6),\qquad M(x)=\Phi(-x)/\phi(x),\qquad
+ v_k^*(q)=1-\alpha z_k(q)/M(z_k(q)).</div>
+<p>在给定第 <span data-tex="inline">i</span> 个真零 <span data-tex="inline">X_i=-z_k</span> 时，单独把它在第 <span data-tex="inline">k</span> 秩的通过状态从否改为是，记 FDP 的新旧之差为 <span data-tex="inline">\Delta_{ik}</span>，其他秩的状态按实际位置保持。则</p>
+<div data-tex="display">F'(q)=\frac\alpha q\,\mathbb E[(\|G\|^2-n)\mathrm{FDP}]
+ +\frac16\sum_{i\ \mathrm{真零}}\sum_{k=1}^6 k v_k^*(q)\,\mathbb E\Delta_{ik}. \tag{1}</div>
+<p>为证这一点，在期望中作变量替换 <span data-tex="inline">G=\lambda H</span>，备择切点在 <span data-tex="inline">H</span> 坐标中固定。对 <span data-tex="inline">\log q</span> 求导，密度 <span data-tex="inline">\lambda^n\phi_n(\lambda H)</span> 产生乘数 <span data-tex="inline">\alpha(\|\lambda H\|^2-n)</span>。真零第 <span data-tex="inline">k</span> 秩的切点 <span data-tex="inline">-z_k/\lambda</span> 的导数是 <span data-tex="inline">(M(z_k)-\alpha z_k)/\lambda</span>，该位置的一维边缘密度为 <span data-tex="inline">\lambda\phi(z_k)</span>。两者相乘再除以 <span data-tex="inline">q</span> 即 <span data-tex="inline">kv_k^*/6</span>。本式中的 <span data-tex="inline">\mathbb E\Delta_{ik}</span> 已包含边界条件。</p>
+<p>有限个平面分割给出 (1) 的严格求导依据。任意两项不平行时，给定一个边界后每个其他投影仍有非退化的一维正态分布。因此在任一移动平面上的条件平均跳量随位置连续，其他边界的同时相交在该平面内概率为零。逐面求导再使用链式法则即可。对密度求导的部分由高斯尾控制。</p>
+<h2 id="s2">2　径向项的上下界</h2>
+<p>令 <span data-tex="inline">Y=\|G\|^2-n</span>。给定真零 <span data-tex="inline">P_i=tq/6</span>，有</p>
+<div data-tex="display">Y\ \overset{d}{=}\ z_t(q)^2+Z-n,\qquad Z\sim\chi^2_{n-1}.</div>
+<p>对于 <span data-tex="inline">0&lt;t\le6</span>，该真零的实际 FDP 贡献 <span data-tex="inline">J_i</span> 满足</p>
+<div data-tex="display">\frac{\mathbf1_{\{t\le1\}}}{6}\le J_i\le\frac1{\lceil t\rceil}.</div>
+<p>左端来自第 1 秩已通过时该项必被拒绝，右端来自被拒绝必须达到至少 <span data-tex="inline">\lceil t\rceil</span> 的秩。<span data-tex="inline">t&gt;6</span> 时贡献为零。</p>
+<p>对常数 <span data-tex="inline">c&gt;0</span> 令 <span data-tex="inline">L_t(c,q),U_t(c,q)</span> 依次是上述条件下 <span data-tex="inline">(c-Y)_+</span>、<span data-tex="inline">(Y-c)_+</span> 的期望。前者随 <span data-tex="inline">q,t</span> 非降，后者随 <span data-tex="inline">q,t</span> 非增。因此</p>
+<div data-tex="display">\begin{aligned}
+ cF(q)/q-P_n^-(c)&amp;\le\mathbb E[Y\mathrm{FDP}]/q\le cF(q)/q+P_n^+(c),\\
+ P_n^-(c)&amp;=\frac n6\left[\int_0^6\frac{L_t(c,b)}{\lceil t\rceil}\,dt
+                   -\frac16\int_0^1 U_t(c,b)\,dt\right],\\
+ P_n^+(c)&amp;=\frac n6\left[\int_0^6\frac{U_t(c,a)}{\lceil t\rceil}\,dt
+                   -\frac16\int_0^1 L_t(c,a)\,dt\right].
+ \end{aligned} \tag{2}</div>
+<p>这是一种带截断的卡方积分。对上下界可使用不同的 <span data-tex="inline">c</span>。写 <span data-tex="inline">r=n-1,\ y=c+n-z_t^2</span>，<span data-tex="inline">H_j</span> 表示 <span data-tex="inline">\chi^2_j</span> 的分布函数，在非正半轴为零。由卡方密度递推有</p>
+<div data-tex="display">L_t=yH_r(y)-rH_{r+2}(y),\qquad
+ U_t=r(1-H_{r+2}(y))-y(1-H_r(y)).</div>
+<p><a href="../dawn/n5/dilation.py">核验程序</a>以步长 <span data-tex="inline">1/1024</span> 分格，加项用格内较大端点，减项用较小端点。减项中 <span data-tex="inline">L_t</span> 在 0 处取零。<span data-tex="inline">U_t</span> 在 <span data-tex="inline">t=0</span> 无界，故首格加项以</p>
+<div data-tex="display">\int_0^\eta (z_t(q)^2+n-1)\,dt
+ =n\eta+6 z_\eta(q)\phi(z_\eta(q))/q,\qquad \eta=1/1024</div>
+<p>作为上界。等式是标准高斯的截断二阶矩公式。全程以 112 位 Arb 球算术计算。</p>
+<h2 id="s3">3　秩跳跃项的上下界</h2>
+<p>令 <span data-tex="inline">T_\alpha(q)</span> 为 (1) 右侧第二项。取 <span data-tex="inline">\alpha_- = 0.153,\ \alpha_+ = 0.27</span>。<span data-tex="inline">z/M(z)</span> 在正半轴递增，故相应 <span data-tex="inline">v_k^*</span> 随水平非降。</p>
+<p><strong>下界，只用于 <span data-tex="inline">a\le q\le q_0</span>。</strong> 当 <span data-tex="inline">\alpha=\alpha_-</span> 时，全部 <span data-tex="inline">v_k^*</span> 在 <span data-tex="inline">[a,b]</span> 上严格为正且至多 <span data-tex="inline">0.481923</span>。对任一固定模型，<a href="dawn--n4--loss.html">双同伴损失证明</a>与<a href="dawn--n5--stronger.html">向下延伸</a>第 3 节给出</p>
+<div data-tex="display">\frac16\sum_i\sum_k k\,\mathbb E(-\Delta_{ik})_+
+ \le D_n,\qquad D_5=0.3386,\quad D_4=0.46.</div>
+<p>这里用的是其证明中的正损失和，因而可乘最大权重。该论证在每个水平只用当时的备择通过状态及同一个锚点的回归残差。两同伴的残差相关可取端点，故方向两两不平行已足够。由此 <span data-tex="inline">T_{\alpha_-}\ge-0.481923D_n</span>。</p>
+<p><strong>上界的正权重部分。</strong> 当 <span data-tex="inline">\alpha=\alpha_+</span> 时，若第 <span data-tex="inline">i</span> 项的改变使秩提升至 <span data-tex="inline">k</span>，必须至少有 <span data-tex="inline">k-1-m</span> 个其他真零通过第 <span data-tex="inline">k</span> 秩。在标准高斯样本中写 <span data-tex="inline">\rho_{ij}=\langle v_i,v_j\rangle</span>，记</p>
+<div data-tex="display">B_i=\{\#\{j\ne i\ \mathrm{真零}:\ X_j-\rho_{ij}X_i\le-(1-\rho_{ij})z_k\}
+            \ge k-1-m\}.</div>
+<p>则 <span data-tex="inline">B_i</span> 与 <span data-tex="inline">X_i</span> 独立，其概率控制上述秩提升的条件概率。在 <span data-tex="inline">B_i\cap\{X_i\ge-z_k\}</span> 上，计入的其他真零均满足 <span data-tex="inline">X_j\le X_i</span>。因此 <span data-tex="inline">X_i</span> 在真零中位于最大的 <span data-tex="inline">7-k</span> 项内，平局几乎不发生。这是<a href="dawn--n5--ranked.html">条件秩计数引理</a>的直接形式。故</p>
+<div data-tex="display">(1-kq/6)\sum_i\Pr(B_i)\le7-k.</div>
+<p>又因为 <span data-tex="inline">k(\Delta_{ik})_+\le\min(n,k)</span>，全部正权重对应的贡献至多</p>
+<div data-tex="display">G_n=\frac16\sum_{k=1}^6(v_k^*(b))_+\min(n,k)\frac{7-k}{1-kb/6}. \tag{3}</div>
+<p><strong>上界的负权重部分。</strong> 只有 <span data-tex="inline">k\ge3</span> 时 FDP 才可能下降。令 <span data-tex="inline">w_k=(-v_k^*(a))_+</span>，程序将其向上取整到万分位。按 <span data-tex="inline">k=3,\ldots,6</span> 依次为 <span data-tex="inline">0.2391,0.1046,0.0014,0</span>。使用<a href="dawn--n5--change.html">单同伴损失证明</a>第 3 节的全部整数约束。具体地，若新秩为 <span data-tex="inline">k</span>，其中备择有 <span data-tex="inline">g</span> 项，旧秩 <span data-tex="inline">r=s+j</span> 含 <span data-tex="inline">s</span> 个真零与 <span data-tex="inline">j</span> 个备择，损失为 <span data-tex="inline">k(-\Delta_{ik})=g-kj/r&gt;0</span>。用 <span data-tex="inline">d</span> 记新名单中备择与负相关真零的合计数。对 <span data-tex="inline">1\le d\le m</span>，按共用回归残差，旧名单的每个真零分摊</p>
+<div data-tex="display">w_k(g-kj/r)/s .</div>
+<p>每个 <span data-tex="inline">d</span> 至多出现一次。每个旧真零的均匀残差必须不超过</p>
+<div data-tex="display">p_{kr}^+=\Phi(-\sqrt{z_r(b)^2-z_k(b)^2}),\qquad p_{kr}^-=rb/6,</div>
+<p>分别用于非负与负相关。第一式用到 <span data-tex="inline">z_r(q)^2-z_k(q)^2</span> 随 <span data-tex="inline">q</span> 非增，证明见 <a href="dawn--n5--stronger.html">stronger.md</a> 第 3 节，对 <span data-tex="inline">q\le b</span> 同样成立。程序对 <span data-tex="inline">p_{kr}^+</span> 向上取整到十万分位。对每个 <span data-tex="inline">d</span> 与每个残差值，取允许的最大分摊，积分后按 <span data-tex="inline">d=1,\dots,m</span> 求和，分别得到 <span data-tex="inline">A^+,A^-</span>。</p>
+<p>有效秩中 <span data-tex="inline">d&gt;m</span> 的个数至多为第 6 个样本在第 6 秩通过的负相关真零数。若有 <span data-tex="inline">N</span> 个负相关同伴，期望至多为 <span data-tex="inline">Nb</span>。故全部负权重贡献至多</p>
+<div data-tex="display">H_n=\frac n6\max_{0\le N&lt;n}
+ \left[(n-1-N)A^++N(A^-+mb\max_k w_k)\right]. \tag{4}</div>
+<p>这一步的枚举与分摊取最大、积分均使用有理数，未将只适用于 <span data-tex="inline">q\le0.0501</span> 的双同伴损失常数用于超过该端点的水平。</p>
+<h2 id="s4">4　从微分不等式得到统一上界</h2>
+<p>选下表的 <span data-tex="inline">c_-,c_+</span>，分别令 <span data-tex="inline">p_\pm=\alpha_\pm c_\pm</span>，均在 <span data-tex="inline">(0,1)</span>。取</p>
+<div data-tex="display">L=\alpha_-P_n^-(c_-)+\left(\max_{k\ge3}v_k^*(b)\ \text{在}\ \alpha_-\ \text{处}\right)D_n,
+ \qquad H=\alpha_+P_n^+(c_+)+G_n+H_n.</div>
+<p>程序中使用对 <span data-tex="inline">P_n^\pm</span> 的格点上界。由 (1) 至 (4)，在左侧有 <span data-tex="inline">F'(q)\ge p_-F(q)/q-L</span>，在右侧有 <span data-tex="inline">F'(q)\le p_+F(q)/q+H</span>。两侧分别从所求端点的任意模型出发构造 <span data-tex="inline">F</span>，故均有 <span data-tex="inline">F(q_0)\le U_n</span>。用积分因子 <span data-tex="inline">q^{-p_\pm}</span> 与 <span data-tex="inline">x^{p_\pm}\le1+p_\pm(x-1)</span> 得</p>
+<div data-tex="display">\begin{aligned}
+ f_{n,6}(q_0-\delta)&amp;\le U_n+\delta(L-p_-U_n/q_0),\\
+ f_{n,6}(q_0+\delta)&amp;\le U_n+\delta(p_+U_n/q_0+Hb/q_0).
+ \end{aligned}</div>
+<p>具体地，左侧常数项的积分乘回端点幂次后权重至多为 1，右侧至多为 <span data-tex="inline">(b/q_0)^{p_+}\le b/q_0</span>。以上估计不要求上确界对 <span data-tex="inline">q</span> 可微。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">n</span></th>
+<th style="text-align:right"><span data-tex="inline">c_-</span></th>
+<th style="text-align:right"><span data-tex="inline">c_+</span></th>
+<th style="text-align:right">左式的 <span data-tex="inline">\delta</span> 系数上界</th>
+<th style="text-align:right">右式的 <span data-tex="inline">\delta</span> 系数上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right">4.5</td>
+<td style="text-align:right">3.7</td>
+<td style="text-align:right"><span data-tex="inline">-0.14089</span></td>
+<td style="text-align:right"><span data-tex="inline">2.13006</span></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5.4</td>
+<td style="text-align:right">3.1</td>
+<td style="text-align:right"><span data-tex="inline">-0.17595</span></td>
+<td style="text-align:right"><span data-tex="inline">1.87920</span></td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../dawn/n5/dilation.txt">记录</a>用未作表格舍入的球算术上界减去全零的损失。五真两端的正余量分别超过 <span data-tex="inline">9.25\cdot10^{-8}</span> 与 <span data-tex="inline">6.23\cdot10^{-7}</span>，四真两端分别超过 <span data-tex="inline">3.24\cdot10^{-7}</span> 与 <span data-tex="inline">4.89\cdot10^{-7}</span>。因中心也有严格正余量，线性界覆盖表中整个闭区间。</p>
+<p>复算时先验证引用的中心上界、全零下界和导数、双同伴损失界。再从本目录运行 py -3.11 -B dilation.py，需 python-flint 和断言。证明中的有限秩计数可参阅 <a href="../dawn/n5/Occupancy.lean">Occupancy.lean</a>，径向导数、卡方积分及全部数值计算未作端到端 Lean 形式化。本结论只比较所列两个真零数，未覆盖所有六维水平。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

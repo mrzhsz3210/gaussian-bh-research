@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>为什么四真两备择的上界不能直接降至 5% · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n4/lower.md">Markdown ↗</a></div><div class="source-path">dawn/n4/lower.md</div></div><section lang="zh-CN" data-source="dawn/n4/lower.md"><h1>为什么四真两备择的上界不能直接降至 5%</h1>
+<p>取<a href="night--optimal.html">两个双真零簇</a>的构造，固定 <span data-tex="inline">q=1/20,\ h=1/120</span>。令 <span data-tex="inline">X,Y</span> 为相关</p>
+<div data-tex="display">\rho=-465724564989442865/10^{18}</div>
+<p>的标准正态，<span data-tex="inline">U=\Phi(X), V=\Phi(Y)</span>。六个值为</p>
+<div data-tex="display">(U,U,V,V,a(U),a(V)),\qquad
+ a(u)=\begin{cases}1&amp;u\le2h,\\4h&amp;u&gt;2h.\end{cases}</div>
+<p>最后两项是 <span data-tex="inline">-X,-Y</span> 的 Borel 非降函数。故这是<a href="dawn--n4--proof.html">四真两备择单侧高斯模型</a>中的合法配置。以下给出的严格下界不依赖这个一参数族的最优性。</p>
+<p><a href="../dawn/n4/lower.py">直接验证器</a>用 <span data-tex="inline">h,2h,\ldots,6h</span> 把 <span data-tex="inline">U,V</span> 各分七箱，直接按 BH 排序规则枚举 <span data-tex="inline">7^2</span> 个 FDP 值 <span data-tex="inline">d_{ij}</span>。每个都是分母整除 60 的有理数。令 <span data-tex="inline">H_k</span> 为概率论约定的 Hermite 多项式，<span data-tex="inline">e_k=H_k/\sqrt{k!}</span>，<span data-tex="inline">\phi</span> 为标准正态密度。令 <span data-tex="inline">f_i(x)</span> 为 <span data-tex="inline">\Phi(x)</span> 落入第 <span data-tex="inline">i</span> 箱的指标，设</p>
+<div data-tex="display">a_{ik}=\int f_i(x)e_k(x)\phi(x)\,dx.</div>
+<p>常数系数就是箱长，<span data-tex="inline">k\ge1</span> 时利用</p>
+<div data-tex="display">\int_{-\infty}^u e_k(x)\phi(x)\,dx
+ =-\phi(u)e_{k-1}(u)/\sqrt k</div>
+<p>在两个端点相减。程序用三项递推计算归一化多项式。</p>
+<p>由高斯条件期望 <span data-tex="inline">\mathbb E[e_k(Y)\mid X]=\rho^k e_k(X)</span> 和 Hermite 正交展开，</p>
+<div data-tex="display">\mathrm{FDR}=\sum_{i,j}d_{ij}\sum_{k\ge0}\rho^k a_{ik}a_{jk}.</div>
+<p>截到 <span data-tex="inline">k=128</span>，每对箱的余项绝对值由 Cauchy 不等式和 Parseval 恒等式控制为 <span data-tex="inline">|\rho|^{129}\sqrt{p_i p_j}</span>，其中 <span data-tex="inline">p_i</span> 是箱长。<span data-tex="inline">0\le d_{ij}\le1</span>、<span data-tex="inline">(\sum_i\sqrt{p_i})^2\le7</span>，故总误差不超过 <span data-tex="inline">7|\rho|^{129}&lt;1.09\times10^{-42}</span>。</p>
+<p>用 256 位 Arb 计算截断和，<a href="../dawn/n4/logs/lower.txt">记录</a>确认</p>
+<div data-tex="display">0.05000674928594084519411997
+ &lt;\mathrm{FDR}&lt;
+ 0.05000674928594084519411998 .</div>
+<p>复算时从本目录设置 Python 搜索路径包含项目根目录下的 .deps，运行 <code>py -3.11 -B lower.py</code>。这条路径直接使用箱号与正交展开，和<a href="../night/finite6/duo/optimal.py">旧积分程序</a>的五项分解、Plackett 积分独立。该例严格超过标称水平，仍低于六维全零上确界的已证下界。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

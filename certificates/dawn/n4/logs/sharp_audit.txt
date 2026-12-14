@@ -1,0 +1,27 @@
+finite paired AA bound 72161/1440000
+finite paired BB bound 3383/67500
+finite paired CC bound 7217/144000
+finite paired AB bound 216503/4320000
+finite paired AC bound 8019/160000
+finite paired BC bound 18043/360000
+new triple AA 83308
+new triple BB 84476
+new triple CC 92702
+new triple AB 87995
+new triple AC 91159
+new triple BC 94078
+PASS improved triple rows 6 nodes 0 boxes 45731 depth 2048
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+new gate AA 1 2912
+new gate BB 1 22755
+new gate BB 2 36781
+new gate CC 2 38811
+new gate AB 3 552
+new gate AC 3 3216
+new gate BC 1 10398
+PASS improved gate rows 7 nodes 1071 boxes 12737978 depth 8192

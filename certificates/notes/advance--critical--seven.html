@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>七维中，全局零假设并非总是最不利 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论与模型</a><a class="subitem" href="#s2">2　构造和逐点估计</a><a class="subitem" href="#s3">3　单个真零的收益</a><a class="subitem" href="#s4">4　误差与全零上界</a><a class="subitem" href="#s5">5　固定矩阵</a><a class="subitem" href="#s6">6　随水平改变的秩二矩阵</a><a class="subitem" href="#s7">7　与已有结果的关系及复核</a><a class="subitem" href="#s8">8　与早期技术稿核对</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/seven.md">Markdown ↗</a></div><div class="source-path">advance/critical/seven.md</div></div><section lang="zh-CN" data-source="advance/critical/seven.md"><h1>七维中，全局零假设并非总是最不利</h1>
+<h2 id="s1">1　结论与模型</h2>
+<p>在 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 原文</a> 的单侧模型中，真零 <span data-tex="inline">p</span> 值为标准高斯坐标的正态分布函数值，备择值为各自标准高斯坐标的 Borel 非降函数，允许奇异相关矩阵。记 <span data-tex="inline">s_K(q)</span> 为全零配置的 FDR 上确界，<span data-tex="inline">f_K(q)</span> 为允许备择时的上确界。BH 取满足 <span data-tex="inline">p_{(r)}\le rq/K</span> 的最大秩，无可行秩取零。FDP 为错误拒绝数除以总拒绝数，零拒绝时取零，FDR 为其期望。</p>
+<p><strong>定理。</strong> 令 <span data-tex="inline">h=q/7</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。对每个 <span data-tex="inline">0&lt;q\le7\Phi(-20)</span>，有以下两个结论。</p>
+<ol>
+<li>存在一个与 <span data-tex="inline">q</span> 无关的七维相关矩阵，配合依赖于 <span data-tex="inline">q</span> 的两个单调备择，使 <span data-tex="inline">\mathrm{FDR}&gt;q+0.020h/z&gt;s_7(q)</span>。</li>
+<li>用随 <span data-tex="inline">q</span> 改变的秩二相关矩阵，可以达到 <span data-tex="inline">\mathrm{FDR}&gt;1.0011q&gt;s_7(q)</span>。因此 <span data-tex="inline">\liminf_{q\downarrow0}f_7(q)/q\ge1.0011</span>。</li>
+</ol>
+<p>这里的区间只给出充分条件，未优化。结论严格比较了混合配置与<strong>所有</strong>同维全零配置。备择取阶梯函数，因此不能直接推广到只允许高斯均值平移的情形。</p>
+<h2 id="s2">2　构造和逐点估计</h2>
+<p>取三个标准高斯变量 <span data-tex="inline">X,Y,T</span>，令 <span data-tex="inline">U=\Phi(X), V=\Phi(Y), W=\Phi(T)</span>。写 <span data-tex="inline">\rho=\operatorname{corr}(X,T)&gt;0</span>，<span data-tex="inline">c=\Phi(-\rho z)</span>。下文两组参数均有 <span data-tex="inline">c&gt;7h</span>。真零向量为 <span data-tex="inline">(U,U,V,V,W)</span>。备择为</p>
+<div data-tex="display">A=\begin{cases}
+ 1 &amp; U\le2h,\\
+ 4h &amp; 2h&lt;U\le c,\\
+ 2h &amp; U&gt;c,
+ \end{cases}
+ \qquad
+ B=\begin{cases}
+ 1 &amp; V\le2h,\\
+ 4h &amp; V&gt;2h .
+ \end{cases}</div>
+<p>它们对各自高斯坐标 <span data-tex="inline">-X,-Y</span> 非降，七维潜变量为 <span data-tex="inline">(X,X,Y,Y,T,-X,-Y)</span>。额外的 <span data-tex="inline">2h</span> 台阶使单个真零 <span data-tex="inline">W</span> 有时可以在第 2 秩被拒绝。选取 <span data-tex="inline">U</span> 与 <span data-tex="inline">V</span> 的相关性更强，可以令这个台阶对 <span data-tex="inline">V</span> 的干扰很小。</p>
+<p>设 <span data-tex="inline">D=\mathbf1_{\{U&gt;c\}}</span>，<span data-tex="inline">g(u)=\mathbf1_{\{u\le2h\}}+\frac12\mathbf1_{\{2h&lt;u\le4h\}}</span>，并令</p>
+<div data-tex="display">L=g(U)+g(V)+(1-D)\mathbf1_{\{W\le h\}}+\tfrac12D\mathbf1_{\{W\le2h\}} .</div>
+<p>记 <span data-tex="inline">J</span> 为 <span data-tex="inline">U,V,W</span> 三个变量中同时不超过 <span data-tex="inline">q</span> 的无序对数。则</p>
+<div data-tex="display">\mathrm{FDP}\ \ge\ L-\tfrac13D\mathbf1_{\{V\le2h\}}-2J . \tag{1}</div>
+<p>若只有 <span data-tex="inline">U</span> 不超过 <span data-tex="inline">q</span>，第 2、4 秩给出 <span data-tex="inline">g(U)</span>。若只有 <span data-tex="inline">V</span> 不超过 <span data-tex="inline">q</span>，对应结果为 <span data-tex="inline">g(V)</span>，唯有 <span data-tex="inline">D=1,V\le2h</span> 时改为第 3 秩，FDP 由 1 降至 <span data-tex="inline">2/3</span>。若只有 <span data-tex="inline">W</span> 不超过 <span data-tex="inline">q</span>，依 <span data-tex="inline">D=0,1</span> 分别检验第 1、2 秩，恰为 <span data-tex="inline">L</span> 的最后两项。无小真零时两边均为零。其余情况有 <span data-tex="inline">L\le\#\{U,V,W\le q\}\le2J</span>。这就证明了 (1)。</p>
+<h2 id="s3">3　单个真零的收益</h2>
+<p>记 <span data-tex="inline">\bar\Phi=1-\Phi</span>，<span data-tex="inline">\phi</span> 为标准正态密度，<span data-tex="inline">\lambda(x)=\phi(x)/\bar\Phi(x)</span>。对 <span data-tex="inline">x&gt;0</span> 有 <span data-tex="inline">x&lt;\lambda(x)&lt;x+1/x</span>，可由对正态尾积分分部积分得到。令 <span data-tex="inline">z_t=-\Phi^{-1}(th)</span>，<span data-tex="inline">\beta=\rho/\sqrt{1-\rho^2}</span>，则</p>
+<div data-tex="display">d(w)=\Pr(D=1\mid W=w)=\Phi\big(\beta(z+\Phi^{-1}(w))\big).</div>
+<p>每一项 <span data-tex="inline">g(U),g(V)</span> 的期望均为 <span data-tex="inline">3h</span>。故 <span data-tex="inline">\mathbb E L=q+G</span>，其中</p>
+<div data-tex="display">\begin{aligned}
+ G/h
+ &amp;=\tfrac12\int_0^1[d(h(1+t))-d(ht)]\,dt\\
+ &amp;=\tfrac12\int_0^2 \min(t,2-t)
+ \frac{\beta\phi(\beta(z-z_t))}{t\lambda(z_t)}\,dt . \tag{2}
+\end{aligned}</div>
+<p>第二步对 <span data-tex="inline">d(ht)</span> 求导，再用非负函数的积分换序。</p>
+<p>因 <span data-tex="inline">z\ge20</span>，对 <span data-tex="inline">1/4\le t\le2</span> 有 <span data-tex="inline">z-1/z\le z_t\le z+2/z</span>。事实上用 <span data-tex="inline">\lambda(x)&gt;x</span> 积分，得到
+<span data-tex="inline">\bar\Phi(z-1/z)/h&gt;\exp(1-1/(2z^2))&gt;2</span> 和 <span data-tex="inline">\bar\Phi(z+2/z)/h&lt;e^{-2}&lt;1/4</span>。同理 <span data-tex="inline">z_7\ge z-3/z</span> 且 <span data-tex="inline">z_7\ge0.99z</span>，因为 <span data-tex="inline">\exp(3-9/(2z^2))&gt;7</span>。此处 <span data-tex="inline">z_t&gt;1</span>，故 <span data-tex="inline">\lambda(z_t)\le z+3/z\le1.01z</span>。</p>
+<p>两组参数均有 <span data-tex="inline">0&lt;\beta\le z/15</span>，于是被积函数中的密度至少为 <span data-tex="inline">\phi(2/15)&gt;0.39</span>。后者用 <span data-tex="inline">\pi&lt;22/7</span> 和 <span data-tex="inline">e^{-x}\ge1-x</span> 即可。利用 <span data-tex="inline">\log 2&gt;2(1/3+1/81)&gt;0.69</span>，可得</p>
+<div data-tex="display">\int_{1/4}^2\frac{\min(t,2-t)}t\,dt=2\log 2-\tfrac14&gt;1.13,\qquad
+ G/h&gt;C\,\frac\beta z,\quad C=\frac{0.39\cdot1.13}{2\cdot1.01}. \tag{3}</div>
+<h2 id="s4">4　误差与全零上界</h2>
+<p>对 <span data-tex="inline">U,V,W</span> 中任意两项 <span data-tex="inline">P_i,P_j</span>，若相关高斯坐标夹角为 <span data-tex="inline">\theta\in(0,\pi)</span>，将两坐标相加并标准化，得到</p>
+<div data-tex="display">\Pr(P_i,P_j\le q)\le\bar\Phi(z_7/\cos(\theta/2))
+ \le 7h\exp\{-z_7^2\tan^2(\theta/2)/2\}. \tag{4}</div>
+<p>第二步再次积分 <span data-tex="inline">\lambda(x)&gt;x</span>。设 <span data-tex="inline">r=\operatorname{corr}(X,Y)&gt;0</span>，对 <span data-tex="inline">Y\le-z_2</span> 条件化得到</p>
+<div data-tex="display">\Pr(V\le2h,U&gt;c)\le2h\,\bar\Phi\left(\frac{r z_2-\rho z}{\sqrt{1-r^2}}\right). \tag{5}</div>
+<p>最后给出自含的全零上界。对 <span data-tex="inline">q&lt;1/2</span>，任意 <span data-tex="inline">K</span>，令 <span data-tex="inline">b=q/K</span>，令 <span data-tex="inline">R_i</span> 表示把第 <span data-tex="inline">i</span> 个 <span data-tex="inline">p</span> 值置零后的 BH 拒绝数。原第 <span data-tex="inline">i</span> 项被拒绝当且仅当 <span data-tex="inline">P_i\le bR_i</span>，此时原秩等于 <span data-tex="inline">R_i</span>。按 <span data-tex="inline">R_i=k</span> 分解，利用 <span data-tex="inline">P_i</span> 均匀再望远镜求和，该项的 FDR 贡献为</p>
+<div data-tex="display">b+b\sum_{k=2}^K\big[\Pr(R_i\ge k\mid P_i\le kb)
+              -\Pr(R_i\ge k\mid P_i\le(k-1)b)\big].</div>
+<p>用同一个均匀变量 <span data-tex="inline">S</span> 分别令 <span data-tex="inline">P_i=kbS,(k-1)bS</span>，其余坐标共用同一个高斯回归残差向量。若前者使 <span data-tex="inline">R_i\ge k</span> 而后者不满足，必有某一负相关邻项在前者中通过某个不超过 <span data-tex="inline">q</span> 的阈值。因为非负相关邻项在后一组中只会更小。在前者中给定 <span data-tex="inline">P_i&lt;1/2</span>，每一负相关邻项的高斯坐标均值非负、方差不超过 1，故其 <span data-tex="inline">p</span> 值不超过 <span data-tex="inline">q</span> 的概率至多 <span data-tex="inline">q</span>，退化情形也成立。因此方括号至多为 <span data-tex="inline">(K-1)q</span>，求和得</p>
+<div data-tex="display">s_K(q)\le q(1+(K-1)^2 q),\qquad s_7(q)-q\le1764h^2&lt;0.001h/z . \tag{6}</div>
+<p>最后一步用 <span data-tex="inline">h\le e^{-z^2/2}</span>，<span data-tex="inline">ze^{-z^2/2}</span> 在 <span data-tex="inline">z\ge20</span> 递减。更强的上界见<a href="../../research/next/general/highdim.md">一般维数笔记第 1 节</a>。</p>
+<h2 id="s5">5　固定矩阵</h2>
+<p>取</p>
+<div data-tex="display">\operatorname{corr}(X,Y,T)=
+ \begin{pmatrix}1&amp;1/2&amp;1/10\\1/2&amp;1&amp;0\\1/10&amp;0&amp;1\end{pmatrix}.</div>
+<p>行列式为 <span data-tex="inline">0.74</span>，顺序主子式皆正。<span data-tex="inline">c&gt;7h</span>，<span data-tex="inline">0.1\le\beta=1/\sqrt{99}\le z/15</span>。所有夹角的 <span data-tex="inline">\tan^2(\theta/2)\ge1/3</span>，根据 (4)，每对概率至多 <span data-tex="inline">7h e^{-0.09z^2}</span>。又 <span data-tex="inline">(0.99/2-0.1)^2/(2\cdot0.75)&gt;0.09</span>，(5) 至多 <span data-tex="inline">2h e^{-0.09z^2}</span>。故 (1) 中全部扣减的期望小于</p>
+<div data-tex="display">44h e^{-0.09z^2}&lt;0.001h/z .</div>
+<p>结合 (3)，<span data-tex="inline">\mathrm{FDR}-q&gt;(0.1C-0.001)h/z&gt;0.020h/z</span>，再用 (6) 得第一项结论。</p>
+<h2 id="s6">6　随水平改变的秩二矩阵</h2>
+<p>取独立标准高斯 <span data-tex="inline">X,Z</span>，令 <span data-tex="inline">\alpha=9/z,\ \gamma=15/z</span>，</p>
+<div data-tex="display">Y=\cos(\alpha)X+\sin(\alpha)Z,\qquad
+ T=\cos(\gamma)X-\sin(\gamma)Z .</div>
+<p>三个夹角为 <span data-tex="inline">\alpha,\gamma,\alpha+\gamma</span>，均在 <span data-tex="inline">(0,\pi)</span> 内。由 <span data-tex="inline">\gamma\le3/4</span> 和余弦泰勒界，</p>
+<div data-tex="display">1-\rho=1-\cos\gamma\ge (1/2-(3/4)^2/24)\gamma^2&gt;3/z^2.</div>
+<p>因此 <span data-tex="inline">\rho z&lt;z-3/z\le z_7</span>，即 <span data-tex="inline">c&gt;7h</span>。又 <span data-tex="inline">\cos\gamma\ge1-\gamma^2/2\ge23/32</span>，<span data-tex="inline">\sin\gamma\le\gamma\le\tan\gamma</span>，故</p>
+<div data-tex="display">(23/32)z/15\le\beta=\cot\gamma\le z/15 .</div>
+<p>用 <span data-tex="inline">\tan(\theta/2)\ge\theta/2</span> 代入 (4)，每对概率至多 <span data-tex="inline">7h e^{-0.99^2\cdot81/8}&lt;0.0004h</span>。用 <span data-tex="inline">\cos\alpha\ge1-\alpha^2/2</span>，<span data-tex="inline">\cos\gamma\le1-\gamma^2/2+\gamma^4/24</span> 及 <span data-tex="inline">z_2\ge z-1/z</span>，得</p>
+<div data-tex="display">\frac{\cos(\alpha)z_2-\cos(\gamma)z}{\sin\alpha}
+ \ge \frac{72-15^4/(24z^2)-1}{9}&gt;7 .</div>
+<p>因此 (5) 至多 <span data-tex="inline">2h e^{-49/2}&lt;10^{-8}h</span>。合并 (1)、(3) 即得</p>
+<div data-tex="display">\frac{\mathrm{FDR}-q}{h}
+ &gt; C\,\frac{23}{32\cdot15}-6\cdot0.0004-10^{-8}
+ &gt;0.0077 .</div>
+<p>由于 <span data-tex="inline">7h=q</span>，结合 (6) 得第二项结论。</p>
+<h2 id="s7">7　与已有结果的关系及复核</h2>
+<ul>
+<li>原文命题 6.1、推论 6.2 给出八维反例。这里保留两组重复真零，把每组缩为两个，并允许一只备择在远离主切点时再降低一次。这个台阶从额外真零获得收益。秩二例子还说明，在原文七维及以下的秩一结论之外，秩仅增加一就足以发生分离。</li>
+<li>固定矩阵的三个方向分属三个极值簇，大小为 <span data-tex="inline">2+2+1</span>。这与<a href="next--seven--repeated.html">首项等号分类</a>相容，固定矩阵的比值 <span data-tex="inline">\mathrm{FDR}/q</span> 仍趋于 1。秩二例子的三个不同方向同属一个极值簇，其极限距离为 <span data-tex="inline">9,15,24</span>，超出<a href="next--seven--README.html">至多两个不同方向的首项定理</a>的范围。</li>
+<li>这里给出与原文及本项目先前结果的对比，未据此断言全球发表优先权。七维反例本身不能决定六维及以下的结论。</li>
+</ul>
+<p>在本目录运行 <code>py -3.11 seven.py</code>。<a href="../advance/critical/seven.py">核算程序</a>逐个检验 576 种离散状态，使用 Python 标准库有理数计算常数，并用正项泰勒和给出指数函数下界。输出见<a href="../advance/critical/seven.txt">复核日志</a>。这些计算辅助检查 (1) 和常数，连续概率部分由正文证明，尚无完整 Lean 形式化。</p>
+<p><a href="../advance/critical/Critical.lean">Lean 4.36 源文件</a>用内核判定逐点不等式，七维为第 2 节式 (1)，六维为第 3 节两次比较。两条有限命题均报告无公理依赖。运行 <code>py -3.11 check_lean.py</code> 可在临时目录重编译，<a href="../advance/critical/lean.txt">结果</a>记录了所用版本和依赖。正态分布、积分及极限论证仍由正文给出。</p>
+<h2 id="s8">8　与早期技术稿核对</h2>
+<p>早期公开技术稿 第 2–5、15 页已有同类七维构造。两个双真零与一个单真零的安排、两个阶梯函数、式 (1) 的逐点拆分和条件概率积分等核心做法均有重合。其第 15 页还给出了随水平改变的参数、秩二例子及更宽的水平区间。本稿的差别是固定矩阵取秩三且三对真零潜相关均非负，移动例子选取不同角度并直接从高斯和的尾界估计。以上宜作为另一组参数与复核，不能将七维分离或构造方法本身归为本稿独有。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

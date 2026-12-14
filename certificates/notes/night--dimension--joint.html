@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>维数增长与水平下降同时发生时，高斯 BH 的最大放大倍数 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　上界及下界的思路</a><a class="subitem" href="#s3">3　共享坐标和条件分布</a><a class="subitem" href="#s4">4　用实际备择实现秩门槛</a><a class="subitem" href="#s5">5　检查最后一次交叉</a><a class="subitem" href="#s6">6　严格占优、光滑性与全部联合路径</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../night/dimension/joint.md">Markdown ↗</a></div><div class="source-path">night/dimension/joint.md</div></div><section lang="zh-CN" data-source="night/dimension/joint.md"><h1>维数增长与水平下降同时发生时，高斯 BH 的最大放大倍数</h1>
+<h2 id="s1">1　结论</h2>
+<p>设 <span data-tex="inline">K</span> 为假设总数，<span data-tex="inline">q\in(0,1)</span> 为 BH 水平，<span data-tex="inline">h=q/K</span>。采用 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 的单侧高斯模型</a>。真零为标准高斯坐标经 <span data-tex="inline">\Phi</span> 的变换，每个备择是它自身标准高斯坐标的非降 Borel 函数。相关矩阵和函数可以随 <span data-tex="inline">K,q</span> 改变。令 <span data-tex="inline">f_K(q)</span> 为所有配置的 FDR 上确界。另以 <span data-tex="inline">g_K(q)</span> 表示<a href="advance--smooth--proof.html">较小模型</a>中混合配置的上确界，要求潜变量相关矩阵正定，真零间两两严格正相关，所有备择函数严格递增、实解析且处处满足 <span data-tex="inline">0&lt;a_i(x)&lt;\Phi(x)</span>。允许真零与备择负相关。所有对数都是自然对数。</p>
+<p><strong>定理。</strong> 沿任意 <span data-tex="inline">K\to\infty,\ q\downarrow0</span> 的联合序列，</p>
+<div data-tex="display">\boxed{\qquad g_K(q)\ \sim\ f_K(q)\ \sim\
+ q\,\min\{\log K,\log(1/q)\}.\qquad} \tag{1}</div>
+<p>分子分母之比趋于 1，不要求先取其中一个极限。这也是<a href="../../research/next/records2/proof.md">维数一致的全零比较</a>下混合最坏值与全零最坏值之比的一阶公式，后者之比等价于 <span data-tex="inline">\min\{\log K,\log(1/q)\}</span>。它不适用于 <span data-tex="inline">K</span> 固定时直接代入，也没有把备择限制到仅有正态均值平移的子模型。</p>
+<p>由此特别得到</p>
+<div data-tex="display">\lim_{K\to\infty}\frac{\liminf_{q\downarrow0}g_K(q)/q}{\log K}
+ =\lim_{K\to\infty}\frac{\limsup_{q\downarrow0}f_K(q)/q}{\log K}=1 .</div>
+<p><a href="../../research/next/general/highdim.md">先前分层构造</a>在这个迭代问题给出的下界系数为 <span data-tex="inline">1/2</span>。以下给出一个不用积分表或线性规划的新下界证明。对于上界，全模型引用本项目此前的维数一致全零定理。若只关心真零间非负相关，则由通常的 Simes 不等式就能得到同一上界。</p>
+<p><a href="night--audit--Phase.html">Lean 4 的部分核验</a>覆盖常数填充、拒绝数上下界的若干代数归约和复制。本文其余证明使用实数不等式，没有通过整数取整来近似真实高斯分布。</p>
+<p><strong>文献边界。</strong> 相同形式的联合首项已见<a href="https://doi.org/10.5281/zenodo.24793467">全向量弱负依赖下的研究</a>。本篇关心它在高斯潜变量和逐坐标单调备择下的可达性，详见<a href="../reader.html#audit">检索与来源</a>。</p>
+<h2 id="s2">2　上界及下界的思路</h2>
+<p>每个真零处于第 <span data-tex="inline">r</span> 个宽度 <span data-tex="inline">h</span> 的箱内且被拒时，拒绝总数至少为 <span data-tex="inline">r</span>。求和给 <span data-tex="inline">f_K(q)\le qH_K=q(\log K+O(1))</span>。另一方面，若 <span data-tex="inline">n&gt;0</span> 项为真零，令 <span data-tex="inline">S_0=\min_{1\le j\le n}nP^{\rm true}_{(j)}/j</span>。有拒绝真零时 <span data-tex="inline">S_0\le nRh/V</span>，故 Su 的比较给</p>
+<div data-tex="display">\mathrm{FDP}\le\min(1,q/S_0),\qquad
+ \mathrm{FDR}\le q+q\int_q^1 \frac{\Pr(S_0\le x)}{x^2}\,dx
+ \le q\{\log(1/q)+O(1)\}.</div>
+<p>最后一步使用<a href="../../research/next/records2/proof.md">一致上界</a> <span data-tex="inline">\Pr(S_0\le x)\le x[1+O((x\log^2(1/x))^{1/3})]</span>，误差除以 <span data-tex="inline">x</span> 后可积。真零非负相关时直接用 <span data-tex="inline">\Pr(S_0\le x)\le x</span>。无真零时 FDR 为零。这就证明了 (1) 的上界。</p>
+<p>对下界，先固定任意 <span data-tex="inline">\epsilon&gt;0</span>，在整个</p>
+<div data-tex="display">0&lt;q\le K^{-1-\epsilon}\tag{2}</div>
+<p>上证明 <span data-tex="inline">g_K(q)\ge(1-o(1))q\log K</span>。关键是让一个值为 <span data-tex="inline">th</span> 的真零被拒时，总拒绝数既不小于 <span data-tex="inline">t</span>，又几乎不超过 <span data-tex="inline">t</span>。这样它对平均值的贡献接近 <span data-tex="inline">h\,dt/t</span>。每个真零都需要做到这一点。若每项单独用一套备择，检验名额就会不足。</p>
+<p>下面给每个真零一个由 <span data-tex="inline">d</span> 个字母组成的不同编号。各个字位的同一字母共用一组高斯坐标和备择。给定某个真零很小，它所用的 <span data-tex="inline">d</span> 个字母通常能从其他字母里区分出来，且对应的 <span data-tex="inline">d</span> 个分数的<strong>算术平均恰为该真零的分数</strong>。把这些分数和等距门槛比较，未通过数的总和就能反映 <span data-tex="inline">t</span>。最后还要防止其他真零或更高的秩破坏这个安排。</p>
+<h2 id="s3">3　共享坐标和条件分布</h2>
+<p>令 <span data-tex="inline">L=\log K,\ b=-\Phi^{-1}(q),\ B=\sqrt{1+\epsilon/2},\ \eta=B\sqrt{2L}/b</span>。由 Mills 界，沿 (2) 有 <span data-tex="inline">0&lt;\eta&lt;1</span> 对所有充分大的 <span data-tex="inline">K</span> 一致成立。定义</p>
+<div data-tex="display">z_t=-\Phi^{-1}(th),\qquad T(t)=b(b-z_t),\qquad 1\le t\le K.</div>
+<p>这里 <span data-tex="inline">T(K)=0</span>。由 <span data-tex="inline">z_1^2-b^2\le2L</span>（对正态风险率用下界 <span data-tex="inline">x</span> 积分），以及</p>
+<div data-tex="display">\frac{dT}{d\log t}=b\frac{\bar\Phi(z_t)}{\phi(z_t)},\qquad
+ \frac{z_t}{1+z_t^2}&lt;\frac{\bar\Phi(z_t)}{\phi(z_t)}&lt;\frac1{z_t},</div>
+<p>在整个区间上一致有</p>
+<div data-tex="display">1/3\le dT/d\log t\le1,\quad -L\le T(t)\le0,\quad b\le z_t\le2b . \tag{3}</div>
+<p>取 <span data-tex="inline">0&lt;\delta&lt;1/4</span>，固定整数 <span data-tex="inline">d&gt;16/\delta</span>。取 <span data-tex="inline">N=\lceil K^{1/d}\rceil</span>，从 <span data-tex="inline">\{1,\ldots,N\}^d</span> 任选 <span data-tex="inline">n=K-\lfloor K/L\rfloor</span> 个不同编号 <span data-tex="inline">\sigma</span>。取相互独立的标准正态 <span data-tex="inline">Z,G_{ai}</span>，<span data-tex="inline">1\le a\le d,1\le i\le N</span>。令</p>
+<div data-tex="display">X_\sigma=\sqrt{1-\eta^2}Z+\frac{\eta}{\sqrt d}\sum_{a=1}^d G_{a,\sigma_a},
+ \qquad
+ P_{ai}=\sqrt{1-\eta^2}Z+\eta\sqrt d\,G_{ai}.</div>
+<p><span data-tex="inline">X_\sigma</span> 是标准正态，真零值 <span data-tex="inline">U_\sigma=\Phi(X_\sigma)</span>，各对真零相关至少 <span data-tex="inline">1-\eta^2&gt;0</span>。<span data-tex="inline">P_{ai}</span> 是实值辅助分数，方差 <span data-tex="inline">\tau^2=1+(d-1)\eta^2</span>。下文每个与它相连的备择只使用标准正态坐标 <span data-tex="inline">-P_{ai}/\tau</span>。写</p>
+<div data-tex="display">A_{ai}=b(P_{ai}+b),\qquad
+ \frac1d\sum_{a=1}^d A_{a,\sigma_a}=b(X_\sigma+b).\tag{4}</div>
+<p><strong>条件估计。</strong> 记 <span data-tex="inline">u=\log t/L\ge\delta</span>。给定 <span data-tex="inline">X_\sigma=-z_t</span>，下列事件以 <span data-tex="inline">1-o(1)</span> 的条件概率同时发生。误差对 <span data-tex="inline">\sigma,t</span> 以及 (2) 中的 <span data-tex="inline">q</span> 一致。这里 <span data-tex="inline">c&gt;0</span> 仅依赖 <span data-tex="inline">\epsilon</span>。</p>
+<ol>
+<li>对全部匹配字母 <span data-tex="inline">i=\sigma_a</span>，<span data-tex="inline">A_{ai}=T(t)+o(L)</span>，且它们的平均精确等于 <span data-tex="inline">T(t)</span>。</li>
+<li>对全部其余字母，<span data-tex="inline">A_{ai}\ge T(t)+cL</span>。此外所有字母均有 <span data-tex="inline">P_{ai}&lt;\tau b</span>。</li>
+<li>对预先指定的有限多个 <span data-tex="inline">v\in[u,1]</span>，其余真零中满足 <span data-tex="inline">U_{\sigma'}\le K^v h</span> 的项数至多 <span data-tex="inline">K^{v-\delta/2}</span>。这里可先定一个与 <span data-tex="inline">K</span> 无关的有限集合，再只用其中大于等于 <span data-tex="inline">u</span> 的值。</li>
+</ol>
+<p>证明如下。在给定条件后，匹配字母的 <span data-tex="inline">G_{a,\sigma_a}</span> 条件均值为 <span data-tex="inline">-\eta z_t/\sqrt d</span>，标准差至多 1。取所有这些量与各自均值相差至多 <span data-tex="inline">L^{1/4}</span>，其条件概率趋于 1。此时由 <span data-tex="inline">P_{ai}-X_\sigma</span> 消去共同的 <span data-tex="inline">Z</span>，匹配分数的误差为 <span data-tex="inline">O_{\epsilon,d}(L^{3/4})=o(L)</span>。平均恒等式由 (4) 给出。</p>
+<p>所有未匹配字母仍相互独立且独立于已给定的变量。取常数 <span data-tex="inline">1&lt;B_0&lt;B</span>。由并集界，这些字母均有 <span data-tex="inline">|G_{ai}|\le B_0\sqrt{2L/d}</span> 的条件概率趋于 1，因为 <span data-tex="inline">dN=O_d(K^{1/d})</span>。此时</p>
+<div data-tex="display">A_{ai}-T(t)\ge b\eta(\eta z_t-B_0\sqrt{2L}-\sqrt d\, L^{1/4})
+ \ge 2B(B-B_0)L-o(L).</div>
+<p>取 <span data-tex="inline">c=B(B-B_0)</span> 即可。又</p>
+<div data-tex="display">P_{ai}\le -(1-\eta^2)z_t+\eta B_0\sqrt{2L}+O_d(\eta L^{1/4})
+ &lt; b\le\tau b</div>
+<p>对所有未匹配字母成立，因 <span data-tex="inline">\eta\le1</span> 且 <span data-tex="inline">b\ge B\sqrt{2L}</span>。匹配字母有 <span data-tex="inline">P_{a,\sigma_a}=-z_t+o(L)/b&lt;0</span>。</p>
+<p>为证第 3 条，固定满足上述误差限制的匹配变量与 <span data-tex="inline">Z</span>，此时不预先限制未匹配变量。设 <span data-tex="inline">\sigma'</span> 有 <span data-tex="inline">k=xd\ge1</span> 个不同字母。按差异位置作差，<span data-tex="inline">X_{\sigma'}\le-z_{K^v}</span> 要求</p>
+<div data-tex="display">\frac{1}{\sqrt d}\sum_{a:\sigma'_a\ne\sigma_a}G_{a,\sigma'_a}
+ \le -x\eta z_t+\frac{z_t-z_{K^v}}{\eta}+O_d(L^{1/4})
+ \le -\sqrt{2L}\left(x-\frac{v-u}{2}-o(1)\right).</div>
+<p>最后一步用 <span data-tex="inline">\eta z_t\ge B\sqrt{2L}</span> 和 (3)。左边服从 <span data-tex="inline">N(0,x)</span>。这样的编号至多 <span data-tex="inline">\binom dkN^k=O_d(K^x)</span> 个。用正态尾界和</p>
+<div data-tex="display">x-\frac{(x-a)_+^2}{x}\le2a\quad(x&gt;0,\ a\ge0)</div>
+<p>得所计真零数的条件期望至多 <span data-tex="inline">K^{v-u+o(1)}</span>。<span data-tex="inline">d</span> 固定，故对 <span data-tex="inline">k=1,\dots,d</span> 一致。Markov 不等式与 <span data-tex="inline">u\ge\delta</span> 给出第 3 条。这里不要求不同竞争编号相互独立，也不要求没有其他真零通过。</p>
+<h2 id="s4">4　用实际备择实现秩门槛</h2>
+<p>把 <span data-tex="inline">[\delta,1]</span> 等分为 <span data-tex="inline">J</span> 个长度 <span data-tex="inline">w</span> 的小段，固定 <span data-tex="inline">J</span> 足够大使 <span data-tex="inline">w&lt;\min(\delta/10,c/10)</span>。再取 <span data-tex="inline">0&lt;\gamma&lt;w/4</span>。在每段 <span data-tex="inline">[\alpha,\beta]</span> 中只计入</p>
+<div data-tex="display">u=\log t/L\in[\alpha+\gamma,\beta-\gamma]. \tag{5}</div>
+<p>各段的实际备择都要放到<strong>同一个模型</strong>中，以下各量由 <span data-tex="inline">K,q</span> 及预选参数确定，不依赖观测到的 <span data-tex="inline">\sigma,t</span>。</p>
+<p>记 <span data-tex="inline">\Delta=1/L</span>。第 <span data-tex="inline">j</span> 段的激活秩 <span data-tex="inline">r_j=\lceil K^\alpha\rceil</span>，复制数 <span data-tex="inline">M_j=\lceil K^{\alpha-\delta/4}\rceil</span>。取从</p>
+<div data-tex="display">B_j=T(K^\beta)+\gamma L/10</div>
+<p>开始向下、间距为 <span data-tex="inline">\Delta</span> 的等距格点，一直到首次小于或等于 <span data-tex="inline">T(K^\alpha)-\gamma L/10</span> 为止，含两端。每个字位、每个字母、每个格点 <span data-tex="inline">l</span> 配 <span data-tex="inline">M_j</span> 个相同备择</p>
+<div data-tex="display">\begin{cases}
+ 1, &amp; A_{ai}\le l,\\
+ r_j h, &amp; A_{ai}&gt;l .
+ \end{cases} \tag{6}</div>
+<p>这是其自身潜变量 <span data-tex="inline">-P_{ai}/\tau</span> 的非降函数。低于 <span data-tex="inline">r_j</span> 时该组尚不能通过，到达 <span data-tex="inline">r_j</span> 后只要输出较小值就能通过。整组所需名额</p>
+<div data-tex="display">m_j=O_d(K^{1/d} L^2 M_j)=o(K^\alpha)</div>
+<p>且 <span data-tex="inline">\sum_jm_j=o(K/L)</span>。每组由 <span data-tex="inline">O(L^2)</span> 个格点构成，<span data-tex="inline">J,d</span> 都不随 <span data-tex="inline">K</span> 增长。</p>
+<p>下面用另外一批常数备择控制每个秩所需的失败数。对 <span data-tex="inline">r_1\le r\le K</span>，令 <span data-tex="inline">j</span> 为满足 <span data-tex="inline">r_j\le r</span> 的最大下标，令 <span data-tex="inline">m(r)=\sum_{i\le j}m_i</span>。定义整数</p>
+<div data-tex="display">F_r=\left\lfloor M_jd\left[\frac{B_j-T(r)}{\Delta}+4\right]\right\rfloor,\qquad
+ C_r=r-1-m(r)+F_r . \tag{7}</div>
+<p><span data-tex="inline">F_r</span> 非负且为 <span data-tex="inline">O_d(M_jL^2)</span>。有 <span data-tex="inline">m(r)=o(K^\alpha)</span>，因此 <span data-tex="inline">C_r\ge0</span>。同一段内 <span data-tex="inline">F_r</span> 每步至多降 1，因为</p>
+<div data-tex="display">M_j d\,\frac{T(r+1)-T(r)}{\Delta}\le M_jdL/r=o(1).</div>
+<p>所以 <span data-tex="inline">C_r</span> 段内非降。在段间不作此假设。</p>
+<p>令 <span data-tex="inline">R_0=\lfloor K/L^2\rfloor</span>。对 <span data-tex="inline">r_1\le r\le R_0</span>，令 <span data-tex="inline">C'_r=\min_{r\le s\le K}C_s</span>。更小的秩用零，更大的秩保持为 <span data-tex="inline">C'_{R_0}</span>。故 <span data-tex="inline">C'_r</span> 非降且在所有 <span data-tex="inline">r\ge r_1</span> 上不超过 <span data-tex="inline">C_r</span>。只需在各秩 <span data-tex="inline">r</span> 增加 <span data-tex="inline">C'_r-C'_{r-1}</span> 个恒等于 <span data-tex="inline">rh</span> 的备择，便实现了这个通过数。它们总计至多 <span data-tex="inline">R_0+o(K/L)</span>，与 (6) 合用仍少于 <span data-tex="inline">\lfloor K/L\rfloor</span> 个。剩余名额先填常数 1。</p>
+<p>若满足 (5)，则 <span data-tex="inline">r=\lceil t\rceil</span> 在本段，<span data-tex="inline">r&lt;R_0</span> 且</p>
+<div data-tex="display">C'_r=C_r. \tag{8}</div>
+<p>事实上本段内已经非降，后续各段中 <span data-tex="inline">s\ge K^\beta</span> 而 <span data-tex="inline">C_s\ge s(1-o(1))</span>，本段的 <span data-tex="inline">C_r\le r+o(K^\alpha)=o(K^\beta)</span>。若已是末段，不涉及后续各段。这样既控制了跳到后续段的可能性，也不牺牲当前需要的通过数。</p>
+<h2 id="s5">5　检查最后一次交叉</h2>
+<p>继续给定 <span data-tex="inline">X_\sigma=-z_t</span>，取 (5) 和第 3 节的高概率事件。第 3 条用所有分段右端点 <span data-tex="inline">\beta</span>。记 <span data-tex="inline">D(r)</span> 为已激活的 (6) 中输出 1 的数量，<span data-tex="inline">N(r)</span> 为其他真零中不超过 <span data-tex="inline">rh</span> 的数量。当 <span data-tex="inline">r\ge t</span>，有一项已知真零通过，故第 <span data-tex="inline">r</span> 秩可行必有</p>
+<div data-tex="display">D(r)\le F_r+N(r). \tag{9}</div>
+<p>因为通过者共 <span data-tex="inline">1+N(r)+m(r)-D(r)+C'_r</span> 个。若 <span data-tex="inline">C'_r=C_r</span>，则 (9) 也是充分条件。</p>
+<p>设 <span data-tex="inline">t</span> 在第 <span data-tex="inline">j</span> 段内部。按 (3) 和 (5)，所有更早段的格点最高不超过 <span data-tex="inline">T(t)-\gamma L/3+\gamma L/10</span>。这些段的备择全部通过。本段的未匹配字母也全部通过，因为 <span data-tex="inline">B_j-T(t)\le(w+\gamma/10)L&lt;cL</span>。匹配字母的分数均在本段网格内部。对于每个匹配字母，失败格点数在 <span data-tex="inline">(B_j-A_{a,\sigma_a})/\Delta</span> 与这个值加 1 之间，含端点。由 (4)，只要 <span data-tex="inline">r</span> 在本段且 <span data-tex="inline">r\ge t</span>，</p>
+<div data-tex="display">M_jd\,\frac{B_j-T(t)}{\Delta}
+ \le D(r)\le
+ M_jd\left[\frac{B_j-T(t)}{\Delta}+1\right]. \tag{10}</div>
+<p>在 <span data-tex="inline">r=\lceil t\rceil</span>，有 <span data-tex="inline">0\le[T(r)-T(t)]/\Delta\le L/t=o(1)</span>。结合 (7)、(8)、(10)，<span data-tex="inline">D(r)\le F_r</span>，因此该秩可行。最末交叉一定拒绝真零 <span data-tex="inline">\sigma</span>。</p>
+<p>为排除跳得过远，注意对任意包含候选秩 <span data-tex="inline">r\ge t</span> 的段 <span data-tex="inline">[\alpha',\beta']</span>，其复制数 <span data-tex="inline">M'</span> 满足</p>
+<div data-tex="display">N(r)\le K^{\beta'-\delta/2}=o(M')</div>
+<p>因为 <span data-tex="inline">\beta'-\alpha'&lt;\delta/10</span>。若仍在本段，由 (7)、(9)、(10) 得</p>
+<div data-tex="display">T(r)-T(t)\le(4+o(1))\Delta,\qquad
+ r\le t\exp(15/L)</div>
+<p>对充分大的 <span data-tex="inline">K</span> 成立。若进入后续段，则每个匹配分数均低于后续段的最低格点，因为至少相隔 <span data-tex="inline">\gamma L/3-o(L)</span>，而下端只外扩 <span data-tex="inline">\gamma L/10+\Delta</span>。仅该段的 <span data-tex="inline">d</span> 个匹配字母就会在所有格点失败。其失败数至少为</p>
+<div data-tex="display">M'd\,[B_{\rm new}-T(K^{\alpha'})+\gamma L/10]/\Delta .</div>
+<p>这比该段的 <span data-tex="inline">F_r</span> 大至少 <span data-tex="inline">M'd[\gamma L/(10\Delta)-4]</span>，超过 <span data-tex="inline">N(r)</span>，与 (9) 矛盾。此论证对 <span data-tex="inline">r&gt;R_0</span> 仍适用，因为 (9) 在整个末段均为必要条件。</p>
+<p>于是给定真零 <span data-tex="inline">U_\sigma=th</span>，以 <span data-tex="inline">1-o(1)</span> 概率它被拒且 <span data-tex="inline">R\le t\exp(15/L)</span>。把 FDP 写成每个真零对 <span data-tex="inline">1/(R\vee1)</span> 的贡献之和，各项可分别计算，事件无须互斥。由边缘均匀性得到</p>
+<div data-tex="display">\mathrm{FDR}\ge (1-o(1))n h e^{-15/L}
+    \sum_{j=1}^J\int_{K^{\alpha_j+\gamma}}^{K^{\beta_j-\gamma}}\frac{dt}{t}
+ =(1-o(1))qL(1-\delta-2J\gamma). \tag{11}</div>
+<p>这里先固定 <span data-tex="inline">\epsilon,\delta,d,J,\gamma</span> 再令 <span data-tex="inline">K\to\infty</span>。随后依次让 <span data-tex="inline">\gamma,\delta</span> 任意小，即得 (2) 范围所需首项。</p>
+<h2 id="s6">6　严格占优、光滑性与全部联合路径</h2>
+<p>先将 (6) 与各自的 <span data-tex="inline">\Phi(-P_{ai}/\tau)</span> 取较小值。第 3 节保证在用于下界的事件上 <span data-tex="inline">\Phi(-P_{ai}/\tau)&gt;q</span>，所以所有秩上的通过状态不变。全部常数备择可共用另一个独立均匀值 <span data-tex="inline">W=\Phi(Z')</span>，也把常数与 <span data-tex="inline">W</span> 取小。只计 <span data-tex="inline">W&gt;q</span>，多出因子 <span data-tex="inline">1-q</span>，不影响首项。现有变换均非降、分段线性且不超过自身的均匀输入。由<a href="advance--smooth--proof.html">占优解析逼近</a>第 2 节的 Bernstein 多项式和独立高斯扰动，对每个固定模型都能任意逼近其 FDR，同时保持正定、真零间严格正相关及逐点严格占优。因求的是上确界，(11) 同样给出 <span data-tex="inline">g_K</span> 的下界。</p>
+<p>给定任意联合路径，固定 <span data-tex="inline">\epsilon&gt;0</span>，置</p>
+<div data-tex="display">D=\min\{K,q^{-1/(1+\epsilon)}\},\qquad
+ k=\lfloor D/\log^2 D\rfloor,\qquad
+ a=\lfloor K/k\rfloor,\quad q'=qak/K .</div>
+<p>有 <span data-tex="inline">\log k=\log D-2\log\log D+o(1)</span>，<span data-tex="inline">k\to\infty,\ ak/K\to1</span> 且 <span data-tex="inline">q'\le k^{-1-\epsilon}</span>。在 <span data-tex="inline">k</span> 维用上面的模型和水平 <span data-tex="inline">q'</span>。每个值重复 <span data-tex="inline">a</span> 份，余下 <span data-tex="inline">K-ak</span> 项用独立于原模型的同一个均匀备择。它大于 <span data-tex="inline">q</span> 时，BH 每次可行的秩都能向上取到一个 <span data-tex="inline">a</span> 的倍数，且在 <span data-tex="inline">ar</span> 处的门槛恰等于 <span data-tex="inline">rq'/k</span>，故此时 FDP 不变。概率因子 <span data-tex="inline">1-q</span> 可忽略。先使用未光滑的占优模型，再整体逼近即可。因此</p>
+<div data-tex="display">\liminf\frac{g_K(q)}{q\min\{\log K,\log(1/q)\}}\ \ge\ \frac1{1+\epsilon}.</div>
+<p>令 <span data-tex="inline">\epsilon\downarrow0</span>，结合上界即证 (1)。</p>
+<p><strong>核查重点。</strong> 式 (4) 用相同的 <span data-tex="inline">d</span> 个高斯成分来抵消误差，式 (7) 通过未来秩的最小值保证实际常数备择存在，式 (9) 约束每个更高秩。三者缺一都会削弱下界。这里只得到一阶等价，没有求次阶项，也没有给出少量检验时的数值保证。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

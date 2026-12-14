@@ -1,0 +1,29 @@
+max angle 13/32 norm 600000 target 143890
+PASS n 3 ordered truth states and labelled alternatives 28812
+stage 128 boxes 13429 children 0
+OK 1 upper 463449931375200 target 463502133166080
+PASS 1 rows denominator 3221225472 boxes 13429
+PASS central bound 14389/288000 uniform neighborhood
+max angle 1/4 norm 919928 target 143890
+PASS n 4 ordered truth states and labelled alternatives 10290
+stage 128 boxes 3384 children 4164
+stage 256 boxes 4164 children 913
+stage 512 boxes 913 children 367
+stage 1024 boxes 367 children 204
+stage 2048 boxes 204 children 42
+stage 4096 boxes 42 children 0
+OK 1 upper 463501937106438 target 463502133166080
+PASS 1 rows denominator 3221225472 boxes 9074
+PASS central bound 14389/288000 uniform neighborhood
+max angle 23/128 norm 1460760 target 143890
+PASS n 5 ordered truth states and labelled alternatives 3234
+stage 128 boxes 1354 children 7350
+stage 256 boxes 7350 children 1797
+stage 512 boxes 1797 children 513
+stage 1024 boxes 513 children 289
+stage 2048 boxes 289 children 135
+stage 4096 boxes 135 children 18
+stage 8192 boxes 18 children 0
+OK 1 upper 463499401995312 target 463502133166080
+PASS 1 rows denominator 3221225472 boxes 11456
+PASS central bound 14389/288000 uniform neighborhood

@@ -1,0 +1,74 @@
+truth counts 3 4
+PASS n 3 states 252 min margin 240
+PASS n 4 states 1036 min margin 960
+checking K 6 level 63/100 2/3 A 4096
+grid 32 tested 2434 pending 0
+PASS boxes 2434 upper 5426005709841162 target 5733781340160000
+truth counts 5
+PASS n 5 states 3612 min margin 1320
+checking K 6 level 63/100 631/1000 A 8192
+grid 32 tested 2434 pending 16977
+grid 64 tested 16977 pending 37275
+grid 128 tested 37275 pending 34251
+grid 256 tested 34251 pending 31501
+grid 512 tested 31501 pending 4287
+grid 1024 tested 4287 pending 0
+PASS boxes 126725 upper 5733778907900498 target 5733781340160000
+PASS n 5 states 3612 min margin 1800
+checking K 6 level 631/1000 79/125 A 8192
+grid 32 tested 2434 pending 16985
+grid 64 tested 16985 pending 32728
+grid 128 tested 32728 pending 41357
+grid 256 tested 41357 pending 43128
+grid 512 tested 43128 pending 21552
+grid 1024 tested 21552 pending 1656
+grid 2048 tested 1656 pending 0
+PASS boxes 159840 upper 5753108640597801 target 5753108692992000
+PASS n 5 states 3612 min margin 2160
+checking K 6 level 79/125 317/500 A 4096
+grid 32 tested 2434 pending 16977
+grid 64 tested 16977 pending 32023
+grid 128 tested 32023 pending 37331
+grid 256 tested 37331 pending 36859
+grid 512 tested 36859 pending 9286
+grid 1024 tested 9286 pending 1188
+grid 2048 tested 1188 pending 0
+PASS boxes 136098 upper 5772434672759390 target 5772436045824000
+PASS n 5 states 3612 min margin 2040
+checking K 6 level 317/500 159/250 A 4096
+grid 32 tested 2434 pending 16905
+grid 64 tested 16905 pending 25829
+grid 128 tested 25829 pending 18332
+grid 256 tested 18332 pending 6021
+grid 512 tested 6021 pending 652
+grid 1024 tested 652 pending 0
+PASS boxes 70173 upper 5811087149194370 target 5811090751488000
+PASS n 5 states 3612 min margin 1800
+checking K 6 level 159/250 16/25 A 4096
+grid 32 tested 2434 pending 16849
+grid 64 tested 16849 pending 21807
+grid 128 tested 21807 pending 13823
+grid 256 tested 13823 pending 1817
+grid 512 tested 1817 pending 256
+grid 1024 tested 256 pending 0
+PASS boxes 56986 upper 5849745385694096 target 5849745457152000
+PASS n 5 states 3612 min margin 2280
+checking K 6 level 16/25 323/500 A 4096
+grid 32 tested 2434 pending 15562
+grid 64 tested 15562 pending 8844
+grid 128 tested 8844 pending 2699
+grid 256 tested 2699 pending 136
+grid 512 tested 136 pending 0
+PASS boxes 29675 upper 5927052513423449 target 5927054868480000
+PASS n 5 states 3612 min margin 1980
+checking K 6 level 323/500 131/200 A 4096
+grid 32 tested 2434 pending 9736
+grid 64 tested 9736 pending 1553
+grid 128 tested 1553 pending 0
+PASS boxes 13723 upper 6042938035337445 target 6043018985472000
+PASS n 5 states 3612 min margin 1770
+checking K 6 level 131/200 2/3 A 4096
+grid 32 tested 2434 pending 1131
+grid 64 tested 1131 pending 0
+PASS boxes 3565 upper 6216163246003508 target 6216965160960000
+PASS K 6 from 63/100 to 2/3 segments 9 boxes 599219

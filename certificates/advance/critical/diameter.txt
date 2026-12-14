@@ -1,0 +1,5 @@
+PASS inside 0 [-0.225000000000 +/- 3e-17]
+PASS inside 11/5 [-0.232663997174 +/- 3.83e-13]
+PASS isolated cap 1962460 overall gain 1976044 / 1000000
+PASS 4 truths, v = 0 k = 0 mu = 0 vertices = 3729
+PASS 4 truths, v = 0 k = 4 mu = 1 vertices = 3729

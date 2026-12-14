@@ -1,0 +1,10 @@
+Start replay triple
+PASS explicitly initialized replay triple 137 lines
+Start strict grouped
+PASS explicitly initialized strict grouped 59 lines
+Start stronger grouped
+PASS explicitly initialized stronger grouped 57 lines
+Start strict separated
+PASS explicitly initialized strict separated 20 lines
+Start stronger separated
+PASS explicitly initialized stronger separated 21 lines

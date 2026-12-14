@@ -1,0 +1,8 @@
+finite truncated [1.0006263337514007 +/- 4.44e-17]
+iid integral index -2 [19.9613565330015 +/- 3.67e-14]
+iid integral index -1 [19.98609443792026 +/- 5.86e-15]
+iid integral index 0 [19.9941993929843 +/- 2.00e-14]
+iid integral index 1 [19.9852654445983 +/- 1.93e-14]
+iid integral index 2 [19.9596798725948 +/- 5.07e-14]
+scaled weighted average [20.00539967 +/- 8.62e-9]
+PASS real quadrature and count propagation

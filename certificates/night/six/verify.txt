@@ -1,0 +1,21 @@
+PASS 4 truths, v = 0 k = 4 mu = 23/25 vertices = 3729
+g(5/2) = [0.0004739653070493683420 +/- 6.59e-23]
+mesh 1 4 1 5 pad 6008
+mesh 4 20 2 5 pad 888
+mesh 20 80 5 2 pad 1124
+mesh 80 2400 10 1 pad 1180
+checked through 0, ceiling 1880000
+checked through 20, ceiling 1880000
+checked through 40, ceiling 1880000
+checked through 60, ceiling 1880000
+checked through 80, ceiling 1880000
+checked through 100, ceiling 1880000
+checked through 120, ceiling 1880000
+checked through 140, ceiling 1880000
+checked through 160, ceiling 1880000
+checked through 180, ceiling 1880000
+checked through 200, ceiling 1880000
+checked through 220, ceiling 1880000
+checked through 240, ceiling 1880000
+PASS d 50 step 2 panels 0 240 upper 1880000 / 1000000
+PASS E I - 6 <= [-0.000889541491037123281 +/- 1.99e-22]

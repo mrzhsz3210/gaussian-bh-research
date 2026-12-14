@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'BH.rank_equal_count' depends on axioms: [propext, Quot.sound]
+'BH.restore' depends on axioms: [propext, Quot.sound]
+'BH.leave_one_out' depends on axioms: [propext, Quot.sound]
+'BH.Replicate.length_replica' depends on axioms: [propext, Quot.sound]
+'BH.Replicate.all_null' depends on axioms: [propext, Quot.sound]
+'BH.Replicate.quota' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Replicate.all_three' depends on axioms: [propext, Quot.sound]
+'BH.Replicate.pointwise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Replicate.averaged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Replicate.global_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'BH.Replicate.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS eight Lean declarations, standard axioms only

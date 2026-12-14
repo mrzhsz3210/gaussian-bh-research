@@ -1,0 +1,20 @@
+PASS 4 truths, v = 0 k = 4 mu = 23/25 vertices = 3729
+mesh 1 4 1 5 pad 6008
+mesh 4 20 2 5 pad 888
+mesh 20 80 5 2 pad 1124
+mesh 80 2400 10 1 pad 1180
+T 240 peak 1845000
+T 220 peak 1845000
+T 200 peak 1845000
+T 180 peak 1845000
+T 160 peak 1845000
+T 140 peak 1845000
+T 120 peak 1845000
+T 100 peak 1845000
+T 80 peak 1845000
+T 60 peak 1845000
+T 40 peak 1845000
+T 20 peak 1845000
+T 0 peak 1845000
+PASS 4096 bounds 1845000 1962999 excluded 167 largest upper margin -95683 / 75000000
+remaining 1023 [  5   0  40 429 512  37]

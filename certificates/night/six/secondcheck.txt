@@ -1,0 +1,2 @@
+PASS second grid 69 rows 218 verified subboxes 3 excluded
+PASS direct comparison, largest upper margin -592 / 24000000

@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>全零最坏相关阵的形状，任意固定维数至多一个重复块 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　从整数分拆化为一个整数</a><a class="subitem" href="#s2">2　替换两个重复块时不损失对外得分</a><a class="subitem" href="#s3">3　替换后的内部得分严格增加</a><a class="subitem" href="#s4">4　无惩罚时的唯一性和展开</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/theory/blocks.md">Markdown ↗</a></div><div class="source-path">dawn/theory/blocks.md</div></div><section lang="zh-CN" data-source="dawn/theory/blocks.md"><h1>全零最坏相关阵的形状，任意固定维数至多一个重复块</h1>
+<p>这里研究的是<strong>全零内部</strong>如何选择相关阵。它和“全零能否压过部分真零”是两个问题。以下结论接续<a href="../../research/next/general/global.md">全零二阶展开</a>及<a href="../../research/next/audit/partition_limit.md">分拆常数的两项展开</a>。先固定维数 <span data-tex="inline">K</span> 令 <span data-tex="inline">q\downarrow0</span>。结论中的充分小水平可以依赖 <span data-tex="inline">K</span>，不声称对常用的 5% 成立。</p>
+<h2 id="s1">1　从整数分拆化为一个整数</h2>
+<p>定义自然对数下的熵和两块得分</p>
+<div data-tex="display">H(x)=-x\log x-(1-x)\log(1-x),\quad
+ W(a,b)=(a+b)^2H\!\left(\frac a{a+b}\right),\qquad c=4\log2 .</div>
+<p>记 <span data-tex="inline">B_j=\mathbb E\max_{1\le i\le j}G_i</span>，其中 <span data-tex="inline">G_i</span> 独立标准正态，故 <span data-tex="inline">B_1=0</span>。令 <span data-tex="inline">\tau\ge0</span>。考虑 <span data-tex="inline">K\ge2</span> 的任意正整数分拆 <span data-tex="inline">(a_1,\ldots,a_d)</span>。</p>
+<p><strong>定理。</strong> 对所有 <span data-tex="inline">K,\tau</span>，有</p>
+<div data-tex="display">\boxed{\ 
+ \max_{\sum a_i=K}\left\{\sum_{i&lt;j}W(a_i,a_j)-\tau\sum_i a_i B_{a_i}\right\}
+ =
+ \max_{1\le a\le K}
+ \left\{S_K(a)-\tau aB_a\right\},
+ \quad
+ S_K(a)=(K-a)W(a,1)+c\binom{K-a}{2} .\ } \tag{1}</div>
+<p>右边只对整数取最大。左边每个最优分拆必为一个大小 <span data-tex="inline">a</span> 的块及 <span data-tex="inline">K-a</span> 个单点。<span data-tex="inline">\tau=0</span> 时该分拆唯一。</p>
+<p><strong>概率推论。</strong> 由<a href="../../research/next/general/global.md">全零定理及其第 4.2 节</a>，对每个固定的 <span data-tex="inline">K</span>，充分小水平时，单侧全零 Simes 概率的最优矩阵在置换意义下唯一。<span data-tex="inline">K\le15</span> 时完全没有重复，各对精确负等相关。<span data-tex="inline">K\ge16</span> 时恰有一个重复块，大小为式 (1) 在 <span data-tex="inline">\tau=0</span> 的唯一最优整数 <span data-tex="inline">a_K</span>。其余单点彼此等相关，与重复块也有同一交叉相关值。这两种相关值未必相等，均为 <span data-tex="inline">(-1+o(1))/[\bar\Phi^{-1}(q)]^2</span>。当 <span data-tex="inline">\tau&gt;0</span> 时的应用见<a href="dawn--theory--floor.html">最小特征值限制</a>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>维数</th>
+<th style="text-align:right">16</th>
+<th style="text-align:right">17</th>
+<th style="text-align:right">18</th>
+<th style="text-align:right">20</th>
+<th style="text-align:right">30</th>
+<th style="text-align:right">40</th>
+<th style="text-align:right">50</th>
+<th style="text-align:right">100</th>
+<th style="text-align:right">200</th>
+<th style="text-align:right">500</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>重复块大小</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">9</td>
+<td style="text-align:right">13</td>
+<td style="text-align:right">17</td>
+<td style="text-align:right">38</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">209</td>
+</tr>
+</tbody>
+</table></div>
+<p>此外，令 <span data-tex="inline">L=\log K</span>，则</p>
+<div data-tex="display">\frac{a_K}{K}=\frac12-\frac{c-1}{4L}+O(L^{-2}),\qquad
+ \frac{\max_a S_K(a)}{K^2}
+ =\frac{L+1+\log2}{4}+\frac{(c-1)^2}{16L}+O(L^{-2}).\tag{2}</div>
+<h2 id="s2">2　替换两个重复块时不损失对外得分</h2>
+<p>写</p>
+<div data-tex="display">f(u)=W(e^u,1)e^{-u},\quad g(x)=W(x,1)-cx=x(f(\log x)-c).</div>
+<p><span data-tex="inline">f</span> 为偶函数，<span data-tex="inline">f(0)=c</span>。令 <span data-tex="inline">r=e^u</span>，直接求导得</p>
+<div data-tex="display">f''(u)=r\log(1+1/r)+r^{-1}\log(1+r)-1
+       =\int_0^1\frac{1-y^2}{1+y^2+(r+r^{-1})y}\,dy .</div>
+<p>故 <span data-tex="inline">f''&gt;0</span> 且在正半轴严格递减，<span data-tex="inline">f'</span> 在该处为正、递增且凹。<span data-tex="inline">g</span> 在 <span data-tex="inline">[1,\infty)</span> 严格递增，<span data-tex="inline">g(1)=0</span>，<span data-tex="inline">g(x)/x</span> 严格递增。</p>
+<p>固定两个重复块 <span data-tex="inline">a\ge b\ge2</span>，记 <span data-tex="inline">s=a+b</span>。取随机整数 <span data-tex="inline">J</span>，仅在两个相邻整数上取值，使</p>
+<div data-tex="display">a\le J\le s,\qquad \mathbb E g(J)=g(a)+g(b).</div>
+<p>这是可能的，因为 <span data-tex="inline">g(a)&lt;g(a)+g(b)&lt;g(s)</span>。令 <span data-tex="inline">D=s-J</span>。用一个大小为 <span data-tex="inline">J</span> 的块和 <span data-tex="inline">D</span> 个单点替代原两块。</p>
+<p>对任意其他块 <span data-tex="inline">x\ge1</span>，写 <span data-tex="inline">v=\log x</span>，定义</p>
+<div data-tex="display">R_v(u)=\frac{f(u-v)-f(v)}{f(u)-f(0)} \qquad (u&gt;0).</div>
+<p>此比值随 <span data-tex="inline">u</span> 非降。事实上它是 <span data-tex="inline">f'(w-v)/f'(w)</span> 在 <span data-tex="inline">(0,u)</span> 上按 <span data-tex="inline">f'(w)</span> 加权的平均。<span data-tex="inline">0&lt;w&lt;v</span> 时分子为负且递增，分母为正且递增，比值递增。<span data-tex="inline">w&gt;v</span> 时由 <span data-tex="inline">f'</span> 为正凹函数而对数凹，故该比值非降。<span data-tex="inline">v=0</span> 时恒为 1。</p>
+<p>于是</p>
+<div data-tex="display">\frac{W(J,x)+D W(1,x)}x=s f(v)+g(J)R_v(\log J).</div>
+<p>右边取期望后至少为 <span data-tex="inline">s f(v)+g(a)R_v(\log a)+g(b)R_v(\log b)</span>，即原来两块对 <span data-tex="inline">x</span> 的得分除以 <span data-tex="inline">x</span>。这里没有对其他块的个数或大小加限制。</p>
+<p><strong>惩罚项也不会增加。</strong> 需要 <span data-tex="inline">j B_j/g(j)</span> 随 <span data-tex="inline">j\ge2</span> 非增。把 <span data-tex="inline">B_x</span> 延至实数 <span data-tex="inline">x\ge1</span>，定义为分布函数 <span data-tex="inline">\Phi^x</span> 的均值。令 <span data-tex="inline">\xi</span> 为标准指数变量，则</p>
+<div data-tex="display">B_{e^u}=\mathbb E\,\psi(u-\log\xi),\qquad
+ \psi(w)=\Phi^{-1}(\exp(-e^{-w})).</div>
+<p><span data-tex="inline">\psi</span> 为凹函数。为证此，在 <span data-tex="inline">x=\psi(w)</span> 处记 <span data-tex="inline">M(x)=\Phi(x)/\phi(x)</span>。有 <span data-tex="inline">\psi'(w)=M(x)(-\log\Phi(x))</span>，需证 <span data-tex="inline">M'(x)(-\log\Phi(x))\le1</span>。积分式 <span data-tex="inline">M(x)=\int_0^\infty e^{xt-t^2/2}\,dt</span> 表明 <span data-tex="inline">M'&gt;0</span> 且 <span data-tex="inline">M</span> 对数凸，从而</p>
+<div data-tex="display">\left(\frac1{M'}+\log\Phi\right)'=\frac1M-\frac{M''}{(M')^2}\le0.</div>
+<p>括号中表达式在 <span data-tex="inline">+\infty</span> 趋零，故非负，得证。于是 <span data-tex="inline">B_{e^u}</span> 作为 <span data-tex="inline">u</span> 的函数非负、凹且在零点取零，<span data-tex="inline">f(u)-c</span> 则为正半轴上的凸函数且在零点取零。两者之比随 <span data-tex="inline">u&gt;0</span> 非增，证明所需单调性。用 <span data-tex="inline">J\ge a\ge b</span> 及 <span data-tex="inline">\mathbb E g(J)=g(a)+g(b)</span> 得 <span data-tex="inline">\mathbb E[J B_J]\le aB_a+bB_b</span>。</p>
+<h2 id="s3">3　替换后的内部得分严格增加</h2>
+<p>要证</p>
+<div data-tex="display">\mathbb E\left[D W(J,1)+c\binom D2-W(a,b)\right]&gt;0 .\tag{3}</div>
+<p>这是一个只依赖两块大小的离散命题。先给大数证明，再说明剩余有限检查。</p>
+<p>写 <span data-tex="inline">\ell=\log s</span>，<span data-tex="inline">k=sH(b/s)</span>，<span data-tex="inline">W(a,b)=sk</span>。令</p>
+<div data-tex="display">r(x)=W(x,1)-x(\log x+1)
+     =\log x+(x+1)^2\log(1+1/x)-x ,\qquad
+ T=r(a)+r(b)-r(s).</div>
+<p>有 <span data-tex="inline">0&lt;r'(x)=2(x+1)\log(1+1/x)-2&lt;1/x</span>，左边由 <span data-tex="inline">\log(1+u)&gt;u/(1+u)</span>，右边可用 <span data-tex="inline">r''(x)=2\log(1+1/x)-2/x</span> 从无穷回积，并用 <span data-tex="inline">\log(1+u)&gt;u-u^2/2</span>。故 <span data-tex="inline">T\le r(b)\le\log b+1.65</span>，最后使用 <span data-tex="inline">r(2)-\log2&lt;1.65</span>。另有</p>
+<div data-tex="display">k-T=g(s)-\mathbb E g(J),\qquad
+ g'(x)=\log x+2-c+r'(x),\qquad
+ g''(x)=2\log(1+1/x)-1/x&gt;0\quad(x\ge1).</div>
+<p>对每个可能的 <span data-tex="inline">J</span>，令 <span data-tex="inline">p_J=(g(s)-g(J))/D</span>，<span data-tex="inline">D=0</span> 时取 <span data-tex="inline">g'(s)</span>。则 <span data-tex="inline">\mathbb E[D p_J]=k-T</span>。式 (3) 的左边除以 <span data-tex="inline">s</span> 恰为</p>
+<div data-tex="display">\mathbb E[D Q_J]-T,\qquad
+ Q_J=\frac{W(s,1)-c(D+1)/2-(s+D)p_J}{s}. \tag{4}</div>
+<p>注意这里为保留整数取值，在取期望前没有用平均块大小代替 <span data-tex="inline">J</span>。</p>
+<p>以下 <span data-tex="inline">s\ge512</span>，有 <span data-tex="inline">\ell&gt;6.23</span>，<span data-tex="inline">2.772&lt;c&lt;2.773</span>。利用 <span data-tex="inline">p_J\le g'(s)&lt;\ell-0.77</span>、<span data-tex="inline">r(s)&gt;0</span> 和 <span data-tex="inline">D\le b\le s/2</span>，</p>
+<div data-tex="display">\mathbb E D\ge \frac{k-T}{\ell-0.77},\qquad
+ Q_J\ge 1.772-\frac3s-\frac Ds(\ell+0.614). \tag{5}</div>
+<p>第二个界使用了更精确的 <span data-tex="inline">g'(s)&lt;\ell+2-c+1/s</span>，其中 <span data-tex="inline">(1+c/2+D/s)/s\le 3/s</span>。令 <span data-tex="inline">x_0\in(a,s)</span> 满足 <span data-tex="inline">g(x_0)=g(a)+g(b)</span>。因为 <span data-tex="inline">J\ge x_0-1</span>，<span data-tex="inline">g'(a)\ge\ell-\log2+2-c</span>，有</p>
+<div data-tex="display">D\le1+\frac{k-T}{g'(a)}
+    \le1+\frac{s\log2}{\ell-1.467}.</div>
+<p>这里 <span data-tex="inline">T&gt;0</span> 由 <span data-tex="inline">r(s)-r(a)\le\log(s/a)\le\log2&lt;r(b)</span> 保证。代入 (5)，得到统一的 <span data-tex="inline">Q_J&gt;0.75</span>。确实，<span data-tex="inline">(\ell+0.614)/(\ell-1.467)</span> 及 <span data-tex="inline">(\ell+0.614)e^{-\ell}</span> 均递减，前者以 <span data-tex="inline">\ell=6.23</span> 代入，后者在 <span data-tex="inline">s=512</span> 处以 <span data-tex="inline">(6.24+0.614)/512</span> 为上界。下文给出所用的有理核验。</p>
+<p>现分四段比较 <span data-tex="inline">T</span> 与 <span data-tex="inline">\mathbb E[D Q_J]</span>。通用下界为 <span data-tex="inline">k/b\ge\ell-\log b+1-b/s</span>，由 <span data-tex="inline">-\log(1-b/s)\ge b/s</span> 得到。上界 <span data-tex="inline">(\log b+1.65)/b</span> 递减。</p>
+<ul>
+<li><span data-tex="inline">2\le b\le4</span>。用 <span data-tex="inline">D\le4</span> 得 <span data-tex="inline">Q_J&gt;1.6</span>，而 <span data-tex="inline">T/b&lt;1.18</span>。用 <span data-tex="inline">\log4&lt;1.39</span>、<span data-tex="inline">1-b/s&gt;0.99</span> 得 <span data-tex="inline">\mathbb E D&gt;0.84 b</span>。</li>
+<li><span data-tex="inline">5\le b\le32</span>。用 <span data-tex="inline">D\le32</span> 得 <span data-tex="inline">Q_J&gt;1.3</span>，而 <span data-tex="inline">T/b&lt;0.66</span>。用 <span data-tex="inline">\log32&lt;3.47</span>、<span data-tex="inline">1-b/s&gt;0.93</span> 得 <span data-tex="inline">\mathbb E D&gt;0.55 b</span>。</li>
+<li><span data-tex="inline">33\le b\le s^{2/3}</span>。有 <span data-tex="inline">T/b&lt;0.16</span>，<span data-tex="inline">k/b\ge\ell/3+1/2</span>，故 <span data-tex="inline">\mathbb E D&gt;b/3</span>。</li>
+<li><span data-tex="inline">b&gt;s^{2/3}</span>。有 <span data-tex="inline">b&gt;64</span>，<span data-tex="inline">\ell&lt;(3/2)\log b</span> 和 <span data-tex="inline">k/b\ge\log2+1/2&gt;1.19</span>。因</li>
+</ul>
+<div data-tex="display">1.19 b&gt;(1+2\log b)(\log b+1.65)</div>
+<p>可得 <span data-tex="inline">k&gt;(1+(\ell-0.77)/0.75)T</span>，故 <span data-tex="inline">0.75\,\mathbb E D&gt;T</span>。上述不等式在 64 处成立，右端除以 <span data-tex="inline">b</span> 后递减，直接对 <span data-tex="inline">\log b</span> 求导可见。</p>
+<p>由此 (4) 在四段均为正。对 <span data-tex="inline">4\le s&lt;512</span>，<a href="../dawn/theory/blocks.py">128 位 Arb 程序</a>对 <span data-tex="inline">2\le b\le a,\ a+b=s</span> 共 64770 对逐一二分找到 <span data-tex="inline">j</span> 使 <span data-tex="inline">g(j)\le g(a)+g(b)\le g(j+1)</span>，以线性插值概率取 <span data-tex="inline">J=j,j+1</span>，直接检查 (3)。<a href="../dawn/theory/blocks.log">运行输出</a>给出内部增益除以 <span data-tex="inline">ab</span> 后最小值大于 0.30。此程序也核查大数部分的常数。</p>
+<p>结合第 2 节，若最优分拆中有两个非单点块，替换后的目标在期望意义下严格增加，至少有一个实际整数分拆严格改善，矛盾。式 (1) 得证。</p>
+<h2 id="s4">4　无惩罚时的唯一性和展开</h2>
+<p>把 <span data-tex="inline">S_K</span> 延拓到 <span data-tex="inline">[1,K]</span> 上，扣除全单点常数后为</p>
+<div data-tex="display">(K-x)g(x)-c x(x-1)/2 .</div>
+<p>因 <span data-tex="inline">g''(x)&gt;0</span>，<span data-tex="inline">g'''(x)=(1-x)/(x^2(x+1))\le0</span>，故 <span data-tex="inline">S_K'''=(K-x)g'''-3g''&lt;0</span>。<span data-tex="inline">S_K'</span> 严格凹，在两个端点均为负（<span data-tex="inline">g'(1)=0</span>）。因此 <span data-tex="inline">S_K</span> 或递减，或依次下降、上升、下降。由<a href="../../research/next/general/global.md">第 16 维分界</a>已知 <span data-tex="inline">K\le15</span> 时全单点唯一最优，<span data-tex="inline">K\ge16</span> 时最大值严格超过全单点。后一种情形若有整数并列，只可能是极大点两侧的相邻整数。</p>
+<p>若 <span data-tex="inline">2\le a&lt;a+1&lt;K</span> 并列，则</p>
+<div data-tex="display">(K-a-1)W(a+1,1)-(K-a)W(a,1)-c(K-a-1)=0 .</div>
+<p>利用 <span data-tex="inline">W(a,1)=(a+1)^2\log(a+1)-a(a+1)\log a</span> 指数化。三个连续整数 <span data-tex="inline">a,a+1,a+2</span> 的幂具有非零整数指数，另有 2 的整数幂。必有一个整数含奇素因子，且该奇素因子不整除另外两个整数，矛盾。<span data-tex="inline">a+1=K</span> 不可能最优，因为单块得分为零。唯一性得证。</p>
+<p>令 <span data-tex="inline">x=\alpha K</span>，<span data-tex="inline">0&lt;\alpha\le1</span>。由 <span data-tex="inline">r(x)=O(1+\log x)</span>，在所需的 <span data-tex="inline">x\ge1</span> 上一致有</p>
+<div data-tex="display">\frac{S_K(x)}{K^2}=
+ \alpha(1-\alpha)(L+1+\log\alpha)
+ +\frac c2(1-\alpha)^2+O(L/K).</div>
+<p>由于 <span data-tex="inline">\alpha\log\alpha</span> 有界，连续及离散极大点均有 <span data-tex="inline">\alpha\to1/2</span>。在该邻域对 <span data-tex="inline">\alpha</span> 求导，误差仍为 <span data-tex="inline">O(L/K)</span>，因 <span data-tex="inline">0&lt;r'(x)&lt;1/x</span>。连续极大点满足</p>
+<div data-tex="display">(1-2\alpha)(L+1+\log\alpha)+(1-c)(1-\alpha)=O(L/K).</div>
+<p>先得 <span data-tex="inline">\alpha=1/2+O(1/L)</span>，再代回得到式 (2) 的第一式。整数极大点与之相差至多一个单位。将其代入目标展开到 <span data-tex="inline">1/L</span> 项得到第二式。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

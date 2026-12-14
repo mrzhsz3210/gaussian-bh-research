@@ -1,0 +1,3 @@
+'BH5.Caps.all_panels' does not depend on any axioms
+'BH5.Caps.upper' depends on axioms: [propext, Quot.sound]
+'BH5.Caps.ratio' depends on axioms: [propext, Quot.sound]

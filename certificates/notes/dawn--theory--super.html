@@ -1,0 +1,68 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>预先指定真假项数时，允许真零数超过备择数的任意固定幂 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　用长度可变的编号表示真零</a><a class="subitem" href="#s2">2　备择与最终秩</a><a class="subitem" href="#s3">3　很大的备择数</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/theory/super.md">Markdown ↗</a></div><div class="source-path">dawn/theory/super.md</div></div><section lang="zh-CN" data-source="dawn/theory/super.md"><h1>预先指定真假项数时，允许真零数超过备择数的任意固定幂</h1>
+<p>本篇扩展<a href="night--dimension--counts.html">固定真假数目的联合极限</a>。用单侧模型 <span data-tex="inline">P_i=\Phi(X_i)</span>，备择是各自标准正态潜变量的非降函数。协方差可以依赖维数和水平。<span data-tex="inline">f_{n,K}(q)</span> 是恰好 <span data-tex="inline">n</span> 个真零时 BH 错误发现率的上确界。这里备择数记为 <span data-tex="inline">s=K-n</span>。取</p>
+<div data-tex="display">0&lt;q&lt;1,\quad h=q/K,\quad a=nh,\quad M=\min(s,1/a),\quad L=\log M .</div>
+<p><strong>定理。</strong> 如果 <span data-tex="inline">M\to\infty</span> 且</p>
+<div data-tex="display">\log_+(n/s)=o\left(\frac{L^{3/2}}{\sqrt{\log L}}\right), \tag{1}</div>
+<p>则 <span data-tex="inline">f_{n,K}(q)\sim a L</span>。若再假设 <span data-tex="inline">\log(1/(1-q))=o(L)</span>，即使要求正定相关阵、真零两两严格正相关、备择为严格递增实解析函数且逐点严格小于对应的真零变换，上确界也有相同首项。</p>
+<p>例如 <span data-tex="inline">s\to\infty,\ q=1/s,\ n=\lceil\exp((\log s)^{4/3})\rceil</span> 满足条件。此时 <span data-tex="inline">M=s</span>，<span data-tex="inline">n/s</span> 超过 <span data-tex="inline">s</span> 的每个固定幂。前一版增长条件不覆盖此例。另一方面，<a href="dawn--theory--sparse.html">极稀疏上界</a>表明不能完全取消对真假数目比例的限制。</p>
+<h2 id="s1">1　用长度可变的编号表示真零</h2>
+<p>上界与<a href="night--dimension--counts.html">前稿</a>第一节相同。证明下界时，先设 <span data-tex="inline">s\le M^2</span>。写 <span data-tex="inline">H=\log n</span>。由 (1) 有 <span data-tex="inline">H=o(L^{3/2}/\sqrt{\log L})</span>。固定 <span data-tex="inline">0&lt;\theta,\delta&lt;1/4</span>，设</p>
+<div data-tex="display">R_*=M^{1-\theta},\quad z_t=-\Phi^{-1}(th),\quad b=z_{R_*},\quad
+ B=\sqrt{2H+\theta L},\quad B_0=\sqrt{2H+\theta L/2},\quad \eta=B/b .</div>
+<p>由于 <span data-tex="inline">R_*h\le M^{-\theta}/n</span>，在右端概率使用 Mills 界得到
+<span data-tex="inline">b^2\ge 2H+2\theta L-O_\theta(\log L)&gt;B^2</span>。这里 <span data-tex="inline">\log(H+L)=O(\log L)</span> 足够，实际 <span data-tex="inline">b</span> 可以远大于此下界。仍用 <span data-tex="inline">T(t)=b(b-z_t)</span>，在 <span data-tex="inline">1\le t\le R_*</span> 有</p>
+<div data-tex="display">-L\le T(t)\le0,\qquad
+ \kappa=\tfrac12\sqrt{\theta/(\theta+2)}
+ \le\frac{dT}{d\log t}\le1.</div>
+<p>因为 <span data-tex="inline">z_t^2-b^2\le2\log(R_*/t)\le2L</span>，由 Mills 比可直接代入。</p>
+<p>取</p>
+<div data-tex="display">d=\left\lceil\frac{32}{\delta}(1+H/L)\right\rceil,\qquad
+ N=\lceil n^{1/d}\rceil,\qquad t_*=\sqrt{6\log L}.</div>
+<p>现在 <span data-tex="inline">d</span> 可以无界。重要的四条估计是</p>
+<div data-tex="display">N\le2M^{\delta/32},\quad
+ d=o(\sqrt{L/\log L}),\quad
+ B\sqrt d\, t_*=o(L),\quad
+ d\,M^{-\theta/(4d)}=o(1). \tag{2}</div>
+<p>第三条由 <span data-tex="inline">B^2d t_*^2=O_{\theta,\delta}((H+L)^2\log L/L)=o(L^2)</span> 得到。</p>
+<p>从 <span data-tex="inline">\{1,\ldots,N\}^d</span> 注入编号 <span data-tex="inline">n</span> 个不同的 <span data-tex="inline">\sigma</span>。取独立标准正态 <span data-tex="inline">Z,G_{ij}</span>，定义</p>
+<div data-tex="display">X_\sigma=\sqrt{1-\eta^2}Z+\frac{\eta}{\sqrt d}\sum_i G_{i,\sigma_i},
+ \qquad P_{ij}=\sqrt{1-\eta^2}Z+\eta\sqrt d\,G_{ij},\qquad
+ A_{ij}=b(P_{ij}+b).</div>
+<p>真零为 <span data-tex="inline">\Phi(X_\sigma)</span>，辅助变量 <span data-tex="inline">P_{ij}</span> 是高斯分数，方差 <span data-tex="inline">\tau^2=1+(d-1)\eta^2</span>。给定 <span data-tex="inline">X_\sigma=-z_t</span>，<span data-tex="inline">u=\log t/L\in[\delta,1-\theta]</span>。以下结论对 <span data-tex="inline">\sigma,t</span> 一致成立。</p>
+<p><strong>匹配分数。</strong> 匹配字母的 <span data-tex="inline">G_{i,\sigma_i}</span> 距条件均值 <span data-tex="inline">-\eta z_t/\sqrt d</span> 都不超过 <span data-tex="inline">t_*</span>，例外概率至多 <span data-tex="inline">2d L^{-3}=o(1)</span>。相减消去 <span data-tex="inline">Z</span> 可得</p>
+<div data-tex="display">|A_{i,\sigma_i}-T(t)|\le 2B\sqrt d\,t_*=o(L),
+ \qquad d^{-1}\sum_i A_{i,\sigma_i}=T(t).</div>
+<p><strong>错配分数。</strong> 其余字母仍相互独立，且独立于 <span data-tex="inline">Z</span> 和匹配字母。所有 <span data-tex="inline">|\sqrt d\,G_{ij}|\le B_0</span> 的要求只对错配者施加，由并集界，失败概率至多</p>
+<div data-tex="display">2dN\exp(-B_0^2/(2d))\le 4d M^{-\theta/(4d)}.</div>
+<p>对每个错配者于是有</p>
+<div data-tex="display">A_{ij}-T(t)\ge B(B-B_0)-B\sqrt d\,t_*
+ \ge (\theta/4-o(1)) L .</div>
+<p>因此每处替换一个字母都会严格增加相应项，<span data-tex="inline">\sigma</span> 对应的真零是唯一最小项。此外匹配者的 <span data-tex="inline">P</span> 都为负，而错配者满足</p>
+<div data-tex="display">P_{ij}\le -(1-\eta^2)z_t+\eta B_0+\eta\sqrt d\,t_* &lt; b\le \tau b .</div>
+<p>最后的严格不等式来自 <span data-tex="inline">B(B-B_0)\ge\theta L/4</span> 与 (2)。这一步不需要 <span data-tex="inline">B-B_0</span> 大到常数乘 <span data-tex="inline">\sqrt L</span>。</p>
+<p><strong>竞争编号数。</strong> 固定满足匹配限制的字母和 <span data-tex="inline">Z</span>，暂不限制错配者。取预定有限多个 <span data-tex="inline">v\in[u,1-\theta]</span>。对其余任一编号，设不同字母有 <span data-tex="inline">k=xd\ge1</span> 个。该真零通过 <span data-tex="inline">M^v h</span> 需要一个方差为 <span data-tex="inline">x</span> 的中心正态量不超过</p>
+<div data-tex="display">-xB+\frac{(v-u)L}{B}+x\sqrt d\,t_* .</div>
+<p>这由两编号分数作差，及 <span data-tex="inline">z_t-z_{M^v}\le(v-u)L/b</span> 得到。这样的编号数至多 <span data-tex="inline">\binom dk N^k\le4^d e^{xH}</span>。令 <span data-tex="inline">l=(v-u)L</span>，则</p>
+<div data-tex="display">xH-\frac{(xB-l/B-x\sqrt d\,t_*)_+^2}{2x}
+ \le xH-xB^2/2+l+xB\sqrt d\,t_*\le l+o(L).</div>
+<p>这里先用 <span data-tex="inline">(c-e)_+^2\ge c^2-2ce</span>，所以对趋零的 <span data-tex="inline">x</span> 也一致。计入 <span data-tex="inline">4^d</span> 和 <span data-tex="inline">k</span> 求和仅再增 <span data-tex="inline">O(d+\log d)=o(L)</span> 的对数误差。故条件期望至多为 <span data-tex="inline">M^{v-u+o(1)}</span>，由 Markov 不等式，除去 <span data-tex="inline">o(1)</span> 的概率，每个这样的 <span data-tex="inline">v</span> 处的竞争数至多 <span data-tex="inline">M^{v-\delta/2}</span>。</p>
+<h2 id="s2">2　备择与最终秩</h2>
+<p>使用<a href="night--dimension--counts.html">前稿第 3 节</a>的有限分段。为明确增长的 <span data-tex="inline">d</span> 对论文的影响，以下重列构造与计数。令 <span data-tex="inline">[\delta,1-\theta]</span> 等分为 <span data-tex="inline">J</span> 段 <span data-tex="inline">[\alpha,\beta]</span>，宽度 <span data-tex="inline">w&lt;\min(\delta/10,\theta/100)</span>。再取 <span data-tex="inline">0&lt;\gamma&lt;w/4</span>。只计入 <span data-tex="inline">u\in[\alpha+\gamma,\beta-\gamma]</span>。每段有激活秩 <span data-tex="inline">r_0=\lceil M^\alpha\rceil</span>、复制数 <span data-tex="inline">m=\lceil M^{\alpha-\delta/4}\rceil</span>。网格步长 <span data-tex="inline">\Delta=1/L</span>，最高点 <span data-tex="inline">H_0=T(M^\beta)+\kappa\gamma L/3</span>，向下直到首次小于或等于 <span data-tex="inline">T(M^\alpha)-\kappa\gamma L/3</span>。每个字位、字母和网格点 <span data-tex="inline">y</span> 对应 <span data-tex="inline">m</span> 个备择。在 <span data-tex="inline">A_{ij}\le y</span> 时取 1，否则取 <span data-tex="inline">r_0 h</span>，符合以 <span data-tex="inline">-P_{ij}/\tau</span> 为自身输入的非降性。</p>
+<p>每段共需 <span data-tex="inline">O(d N L^2m)=o(M^\alpha)</span> 个名额，且 <span data-tex="inline">mdL^2/M^\alpha=o(1)</span>，这两条均由 (2) 保证。写 <span data-tex="inline">A(r)</span> 为到第 <span data-tex="inline">r</span> 秩已激活的上述备择名额总数。对该秩所在的段定义</p>
+<div data-tex="display">F_r=\lfloor md[(H_0-T(r))/\Delta+4]\rfloor,\qquad
+ C_r=r-1-A(r)+F_r .</div>
+<p>第一段以前令 <span data-tex="inline">C_r=r-1</span>，全部只定义至 <span data-tex="inline">\lfloor R_*\rfloor</span>。将 <span data-tex="inline">C_r</span> 换成从当前到末端的最小值，再在 <span data-tex="inline">\lfloor R_*/L^2\rfloor</span> 冻结，以这些非降整数作常数备择的累计通过数。它们非负，同段 <span data-tex="inline">C_r</span> 非降，因为 <span data-tex="inline">md L/r=o(1)</span>。离边界至少 <span data-tex="inline">\gamma</span> 的内部 <span data-tex="inline">u</span> 所对应的 <span data-tex="inline">r=\lceil t\rceil</span> 处，后续各段 <span data-tex="inline">C</span> 均大于当前值，且尚未冻结。所有可能通过的备择名额总数为 <span data-tex="inline">o(R_*)&lt;s</span>，余项取 1。</p>
+<p>在上节的良好状态中，所有错配字母在当前段通过，前段全部通过。匹配误差小于任意固定正数乘 <span data-tex="inline">L</span>，总平均精确等于 <span data-tex="inline">T(t)</span>，所以当前段的失败数在 <span data-tex="inline">md(H_0-T(t))/\Delta</span> 与该量加 <span data-tex="inline">md</span> 之间。因此 <span data-tex="inline">\lceil t\rceil</span> 可行。对各候选秩所在段使用该段右端点 <span data-tex="inline">\beta</span> 的竞争数界，有 <span data-tex="inline">M^{\beta-\delta/2}=o(m)</span>。同段更高的可行秩须满足 <span data-tex="inline">T(r)-T(t)\le5\Delta</span>，从而 <span data-tex="inline">r\le t\exp(5/(\kappa L))</span>。后面各段的匹配字母在全部格点失败，较允许数至少多 <span data-tex="inline">md[\kappa\gamma L/(3\Delta)-4]</span>，所以至 <span data-tex="inline">R_*</span> 为止均不可行。未来最小值与冻结只会减少更高秩的常数通过数。</p>
+<p>若有超过 <span data-tex="inline">R_*</span> 的可行秩，必有至少一半的通过项为真零。此时真零的 Simes 值至多 <span data-tex="inline">2a</span>。由于真零正相关，这个事件的概率至多 <span data-tex="inline">2a</span>。每个样本只可能因唯一最小项被计入一次，删去该事件的损失也至多 <span data-tex="inline">2a</span>。对其余良好状态计入 <span data-tex="inline">e^{-5/(\kappa L)}/t</span>，按各编号积分得到</p>
+<div data-tex="display">\mathrm{FDR}\ge (1-o(1)) aL(1-\theta-\delta-2J\gamma)-2a .</div>
+<p>依次让 <span data-tex="inline">L</span> 趋无穷，再使 <span data-tex="inline">\gamma,\delta,\theta</span> 任意小。逐点占优版本也按前稿处理。具体地，网格备择和 <span data-tex="inline">\Phi(-P_{ij}/\tau)</span> 取小，上节的 <span data-tex="inline">P_{ij}&lt;\tau b</span> 使其在 <span data-tex="inline">R_*</span> 以内不改变通过状态。常数备择与 <span data-tex="inline">\Phi(-Z)</span> 取小。给定锚点时 <span data-tex="inline">-Z</span> 条件均值至少为 <span data-tex="inline">\sqrt{b^2-B^2}\ge\sqrt{\theta L-O(\log L)}</span>，方差至多 1。若 <span data-tex="inline">\log(1/(1-q))=o(L)</span>，要求 <span data-tex="inline">\Phi(-Z)&gt;q</span> 仅损失 <span data-tex="inline">o(1)</span> 条件概率。对满足此条件的样本，高秩剔除仍可使用同一 Simes 界。最后按<a href="advance--smooth--proof.html">光滑逼近</a>处理。</p>
+<h2 id="s3">3　很大的备择数</h2>
+<p>若 <span data-tex="inline">s&gt;M^2</span>，则 <span data-tex="inline">M=1/a</span> 且 <span data-tex="inline">s/n\le M</span>。取</p>
+<div data-tex="display">r=\lfloor s/M^2\rfloor,\quad n'=\lfloor n/r\rfloor,\quad
+ s'=\lfloor s/r\rfloor,\quad K'=n'+s',\quad q'=qrK'/K.</div>
+<p>于是 <span data-tex="inline">s'\in[M^2-1,2M^2]</span>、<span data-tex="inline">n/r\ge M</span>、<span data-tex="inline">a'=n'q'/K' \sim a</span>、<span data-tex="inline">M'\sim M</span>。尤其</p>
+<div data-tex="display">\log n'\le\log(2M^2)+\log_+(n/s)
+ =o((\log M')^{3/2}/\sqrt{\log\log M'}).</div>
+<p>前两节只用到这个关于 <span data-tex="inline">\log n'</span> 的界，并未另外用到 <span data-tex="inline">s'\le(M')^2</span>。故能对新参数应用该证明。再将每项复制 <span data-tex="inline">r</span> 次并补齐不足的项目，逐项使用<a href="night--dimension--counts.html">前稿第 4 节</a>的复制证明。该段的余项界只有 <span data-tex="inline">r/K\le M^{-2}</span>、<span data-tex="inline">rn'/n\to1</span> 和 <span data-tex="inline">M'\sim M</span>，不再限制 <span data-tex="inline">n'</span> 相对 <span data-tex="inline">M'</span> 的幂。严格占优版本在复制前要求公共均匀输入超过原水平 <span data-tex="inline">q</span>，仍合法。证毕。</p>
+<p>以上为内部证明稿，未作端到端形式化。本篇没有确定 (1) 所允许的增长率是否最优。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

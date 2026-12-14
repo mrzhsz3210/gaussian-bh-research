@@ -1,0 +1,178 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>沿高斯射线计价，进一步扩展六维区间 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　沿射线观察每次秩的变化</a><a class="subitem" href="#s2">2　用有限状态生成满足跳量条件的函数</a><a class="subitem" href="#s3">3　将径向期望化为一维积分</a><a class="subitem" href="#s4">4　连续水平和径向积分的误差</a><a class="subitem" href="#s5">5　积分和端点比较</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/radial.md">Markdown ↗</a></div><div class="source-path">dawn/n5/radial.md</div></div><section lang="zh-CN" data-source="dawn/n5/radial.md"><h1>沿高斯射线计价，进一步扩展六维区间</h1>
+<p>在<a href="dawn--n5--proof.html">单侧高斯模型</a>中，<span data-tex="inline">n</span> 个真零与 <span data-tex="inline">6-n</span> 个备择的联合相关结构任意，允许奇异相关阵。每个备择只须是自身标准高斯潜变量的非降 Borel 函数。记最坏 FDR 为 <span data-tex="inline">f_{n,6}</span>，全零最坏值为 <span data-tex="inline">s_6</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">真零数</th>
+<th style="text-align:right">中心上界 <span data-tex="inline">f_{n,6}(0.05)\le U_n</span></th>
+<th style="text-align:right">严格比较 <span data-tex="inline">f_{n,6}(q)&lt;s_6(q)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><a href="dawn--n5--stronger.html">47989/960000</a></td>
+<td style="text-align:right"><span data-tex="inline">0.049794\le q\le0.050284</span></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><a href="dawn--n4--center.html">180223/3600000</a></td>
+<td style="text-align:right"><span data-tex="inline">0.049900\le q\le0.050117</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>四真零的左端沿用<a href="dawn--n5--dilation.html">统一缩放证明</a>。其余三个方向由下文证明。记 <span data-tex="inline">q_0=1/20</span>，要从端点 <span data-tex="inline">q_*=q_0+\sigma\delta</span> 的任意模型比较到中心，<span data-tex="inline">\sigma=+1</span> 表示右侧，<span data-tex="inline">\sigma=-1</span> 表示左侧，<span data-tex="inline">0&lt;\delta\le0.0003</span>。表中只给出了已验证的充分范围。</p>
+<h2 id="s1">1　沿射线观察每次秩的变化</h2>
+<p>用<a href="dawn--n5--dilation.html">统一缩放证明第 1 节</a>的投影归约，只需在 <span data-tex="inline">n</span> 维标准高斯 <span data-tex="inline">G</span> 中处理潜变量 <span data-tex="inline">X_i=\langle v_i,G\rangle</span>，其中 <span data-tex="inline">v_i</span> 为单位向量。先假设各方向两两不平行。第 <span data-tex="inline">k</span> 秩通过真零的条件是 <span data-tex="inline">X_i\le-z_k(q)</span>，其中</p>
+<div data-tex="display">z_t(q)=-\Phi^{-1}(tq/6),\quad
+ M(x)=\Phi(-x)/\phi(x),\quad \alpha_k(q)=M(z_k(q))/z_k(q).</div>
+<p>备择的第 <span data-tex="inline">k</span> 秩通过条件为 <span data-tex="inline">X_i\le y_k</span>，其切点随 <span data-tex="inline">k</span> 非降。每个备择可以有不同的一组切点。先取有限、非零且严格递增的切点。在 <span data-tex="inline">q_*</span> 保持原值，在向 <span data-tex="inline">q_0</span> 移动时令每个切点满足</p>
+<div data-tex="display">\frac{d y_k}{d\log q}=-\gamma_k(q)y_k .</div>
+<p>选下表中的 <span data-tex="inline">\gamma_k</span>，小数均为有理数。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>方向</th>
+<th style="text-align:right">真零切点</th>
+<th style="text-align:right">备择负切点</th>
+<th style="text-align:right">备择正切点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><span data-tex="inline">\sigma=+1</span></td>
+<td style="text-align:right"><span data-tex="inline">\alpha_k(q)</span></td>
+<td style="text-align:right"><span data-tex="inline">\alpha_1(q)</span></td>
+<td style="text-align:right"><span data-tex="inline">\alpha_k(q)</span></td>
+</tr>
+<tr>
+<td><span data-tex="inline">\sigma=-1</span></td>
+<td style="text-align:right"><span data-tex="inline">\alpha_k(q)</span></td>
+<td style="text-align:right"><span data-tex="inline">\alpha_k(q)</span></td>
+<td style="text-align:right"><span data-tex="inline">0.19</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>真零切点确实满足此方程，因为 <span data-tex="inline">d z_k/d\log q=-M(z_k)</span>。<span data-tex="inline">\alpha_k</span> 随 <span data-tex="inline">q</span> 和 <span data-tex="inline">k</span> 非降。沿右侧向中心移动时 <span data-tex="inline">\log q</span> 减小，正切点的放大倍数随 <span data-tex="inline">k</span> 非降，负切点的倍数相同。沿左侧向中心移动时 <span data-tex="inline">\log q</span> 增大，负切点的绝对值缩小，倍数随 <span data-tex="inline">k</span> 非增，正切点的倍数相同。因此每组切点仍有序。在任意水平，只需按最早能通过的秩 <span data-tex="inline">j</span> 输出 <span data-tex="inline">jq/6</span>，不能通过时输出 1，就实现了合法的备择函数。记所得族的 FDR 为 <span data-tex="inline">F(q)</span>。</p>
+<p>写 <span data-tex="inline">G=r\theta</span>，其中 <span data-tex="inline">\theta</span> 在单位球面均匀，独立的半径密度为 <span data-tex="inline">p_n(r)</span>，正比于 <span data-tex="inline">r^{n-1}e^{-r^2/2}</span>。固定 <span data-tex="inline">\theta</span>，沿 <span data-tex="inline">r</span> 递增的顺序记录每次有坐标跨越门槛的半径 <span data-tex="inline">r_e</span> 及 FDP 跳量 <span data-tex="inline">\Delta_e</span>。对给定 <span data-tex="inline">q</span>，同时跨越两门槛只在零测方向出现，因为同一方向的切点严格有序，不同方向的法向量不平行。几乎处处有</p>
+<div data-tex="display">\frac{d r_e}{d\log q}=-\gamma_e r_e,\qquad
+ q F'(q)=\mathbb E_\theta\sum_e \gamma_e r_e p_n(r_e)\Delta_e . \tag{1}</div>
+<p>这里 <span data-tex="inline">\gamma_e</span> 取该门槛对应的速度。每条射线至多有 36 个交点，每个交点移动造成的径向概率变化率由 <span data-tex="inline">\max_e\gamma_e\sup_{r&gt;0}r p_n(r)</span> 控制。交点重排时也可按各自扫过的区间作并集界。因此方向积分内可作支配求导，所得 <span data-tex="inline">F</span> 绝对连续。</p>
+<p>在每个固定射线上，若某个分段常数 <span data-tex="inline">P</span> 在所有交点的跳量满足 <span data-tex="inline">\Delta_e P\ge\sigma\gamma_e\Delta_e</span>，则</p>
+<div data-tex="display">\sigma q F'(q)\le\mathbb E[(\|G\|^2-n)P]. \tag{2}</div>
+<p>这是因为 <span data-tex="inline">(r p_n(r))'=(n-r^2)p_n(r)</span>，两端边界项均为零。对 (1) 中的和逐项放大后分部积分即得 (2)。</p>
+<h2 id="s2">2　用有限状态生成满足跳量条件的函数</h2>
+<p>在每个状态中，用 <span data-tex="inline">1,\ldots,7</span> 编码第一道通过的秩，7 表示完全不通过。沿半径增大，真零的箱号只可能减小或不变。当备择的 <span data-tex="inline">\langle v_i,\theta\rangle&lt;0</span> 时，箱号只可能减小，跨越的是负切点。正号时只可能增大，跨越的是正切点。令 <span data-tex="inline">h</span> 是正号备择数，按重标号可把它们放在最后。把真零箱号排序，备择保留标号。对每种 <span data-tex="inline">0\le h\le6-n</span>，在所有这样的离散状态上连边。前 <span data-tex="inline">6-h</span> 个坐标允许单步减 1，后 <span data-tex="inline">h</span> 个允许单步增 1，必要时重新排序真零。每条实际射线的跳跃均在这些边中。</p>
+<p>对状态 <span data-tex="inline">x=(x_1,\ldots,x_6)</span>，令 <span data-tex="inline">R</span> 为排序后第 <span data-tex="inline">k</span> 项至多是 <span data-tex="inline">k</span> 的最大秩，无则为 0。定义整数</p>
+<div data-tex="display">f(x)=\frac{60}{\max(1,R)}\#\{i\le n:x_i\le R\}=60\,\mathrm{FDP}(x).</div>
+<p>记 <span data-tex="inline">A=10^6,S=60A</span>。用 Arb 在本侧整个长度 <span data-tex="inline">0.0003</span> 的水平段两端计算各 <span data-tex="inline">\alpha_k</span>，乘 <span data-tex="inline">A</span> 后向外取整，包住该方向的全部门槛速度。对每条前驱边 <span data-tex="inline">y\to x</span>，交点秩 <span data-tex="inline">k</span> 等于所改坐标在两端箱号中的较小者。取</p>
+<div data-tex="display">d=\sigma(f(x)-f(y)),\qquad
+ C(y,x)=d\cdot
+ \begin{cases}
+ \lceil A\sup\gamma_k\rceil,&amp;d&gt;0,\\
+ \lfloor A\inf\gamma_k\rfloor,&amp;d\le0 .
+ \end{cases}</div>
+<p>于是 <span data-tex="inline">C/S\ge\sigma\gamma_k\Delta\mathrm{FDP}</span>。</p>
+<p>以 <span data-tex="inline">-\sum_{j\le6-h}x_j+\sum_{j&gt;6-h}x_j</span> 递增排序，边从小到大。令 <span data-tex="inline">p(x)</span> 取所有前驱候选 <span data-tex="inline">p(y)+C(y,x)</span> 的最大值。若全部真零都在第 7 箱，加入候选值 0，<span data-tex="inline">\sigma=+1</span> 时所有状态都加入候选值 0。该递推对每个状态都有定义。令 <span data-tex="inline">P=p(x)/S</span>，则每条边都满足 (2) 的跳量要求。<span data-tex="inline">P</span> 也可以依赖方向类别 <span data-tex="inline">h</span>，在固定射线内 <span data-tex="inline">h</span> 不变。</p>
+<p><a href="../dawn/n5/radial.py">程序</a>逐项重算 <span data-tex="inline">p(x),f(x)</span>。五真零每侧有 <span data-tex="inline">2\cdot7\binom{11}{5}=6468</span> 个状态，四真零有 <span data-tex="inline">3\cdot7^2\binom{10}4=30870</span> 个状态。每个状态还检查</p>
+<div data-tex="display">p(x)\le S\#\{i\le n:x_i\le6\}.
+ \tag{3}</div>
+<p>最高秩上的平局和恒不通过状态都由相同的整数计数处理。</p>
+<h2 id="s3">3　将径向期望化为一维积分</h2>
+<p>写 <span data-tex="inline">Y=\|G\|^2-n</span>。下面为每个真零箱号 <span data-tex="inline">j</span> 构造单变量函数 <span data-tex="inline">W_j</span>，<span data-tex="inline">W_7=0</span>。记 <span data-tex="inline">c</span> 取下表的值。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">n</span></th>
+<th style="text-align:right"><span data-tex="inline">\sigma</span></th>
+<th style="text-align:right"><span data-tex="inline">c</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span data-tex="inline">+1</span></td>
+<td style="text-align:right">0.82</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><span data-tex="inline">+1</span></td>
+<td style="text-align:right">0.71</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span data-tex="inline">-1</span></td>
+<td style="text-align:right">0.56</td>
+</tr>
+</tbody>
+</table></div>
+<p>需要的逐点式为</p>
+<div data-tex="display">y P-\sigma c\,\mathrm{FDP}
+ \le\sum_{i=1}^n W_{x_i}(y),\qquad y\ge -n. \tag{4}</div>
+<p><a href="../dawn/n5/radial_prices.json">价格文件</a>以三元键 <span data-tex="inline">(n,\sigma,1000c)</span> 分组。在 <span data-tex="inline">y=-n,-n+1/4,\ldots,40</span> 的每个结点，按 <span data-tex="inline">j=1,\ldots,6</span> 列出 <span data-tex="inline">W_j(y)</span> 乘 <span data-tex="inline">1000S</span> 的整数值。格内作线性插值，超过 40 后六个函数均以斜率 1 延拓。程序对每个真零非降箱号序列和每个结点，把 (4) 两边乘 <span data-tex="inline">1000S</span> 后用整数比较。左边取所有相应方向类别及备择箱号的最大值。固定离散状态后，左右两边都是格内仿射函数，终端延拓由 (3) 保证。因此检查所有结点即可。浮点线性规划只用于挑选价格，不参与证明。</p>
+<p>将 <span data-tex="inline">y</span> 取成当前样本的 <span data-tex="inline">Y</span>，先应用 (4)，然后在右边逐项取期望。给定真零 <span data-tex="inline">P_i=tq/6</span>，径向量分布为</p>
+<div data-tex="display">Y(q,t)=z_t(q)^2+Z-n,\qquad Z\sim\chi^2_{n-1}.</div>
+<p>于是 (2) 给出</p>
+<div data-tex="display">\sigma F'(q)\le \sigma c F(q)/q+
+ \frac n6 \sum_{j=1}^6\int_{j-1}^j\mathbb E W_j(Y(q,t))\,dt. \tag{5}</div>
+<p>单个真零落入第 7 箱时右边相应价格为零，不需积分至 <span data-tex="inline">6/q</span>。</p>
+<h2 id="s4">4　连续水平和径向积分的误差</h2>
+<p><strong>先固定积分所用的水平。</strong> 对 <span data-tex="inline">t\le6</span>，有 <span data-tex="inline">d z_t^2/d\log q=-2z_t M(z_t)\in[-2,0]</span>。用同一 <span data-tex="inline">Z</span> 取 <span data-tex="inline">Y(q,t)</span> 和 <span data-tex="inline">Y(q_0,t)</span>，则</p>
+<div data-tex="display">-0.013\le \sigma\{Y(q,t)-Y(q_0,t)\}\le0</div>
+<p>因为两侧分别有 <span data-tex="inline">2\log(0.0503/0.05)&lt;0.013</span> 和 <span data-tex="inline">2\log(0.05/0.0497)&lt;0.013</span>。</p>
+<p>将每个价格 <span data-tex="inline">W_j</span> 略增为 <span data-tex="inline">\bar W_j</span>，使 <span data-tex="inline">W_j(Y(q,t))\le\bar W_j(Y(q_0,t))</span>。具体地，考察 <span data-tex="inline">Y(q_0,t)</span> 所在格，其斜率为 <span data-tex="inline">v</span>，往 <span data-tex="inline">-\sigma</span> 方向的相邻格斜率为 <span data-tex="inline">v'</span>，缺失端取 0，40 以上取 1。由于 <span data-tex="inline">0.013&lt;1/4</span>，移动最多穿过一道边界，故只要该格两个端点都增加至少</p>
+<div data-tex="display">0.013\max(0,-\sigma v,-\sigma v')</div>
+<p>即可。各结点取所需增量的最大值，以 <span data-tex="inline">1/(1000S)</span> 为单位向上取整，再线性插值。40 处还考虑从无界末格出发的移动，40 以上以斜率 1 延拓增大的价格。这一步只在式 (5) 的单个价格期望中使用。</p>
+<p><strong>卡方分布积分。</strong> 对任一价格 <span data-tex="inline">\bar W</span>，从 <span data-tex="inline">-n</span> 出发，令首段斜率为 <span data-tex="inline">v_0</span>，其余结点 <span data-tex="inline">e</span> 处的斜率变化为 <span data-tex="inline">\delta_e</span>，包含 40 处。令 <span data-tex="inline">r=n-1,\ x=z_t(q_0)</span>，则</p>
+<div data-tex="display">\mathbb E\bar W(Y(q_0,t))=\bar W(-n)+v_0(x^2+r)
+ +\sum_e \delta_e H_r(e+n-x^2),</div>
+<p>其中 <span data-tex="inline">H_r(y)=\mathbb E[(\chi^2_r-y)_+]</span>。对 <span data-tex="inline">y\le0</span> 有 <span data-tex="inline">H_r(y)=r-y</span>。当 <span data-tex="inline">y&gt;0</span> 时，由卡方密度递推，</p>
+<div data-tex="display">H_4(y)=(4+y)e^{-y/2},\qquad
+ H_3(y)=(3-y)\operatorname{erfc}(\sqrt{y/2})+6\sqrt y\,\phi(\sqrt y).</div>
+<p><strong>对 <span data-tex="inline">t</span> 积分。</strong> 每个 <span data-tex="inline">[j-1,j]</span> 分为 768 段，第一箱用结点 <span data-tex="inline">(i/768)^2</span>，其余等分。设 <span data-tex="inline">L_+</span> 为增大后所有斜率正部的最大值，<span data-tex="inline">L_-</span> 为负部的最大值。对小段 <span data-tex="inline">[u,v]</span> 取中点 <span data-tex="inline">s=(u+v)/2</span>，用上面的期望乘段宽后再加</p>
+<div data-tex="display">2L_+\{s-u-u\log(s/u)\}+2L_-\{v\log(v/s)-v+s\}. \tag{6}</div>
+<p><span data-tex="inline">u=0</span> 时含 <span data-tex="inline">u</span> 的乘积取零。事实上 <span data-tex="inline">t&lt;s</span> 时 <span data-tex="inline">0\le z_t^2-z_s^2\le2\log(s/t)</span>，用正斜率界。<span data-tex="inline">t&gt;s</span> 时相反，用负斜率界。分别积分得 (6)，所以首格也有严格误差界。</p>
+<p><a href="../dawn/n5/radial.txt">运行记录</a>按六个真零箱依次给出积分上界。记式 (5) 的六项积分之和乘 <span data-tex="inline">n/6</span> 后的上界为 <span data-tex="inline">C</span>。按第 3 节表序，各行的 <span data-tex="inline">C</span> 依次小于 <span data-tex="inline">0.735220,\ 1.007218,\ 0.312399</span>。这里用 112 位 Arb 计算。所有整数不等式均由 Python 任意精度整数直接检查。</p>
+<h2 id="s5">5　积分和端点比较</h2>
+<p>由 (5) 得 <span data-tex="inline">\sigma F'(q)\le \sigma c F(q)/q+C</span>。取积分因子 <span data-tex="inline">q^{-c}</span>。<span data-tex="inline">\sigma=+1</span> 时得到</p>
+<div data-tex="display">F(q_*)\le(q_*/q_0)^c U_n+C\int_{q_0}^{q_*}(q_*/q)^c\,dq.</div>
+<p><span data-tex="inline">\sigma=-1</span> 时右边积分区间改为 <span data-tex="inline">[q_*,q_0]</span>。因为 <span data-tex="inline">0&lt;c&lt;1</span>，可以用 <span data-tex="inline">x^c\le1+c(x-1)</span>。在右侧区间中把非负的 <span data-tex="inline">(q_*-q)/q</span> 换成较大的 <span data-tex="inline">(q_*-q)/q_0</span>，在左侧区间中同一替换也使负值增大。因此统一有</p>
+<div data-tex="display">f_{n,6}(q_0+\sigma\delta)
+ \le U_n+\delta\left[\sigma cU_n/q_0+C\left(1+\frac{\sigma c\delta}{2q_0}\right)\right]. \tag{7}</div>
+<p>这里是先从所估端点的任意模型构造 <span data-tex="inline">F</span>，再用 <span data-tex="inline">F(q_0)\le U_n</span>。从投影归约得到的任意方向可在同一个 <span data-tex="inline">n</span> 维空间内逼近成两两不平行。切点可以保持次序逼近成有限、非零且严格递增。每个高斯潜变量边缘无原子，所以原端点上的有限箱概率收敛，允许无穷切点、重合切点和常值备择。最后对正交补积分并取上确界，故 (7) 适用于原模型。</p>
+<p>全零下仍使用固定的负等相关构造，中心值大于 <a href="dawn--audit--hermite.html">0.05014534</a>。<a href="dawn--audit--slope.html">全零导数核</a>沿用 50 阶、192 位 Arb 和步长 <span data-tex="inline">1/40000</span>，这里重算了 24 个区间。在 <span data-tex="inline">[0.0497,0.05]</span> 有 <span data-tex="inline">G'(q)&lt;1.00667</span>，在 <span data-tex="inline">[0.05,0.0503]</span> 有 <span data-tex="inline">G'(q)&gt;1.0065</span>。令 <span data-tex="inline">A_-=1.00667,\ A_+=1.0065</span>，则全零下界与式 (7) 之差严格大于</p>
+<div data-tex="display">0.05014534-U_n-\delta\left[
+ \sigma(cU_n/q_0-A_\sigma)+C\left(1+\frac{\sigma c\delta}{2q_0}\right)\right].</div>
+<p>程序核验该式在各自区间内递减，并对端点作严格比较。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">n</span></th>
+<th style="text-align:right"><span data-tex="inline">\sigma</span></th>
+<th style="text-align:right"><span data-tex="inline">q_*</span></th>
+<th style="text-align:right">正余量下限</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span data-tex="inline">+1</span></td>
+<td style="text-align:right">0.050284</td>
+<td style="text-align:right"><span data-tex="inline">5.29\cdot10^{-7}</span></td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><span data-tex="inline">+1</span></td>
+<td style="text-align:right">0.050117</td>
+<td style="text-align:right"><span data-tex="inline">4.07\cdot10^{-8}</span></td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span data-tex="inline">-1</span></td>
+<td style="text-align:right">0.049794</td>
+<td style="text-align:right"><span data-tex="inline">4.78\cdot10^{-7}</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>先复核开头引用的中心上界和全零中心下界，再在本目录运行 py -3.11 -B radial.py 即可重放，需 python-flint 和断言。四真零左侧另需复核<a href="dawn--n5--dilation.html">统一缩放证明</a>。有限状态、径向积分和全部常数尚未作端到端 Lean 形式化，亦未经外部同行评审。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

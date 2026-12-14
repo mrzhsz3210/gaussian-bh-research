@@ -1,0 +1,284 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六项检验中五真一假在 5% 附近的统一严格比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　记号与几何覆盖</a><a class="subitem" href="#s2">2　整数表的含义</a><a class="subitem" href="#s3">3　期望上界和价格抵消</a><a class="subitem" href="#s4">4　连续不等式的核验</a><a class="subitem" href="#s5">5　由中心水平向两侧延伸</a><a class="subitem" href="#s6">6　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/proof.md">Markdown ↗</a></div><div class="source-path">dawn/n5/proof.md</div></div><section lang="zh-CN" data-source="dawn/n5/proof.md"><h1>六项检验中五真一假在 5% 附近的统一严格比较</h1>
+<p>设 <span data-tex="inline">X_1,\ldots,X_5,Y</span> 为联合高斯，均值为零，方差为一。取 <span data-tex="inline">p_i=\Phi(X_i)</span>，<span data-tex="inline">p_6=a(Y)</span>，其中 <span data-tex="inline">a</span> 为取值于 <span data-tex="inline">[0,1]</span> 的非降 Borel 函数。相关矩阵可以是任意半正定相关矩阵。记该模型下 BH 的最坏 FDR 为 <span data-tex="inline">f_{5,6}</span>，六项全零下的最坏 FDR 为 <span data-tex="inline">s_6</span>。这里最坏值都指上确界。</p>
+<p><strong>结论。</strong> 对 <span data-tex="inline">0.049974\le q\le0.050007</span> 有 <span data-tex="inline">f_{5,6}(q)&lt;s_6(q)</span>。中心水平满足</p>
+<div data-tex="display">f_{5,6}(1/20)\ \le\ \frac{28853}{576000}
+ &lt;0.05014534687120033159&lt;s_6(1/20).</div>
+<p>此上界本身略高于 <span data-tex="inline">1/20</span>，需要使用具体全零配置的严格下界。这里没有断言其他真零个数在这段水平也满足比较。</p>
+<h2 id="s1">1　记号与几何覆盖</h2>
+<p>先取 <span data-tex="inline">q=1/20,\ h=q/6=1/120</span>，令</p>
+<div data-tex="display">b(p)=\min\big(\{i:0\le i&lt;6,\ p\le(i+1)h\}\cup\{6\}\big),\qquad b_i=b(p_i).</div>
+<p>在 <span data-tex="inline">s=2,3</span> 处令 <span data-tex="inline">D_s=\mathbf1_{\{b_6\ge s\}}</span>。由单调性，几乎处处 <span data-tex="inline">D_s=\mathbf1_{\{\Phi(-Y)\le c_s\}}</span>，其中 <span data-tex="inline">0\le c_3\le c_2\le1</span>。令 <span data-tex="inline">D_{-s}=1-D_s</span>。负标号用 <span data-tex="inline">Z=Y</span>、切点 <span data-tex="inline">1-c_s</span>，正标号用 <span data-tex="inline">Z=-Y</span>、切点 <span data-tex="inline">c_s</span>，都写作 <span data-tex="inline">D=\mathbf1_{\{\Phi(Z)\le c\}}</span>。这里可以让 <span data-tex="inline">a(Y)</span> 有原子。<span data-tex="inline">Y</span> 自身无原子，切点处的开闭无影响，备择恰等于 BH 临界值时仍按通过该秩计。</p>
+<p>用 <span data-tex="inline">v_i</span> 表示相关矩阵的单位向量表示中真零的方向，定义</p>
+<div data-tex="display">t_{ij}=\frac{32}{\pi}\arccos\langle v_i,v_j\rangle \in[0,32].</div>
+<p>这些角距满足球面三角不等式。若全部 <span data-tex="inline">t_{ij}\ge5</span>，直接应用<a href="night--finite6--wide--proof.html">先前分离情形的中心水平上界</a>。下面覆盖其余情形。称 <span data-tex="inline">t_{ij}&lt;2</span> 的边为短边。当一条边正好落在分段端点时，以下所有用于上界的条件均允许取等。</p>
+<ol>
+<li>存在两条有公共端点的短边。它们的三个顶点组成集合 <span data-tex="inline">B</span>，三条边从小到大逐项至多 <span data-tex="inline">(2,2,4)</span>。若另一个顶点通过短边连到 <span data-tex="inline">B</span>，把它并入 <span data-tex="inline">B</span> 并使用 <strong>Q</strong>，余下一点为 <span data-tex="inline">A</span>。此时 <span data-tex="inline">B</span> 内有一棵由三条短边构成的生成树。树是星形时全部边至多 4，是路径时两条隔一点的边至多 4，首尾边至多 6。因此六边排序后逐项至多 <span data-tex="inline">(2,2,2,4,4,6)</span>。每个内三角形排序为 <span data-tex="inline">x\le y\le z</span>，必有</li>
+</ol>
+<div data-tex="display">z\le4\quad\text{或}\quad x\le2,\ y\le4.</div>
+<p>实际上只有路径的首尾边可能超过 4，另一个顶点与这两端分别至多相距 2 和 4。
+2. 若上述三点集合与余下两点 <span data-tex="inline">A</span> 之间没有短边，记 <span data-tex="inline">A</span> 内角距为 <span data-tex="inline">b</span>。当 <span data-tex="inline">b\le2</span> 时用 <strong>D</strong>，其证书允许任意跨边。当 <span data-tex="inline">b\ge2</span> 时用 <strong>T</strong>，其证书使用跨边至少 2 的条件，有些行也使用 <span data-tex="inline">B</span> 内第二小边至多 2。
+3. 若不存在相邻短边，取一条全体最短边为 <span data-tex="inline">A</span>，长度记为 <span data-tex="inline">\alpha\le5</span>。余下三点中最短边长记为 <span data-tex="inline">b</span>。若 <span data-tex="inline">b\ge4</span>，使用 <strong>P</strong>，三点记为 <span data-tex="inline">B</span>。此时跨边至少为 2，因为若某条跨边短，则最短边也短且与它相邻。每条跨边还至少为 <span data-tex="inline">\alpha</span>。若 <span data-tex="inline">b\le4</span>，使用 <strong>M</strong>，以这两条最短边为两对，余下一点单列。两对内部都至多为 4，其他八条边均至少为 2。跨到第一对的短边会与最短边相邻，剩下三点中的另一条短边会与长度 <span data-tex="inline">b</span> 的短边相邻。</p>
+<p>在 P、T、D 中令前两个真零属于 <span data-tex="inline">A</span>，后三个属于 <span data-tex="inline">B</span>。Q 的第一个真零属于 <span data-tex="inline">A</span>。M 令前两项及第三、四项各成一对，第五项单列。重标号只用于选择证书。以上几何归类不要求相关矩阵正定。</p>
+<h2 id="s2">2　整数表的含义</h2>
+<p><a href="../dawn/n5/prices.json">价格表</a>有 20 套。下表给出各套对应的范围。区间端点均含在内，星号表示该几何分支的全部范围。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>几何</th>
+<th>行名</th>
+<th>附加角距条件</th>
+<th>备择切点条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>D</td>
+<td>co_D10，co_D4</td>
+<td>*</td>
+<td>按 <span data-tex="inline">c_3\le0.95</span> 和 <span data-tex="inline">c_3\ge0.95</span> 划分</td>
+</tr>
+<tr>
+<td>Q</td>
+<td>co_Q10，co_Q4</td>
+<td>*</td>
+<td>按 <span data-tex="inline">c_2\le0.95</span> 和 <span data-tex="inline">c_2\ge0.95</span> 划分</td>
+</tr>
+<tr>
+<td>T</td>
+<td>co_T10</td>
+<td>*</td>
+<td><span data-tex="inline">c_2\le0.1</span></td>
+</tr>
+<tr>
+<td>T</td>
+<td>tpieces0，tpieces1</td>
+<td><span data-tex="inline">4\le b\le32</span></td>
+<td><span data-tex="inline">0.1\le c_2\le0.95</span>，<span data-tex="inline">c_2\ge0.95</span></td>
+</tr>
+<tr>
+<td>T</td>
+<td>tpieces2，tpieces3</td>
+<td><span data-tex="inline">2\le b\le4</span></td>
+<td><span data-tex="inline">c_3\le0.95</span>，<span data-tex="inline">c_3\ge0.95</span></td>
+</tr>
+<tr>
+<td>M</td>
+<td>co_M0，co_M1，co_M4</td>
+<td>*</td>
+<td><span data-tex="inline">0.03\le c_3\le0.1</span>，<span data-tex="inline">0.1\le c_3\le0.95</span>，<span data-tex="inline">c_3\ge0.95</span></td>
+</tr>
+<tr>
+<td>M</td>
+<td>co_M5</td>
+<td>*</td>
+<td><span data-tex="inline">c_2\le0.03</span></td>
+</tr>
+<tr>
+<td>M</td>
+<td>extra_5，extra_6</td>
+<td>*</td>
+<td><span data-tex="inline">c_3\le0.03</span> 且分别有 <span data-tex="inline">0.03\le c_2\le0.95</span>，<span data-tex="inline">c_2\ge0.95</span></td>
+</tr>
+<tr>
+<td>P</td>
+<td>extra_2</td>
+<td>*</td>
+<td><span data-tex="inline">c_2\le0.03</span></td>
+</tr>
+<tr>
+<td>P</td>
+<td>extra_3，extra_4</td>
+<td>依次为 <span data-tex="inline">[0,1]</span>、<span data-tex="inline">[1,5]</span> 内的 <span data-tex="inline">\alpha</span></td>
+<td><span data-tex="inline">c_2\ge0.95</span></td>
+</tr>
+<tr>
+<td>P</td>
+<td>splitP2，splitP3</td>
+<td>依次为 <span data-tex="inline">[0,1]</span>、<span data-tex="inline">[1,5]</span> 内的 <span data-tex="inline">\alpha</span></td>
+<td><span data-tex="inline">0.03\le c_2\le0.95</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>每个 gates 项依次给出带符号标号 <span data-tex="inline">s</span> 及归一到 <span data-tex="inline">120000</span> 的切点 <span data-tex="inline">c</span> 的整数区间。负标号的区间约束施加在补切点上。extra_6 同时使用 <span data-tex="inline">D_{-2}</span> 和 <span data-tex="inline">D_3</span>，对应两个相反的 <span data-tex="inline">Z</span> 方向。所有连续界均逐门槛使用。程序把各切点、角距分段的全部端点和相邻中点列出，精确核对覆盖。各坐标分段内部对区间的隶属关系不变，<span data-tex="inline">c_2,c_3</span> 使用同一网格，故对有序坐标只需检查有序代表，包括两者相等的情形。</p>
+<p>五个真零给出十个二元组、十个三元组。分别分成 <span data-tex="inline">E_j</span> 和 <span data-tex="inline">T_j</span>。P、T、D、Q 按组内 <span data-tex="inline">A</span> 点个数 <span data-tex="inline">j</span> 分类。M 另作如下分类。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">j</span></th>
+<th><span data-tex="inline">E_j</span></th>
+<th><span data-tex="inline">T_j</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>来自不同原对的两点</td>
+<td>单点和来自不同原对的两点</td>
+</tr>
+<tr>
+<td>1</td>
+<td>单点和某一对中的一点</td>
+<td>单点和一整个原对</td>
+</tr>
+<tr>
+<td>2</td>
+<td>一整个原对</td>
+<td>不含单点的三点</td>
+</tr>
+</tbody>
+</table></div>
+<p>字段 domains 按 <span data-tex="inline">E_j</span> 顺序列出真零角距的允许区间。三元组要么三边同类，要么恰有一条边与另两条边不同。后一情况下将特定边的两个端点排在前面，其余一点排最后。parts 依次存各 <span data-tex="inline">T_j</span> 的三元行，再按 gates 次序存每个门槛对应的各 <span data-tex="inline">E_j</span> 的二元行。每行 coef 按箱号字典序排列。三元若三边同类，只存三个下标非降的 84 项，否则只要求前两下标非降，共 196 项。二元按原顶点编号升序，<span data-tex="inline">E_1</span> 用全 49 项，其他组存非降的 28 项。未列项按相应的置换对称性补齐。</p>
+<p>记三元价格为 <span data-tex="inline">C_j</span>，二元价格为 <span data-tex="inline">W_{sj}</span>，上横线表示分别在所属的 <span data-tex="inline">T_j</span> 或 <span data-tex="inline">E_j</span> <strong>组内取平均</strong>。令 <span data-tex="inline">S=48000</span>。<a href="../dawn/n5/discrete.py">整数程序</a>验证逐点式</p>
+<div data-tex="display">S\,\mathrm{FDP}\ \le\ \sum_j\overline{C_j}+\sum_s D_s\sum_j\overline{W_{sj}}. \tag{1}</div>
+<p>它对每套表遍历 <span data-tex="inline">7^6</span> 个有标号箱号状态。令 <span data-tex="inline">R</span> 为排序后第 <span data-tex="inline">r</span> 项箱号严格小于 <span data-tex="inline">r</span> 的最大正秩，无则取 0，分子为五个真零里箱号小于 <span data-tex="inline">R</span> 的项数。两边乘 <span data-tex="inline">12\max(1,R)</span>，所有组的大小均整除 12。总计 2352980 个状态，没有舍入误差。</p>
+<h2 id="s3">3　期望上界和价格抵消</h2>
+<p>各行 price 中的函数均给出 <span data-tex="inline">0,1,\ldots,32</span> 上的值并作分段线性插值。对 <span data-tex="inline">T_j</span> 中按上述方式定向的三元组，令 <span data-tex="inline">x</span> 为前两个端点的角距，<span data-tex="inline">y,z</span> 为另外两边。在三边同类时任取 <span data-tex="inline">x</span>。三元行给出两个函数 <span data-tex="inline">P_{jr},P_{jd}</span>，后者用于 <span data-tex="inline">x</span>，以及目标 <span data-tex="inline">U_j</span>。核验的是</p>
+<div data-tex="display">\mathbb E C_j/h-P_{jd}(x)-P_{jr}(y)-P_{jr}(z)&lt;U_j. \tag{2}</div>
+<p>三边同类时两个函数一致。</p>
+<p>对一个门槛 <span data-tex="inline">s</span>，令 <span data-tex="inline">z_s</span> 表示该门槛所用潜变量 <span data-tex="inline">Z</span> 的单位方向，令 <span data-tex="inline">u_i</span> 是 <span data-tex="inline">v_i</span> 与 <span data-tex="inline">z_s</span> 的角距，<span data-tex="inline">x_i=\cos(\pi u_i/32)</span>，<span data-tex="inline">r_{ik}=\cos(\pi t_{ik}/32)</span>。二元行给出三个函数 <span data-tex="inline">H,A,B</span>、非负整数 <span data-tex="inline">K</span> 和目标 <span data-tex="inline">V_{sj}</span>。省略函数和乘数的下标。对 <span data-tex="inline">(i,k)\in E_j</span>，核验</p>
+<div data-tex="display">\mathbb E[D_s W_{sj}]/h+H(t_{ik})+A(u_i)+B(u_k)+K M(x_i,x_k,r_{ik})&lt;V_{sj}, \tag{3}</div>
+<div data-tex="display">M(x,y,r)=\big((1-x^2)x_+^4+(1-y^2)y_+^4\big)/2+4x_+^2y_+^2(r-xy),
+ \qquad x_+=\max(x,0).</div>
+<p>每个门槛内 <span data-tex="inline">K/|E_j|</span> 与 <span data-tex="inline">j</span> 无关。令 <span data-tex="inline">e_i=(x_i)_+^2(v_i-x_i z_s)</span>。因每一点接四条边，</p>
+<div data-tex="display">\sum_{i&lt;k}M(x_i,x_k,r_{ik})=2\left\|\sum_i e_i\right\|^2\ge0.</div>
+<p>所以对 (3) 在组内平均后求和，可以丢掉这些项。</p>
+<p>对每一门槛每一顶点，把 <span data-tex="inline">A,B</span> 按该顶点在边上的位置和 <span data-tex="inline">1/|E_j|</span> 权重相加，结果为零。在 (2) 中，仅 <span data-tex="inline">T_0</span> 可能含一个特殊修正。用表中非降函数 <span data-tex="inline">\lambda</span>，把该组的每个边函数写成 <span data-tex="inline">P' +\lambda/3</span>，其余组记 <span data-tex="inline">P'=P</span>。对每一条真零边，来自包含它的所有三元组的 <span data-tex="inline">P'/|T_j|</span> 之和，等于该边在所有门槛中 <span data-tex="inline">H/|E_j|</span> 的总和。<a href="../dawn/n5/discrete.py">整数程序</a>的 transfers 用精确分数在全部 33 个结点逐项核对，故也在格内成立。</p>
+<p>仅 Q 或 T 的部分表使用非零 <span data-tex="inline">\lambda</span>。Q 的 <span data-tex="inline">T_0</span> 是四个 <span data-tex="inline">B</span> 点内的四个三元组，每条内边出现两次。故按 (2) 解出期望上界时，需另加六条内边的 <span data-tex="inline">\lambda</span> 平均值。T 的 <span data-tex="inline">T_0</span> 只有一个三元组，需加三条内边的 <span data-tex="inline">\lambda</span> 平均值。按第 1 节的排序界，这两项依次不超过</p>
+<div data-tex="display">L_Q=\frac{3\lambda(2)+2\lambda(4)+\lambda(6)}6,\qquad
+ L_T=\frac{2\lambda(2)+\lambda(4)}3 .</div>
+<p>记相应上界为 <span data-tex="inline">L</span>，其余为零。把 (2)、(3) 各自组内平均再相加，代入 (1)，得到</p>
+<div data-tex="display">\mathrm{FDR}\le
+ \frac{\sum_j U_j+\sum_{s,j}V_{sj}+L}{120S}
+ \le\frac{288530}{120\cdot48000}=\frac{28853}{576000}. \tag{4}</div>
+<p>最后一个整数约束也已逐套核对。结合角距全部至少为 5 的既有结果，(4) 对整个模型成立。</p>
+<h2 id="s4">4　连续不等式的核验</h2>
+<p><a href="../dawn/n5/kernels.py">内核生成器</a>从<a href="../night/finite6/wide/refine.py">三元核</a>和<a href="../night/finite6/wide/local.py">门槛核</a>构造两个整数程序。公共误差论证见<a href="night--finite6--proof.html">原六维积分证明第 4 至 7 节</a>、<a href="night--finite6--wide--proof.html">局部插值和中心行列式界</a>、<a href="advance--price--proof.html">扫描误差的 Abel 求和</a>和<a href="../../research/next/audit/audit.md">定点算术核验</a>。下面说明此处的覆盖、改动和所用的界。</p>
+<h3>4.1　角距和有向三元组</h3>
+<p>三元组将三条边由小到大排成 <span data-tex="inline">x\le y\le z</span>，在循环顺序 <span data-tex="inline">(0,1),(1,2),(2,0)</span> 上依次放这三条边。这里只在本节重用 <span data-tex="inline">x,y,z</span>，特定边的位置用 slot 表示，取 0、1、2 时分别把价格的输入循环置换为 <span data-tex="inline">(i,j,k),(j,k,i),(k,i,j)</span>。前两下标可交换，所以不损失其他标号。bounds 的前两数是另两边的共同区间，后两数是特定边区间。mode 对应以下五种约束。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>mode</th>
+<th>允许位置和附加条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>三边同类，全对称，只用 slot 为 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>三种位置都核验。若两段区间已强制最小或最大，可仅用相应位置</td>
+</tr>
+<tr>
+<td>2</td>
+<td>P 的两点 <span data-tex="inline">A</span> 所成的边最短，只用 slot 为 0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Q 的内三角形，全对称，使用第 1 节的两种可能</td>
+</tr>
+<tr>
+<td>4</td>
+<td>T 的内三角形，全对称，要求中间边至多 2</td>
+</tr>
+</tbody>
+</table></div>
+<p>将角距除以 32 后得到以 <span data-tex="inline">\pi</span> 为单位的角度。三个单位向量的可行角度满足三角不等式及和不超过 2，这也足以保证相应三阶 Gram 矩阵半正定。初始每轴分 32 格，每次将未通过的盒三轴同时平分，最深允许 <span data-tex="inline">n=8192</span> 等分。严格可行的已排序三角形在第 <span data-tex="inline">n</span> 层的下取整格号 <span data-tex="inline">a,b,d</span> 满足</p>
+<div data-tex="display">a\le b\le d,\qquad d\le a+b+1,\qquad a+b+d&lt;2n.</div>
+<p>初层还按边的区间筛选，mode 3 只保留 <span data-tex="inline">d&lt;4</span> 或 <span data-tex="inline">a&lt;2,\ b&lt;4</span>，mode 4 只保留 <span data-tex="inline">b&lt;2</span>。这些判据保留全部严格内点的格子。</p>
+<p>为说明闭包覆盖，这里逐一检查严格内点的存在。对用于本表的 mode 1，特定边与其余边区间总有公共内点，在其附近选三条严格递增、几乎等长的正边即可做到任一排序。mode 0 同理。mode 2 在 <span data-tex="inline">[0,1]</span> 或 <span data-tex="inline">[0,5]</span> 可用边长 <span data-tex="inline">(1/2,3,13/4)</span>，在 <span data-tex="inline">[1,5]</span> 可用 <span data-tex="inline">(2,3,13/4)</span>。mode 3 的两种多面体及 mode 4 都可用 <span data-tex="inline">(1,5/4,3/2)</span>。这里的例子以 <span data-tex="inline">\pi/32</span> 为单位。每个闭多面体的点与其严格内点取凸组合即可逼近，因此有限个通过的闭盒覆盖所有边界。</p>
+<p>在门槛核中，取两个真零与 <span data-tex="inline">Z</span> 的角度 <span data-tex="inline">u\le v</span>，以及两真零之间的 <span data-tex="inline">t</span>，仍以 <span data-tex="inline">\pi</span> 为单位。若价格 <span data-tex="inline">W</span> 非对称或 <span data-tex="inline">A\ne B</span>，则交换 <span data-tex="inline">W</span> 的行列并交换 <span data-tex="inline">A,B</span> 再核验一次。用角域</p>
+<div data-tex="display">0\le u\le v\le1,\qquad v-u\le t\le\min(u+v,2-u-v).</div>
+<p>格号条件改为 <span data-tex="inline">a\le b,\ d+1\ge b-a,\ d\le a+b+1,\ a+b+d&lt;2n</span>。每个真零边区间都有落在 <span data-tex="inline">(0,1)</span> 的内点 <span data-tex="inline">t</span>，取 <span data-tex="inline">u,v</span> 为 <span data-tex="inline">1/2</span> 两侧充分接近的点即可得到严格内点。两类核都以头两条边格中点为基准，将第三边格中点截到</p>
+<div data-tex="display">[(b-a)/n,\ \min(a+b+1,2n-1-a-b)/n].</div>
+<p>所得基点仍在所验闭盒且三角形可行。三元核中 <span data-tex="inline">d\ge b\ge b-a</span>，只能发生朝下截到本格左端点。基点至任一严格可行目标点的开线段始终正定，故可在其上积分导数。每个正态坐标边缘无原子，有限个固定阈值的联合箱概率随相关矩阵连续，故导数证明无需在奇异点本身成立。</p>
+<h3>4.2　积分、插值与算术</h3>
+<p>第三角度从平面退化端点开始扫描。按 Plackett 公式，角度减小时，三元下矩形的增量是对应二元概率增量乘上第三坐标的条件概率加权平均。三元价格用三阶有限差分乘下矩形概率后求和。三元核沿用由大到小的扫描，只把原对称价格改成有向价格，并将每条边的转移函数直接按 (2) 扣除。粗界扣除格内函数最小值，细界扣除基点函数值并把函数斜率计入导数，取两界中较小的一个。由于 (2) 已按每条边直接给出整数价格，无需将原式乘 3。</p>
+<p>对于 (3) 中两个真零 <span data-tex="inline">X,X'</span>，写 <span data-tex="inline">z_i=\Phi^{-1}((i+1)h)</span>，<span data-tex="inline">0\le i&lt;6</span>，<span data-tex="inline">z_c=\Phi^{-1}(c)</span>。令 <span data-tex="inline">B_i=\Pr(X\le z_i,Z\le z_c)</span>，<span data-tex="inline">B'_j=\Pr(X'\le z_j,Z\le z_c)</span>，<span data-tex="inline">T_{ij}</span> 为三者的下矩形概率。用</p>
+<div data-tex="display">d_i=W(i,6)-W(i+1,6),\quad d'_j=W(6,j)-W(6,j+1),</div>
+<div data-tex="display">D_{ij}=W(i,j)+W(i+1,j+1)-W(i+1,j)-W(i,j+1).</div>
+<p>则</p>
+<div data-tex="display">\mathbb E[D_s W]=cW(6,6)+\sum_i d_i B_i+\sum_j d'_j B'_j+\sum_{i,j}D_{ij}T_{ij}.</div>
+<p>第二坐标所用差分取自转置表。两条门槛边的函数分别为 <span data-tex="inline">A,B</span>，以 <span data-tex="inline">\pi</span> 为单位的导数为结点差乘 32。</p>
+<p>除沿用从 <span data-tex="inline">t_{\max}</span> 向下扫的公式外，门槛核对靠近 <span data-tex="inline">t_{\min}=v-u</span> 的目标改用从该端向上扫。此时两条门槛边为格中点，<span data-tex="inline">0&lt;u\le v&lt;1</span>。初始平面上有</p>
+<div data-tex="display">\sin(\pi v)X=\sin(\pi(v-u))Z+\sin(\pi u)X'.</div>
+<p>若 <span data-tex="inline">\sin(\pi v)z_i\ge\sin(\pi(v-u))z_c+\sin(\pi u)z_j</span>，则 <span data-tex="inline">T_{ij}=B'_j</span>。否则在 <span data-tex="inline">X\le z_i</span> 的条件下 <span data-tex="inline">Z&gt;z_c</span> 和 <span data-tex="inline">X'&gt;z_j</span> 不会同时发生，所以</p>
+<div data-tex="display">T_{ij}=B_i+\Pr(X\le z_i,X'\le z_j)-\Pr(X\le z_i).</div>
+<p>临界等号允许任一式。按平面判别式的 <span data-tex="inline">32/Q</span> 保护，符号不确定时取对该系数更不利的表达式。三项乘积中每个正弦和阈值的误差至多 <span data-tex="inline">1/Q</span>，绝对值分别不超过 1 和 4，合计扰动小于 <span data-tex="inline">32/Q</span>。向上扫的二元质量仍取非负数，将混合差分的符号反转即可。</p>
+<p>概率尺度 <span data-tex="inline">P_0=2^{30}</span>，几何尺度 <span data-tex="inline">Q=2^{27}</span>。二元积分表按 65536 个中点生成，<a href="../night/finite6/tables.py">公共表</a>和<a href="../night/finite6/gate_tables.py">门槛表</a>用 96 位 Arb 球算术控制舍入。三真零角微格数 32768，门槛核为 16384。真零对累计积分预算 <span data-tex="inline">E=2048</span>，门槛对按<a href="../night/finite6/wide/nodes.py">结点预算程序</a>确定 <span data-tex="inline">E'\le65536</span>。每段的真实条件平均在 <span data-tex="inline">[0,1]</span> 内。沿扫描线，条件分布函数是 <span data-tex="inline">\Phi(B(p)/\sqrt{D(p)})</span>，其中 <span data-tex="inline">p</span> 是扫描边相关，<span data-tex="inline">B</span> 至多二次，<span data-tex="inline">D</span> 至多四次。<span data-tex="inline">2B'D-BD'</span> 至多四次，故总变差至多 5，反向走不改变此界。由前引 Abel 求和，整条扫描的二元量化及积分误差用 <span data-tex="inline">E+8</span> 即可覆盖，与扫向和步长无关。加上平面初值，三真零用 <span data-tex="inline">4E+8</span>，门槛用 <span data-tex="inline">2E'+2E+10</span>。在几何微格单位下，三元核步长为 <span data-tex="inline">\max(1,\min(32768/1024,\lfloor\mathrm{step}/8\rfloor))</span>，门槛核为 <span data-tex="inline">\max(1,\min(16384/512,\lfloor\mathrm{step}/16\rfloor))</span>，其中 <span data-tex="inline">\mathrm{step}</span> 是该层格宽。加权乘积逐次向外取整。</p>
+<p>角度外推使用<a href="night--finite6--wide--proof.html">局部条件正态区间</a>。切点插值逐坐标取门槛盒内的相邻箱差分条件期望界。具体地，在相邻切点 <span data-tex="inline">l,r</span>，从 <span data-tex="inline">\mathbb E[D_s W]</span> 的二阶导数公式得到超过线性插值的量至多</p>
+<div data-tex="display">\frac{r-l}4\sum_{a\in\{X,X'\}}\sum_{i=0}^5
+ H_{ai}\,|b_{ai}'(r)-b_{ai}'(l)|,\qquad
+ b_{ai}(w)=\Pr(a\le z_i,\Phi(Z)\le w).</div>
+<p><span data-tex="inline">H_{ai}</span> 是条件于 <span data-tex="inline">a=z_i,Z=\Phi^{-1}(w)</span> 时，价格沿 <span data-tex="inline">a</span> 坐标的相邻箱差分乘以 <span data-tex="inline">\operatorname{sign}(\operatorname{corr}(a,Z))</span> 的期望的非负上界。另一坐标的差分必须用转置表。此式由非负的弦差积分核及 <span data-tex="inline">b_{ai}'</span> 的单调性得到。两端均支付完整误差，取全局差分界与局部条件界的较小值。最外切点 <span data-tex="inline">10/120000</span> 和 <span data-tex="inline">119990/120000</span> 以外直接支付归一化后的 <span data-tex="inline">\max|W|/100</span>。格间插值、中心展开半径及正态分布函数的查表误差沿用前引证明。程序保留有符号整数溢出陷阱与断言。</p>
+<h2 id="s5">5　由中心水平向两侧延伸</h2>
+<p>记 <span data-tex="inline">q_0=1/20,\ q_- =0.049974,\ q_+=0.050007</span>，记 (4) 的上界为 <span data-tex="inline">U</span>。在全零模型里固定公共相关系数 <span data-tex="inline">r=-68207/500000</span>，令其拒绝概率为 <span data-tex="inline">G(q)</span>。由<a href="dawn--audit--hermite.html">实 Hermite 核验</a>，</p>
+<div data-tex="display">G(q_0)&gt;B=0.05014534687120033159.</div>
+<p><a href="advance--variation.html">水平变化引理</a>给出</p>
+<div data-tex="display">f_{5,6}(q_0-\delta)\le U+\delta,\qquad
+ f_{5,6}(q_0+\delta)\le U+\frac{25}3\delta</div>
+<p>在所考虑范围内成立。</p>
+<p><strong>向左。</strong> 令 <span data-tex="inline">l=q_0-\delta\ge q_-</span>。若在 <span data-tex="inline">q_0</span> 拒绝而在 <span data-tex="inline">l</span> 不拒绝，则存在秩 <span data-tex="inline">k</span> 和一个坐标落入 <span data-tex="inline">(kl/6,kq_0/6]</span>，同时其余至少 <span data-tex="inline">k-1</span> 个坐标落入 <span data-tex="inline">(l/6,kq_0/6]</span>。因此</p>
+<div data-tex="display">G(q_0)-G(l)
+ \le\delta\sum_{k=1}^6 k\binom5{k-1} B_k
+       \left(\frac{kq_0-q_-}6\right)^{k-1}, \tag{5}</div>
+<p>其中 <span data-tex="inline">B_k</span> 是相应 <span data-tex="inline">k</span> 个均匀边缘的联合密度上界。取</p>
+<div data-tex="display">B_1=1,\qquad B_2=11/20,\qquad B_k=(3/4)^{\binom k2}\quad(k\ge3).</div>
+<p>当 <span data-tex="inline">k=2</span> 时两个正态坐标都小于 <span data-tex="inline">-2</span>，将二元正态密度除以边缘密度之积，得到上界
+<span data-tex="inline">(1-r^2)^{-1/2}\exp(-4|r|/(1-|r|))&lt;11/20</span>。一般情况下各正态坐标都小于 <span data-tex="inline">-3/2</span>。给定前 <span data-tex="inline">j</span> 个值 <span data-tex="inline">x_i</span> 后，下一坐标条件正态的均值为 <span data-tex="inline">r\sum_{i\le j}x_i/(1+(j-1)r)\ge3j|r|/2</span>，标准差不大于 1。对 <span data-tex="inline">x\le-3/2</span>，该密度关于标准差在 <span data-tex="inline">(0,1]</span> 非降，所以它与标准正态密度之比至多 <span data-tex="inline">\exp(-9j|r|/4)&lt;(3/4)^j</span>。逐坐标相乘即得上界。式 (5) 中的系数小于 <span data-tex="inline">21/20</span>。</p>
+<p><strong>向右。</strong> 对每个 <span data-tex="inline">i</span>，令 <span data-tex="inline">p_i\in(q_0/6,(q_0+\delta)/6]</span> 且其他五个 <span data-tex="inline">p</span> 值均大于 <span data-tex="inline">q_0</span>。这些事件两两不交，只在较高水平拒绝。给定 <span data-tex="inline">p_i</span> 落在该区间内的任一值时，其他各正态坐标的条件均值非负、方差不超过 1，所以各自 <span data-tex="inline">p_j\le q_0</span> 的条件概率至多 <span data-tex="inline">q_0</span>。并集界给出</p>
+<div data-tex="display">G(q_0+\delta)-G(q_0)\ge (1-5q_0)\delta=3\delta/4.</div>
+<p>两侧分别有</p>
+<div data-tex="display">B-U-\frac{41}{20}(q_0-q_-)&gt;0,\qquad
+ B-U-\left(\frac{25}3-\frac34\right)(q_+-q_0)&gt;0.</div>
+<p><a href="../dawn/n5/levels.py">常数核验程序</a>对正态尾概率、指数界作 Arb 比较，并用分数检查上述有理式。故整个区间严格有 <span data-tex="inline">f_{5,6}&lt;s_6</span>。</p>
+<h2 id="s6">6　复算</h2>
+<p>需要 Python 3.11、python-flint、带 OpenMP 和有符号溢出检查的 GCC。由当前目录运行以下命令。公共表与临时二进制会重新生成，不需价格搜索程序或浮点优化器。两项耗时较长的连续核可在独立终端分别运行。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;1&quot;
+py -3.11 -B replay.py states
+py -3.11 -B replay.py triple
+py -3.11 -B replay.py gate
+py -3.11 -B levels.py
+py -3.11 -B ../audit/hermite.py
+</code></pre>
+<p>全部真零角距至少为 5 的分支另按<a href="night--finite6--wide--proof.html">原分离证书</a>复算。重放程序检查传给整数核的行、目标、每个结点及相邻段、必要的转置方向、通过标记和正余量。记录中 gap 是该行所有通过盒的最小整数余量，除以 <span data-tex="inline">2^{30}</span> 才是相应价格单位下的余量。盒数包含细分前的父盒。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>检查</th>
+<th style="text-align:right">次数</th>
+<th style="text-align:right">角度盒数</th>
+<th style="text-align:right">最深等分</th>
+<th style="text-align:right">最小 gap</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../dawn/n5/states.txt">逐点和覆盖</a></td>
+<td style="text-align:right">2352980</td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+<td style="text-align:right"></td>
+</tr>
+<tr>
+<td><a href="../dawn/n5/triple.txt">三真零及方向</a></td>
+<td style="text-align:right">136</td>
+<td style="text-align:right">6302873</td>
+<td style="text-align:right">4096</td>
+<td style="text-align:right">144552</td>
+</tr>
+<tr>
+<td><a href="../dawn/n5/gate.txt">门槛结点及方向</a></td>
+<td style="text-align:right">5653</td>
+<td style="text-align:right">55103765</td>
+<td style="text-align:right">4096</td>
+<td style="text-align:right">135589</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../dawn/n5/Cover.lean">Lean 4.36 文件</a>只需 Init，运行 <code>lean -j1 Cover.lean</code> 可重作<a href="../dawn/n5/lean.txt">内核检查</a>。它验证了给定顶点顺序和距离不等式后，星形、路径、两条分离短边等分支的整数条件，P、T、M 的切点分段和第三条角度基点截取。角距输入是以 <span data-tex="inline">\pi/32</span> 为单位的下取整，切点输入是 <span data-tex="inline">100c_s</span> 的上取整。顶点重排、实数到整数的对应仍由正文论证。</p>
+<p>上述证明依赖解析推导、区间积分和整数核。未经外部同行评审，尚无覆盖高斯概率定义、积分误差和所有核执行的端到端 Lean 证明。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

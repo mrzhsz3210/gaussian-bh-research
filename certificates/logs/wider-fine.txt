@@ -1,0 +1,11 @@
+Upper weights in millionths 1376 190223 298953 375140 433598 480893
+Residual cuts in hundred thousandths [4099, 4917, 6193, 8462, 8848, 10807, 14019, 14326, 17930, 20869, 50000, 100000] [834, 1667, 2500, 3334, 4167, 5000, 100000]
+Negative peers 0 states 364 bound [0.188440793882 +/- 2.07e-14]
+Negative peers 1 states 546 bound [0.190097955387 +/- 3.34e-13]
+Negative peers 2 states 336 bound [0.117153565953 +/- 3.34e-13]
+Negative peers 3 states 84 bound [0.0747919747600 +/- 3e-17]
+Dilation penalty [1.769028300301 +/- 1.59e-13]
+labels 4 1 30870 210
+Radial quadrature 4608 cost [1.0061428168100 +/- 2.87e-14]
+Left and right strict margins 2520457/20000000000000 1950540953/125000000000000000
+PASS four-true-null propagation 49879/1000000 25067/500000 conditional on the central and all-null certificates

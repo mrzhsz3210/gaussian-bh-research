@@ -1,0 +1,28 @@
+finite paired AA bound 72161/1440000
+finite paired BB bound 3383/67500
+finite paired CC bound 7217/144000
+finite paired AB bound 216503/4320000
+finite paired AC bound 8019/160000
+finite paired BC bound 18043/360000
+new triple AA 83308
+new triple BB 84476
+new triple CC 92702
+new triple AB 87995
+new triple AC 91159
+new triple BC 94078
+sha256 bf5081f5e2d706c291a096a045e64cf5fdef5d7d8f4f82e9209f239929735ad9
+stage 32 boxes 389 children 1788
+stage 64 boxes 1788 children 8664
+stage 128 boxes 8664 children 25624
+stage 256 boxes 25624 children 7390
+stage 512 boxes 7390 children 1832
+stage 1024 boxes 1832 children 44
+stage 2048 boxes 44 children 0
+OK 1 upper 536682708527693 target 536707703242752
+OK 2 upper 544231213989925 target 544232485945344
+OK 3 upper 597219487227928 target 597228087410688
+OK 4 upper 566901970070795 target 566903470817280
+OK 5 upper 587282485410266 target 587287385604096
+OK 6 upper 606079187342379 target 606092899909632
+PASS 6 rows denominator 3221225472 boxes 45731
+PASS improved triple rows 6 nodes 0 boxes 45731 depth 2048

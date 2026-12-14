@@ -1,0 +1,20 @@
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+target b AB 268552
+target b AC 281434
+sha256 bf5081f5e2d706c291a096a045e64cf5fdef5d7d8f4f82e9209f239929735ad9
+stage 32 boxes 2035 children 11204
+stage 64 boxes 11204 children 48881
+stage 128 boxes 48881 children 148595
+stage 256 boxes 148595 children 248809
+stage 512 boxes 248809 children 387245
+stage 1024 boxes 387245 children 23990
+stage 2048 boxes 23990 children 10914
+stage 4096 boxes 10914 children 0
+OK 1 upper 865066539896308 target 865066542956544
+OK 2 upper 906562222421088 target 906562369486848
+PASS 2 rows denominator 3221225472 boxes 881673

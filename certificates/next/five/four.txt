@@ -1,0 +1,4 @@
+PASS positive residual masses [Fraction(3, 2), Fraction(1, 1), Fraction(9, 2), Fraction(32, 1)]
+PASS 432 isolation checks
+PASS 4096 closed cells, intercept >= 160761/409600
+PASS q <= 11/100, four pairwise nonpositive true nulls, FDR/h <= 77860199/15625000

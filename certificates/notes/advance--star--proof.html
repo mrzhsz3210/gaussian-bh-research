@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维 BH 在四个真零构成星形时的上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">角度区域</a><a class="subitem" href="#s2">逐点控制</a><a class="subitem" href="#s3">期望上界和复现</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../advance/star/proof.md">Markdown ↗</a></div><div class="source-path">advance/star/proof.md</div></div><section lang="zh-CN" data-source="advance/star/proof.md"><h1>五维 BH 在四个真零构成星形时的上界</h1>
+<p>设 <span data-tex="inline">q=0.05</span>，<span data-tex="inline">\left(X_1,X_2,X_3,X_4,Y\right)</span> 为中心化、各坐标方差为 1 的任意联合高斯向量，允许联合相关矩阵奇异。真零 <span data-tex="inline">p_i=\Phi(X_i)</span>，备择 <span data-tex="inline">p_5=f(Y)</span>，<span data-tex="inline">f</span> 为取值于 <span data-tex="inline">[0,1]</span> 的 Borel 非降函数。角度使用 <span data-tex="inline">\pi/32</span> 为单位，即</p>
+<div data-tex="display">d_{ij}=\frac{32}{\pi}\arccos(\rho_{ij}).</div>
+<p><strong>命题。</strong> 取 <span data-tex="inline">m\in\{1,2\}</span>。若可将四个真零重标，使三个叶子 <span data-tex="inline">T=\{1,2,3\}</span> 两两距离均不小于 5，中心 4 到各叶子距离均不小于 <span data-tex="inline">m</span>，且其中至少两条不大于 5，则</p>
+<div data-tex="display">\operatorname{FDR}&lt;\frac{501}{10000}&lt;s_5(0.05).</div>
+<p>这里 <span data-tex="inline">s_5</span> 是五个真零时在全部可行相关矩阵上的 FDR 上确界。<a href="../advance/bridge/lower.py">两组重复方向的全零下界</a>给出第二个严格不等式，取两组大小 2 和 3、组间相关 <span data-tex="inline">-1/5</span>。前一个不等式由下述证书给出。该比较不主张 FDR 一定小于名义水平 <span data-tex="inline">0.05</span>。</p>
+<h2 id="s1">角度区域</h2>
+<p>三叶子组按角度排序后满足 <span data-tex="inline">5\le a\le b\le c</span>。另外三个含中心的三元组各有两条通向中心的边，其中至少一条不大于 5，也各有一条叶子间的边不小于 5。因此它们分别满足</p>
+<div data-tex="display">m\le a\le5,\qquad a\le b\le c,\qquad c\ge5 .</div>
+<p>对这两类角度都再要求 <span data-tex="inline">c\le32,\ c\le a+b,\ a+b+c\le64</span>。这包含全部可行三元边际。对每一类单独验证期望上界无需假定不同三元组独立。</p>
+<h2 id="s2">逐点控制</h2>
+<p>按 <span data-tex="inline">0.01,0.02,\ldots,0.05</span> 将 <span data-tex="inline">p</span> 值分成六个箱，临界值归较低的箱，零归第一箱。记箱号为 <span data-tex="inline">b_i</span>。设 <span data-tex="inline">D=\mathbf1_{\{p_5&gt;0.02\}}</span>，<span data-tex="inline">s=\Pr(D=1)</span>。由单调性和 <span data-tex="inline">Y</span> 边际无原子，有 <span data-tex="inline">D=\mathbf1_{\{\Phi(-Y)\le s\}}</span> 几乎处处成立，含 <span data-tex="inline">s=0,1</span>。把 <span data-tex="inline">s</span> 的区间端点按顺序选为</p>
+<div data-tex="display">0,\ 0.025,\ 0.035,\ 0.0405,\ 0.0455,\ 0.0515,\ 0.058,\ 0.065,\ 0.08,\ 0.10,\ 1 .</div>
+<p>对于给定 <span data-tex="inline">m</span>，从对应表中取包含 <span data-tex="inline">s</span> 的同一行，端点可任选相邻的一行。每表首行注明行数。</p>
+<ul>
+<li><span data-tex="inline">A,B</span> 分别取自 leaves 和 center 文件，文件名后缀给出 <span data-tex="inline">m</span>。<a href="../advance/star/leaves1.txt">叶组表 1</a>、<a href="../advance/star/center1.txt">中心表 1</a>、<a href="../advance/star/leaves2.txt">叶组表 2</a>、<a href="../advance/star/center2.txt">中心表 2</a>各行前 56 项按 <span data-tex="inline">1\le i\le j\le k\le6</span> 的字典序定义对称函数，接着是零与目标 <span data-tex="inline">g_A,g_B</span> 中的相应一项。</li>
+<li><span data-tex="inline">P,Q</span> 分别取自 leafgate 和 centergate 文件。<a href="../advance/star/leafgate1.txt">叶门槛表 1</a>、<a href="../advance/star/centergate1.txt">中心门槛表 1</a>、<a href="../advance/star/leafgate2.txt">叶门槛表 2</a>、<a href="../advance/star/centergate2.txt">中心门槛表 2</a>各行前两项为区间端点乘 <span data-tex="inline">10^6</span>，接着六项依序给出各箱的函数值，末三项为两个零与目标 <span data-tex="inline">g_P,g_Q</span> 中的相应一项。</li>
+</ul>
+<p>用<a href="../advance/star/check.py">验证程序</a>以整数逐项核对</p>
+<div data-tex="display">48000\operatorname{FDP}\le A(b_1,b_2,b_3)
++\frac13\sum_{i&lt;j,\ i,j\in T} B(b_i,b_j,b_4)
++D\left(\frac13\sum_{i\in T}P(b_i)+Q(b_4)\right).</div>
+<p>每行枚举排序后三叶子、中心及备择的 <span data-tex="inline">56\cdot6^2=2016</span> 种箱号。令 <span data-tex="inline">r=\max(\{0\}\cup\{j:b_{(j)}\le j\})</span>，<span data-tex="inline">V=\#\{i\le4:b_i\le r\}</span>。左边取 <span data-tex="inline">48000V/\max(1,r)</span>，两边乘 <span data-tex="inline">3\max(1,r)</span> 检查，包含所有并列情形。</p>
+<h2 id="s3">期望上界和复现</h2>
+<p><a href="../advance/price/verify.cpp">三元验证核</a>按<a href="advance--price--proof.html">证明与误差预算</a>给出 <span data-tex="inline">100\mathbb E A&lt;g_A</span> 及每个含中心组的 <span data-tex="inline">100\mathbb E B&lt;g_B</span>。验证程序在内存中替换输入路径、初始角度筛选及细分上限。格号 <span data-tex="inline">i\le j\le k</span> 指单位长度闭格的下端点。叶子组要求 <span data-tex="inline">i\ge5</span>，中心组要求 <span data-tex="inline">m\le i&lt;5,\ k\ge5</span>，都保留 <span data-tex="inline">k\le i+j+1,\ i+j+k\le63</span>。上述严格内点向下取整一定通过筛选，全部边界来自内点闭包。具体地，叶子域与中心域是凸多面体，分别含严格内点 <span data-tex="inline">(6,7,8)</span> 和 <span data-tex="inline">(3,5,6)</span>。向该内点作凸组合即得逼近序列，故有限个通过的闭盒覆盖边界，包括奇异情形。每张三元表逐行检查三阶混合差分绝对值总和不超过 <span data-tex="inline">10^7</span>，以 GCC 有符号整数溢出陷阱复核。细分上限为 8192，此时每格还有两个 <span data-tex="inline">1/16384</span> 微格，中点仍在表上。</p>
+<p><a href="../advance/gate/verify.py">二元门槛验证核</a>按照<a href="advance--gate--proof.html">误差证明</a>给出 <span data-tex="inline">100\mathbb E[D P(b_i)]&lt;g_P</span> 和 <span data-tex="inline">100\mathbb E[D Q(b_4)]&lt;g_Q</span>。每个 <span data-tex="inline">i\in T</span> 单独允许全角度范围，两类均取 <span data-tex="inline">M=R=0</span>。故逐点不等式取期望后有</p>
+<div data-tex="display">\operatorname{FDR}&lt;\frac{g_A+g_B+g_P+g_Q}{4800000}&lt;\frac{501}{10000}.</div>
+<p><a href="../advance/star/log1.txt">较宽区域 <span data-tex="inline">m=1</span> 的日志</a>中十行最大上界为 <span data-tex="inline">80157/1600000=0.050098125</span>，分别覆盖叶组 213024 盒、中心组 763090 盒，最深 8192 等分。<a href="../advance/star/log2.txt">较窄区域 <span data-tex="inline">m=2</span> 的日志</a>中最大上界为 <span data-tex="inline">80139/1600000=0.050086875</span>，分别覆盖叶组 135068 盒、中心组 459175 盒，最深 2048 等分。盒数均包含细分前的父盒。</p>
+<p>复核时先按<a href="advance--price--proof.html">输入表生成说明</a>准备 ../price/inputs.bin。使用 Python 3.11、python-flint 与带 OpenMP 的 GCC，在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+py -3.11 -B ../bridge/lower.py
+py -3.11 -B check.py 2
+py -3.11 -B check.py 1
+</code></pre>
+<p>两组 <span data-tex="inline">m</span> 的验证相互独立。若仅使用 <span data-tex="inline">m=2</span> 的命题，只须复核相应一组和全零下界。<a href="../advance/star/search.py">搜索程序</a>通过浮点采样与线性规划生成候选表，<span data-tex="inline">m=1</span> 时加密了靠近 <span data-tex="inline">c=5</span> 的区域及部分角度边界。<a href="../advance/star/search.txt">搜索日志</a>只作参考，搜索不参与严格验证，重新运行会写入八个系数表。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

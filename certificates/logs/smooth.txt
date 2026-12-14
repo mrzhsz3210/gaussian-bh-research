@@ -1,0 +1,12 @@
+bits 128 minimum eigenvalue [1.60000000e-11 +/- 3e-24]
+lower signal bin bounds [0.029166666638 +/- 1.09e-13] [0.029735420899 +/- 4.82e-13]
+upper signal bin lower bound [0.053597913339 +/- 1.87e-13]
+threshold loss cap [5.231389646836e-6 +/- 3.14e-19] smooth exception cap [4.394635058015e-8 +/- 7.93e-22]
+retained lower bound [0.0500014739499434294 +/- 4.35e-20]
+PASS smooth full-rank FDR above 0.05000147 using the certified original lower bound
+bits 256 minimum eigenvalue [1.60000000e-11 +/- 3e-24]
+lower signal bin bounds [0.029166666638 +/- 1.09e-13] [0.029735420899 +/- 4.82e-13]
+upper signal bin lower bound [0.053597913339 +/- 1.87e-13]
+threshold loss cap [5.231389646836e-6 +/- 3.14e-19] smooth exception cap [4.394635058015e-8 +/- 7.93e-22]
+retained lower bound [0.0500014739499434294 +/- 4.35e-20]
+PASS smooth full-rank FDR above 0.05000147 using the certified original lower bound

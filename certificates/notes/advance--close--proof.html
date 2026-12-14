@@ -1,0 +1,58 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维四真一假在 5% 时的紧密聚类情形 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 两种逐点上界</a><a class="subitem" href="#s2">2. 按三元组直径取期望</a><a class="subitem" href="#s3">3. 连续参数证书</a><a class="subitem" href="#s4">4. 复核</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../advance/close/proof.md">Markdown ↗</a></div><div class="source-path">advance/close/proof.md</div></div><section lang="zh-CN" data-source="advance/close/proof.md"><h1>五维四真一假在 5% 时的紧密聚类情形</h1>
+<p><strong>命题。</strong> 令 <span data-tex="inline">K=5,\ q=0.05,\ h=0.01</span>。四个真零 <span data-tex="inline">P_i=\Phi(X_i)</span> 具有高斯相关结构。若每对真零都满足</p>
+<div data-tex="display">\rho_{ij}\ge 1/\sqrt2,</div>
+<p>则 BH 在一个任意备择下满足</p>
+<div data-tex="display">\mathrm{FDR}&lt;\frac{29993}{600000}&lt;0.05 .</div>
+<p>允许奇异相关矩阵。证明甚至允许备择 <span data-tex="inline">p</span> 值任意依赖全部数据。该结论与<a href="advance--one--proof.html">所有真零相关均不超过此阈值的命题</a>共同处理阈值两侧的两类矩阵，剩余区域由<a href="advance--five.html">五维总证明</a>的其他分支处理。</p>
+<h2 id="s1">1. 两种逐点上界</h2>
+<p>定义归一化角度 <span data-tex="inline">\theta_{ij}=\arccos(\rho_{ij})/\pi</span>，均在 <span data-tex="inline">[0,1/4]</span>。对一个三元组 <span data-tex="inline">T</span>，称其三条边角度的最大值为直径。关键区分是是否存在直径至多 <span data-tex="inline">1/8</span> 的三元组。</p>
+<p>令 <span data-tex="inline">b_i\in\{1,\ldots,6\}</span> 为 <span data-tex="inline">P_i</span> 按 <span data-tex="inline">h,2h,\ldots,5h</span> 分成的箱号，恰好等于阈值时落入较低箱，零落入第一箱。按同一规则给备择分箱。对四个三元子集的集合 <span data-tex="inline">\mathcal T</span>，用 <span data-tex="inline">C_j(T)</span> 表示<a href="../advance/close/prices.txt">系数表</a>第 <span data-tex="inline">j</span> 行的前三元价格部分在 <span data-tex="inline">T</span> 的排序箱号处的值。系数表首行为行数，其余每行前 56 个整数按 <span data-tex="inline">1\le u\le v\le w\le6</span> 的字典序存放价格，末两项为零与目标整数 <span data-tex="inline">g_j</span>。</p>
+<p>对每种箱号组合，同时成立</p>
+<div data-tex="display">6000\,\mathrm{FDP}\le \frac14\sum_{T\in\mathcal T} C_1(T),\qquad
+ 6000\,\mathrm{FDP}\le C_2(T_0)+\frac13\sum_{T\ne T_0}C_3(T)
+ \quad(T_0\in\mathcal T).</div>
+<p>这两个不等式由<a href="../advance/close/validate.py">验证器</a>直接作整数穷举。固定前三个标号作为 <span data-tex="inline">T_0</span>，遍历其 56 种排序箱型，再枚举剩余真零与备择各 6 种箱号。将五个箱号排序，取满足第 <span data-tex="inline">r</span> 项箱号不大于 <span data-tex="inline">r</span> 的最大秩，空集取零。令 <span data-tex="inline">v</span> 为箱号不超过该秩的真零个数。用 <span data-tex="inline">v/\max(1,r)</span> 计算 FDP，并在消去分母后核实两式。分组内的排列对两式均无影响，不需要真零分布可交换。</p>
+<h2 id="s2">2. 按三元组直径取期望</h2>
+<p>三条边归一化角度排序为 <span data-tex="inline">a\le b\le c</span>。下节的连续区间验证给出下表中每行指定区域均有 <span data-tex="inline">100\,\mathbb E C_j(T)&lt;g_j</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>行号</th>
+<th>三元组范围</th>
+<th style="text-align:right"><span data-tex="inline">g_j</span></th>
+<th style="text-align:right">检验的盒数，含细分前的父盒</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><span data-tex="inline">1/8\le c\le1/4</span></td>
+<td style="text-align:right">29993</td>
+<td style="text-align:right">33147</td>
+</tr>
+<tr>
+<td>2</td>
+<td><span data-tex="inline">c\le1/8</span></td>
+<td style="text-align:right">2927</td>
+<td style="text-align:right">159</td>
+</tr>
+<tr>
+<td>3</td>
+<td><span data-tex="inline">a\le1/8,\ c\le1/4</span></td>
+<td style="text-align:right">27066</td>
+<td style="text-align:right">46965</td>
+</tr>
+</tbody>
+</table></div>
+<p>如无直径至多 <span data-tex="inline">1/8</span> 的三元组，则全部四个三元组均在第一行范围。第一条逐点上界取期望，FDR 严格小于 <span data-tex="inline">29993/600000</span>。</p>
+<p>否则，固定一个直径至多 <span data-tex="inline">1/8</span> 的三元组 <span data-tex="inline">T_0</span>。它取决于相关矩阵，与随机样本无关。其余每个三元组都与 <span data-tex="inline">T_0</span> 恰有两个公共标号，因此有一条共同的边，角度至多 <span data-tex="inline">1/8</span>。于是 <span data-tex="inline">T_0</span> 用第二行，另外三个用第三行。第二条逐点上界取期望，FDR 严格小于 <span data-tex="inline">(2927+27066)/600000</span>，得到相同结论。</p>
+<h2 id="s3">3. 连续参数证书</h2>
+<p>数值证明复用<a href="../advance/price/verify.cpp">三元正态整数验证器</a>及其<a href="advance--price--proof.html">误差论证</a>。该论证的积分与取整界针对全角度范围。此处更换输入表、目标和初始角度盒。运行程序逐处断言待替换的片段恰好出现一次，只在内存和临时目录操作。</p>
+<p>具体说，三条角度按 <span data-tex="inline">1/32</span> 划初始闭格，格号 <span data-tex="inline">0\le i\le j\le k&lt;8</span> 满足 <span data-tex="inline">k\le i+j+1</span>。三行分别附加 <span data-tex="inline">k\ge4</span>、<span data-tex="inline">k&lt;4</span>、<span data-tex="inline">i&lt;4</span>。任一在相应区域内严格可行的点，取整后得到这样的格号。闭盒并包含边界，等号、零角和退化三元组均可取严格可行点的极限。后续细分沿用原整数验证器的球面三角不等式筛选。含零角的格中，导数权重的下界可直接取零，基点的前两条角始终取格中点，故均为正。基点上的三元概率由平面退化式初始化并逐段累加，区间外推只对角度多面体中的可行线段使用，细节见上述误差论证。</p>
+<p>实际三行价格的三阶混合差分绝对值之和分别为 434736、50010、245762，低于原证明的 <span data-tex="inline">10^7</span> 预算。价格最大绝对值不超过 18000，末箱三元价格和相关系数补偿项均为零。程序开启 GCC 有符号整数溢出陷阱。连续证书的每个验收比较在整数尺度 <span data-tex="inline">3\cdot 2^{30}</span> 下完成。</p>
+<h2 id="s4">4. 复核</h2>
+<p>先在 <a href="advance--price--proof.html">三元证书目录说明</a>按其中的说明生成并核对输入表，再在本目录运行</p>
+<pre><code class="language-powershell">py -3.11 -B validate.py
+</code></pre>
+<p>需要支持 OpenMP 的 GCC。可核对<a href="../advance/close/log.txt">验收日志</a>。<a href="../advance/close/find.py">候选搜索</a>使用浮点线性规划选择三行价格，不参与严格验证。搜索脚本会改写本目录的价格文件，如需重新搜索应另存原表。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

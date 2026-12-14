@@ -1,0 +1,13 @@
+1 gate rows 1 mixed norm 1773765 upper 144239/2880000
+2 gate rows 2 mixed norm 4336192 upper 24043/480000
+3 gate rows 3 4 mixed norm 5802229 upper 72127/1440000
+4 gate rows 5 6 mixed norm 6202328 upper 28853/576000
+5 gate rows 7 mixed norm 6516183 upper 72127/1440000
+PASS 16170 cases, max central bound 28853/576000
+PASS 4999/100000 1/20 mixed < 721469/14400000 all-null >= [0.050109297504267758734 +/- 3.91e-22]
+PASS 1/20 25001/500000 mixed < 144313/2880000 all-null >= [0.050119354040744901323 +/- 2.35e-22]
+PASS triple rows 5 boxes 852389 depth 2048
+PASS gate rows 1 2 3 4 nodes 117 boxes 6456931
+PASS gate rows 5 7 nodes 100 boxes 6503302
+PASS gate rows 6 nodes 64 boxes 10712625
+PASS gate nodes 281 boxes 23672858 depth 8192

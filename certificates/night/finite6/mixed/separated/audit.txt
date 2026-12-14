@@ -1,0 +1,12 @@
+PASS T truth rows 15 boxes 80166 depth 8192
+PASS D truth rows 15 boxes 137302 depth 2048
+PASS M truth rows 21 boxes 164194 depth 8192
+PASS Q truth rows 12 boxes 75547 depth 8192
+PASS T gate rows 15 visits 381 boxes 1832405 depth 512
+PASS D gate rows 15 visits 388 boxes 1839108 depth 1024
+PASS M gate rows 27 visits 958 boxes 6288801 depth 4096
+PASS Q gate rows 14 visits 572 boxes 2884064 depth 1024
+PASS total states 2705927
+truth rows 63 boxes 457209 max depth 8192
+gate rows 71 boxes 12844378 max depth 4096
+gate visits 2299

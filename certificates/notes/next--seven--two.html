@@ -1,0 +1,84 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>两个备择分属不同极值簇 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 通过秩的约束</a><a class="subitem" href="#s2">2. 两方向的径向上界</a><a class="subitem" href="#s3">3. 单独一组的切换损失</a><a class="subitem" href="#s4">4. 计算和结论</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../next/seven/two.md">Markdown ↗</a></div><div class="source-path">next/seven/two.md</div></div><section lang="zh-CN" data-source="next/seven/two.md"><h1>两个备择分属不同极值簇</h1>
+<p>沿用<a href="next--seven--one.html">单备择推导</a>和<a href="next--seven--repeated.html">重复簇推导</a>的模型和归一化。设 <span data-tex="inline">K\le7</span>，恰有两个备择。称分配给含 <span data-tex="inline">n</span> 个真零的极值簇的备择有效，若它在该簇内以正测度通过秩 <span data-tex="inline">n+2</span>。设每个簇至多获得一个有效分配，且获得有效分配的簇内至多有两个不同真零方向。则</p>
+<div data-tex="display">\lim\operatorname{FDR}/h\le K.</div>
+<p>等号条件与重复簇情形相同，须有两个分别含双重真零的簇获得分配，余下至多一个真零组成另一个极值簇。每条水平序列都可抽取所需的收敛子列，结论逐子列使用。</p>
+<h2 id="s1">1. 通过秩的约束</h2>
+<p>无有效分配的簇在极限中贡献至多为自身真零个数，证明见 <a href="next--seven--one.html">one.md</a>。记有效分配的备择为 <span data-tex="inline">A</span>，另一备择为 <span data-tex="inline">B</span>。若 <span data-tex="inline">A</span> 分配给含 <span data-tex="inline">n</span> 个真零的簇，令 <span data-tex="inline">r\in\{2,\ldots,n+2\}</span> 为该簇内 <span data-tex="inline">A</span> 可通过的最小秩，仅计不小于 2 的秩。第 1 秩是否有备择通过不影响 FDP，因为有真零又有备择通过时秩至少是 2，而只有备择被拒绝时 FDP 恒为零。类似地，若 <span data-tex="inline">B</span> 分配给另一个簇且有效，记该簇内相应最小秩为 <span data-tex="inline">v</span>，否则置 <span data-tex="inline">v=8</span>。</p>
+<p>给定残差，当前簇的各个备择都可用该时刻能通过的最小秩表示，无可通过的秩时取 <span data-tex="inline">H+1</span>，其中 <span data-tex="inline">H=n+2</span>。<span data-tex="inline">A</span> 的最小秩 <span data-tex="inline">p(t)\ge r</span> 随 <span data-tex="inline">t</span> 非增，<span data-tex="inline">B</span> 的最小秩 <span data-tex="inline">u(t)\le\min(v,H+1)</span> 随 <span data-tex="inline">t</span> 非减。后者的上界来自重复簇证明的跨簇约束。若 <span data-tex="inline">B</span> 同样分配给本簇但无效，则其在所有相关秩上恒不通过。</p>
+<p>对单方向大小 <span data-tex="inline">n</span> 的簇，按无 <span data-tex="inline">A</span> 时的可拒绝端点 <span data-tex="inline">T_0\ge n+\mathbf1_{\{v\le n+1\}}</span>、有 <span data-tex="inline">A</span> 时的端点 <span data-tex="inline">T_1\le n+2</span>，由<a href="next--seven--repeated.html">重复簇证明</a>式 (3)，其贡献减 <span data-tex="inline">n</span> 后至多为</p>
+<div data-tex="display">\frac{n(2-\mathbf1_{\{v\le n+1\}})}{n+2}.</div>
+<h2 id="s2">2. 两方向的径向上界</h2>
+<p>设两方向有 <span data-tex="inline">a,b</span> 个真零，<span data-tex="inline">n=a+b</span>，以第一组为锚点，给定权重 <span data-tex="inline">W=x</span> 后两组真零的归一化值为 <span data-tex="inline">t,t/x</span>。把 <span data-tex="inline">t</span> 轴按 <span data-tex="inline">s,sx</span>（<span data-tex="inline">1\le s\le H</span>）划开。格子内记真零归一化值向上取整为 <span data-tex="inline">i,j</span>，超过 <span data-tex="inline">H</span> 记 <span data-tex="inline">H+1</span>。若备择最小秩为 <span data-tex="inline">p,u</span>，则</p>
+<div data-tex="display">N_s=a\mathbf1_{i\le s}+b\mathbf1_{j\le s},\qquad
+R=\max\{s:N_s+\mathbf1_{p\le s}+\mathbf1_{u\le s}\ge s\}.</div>
+<p>空集的最大值记零，令 <span data-tex="inline">D(i,j,p,u)=N_R/(R\vee1)</span>。程序对下列两个积分分别优化。</p>
+<ul>
+<li>总贡献取每段收益 <span data-tex="inline">D(i,j,p,u)</span>，积分后减 <span data-tex="inline">a+bx</span>，称为增益。</li>
+<li>两组之间的交互项取收益</li>
+</ul>
+<div data-tex="display">D(i,j,p,u)-D(i,H+1,p,u)-D(H+1,j,p,u).</div>
+<p>每段内的状态按 <span data-tex="inline">p</span> 非增、<span data-tex="inline">u</span> 非减形成一条链。可将整段替换成该段曾取得最高收益的状态，所得积分只会增加，段间仍满足单调性。于是每段只需选一个状态。将状态网格按 <span data-tex="inline">p</span> 降序、<span data-tex="inline">u</span> 升序排列，逐段在上次的前缀最大值上加段长乘收益，再取二维前缀最大值。这给出允许任意单调路径的精确最大值。对 <span data-tex="inline">x</span> 在分点集合</p>
+<div data-tex="display">\{0\}\cup\{s/l:1\le s,l\le H\}</div>
+<p>中相邻两点之间变化，段次序不变，每条路径的积分均为 <span data-tex="inline">x</span> 的仿射函数，故最大值是凸函数，可用端点弦从上方控制。超过最后分点的情形可交换两组，并用 <span data-tex="inline">x</span> 乘以权重 <span data-tex="inline">1/x</span> 时的上界。因而最后射线的斜率为交换两组后 <span data-tex="inline">x=0</span> 的值。</p>
+<p>将所得弦写成 <span data-tex="inline">F(x)=c_0+c_\infty x+\sum_j c_j\min(x,x_j)</span>，其中 <span data-tex="inline">c_j</span> 为该点左斜率减右斜率。网格端点、收益、系数均为有理数。在不少情形，仅用过所有分点上方、斜率为 <span data-tex="inline">c_\infty</span> 的一条直线即可。若该直线在某个分点严格高于弦，则对任意 <span data-tex="inline">0&lt;d&lt;\infty</span>，取期望仍为严格上界，因为权重 <span data-tex="inline">W</span> 的分布在正轴上有严格正密度。程序中函数 <span data-tex="inline">\mathtt{affine}</span> 检查了该严格性。</p>
+<p>需要更精确的积分时，<span data-tex="inline">\mathbb E W=1</span> 且 <span data-tex="inline">\mathbb E\min(W,x_j)=C(x_j,1;d)</span>，其中 <span data-tex="inline">C</span> 见 <a href="next--seven--one.html">one.md</a>。对 <span data-tex="inline">x_j=i/l</span>，这等于 <span data-tex="inline">C(i,l;d)/l</span>。可按系数正负逐项选择距离格子的端点。</p>
+<h2 id="s3">3. 单独一组的切换损失</h2>
+<p>还需一个远距离上界。先将另一组真零置为 1，保留所有备择，考虑大小 <span data-tex="inline">a</span> 的单组，以该组归一化值 <span data-tex="inline">t</span> 为积分变量。记 <span data-tex="inline">L=a+\mathbf1_{\{v\le a+1\}}</span>，无 <span data-tex="inline">A</span> 时真零拒绝的端点为 <span data-tex="inline">T_0\ge L</span>。若 <span data-tex="inline">T_0</span> 之后从未拒绝真零，积分至多为 <span data-tex="inline">a</span>。否则在 <span data-tex="inline">T_0</span> 之后的所有真零拒绝时刻必须有 <span data-tex="inline">A</span> 通过。记这些时刻的最大秩为 <span data-tex="inline">j</span>，最小秩为 <span data-tex="inline">j'</span>，零测度边界不计。若 <span data-tex="inline">v\le a+2</span>，则 <span data-tex="inline">j</span> 必为 <span data-tex="inline">a+2</span>，因为有 <span data-tex="inline">A</span> 通过的任何非空真零拒绝均可扩充到该秩。若 <span data-tex="inline">v&gt;a+2</span>，则 <span data-tex="inline">j</span> 为 <span data-tex="inline">a+1</span> 或 <span data-tex="inline">a+2</span>。</p>
+<p>在这些时刻秩只能下降。若稍后能取得更高秩，<span data-tex="inline">A</span> 在较早时刻已经通过了更小的秩，因而也通过该更高秩。其他坐标的通过指示随 <span data-tex="inline">t</span> 非增，故该更高秩在较早时刻也可行，矛盾。因此末次真零拒绝时刻至多为 <span data-tex="inline">j'</span>。令 <span data-tex="inline">c</span> 为 <span data-tex="inline">A</span> 通过秩 <span data-tex="inline">j</span> 的起点。上述所有时刻均不早于 <span data-tex="inline">\max(c,T_0)</span>。又在 <span data-tex="inline">c\le t&lt;T_0</span> 时，秩至少为 <span data-tex="inline">j</span>，因为此后曾能通过秩 <span data-tex="inline">j</span>，且此时 <span data-tex="inline">A</span> 已通过该秩。故总积分减 <span data-tex="inline">a</span> 至多为</p>
+<div data-tex="display">\frac{a\min(c,T_0)}{T_0}+\frac{a(T_0-c)_+}{j}
++\frac{a(j'-\max(c,T_0))}{j'}-a
+\le \phi_{L,j}(c),
+\qquad
+\phi_{L,j}(x)=a\left[\min(x/L,1)-\min(x/j,1)\right].</div>
+<p>最后一步用 <span data-tex="inline">j'\le j</span>，<span data-tex="inline">L\le T_0</span>。把 <span data-tex="inline">c=0,\infty</span> 时的 <span data-tex="inline">\phi</span> 均定义为 0。不同残差下 <span data-tex="inline">j</span> 可变，因此可用所有可能 <span data-tex="inline">j</span> 对应的 <span data-tex="inline">\phi_{L,j}(c_j)</span> 的最大值控制。</p>
+<p>设 <span data-tex="inline">s</span> 为该组到 <span data-tex="inline">-Y_A</span> 的距离。每个非平凡切点 <span data-tex="inline">c_j</span> 的对数为方差 <span data-tex="inline">s^2</span> 的正态变量。用峰值上界，或把最大值改为求和并利用</p>
+<div data-tex="display">\int_0^\infty\phi_{L,j}(x)\frac{dx}x=a\log(j/L)</div>
+<p>及正态密度上界，得单独一组的期望增益至多为</p>
+<div data-tex="display">f_a(s)=\min(A,B/s),\qquad
+A=\frac{a(a+2-L)}{a+2},\qquad B=\frac a{\sqrt{2\pi}}\sum_{j}\log(j/L).</div>
+<p>在 <span data-tex="inline">s=0</span> 取 <span data-tex="inline">A</span>。另一组的常数记为 <span data-tex="inline">D,E</span>。两距离之和至少为 <span data-tex="inline">d</span>，可用 <span data-tex="inline">f_a(s)+f_b(d-s)</span> 在 <span data-tex="inline">0\le s\le d</span> 上的最大值。若 <span data-tex="inline">d&gt;B/A+E/D</span>，中间两项同时按倒数变化的区间上该和为凸函数，两端区间上分别单调，故最大值为</p>
+<div data-tex="display">\max\{ A+E/(d-B/A),D+B/(d-E/D)\}.</div>
+<p>否则直接用 <span data-tex="inline">A+D</span>。再加第 2 节交互项积分的期望上界，就是完整增益的另一个上界。单组换锚点不影响积分值，这也可通过先在原模型中分别置另一组为 1，再分别取极限得到。</p>
+<h2 id="s4">4. 计算和结论</h2>
+<p><a href="../next/seven/two.py">two.py</a> 导入 <a href="../next/seven/one.py">one.py</a>，使用相同的距离网格、精度和单调性。下表四项在每个距离格中先尝试第 2 节的总增益弦积分，上界不够时再试第 3 节的两份单组增益加交互项。放宽 <span data-tex="inline">r</span> 到 2 只会扩大允许路径集。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">a</span></th>
+<th style="text-align:right"><span data-tex="inline">b</span></th>
+<th style="text-align:right"><span data-tex="inline">v</span></th>
+<th style="text-align:right">严格增益上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">1</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><span data-tex="inline">3/2</span></td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">8</td>
+<td style="text-align:right">2</td>
+</tr>
+</tbody>
+</table></div>
+<p>每个两方向组合均可用第 2 节的直线界，再与表内适用项取较小者。对仅有一个获有效分配的簇，枚举 <span data-tex="inline">1\le n\le5</span> 和全部一方向或两方向组合，统一取 <span data-tex="inline">r=2,v=8</span>，增益小于 2。对两个获有效分配的簇，枚举其大小之和不超过 5 的全部组合和可行的两秩 <span data-tex="inline">r,v</span>，在另一个簇上互换 <span data-tex="inline">r,v</span>，共 252 种，增益和至多为 2。有两方向簇时所用界严格，等号只剩大小都是 2 的单方向簇且 <span data-tex="inline">r=v=4</span>。等号的必要切换条件见 <a href="next--seven--repeated.html">repeated.md</a>。<a href="../next/seven/two.txt">运行记录</a>可以在本目录中复核。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+py -3.11 two.py
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

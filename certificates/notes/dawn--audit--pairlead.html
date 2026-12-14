@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四维、恰有两项真零时的精确首项 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　逐点比较</a><a class="subitem" href="#s2">2　两项的极端事件分离</a><a class="subitem" href="#s3">3　两道半空间可以合为一道</a><a class="subitem" href="#s4">4　把剩余比较变成三个实变量</a><a class="subitem" href="#s5">5　大夹角参数的单门槛估计</a><a class="subitem" href="#s6">6　价格比较和剩余有界区间</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/audit/pairlead.md">Markdown ↗</a></div><div class="source-path">dawn/audit/pairlead.md</div></div><section lang="zh-CN" data-source="dawn/audit/pairlead.md"><h1>四维、恰有两项真零时的精确首项</h1>
+<p>在<a href="dawn--audit--fewer.html">四维单侧模型</a>下，备择是各自标准高斯潜变量的任意非降函数，所有坐标联合高斯。允许相关阵和备择函数随水平改变。这里给出</p>
+<div data-tex="display">\boxed{\lim_{q\downarrow0}\frac{f_{2,4}(q)}q=\frac56.}</div>
+<p>这进一步刻画了一个真零数固定的子问题。<a href="dawn--tight--proof.html">三真零的精确上界</a>不需要本证明。对每个 <span data-tex="inline">0&lt;q&lt;1/2</span>，实际还有严格下界 <span data-tex="inline">f_{2,4}(q)&gt;5q/6</span>，因而首项不能直接当成有限水平的精确值。</p>
+<p>令 <span data-tex="inline">h=q/4</span>，<span data-tex="inline">U_i=\bar\Phi(X_i)</span> 为两个真零的 <span data-tex="inline">P</span> 值，<span data-tex="inline">\bar\Phi=1-\Phi</span>。这里把真零潜变量反号以使用上尾。下界取 <span data-tex="inline">U_1=U,\ U_2=1-U</span>，<span data-tex="inline">U</span> 均匀。第 <span data-tex="inline">i</span> 个备择在 <span data-tex="inline">U_i\le h</span> 时为 1，其他时候为 <span data-tex="inline">3h</span>，可表示为 <span data-tex="inline">X_i</span> 的非降函数。若 <span data-tex="inline">q&lt;1/2</span>，一项真零进入 <span data-tex="inline">[0,q]</span> 时另一项必在区间外。给定 <span data-tex="inline">U_i\le h</span>，末秩 1 且 FDP 为 1，给定 <span data-tex="inline">h&lt;U_i\le 3h</span>，末秩 3 且 FDP 为 <span data-tex="inline">1/3</span>。其余样本若无这两类事件，FDP 为零。于是该配置恰好给出 <span data-tex="inline">2(h+2h/3)=5q/6</span>。</p>
+<p>保留这两个备择函数，改令两个真零潜变量的相关 <span data-tex="inline">\rho</span> 从 <span data-tex="inline">-1</span> 向右稍微移动。相对于逐项给 <span data-tex="inline">U_i\le h</span> 计 1 分、<span data-tex="inline">h&lt;U_i\le3h</span> 计 <span data-tex="inline">1/3</span> 分的基准，只有两项同时进入 <span data-tex="inline">[0,q]</span> 时才可能有差异。若两项都在 <span data-tex="inline">(3h,4h]</span>，因四项全拒，额外得到 <span data-tex="inline">1/2</span> 分。其余差异的绝对值至多为 2。写 <span data-tex="inline">z_i=\bar\Phi^{-1}(ih)</span>，<span data-tex="inline">Z=(X_1+X_2)/2</span>，<span data-tex="inline">W_0=(X_1-X_2)/2</span>。两者独立，方差分别为 <span data-tex="inline">(1+\rho)/2,(1-\rho)/2</span>。取 <span data-tex="inline">0&lt;\epsilon&lt;(z_3-z_4)/5</span>，则 <span data-tex="inline">Z\in[z_4+\epsilon,z_4+2\epsilon]</span> 且 <span data-tex="inline">|W_0|&lt;\epsilon</span> 就使两项都在上述有利区间。其余差异必有 <span data-tex="inline">Z\ge(z_3+z_4)/2</span>。因 <span data-tex="inline">0&lt;z_4+2\epsilon&lt;(z_3+z_4)/2</span>，当 <span data-tex="inline">\rho\downarrow-1</span> 时，后者概率由高斯尾比知为前者的低阶项，故总差异严格为正。</p>
+<h2 id="s1">1　逐点比较</h2>
+<p>令 <span data-tex="inline">b_i</span> 为按 <span data-tex="inline">h,2h,3h,4h</span> 的箱号，取 <span data-tex="inline">1,\ldots,5</span>。令 <span data-tex="inline">D</span> 表示至少一个备择通过第 2 秩，故 <span data-tex="inline">D</span> 是至多两个高斯半空间的并，允许恒真、恒假。取</p>
+<div data-tex="display">S_i=\mathbf1_{\{b_i=2\}}-3\mathbf1_{\{b_i=1\}},\qquad S=S_1+S_2.</div>
+<p>由 <span data-tex="inline">5^4</span> 种箱号的<a href="../dawn/audit/pairlead.py">逐点核验</a>有</p>
+<div data-tex="display">\begin{aligned}
+ 6\,\mathrm{FDP}&amp;\le b'_{b_1}+b'_{b_2}+W_{b_1 b_2},\quad b'=(6,3,2,0,0),\\
+ 6\,\mathrm{FDP}&amp;\le b''_{b_1}+b''_{b_2}+V_{b_1 b_2}+S\mathbf1_D,\quad b''=(6,2,2,0,0),
+\end{aligned} \tag{1}</div>
+<p>其中两张表的第 5 行、第 5 列全为零，左上角分别为</p>
+<div data-tex="display">W=\begin{pmatrix}-6&amp;-3&amp;-2&amp;0\\-3&amp;0&amp;-1&amp;0\\-2&amp;-1&amp;0&amp;1\\0&amp;0&amp;1&amp;3\end{pmatrix},
+ \qquad
+ V=\begin{pmatrix}-2&amp;-2&amp;-1&amp;0\\-2&amp;2&amp;0&amp;1\\-1&amp;0&amp;0&amp;1\\0&amp;1&amp;1&amp;3\end{pmatrix}.</div>
+<p>例如在只有一项真零进入前四箱的样本上，它在第二箱若有 <span data-tex="inline">D</span>，最高可得 <span data-tex="inline">6/2</span> 分，否则最高 <span data-tex="inline">6/3</span> 分。在第一箱若有 <span data-tex="inline">D</span>，至多得 <span data-tex="inline">6/2</span> 分，否则可得 6 分。这解释了 <span data-tex="inline">S</span> 的系数。</p>
+<p>给定任意趋零水平序列及相应模型，以下均可取子列。记 <span data-tex="inline">z=\bar\Phi^{-1}(h)</span>，<span data-tex="inline">\rho=\operatorname{corr}(X_1,X_2)</span>，令 <span data-tex="inline">z\arccos\rho\to d\in[0,\infty]</span>。目标为 <span data-tex="inline">\limsup 6\,\mathrm{FDR}/h\le20</span>，因为 <span data-tex="inline">20h/6=5q/6</span>。第一种基本分的期望为 <span data-tex="inline">22h</span>，第二种为 <span data-tex="inline">20h</span>。</p>
+<p>以下使用二元高斯尾极限。任意两标准高斯坐标的夹角为 <span data-tex="inline">\theta</span>，若 <span data-tex="inline">z\theta\to t</span>，则两项上尾 <span data-tex="inline">P</span> 值分别不超过 <span data-tex="inline">ih,yh</span> 的概率除以 <span data-tex="inline">h</span> 后趋于</p>
+<div data-tex="display">C(i,y,t)=i\bar\Phi\left(\tfrac t2-\tfrac{\log(y/i)}t\right)
+           +y\bar\Phi\left(\tfrac t2+\tfrac{\log(y/i)}t\right).</div>
+<p>有限正 <span data-tex="inline">i,y</span> 时，<span data-tex="inline">t=0,\infty</span> 分别取 <span data-tex="inline">\min(i,y),0</span>。证明见<a href="night--low--order.html">角度公式及极限</a>第 4 节，其参数 <span data-tex="inline">2\tan(\theta/2)/m</span> 在有限极限时与 <span data-tex="inline">z\theta</span> 之差趋零，因为 <span data-tex="inline">zm\to1</span>。无穷极限用相关系数单调性先与任意固定有限角度参数比较，再将该参数增大。若 <span data-tex="inline">y</span> 本身趋向有限值，包括零，由矩形概率的边缘 Lipschitz 界也成立。若 <span data-tex="inline">t</span> 有限且 <span data-tex="inline">y\to\infty</span>，用任意固定有限 <span data-tex="inline">y</span> 作下界即得极限 <span data-tex="inline">i</span>。</p>
+<h2 id="s2">2　两项的极端事件分离</h2>
+<p>先设 <span data-tex="inline">d=\infty</span>。上面的尾极限给出 <span data-tex="inline">\mathbb E V=o(h)</span>，下证 <span data-tex="inline">\mathbb E S\mathbf1_D\le o(h)</span>。把两个半空间分别写作 <span data-tex="inline">D_l=\{Y_l\le y_l\}</span>，<span data-tex="inline">Y_l</span> 为标准高斯。常量事件可略去，若并为全集则结论直接成立。再取子列使 <span data-tex="inline">z\arccos\operatorname{corr}(X_i,Y_l)</span> 和 <span data-tex="inline">\bar\Phi(y_l)/h</span> 各有广义极限。</p>
+<p>若某个 <span data-tex="inline">Y_l</span> 与 <span data-tex="inline">X_i</span> 的缩放夹角有界，且 <span data-tex="inline">\bar\Phi(y_l)/h</span> 有界，则与另一项真零 <span data-tex="inline">X_j</span> 的缩放夹角趋向无穷。由上节的尾极限，<span data-tex="inline">\Pr(b_j=1,D_l^c)=o(h)</span>。从而 <span data-tex="inline">\mathbb E S\mathbf1_D\le 2h-3(h-o(h))</span>。</p>
+<p>排除这种情形。固定 <span data-tex="inline">i</span>，用相同的均匀分位取 <span data-tex="inline">U_i=h v</span> 和 <span data-tex="inline">h(1+v)</span>，<span data-tex="inline">0&lt;v&lt;1</span>，以共同回归残差比较两箱的 <span data-tex="inline">D</span>。若 <span data-tex="inline">r=\operatorname{corr}(X_i,Y_l)\le0</span>，从第一箱移到第二箱 <span data-tex="inline">D_l</span> 不会从假变真。若 <span data-tex="inline">r&gt;0</span> 且缩放夹角趋向无穷，发生这种变化的概率至多为</p>
+<div data-tex="display">\frac{2\phi(0)r}{\sqrt{1-r^2}}\{M(h)-M(2h)\}=o(1),
+ \qquad M(p)=\phi(\bar\Phi^{-1}(p))/p .</div>
+<p>这是条件均值之差乘标准正态分布函数的 Lipschitz 常数再平均，且 <span data-tex="inline">M(h)-M(2h)=O(1/z)</span>，见<a href="dawn--tight--proof.html">两道备择门槛的估计</a>式 (2)、(3)。若缩放夹角有界，此时必有 <span data-tex="inline">\bar\Phi(y_l)/h\to\infty</span>，故由尾极限，仅第二箱满足 <span data-tex="inline">D_l</span> 的条件概率本身就为 <span data-tex="inline">o(1)</span>。对两个半空间求并，得 <span data-tex="inline">\Pr(D\mid b_i=2)\le\Pr(D\mid b_i=1)+o(1)</span>。所以 <span data-tex="inline">\mathbb E S\mathbf1_D\le o(h)</span>，所需上界成立。</p>
+<h2 id="s3">3　两道半空间可以合为一道</h2>
+<p>以下 <span data-tex="inline">d&lt;\infty</span>，令 <span data-tex="inline">p_{ij}(d)=\lim\Pr(b_1=i,b_2=j)/h</span>，<span data-tex="inline">1\le i,j\le4</span>。由第 1 节，<span data-tex="inline">p_{ij}</span> 是 <span data-tex="inline">C(i,j,d)</span> 在两个整数变量上的后向混合差分，零端取零。记 <span data-tex="inline">\langle W,p\rangle=\sum W_{ij}p_{ij}</span>。第 6 节验证</p>
+<div data-tex="display">\langle W,p\rangle\le-2 \quad(0\le d\le12/5),\qquad
+ \langle V,p\rangle\le-2p_{11}(d)\quad(12/5\le d&lt;\infty). \tag{2}</div>
+<p>因此第一段已由 (1) 的第一式处理完。以下 <span data-tex="inline">d\ge12/5</span>，充分小水平下 <span data-tex="inline">0&lt;\rho&lt;1</span>。</p>
+<p>这里先在有限水平下给出几何化简。写</p>
+<div data-tex="display">X_1=\alpha Z+\beta W_0,\qquad X_2=\alpha Z-\beta W_0,
+ \qquad \alpha=\sqrt{(1+\rho)/2},\qquad \beta=\sqrt{(1-\rho)/2}.</div>
+<p><span data-tex="inline">Z,W_0</span> 独立标准正态，把所有与它们正交的剩余高斯坐标固定。给定 <span data-tex="inline">W_0=w</span>，取</p>
+<div data-tex="display">m(w)=\frac{z-\beta |w|}{\alpha}.</div>
+<p>作为 <span data-tex="inline">Z</span> 的函数，<span data-tex="inline">S</span> 在 <span data-tex="inline">m(w)</span> 以下非负，以上非正，因为有一项落入第一箱后其 <span data-tex="inline">-3</span> 足以抵消另一项的正分。</p>
+<p>而且 <span data-tex="inline">\mathbb E(S\mid W_0=w)\le0</span>。确实，记 <span data-tex="inline">z_2=\bar\Phi^{-1}(2h)&gt;0</span>。<span data-tex="inline">X_1</span>、<span data-tex="inline">X_2</span> 的条件密度之和在正半轴上与 <span data-tex="inline">\exp(-x^2/(2\alpha^2))\cosh(x\beta w/\alpha^2)</span> 成正比。乘上的双曲余弦因子非降，故在 <span data-tex="inline">z_2</span> 与 <span data-tex="inline">z</span> 处两个尾积分的比至多为 <span data-tex="inline">\bar\Phi(z_2/\alpha)/\bar\Phi(z/\alpha)\le4</span>。最后一步由 <span data-tex="inline">\lambda(x)=\phi(x)/\bar\Phi(x)</span> 满足 <span data-tex="inline">\lambda(x)/x</span> 对 <span data-tex="inline">x&gt;0</span> 递减得出，积分后尾比至多为 <span data-tex="inline">2^{1/\alpha^2}</span>。该单调性也由 <span data-tex="inline">\lambda'(x)=\lambda(x)(\lambda(x)-x)</span> 及 Mills 界 <span data-tex="inline">\lambda(x)&lt;x+1/x</span> 直接得到。</p>
+<p>所以 <span data-tex="inline">S</span> 在 <span data-tex="inline">Z</span> 的任一上半直线上的积分非正。固定其余坐标后，同时删掉 <span data-tex="inline">D</span> 中全部方向朝上的半空间及与 <span data-tex="inline">Z</span> 无关的半空间只会提高所求积分，因为从并集中实际删掉的部分也是上半直线、全线或空集。剩下的事件是 <span data-tex="inline">Z\le g(w)</span>，其中 <span data-tex="inline">g</span> 为有限个仿射函数之最大值。若没有剩余半空间，积分至多为零。</p>
+<p>存在一条仿射函数 <span data-tex="inline">\ell(w)=b+c w</span>，<span data-tex="inline">|c|\le\beta/\alpha</span>，使每个 <span data-tex="inline">w</span> 下 <span data-tex="inline">\ell(w)</span> 都在 <span data-tex="inline">g(w)</span> 和 <span data-tex="inline">m(w)</span> 之间。证明如下。<span data-tex="inline">g</span> 凸，<span data-tex="inline">m</span> 凹，<span data-tex="inline">\{g\le m\}</span> 是区间。若它有两个不同的有限端点，取两端公共函数值的连线。区间内由凸凹性夹住，向两侧延伸后仍由凸凹性反向夹住。若为无界射线，取有限端点和射线内趋向无穷的一点在 <span data-tex="inline">m</span> 上的连线的极限。对 <span data-tex="inline">g</span>，在射线上该连线也在其上方，另一侧的延长线在其下方。全实线情形因 <span data-tex="inline">\beta&gt;0</span> 不可能。若为空集或单点，凸分段线性函数 <span data-tex="inline">g-m</span> 的非负最小值在某处达到，此处 <span data-tex="inline">g</span> 的次梯度区间和 <span data-tex="inline">m</span> 的超梯度区间相交，取公共斜率过 <span data-tex="inline">m</span> 在该处的点。以上斜率均在所述范围。</p>
+<p>按 <span data-tex="inline">S</span> 在 <span data-tex="inline">m</span> 两侧的符号，用 <span data-tex="inline">\ell</span> 替换 <span data-tex="inline">g</span> 只会增加积分。因此对全部剩余高斯坐标积分后，<span data-tex="inline">\mathbb E S\mathbf1_D</span> 至多是零与下列单一半空间收益上确界的较大者，</p>
+<div data-tex="display">\mathbb E S\mathbf1_{\{Y\le y\}},\qquad
+ Y=(Z-cW_0)/\sqrt{1+c^2},\quad |c|\le\beta/\alpha.</div>
+<p>该单位方向处在两项真零方向之间，故其到两者的夹角之和恰是 <span data-tex="inline">\arccos\rho</span>。</p>
+<h2 id="s4">4　把剩余比较变成三个实变量</h2>
+<p>取逼近上确界误差为 <span data-tex="inline">o(h)</span> 的单一半空间，再取子列，使较小、较大的缩放夹角分别趋于 <span data-tex="inline">t,T</span>，其中 <span data-tex="inline">0\le t\le T</span>，<span data-tex="inline">t+T=d</span>，并使 <span data-tex="inline">\bar\Phi(y)/h</span> 趋于广义极限。后者为零或无穷时，除以 <span data-tex="inline">h</span> 的收益极限分别为 <span data-tex="inline">-4</span> 或零。若为 <span data-tex="inline">e^\xi</span>，则由第 1 节，收益除以 <span data-tex="inline">h</span> 的极限为</p>
+<div data-tex="display">G(t,\xi)+G(T,\xi),\quad
+ G(t,\xi)=4C(1,e^\xi,t)-C(2,e^\xi,t)-2.</div>
+<p>第 5、6 节给出</p>
+<div data-tex="display">G(t,\xi)+G(T,\xi)\le4\bar\Phi(d/2)=2p_{11}(d)\qquad(d\ge12/5). \tag{3}</div>
+<p>于是由 (1) 的第二式和 (2)，<span data-tex="inline">\limsup 6\,\mathrm{FDR}/h\le20</span>。这些比较对任意参数序列的子列都适用，故对上确界也成立。</p>
+<h2 id="s5">5　大夹角参数的单门槛估计</h2>
+<p>写 <span data-tex="inline">Q=\bar\Phi</span>，<span data-tex="inline">L=\log 2</span>，<span data-tex="inline">N</span> 为标准正态，<span data-tex="inline">\ell_0(x)=(2-x)_+-4(1-x)_+</span>。由截断对数正态矩</p>
+<div data-tex="display">G(t,\xi)=\mathbb E\ell_0(\exp(\xi-t^2/2+tN))\le1.</div>
+<p>对 <span data-tex="inline">t&gt;0</span> 令 <span data-tex="inline">v_t=\xi/t-t/2</span>，<span data-tex="inline">u_t=v_t+t</span>，<span data-tex="inline">u'_t=u_t-L/t</span>。直接展开并求导，</p>
+<div data-tex="display">\begin{aligned}
+ G(t,\xi)&amp;=2Q(v_t-L/t)-4Q(v_t)+e^\xi D_t,\\
+ \partial_\xi G(t,\xi)&amp;=e^\xi D_t,\qquad D_t=4Q(u_t)-Q(u'_t).
+ \end{aligned}</div>
+<p>因此有两个方便的上界，</p>
+<div data-tex="display">G(t,\xi)\le Q(v_t-L/t),\quad
+ G(t,\xi)\le B(t)=2Q(t-L/(2t))-4Q(t+L/(2t)). \tag{4}</div>
+<p>第一式因为 <span data-tex="inline">\ell_0(x)\le\mathbf1_{\{x\le2\}}</span>。第二式因为若上确界为正，则必在某有限 <span data-tex="inline">\xi</span> 达到，在那里 <span data-tex="inline">D_t=0</span>，而 <span data-tex="inline">2Q(v-L/t)-4Q(v)</span> 对 <span data-tex="inline">v</span> 在 <span data-tex="inline">v=t+L/(2t)</span> 达到正的最大值。<span data-tex="inline">B(t)</span> 递减，直接求导并用 <span data-tex="inline">\phi(t-L/(2t))=2\phi(t+L/(2t))</span> 即知。还可得</p>
+<div data-tex="display">B(t)\le0.4 Q(t)\quad(t\ge4).</div>
+<p>确实设 <span data-tex="inline">b=L/(2t)</span>。由 Mills 上下界，<span data-tex="inline">B(t)/Q(t)</span> 至多为</p>
+<div data-tex="display">2\sqrt2\,\frac{(t+1/t)[2b(t+b)+1]}{(t-b)((t+b)^2+1)}
+ \le\frac{2\sqrt2(1+1/16)[1+0.7(1+0.7/32)]}{16(1-0.7/32)}&lt;0.4 .</div>
+<p>现在设 <span data-tex="inline">a=d/2\ge5</span>，<span data-tex="inline">t=a-b,T=a+b</span>，<span data-tex="inline">0\le b\le a</span>。若 <span data-tex="inline">b=0</span>，(4) 已足够。对全部 <span data-tex="inline">T\ge5</span>，若 <span data-tex="inline">\xi\le T^2/2-1.2T</span>，则 <span data-tex="inline">G(T,\xi)&lt;-1</span>。事实上令 <span data-tex="inline">X=\exp(\xi-T^2/2+TN)</span>，有 <span data-tex="inline">\ell_0(X)\le-2+4\min(1,X)</span>。在所给上端点</p>
+<div data-tex="display">\mathbb E\min(1,X)=Q(1.2)+e^\xi Q(T-1.2)
+ \le\phi(1.2)(1/1.2+1/(T-1.2))&lt;1/4 .</div>
+<p>此期望对 <span data-tex="inline">\xi</span> 非降。因此总和若为正，必有 <span data-tex="inline">\xi&gt;T^2/2-1.2T</span>。若 <span data-tex="inline">t=0</span>，这已经使 <span data-tex="inline">G(0,\xi)=0</span>，直接用 (4) 即可。</p>
+<p>以下 <span data-tex="inline">0&lt;t&lt;T</span>，假设总和存在正的最大值，取该最大点 <span data-tex="inline">\xi</span>。总和在 <span data-tex="inline">\xi\to-\infty,+\infty</span> 时分别趋于 <span data-tex="inline">-4,0</span>，故只须处理有限最大点。此时 <span data-tex="inline">D_t+D_T=0</span>。先证明</p>
+<div data-tex="display">\xi&gt;1.5t^2-0.5,\qquad \xi-L&gt;tT/2+2. \tag{5}</div>
+<p>由截断标准正态方差严格为正得 <span data-tex="inline">\lambda(u)^2-u\lambda(u)&lt;1</span>，故 <span data-tex="inline">\lambda(2s-1/(2s))&lt;2s</span> 对 <span data-tex="inline">s&gt;0</span> 成立。若 <span data-tex="inline">\xi\le1.5t^2-0.5</span>，则 <span data-tex="inline">s=t,T</span> 都有 <span data-tex="inline">\lambda(u_s)&lt;2s</span>，于是 <span data-tex="inline">\log(Q(u'_s)/Q(u_s))\le L\lambda(u_s)/s&lt;2L</span>，两个 <span data-tex="inline">D_s</span> 都为正，矛盾。若 <span data-tex="inline">b\ge1.7</span>，由上一段 <span data-tex="inline">\xi-tT/2&gt;T(b-1.2)\ge3.35</span>。若 <span data-tex="inline">b&lt;1.7</span>，由第一式 <span data-tex="inline">\xi-tT/2&gt;t(a-2b)-0.5&gt;4</span>。这给出 (5)。</p>
+<p>接着有</p>
+<div data-tex="display">Q(u'_t)\le(t/T)^2 Q(u'_T).</div>
+<p>因为 (5) 给出 <span data-tex="inline">u'_t&gt;u'_T&gt;0</span> 及</p>
+<div data-tex="display">\frac{(u'_t)^2-(u'_T)^2}2
+ =\frac{T^2-t^2}2\left(\frac{(\xi-L)^2}{t^2T^2}-\frac14\right)
+ \ge\frac{T^2-t^2}{tT}\ge2\log(T/t).</div>
+<p>积分 <span data-tex="inline">\lambda(x)&gt;x</span> 即得尾比。现在假设 <span data-tex="inline">\xi\le1.5a^2-4/3</span>，则对 <span data-tex="inline">s=t,T</span> 有 <span data-tex="inline">s/u_s\le T/u_T&lt;4/3</span>。由 <span data-tex="inline">\exp(x)-1\ge x</span> 和 Mills 界，</p>
+<div data-tex="display">\frac{D_s}{Q(u'_s)}\ge 2L-\frac Ls\lambda(u_s)
+ \ge \frac{3L}2\frac{s^2-a^2}{s^2}.</div>
+<p>相加时负项用前述尾比，得</p>
+<div data-tex="display">D_t+D_T\ge \frac{3L}{2T^2}Q(u'_T)(T^2+t^2-2a^2)&gt;0,</div>
+<p>矛盾。故 <span data-tex="inline">\xi&gt;1.5a^2-4/3</span>。</p>
+<p>若 <span data-tex="inline">b\ge1.4/a</span>，由 <span data-tex="inline">(a-t)(1.5a+0.5t)\ge2.1&gt;4/3+L</span>，得 <span data-tex="inline">v_t-L/t\ge a</span>。于是由 (4) 总和至多 <span data-tex="inline">1.4Q(a)</span>。否则 <span data-tex="inline">t&gt;4</span>，且</p>
+<div data-tex="display">Q(t)/Q(a)\le\exp[(a+1/a)1.4/a]&lt;5 .</div>
+<p>用 <span data-tex="inline">0.4Q</span> 的界得总和至多 <span data-tex="inline">2.4Q(a)</span>。这已证明 <span data-tex="inline">d\ge10</span> 的 (3)。</p>
+<h2 id="s6">6　价格比较和剩余有界区间</h2>
+<p>对 <span data-tex="inline">d\ge10</span> 先证 (2) 的第二式。以 <span data-tex="inline">a=d/2</span>，对 <span data-tex="inline">C(x,y,d)</span> 的 <span data-tex="inline">x,y</span> 求混合偏导得到</p>
+<div data-tex="display">\frac{\phi(a)}{d\sqrt{xy}}\exp\left(-\frac{\log^2(x/y)}{2d^2}\right).</div>
+<p>令 <span data-tex="inline">b_i=\sqrt i-\sqrt{i-1}</span>。各单元积分与 <span data-tex="inline">p_{11}=2Q(a)</span> 相比，Mills 界给出 <span data-tex="inline">p_{ij}/p_{11}\le(1+1/a^2)b_i b_j</span>。另外只取 <span data-tex="inline">x\in[1/16,1],y\in[1,2]</span> 的积分得 <span data-tex="inline">p_{12}/p_{11}\ge(3/4)b_2 e^{-16/200}</span>，这里 <span data-tex="inline">\log32&lt;4</span>。故用 <span data-tex="inline">0.4&lt;b_2&lt;0.42</span>，<span data-tex="inline">b_3&lt;0.32</span>，<span data-tex="inline">b_4&lt;0.27</span> 得</p>
+<div data-tex="display">\frac{\langle V,p\rangle}{p_{11}}+2
+ \le -4\frac{p_{12}}{p_{11}}
+ +(1+1/25)(2b_2^2+2b_2b_4+2b_3b_4+3b_4^2)&lt;0.</div>
+<p>剩下的有界区间用<a href="../dawn/audit/pairlead.py">小型核验程序</a>。所有分割点及判断分割方向的运算均用有理数，超越函数用 112 位 Arb 实球。对于 (2) 展开混合差分，合并相同矩形。<span data-tex="inline">C</span> 随 <span data-tex="inline">d</span> 递减，故整个区间的正系数用左端点，负系数用右端点。递归二分到严格小于目标，分别使用 17 和 405 个区间。</p>
+<p>对于 (3) 只需 <span data-tex="inline">12/5\le t+T\le10</span>。<span data-tex="inline">\xi\le-1.5</span> 时两个 <span data-tex="inline">G</span> 都不超过 <span data-tex="inline">-2+4e^\xi&lt;0</span>。若 <span data-tex="inline">\xi\ge101</span>，则 <span data-tex="inline">\xi-L\ge100\ge(t+T)^2</span>，对 <span data-tex="inline">s=t,T</span> 有 <span data-tex="inline">v_s-L/s\ge(t+T)/2</span>，直接用 (4)，<span data-tex="inline">s=0</span> 时用 <span data-tex="inline">G=0</span>。其余在</p>
+<div data-tex="display">0\le t\le5,\quad 6/5\le T\le10,\quad -1.5\le\xi\le101</div>
+<p>中二分。对 <span data-tex="inline">t\in[l,r],\xi\in[u,v]</span>，<span data-tex="inline">C</span> 随第二参数非降，故</p>
+<div data-tex="display">G(t,\xi)\le4C(1,e^v,l)-C(2,e^u,r)-2 .</div>
+<p>若 <span data-tex="inline">u\ge0.7</span>，同时用 (4) 第一式在 <span data-tex="inline">t=r,\xi=u</span> 的值，<span data-tex="inline">l&gt;1</span> 时也用 <span data-tex="inline">B(l)</span>。<span data-tex="inline">G(T,\xi)</span> 同法。右侧 <span data-tex="inline">4Q((t+T)/2)</span> 按盒内允许的 <span data-tex="inline">t+T</span> 上界代入。每一步只在 Arb 严格证实整个盒的比较时通过，或舍去与约束不相交的盒。<a href="../dawn/audit/pairlead.log">运行记录</a>共计 2576 个有效盒。复算时在本目录执行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B pairlead.py
+</code></pre>
+<p>这是数学证明加小规模区间核验。几何归约、极限和连续比较未作 Lean 形式化。有关此首项的文献优先权仍需专门审查。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

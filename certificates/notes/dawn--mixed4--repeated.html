@@ -1,0 +1,149 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>双侧高斯全零的一个重复坐标与两个单坐标 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　按坐标分配拒绝概率</a><a class="subitem" href="#s2">2　六条有向边的贡献</a><a class="subitem" href="#s3">3　小相关 0\le R\le1/20</a><a class="subitem" href="#s4">4　其余相关 1/20\le R\le5/8</a><a class="subitem" href="#s5">5　积分核验与边界</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/mixed4/repeated.md">Markdown ↗</a></div><div class="source-path">dawn/mixed4/repeated.md</div></div><section lang="zh-CN" data-source="dawn/mixed4/repeated.md"><h1>双侧高斯全零的一个重复坐标与两个单坐标</h1>
+<p><strong>引理。</strong> 取任意三个联合标准正态变量，允许协方差奇异。把第一个坐标重复一次，另两个各取一次，形成四个双侧 <span data-tex="inline">p</span> 值</p>
+<div data-tex="display">(P_1,P_1,P_2,P_3),\qquad P_i=2\bar\Phi(|X_i|).</div>
+<p>若不同潜变量之间的最大绝对相关 <span data-tex="inline">R=\max_{i&lt;j}|\rho_{ij}|\le5/8</span>，则水平 <span data-tex="inline">q=1/20</span> 的 BH 至少拒绝一次的概率 <span data-tex="inline">G</span> 不超过 <span data-tex="inline">q</span>。当 <span data-tex="inline">R&gt;0</span> 时有严格不等式。当 <span data-tex="inline">R=0</span> 时恰好相等。</p>
+<p>以下先假定正定。末节处理奇异边界。记 <span data-tex="inline">h=q/4=1/80</span>，<span data-tex="inline">z_j=\Phi^{-1}(1-jh/2)</span>，<span data-tex="inline">p(x)=2\bar\Phi(x)/h</span>，<span data-tex="inline">\phi</span> 为标准正态密度，<span data-tex="inline">\bar\Phi=1-\Phi</span>。三个坐标的重数为 <span data-tex="inline">c_i</span>，依次是 <span data-tex="inline">2,1,1</span>。</p>
+<h2 id="s1">1　按坐标分配拒绝概率</h2>
+<p>任取锚点 <span data-tex="inline">i</span>，记 <span data-tex="inline">a=c_i</span>。将该坐标的所有副本改为零后，设最大拒绝秩为 <span data-tex="inline">L_i\ge a</span>。还原时该坐标被拒绝当且仅当 <span data-tex="inline">P_i\le hL_i</span>，此时原拒绝秩就是 <span data-tex="inline">L_i</span>。由于同坐标副本同时通过，原拒绝事件的指标等于三个坐标贡献 <span data-tex="inline">a\mathbf1_{\{P_i\le hL_i\}}/L_i</span> 之和。</p>
+<p>给定 <span data-tex="inline">P_i=hp</span> 时，其余绝对值的联合分布可以只按 <span data-tex="inline">X_i=x</span> 条件化，其中 <span data-tex="inline">x\ge0</span> 满足 <span data-tex="inline">p(x)=p</span>。这是中心高斯分布整体反号不变的结果。记 <span data-tex="inline">g_p(l)=\mathbf1_{\{p\le l\}}/l</span>。则</p>
+<div data-tex="display">\frac{G}{h}=\sum_i a\int_0^4\mathbb E[g_p(L_i)\mid X_i=x]\,dp .</div>
+<p>在 <span data-tex="inline">g_p(L_i)</span> 中从 <span data-tex="inline">g_p(a)</span> 出发逐秩相加。对 <span data-tex="inline">l&gt;a</span>，<span data-tex="inline">g_p(l-1)-g_p(l)</span> 在 <span data-tex="inline">[0,p]</span> 上的积分为</p>
+<div data-tex="display">w_l(p)=\min(1,p/(l-1))-\min(1,p/l) .</div>
+<p>每个 <span data-tex="inline">w_l</span> 在两端 <span data-tex="inline">p=0,4</span> 均为零，<span data-tex="inline">\int_0^4 g_p(a)\,dp=1</span>。分部积分并将自变量由递增的 <span data-tex="inline">p</span> 换为递减的 <span data-tex="inline">x</span>，得</p>
+<div data-tex="display">\frac{q-G}h=\sum_i\sum_{l&gt;a}\int_{z_4}^\infty a w_l(p(x))\,
+ \frac{d}{dx}\Pr(L_i\ge l\mid X_i=x)\,dx . \tag{1}</div>
+<p>条件分布为正定二元正态的平移，有限矩形分区的概率可逐面求导。导数的绝对值受有限个一维正态密度乘常数的和控制。零相关的边导数恒为零。故上式也可先截断，再令右端趋向无穷。</p>
+<h2 id="s2">2　六条有向边的贡献</h2>
+<p>固定有向边 <span data-tex="inline">i\to j</span>，第三点记为 <span data-tex="inline">k</span>。令 <span data-tex="inline">b=a+c_j</span>，<span data-tex="inline">d=a+c_k</span>。将 <span data-tex="inline">X_j</span> 在必要时反号，使其与 <span data-tex="inline">X_i</span> 的相关为 <span data-tex="inline">r\ge0</span>，记 <span data-tex="inline">s=\sqrt{1-r^2}</span>。设此时 <span data-tex="inline">X_i,X_j</span> 分别与 <span data-tex="inline">X_k</span> 的相关为 <span data-tex="inline">\alpha,\beta</span>。写</p>
+<div data-tex="display">u=\frac{\alpha-r\beta}{1-r^2},\quad v=\frac{\beta-r\alpha}{1-r^2},
+ \quad \tau^2=1-\alpha u-\beta v,\quad
+ f_t(m)=\Pr(|m+\tau Z|\ge t),\qquad Z\sim N(0,1).</div>
+<p>在 <span data-tex="inline">X_i=x,X_j=\pm z</span> 的条件下，<span data-tex="inline">X_k</span> 正是均值 <span data-tex="inline">ux\pm vz</span>、方差 <span data-tex="inline">\tau^2</span> 的正态变量。记</p>
+<div data-tex="display">W_{l,m}=a\{\min(1,p/l)-\min(1,p/m)\},\quad
+ W_b=W_{a,b},\qquad W_4=W_{a,4},\qquad
+ D_\pm(z)=\phi((z\mp r x)/s).</div>
+<p>这里 <span data-tex="inline">p=p(x)</span>，<span data-tex="inline">a\le l&lt;m\le4</span>。若秩从 <span data-tex="inline">l</span> 增至 <span data-tex="inline">m</span>，则 (1) 中各秩权重之和就是 <span data-tex="inline">W_{l,m}</span>。</p>
+<p>沿 <span data-tex="inline">X_j</span> 的绝对值由小到大，只有两种越界会增加 <span data-tex="inline">L_i</span>。</p>
+<ul>
+<li>在 <span data-tex="inline">z_b</span> 越界，若 <span data-tex="inline">|X_k|&lt;z_4</span>，则从 <span data-tex="inline">a</span> 增至 <span data-tex="inline">b</span>。若 <span data-tex="inline">|X_k|\ge z_4</span>，则两项通过第 4 秩后已达到 4，故这次越界无贡献。</li>
+<li>在 <span data-tex="inline">z_4</span> 越界，要求 <span data-tex="inline">|X_k|\ge z_4</span>。若 <span data-tex="inline">|X_k|\ge z_d</span>，则从 <span data-tex="inline">d</span> 增至 4，否则从 <span data-tex="inline">a</span> 增至 4。</li>
+</ul>
+<p>据此定义</p>
+<div data-tex="display">F_b(m)=W_b[1-f_{z_4}(m)],\qquad
+ F_4(m)=W_4 f_{z_4}(m)-(W_4-W_{d,4})f_{z_d}(m).</div>
+<p>特别有 <span data-tex="inline">0\le F_4(m)\le W_4 f_{z_4}(m)</span>。给定 <span data-tex="inline">X_i=x</span> 时，另外两项的残差联合分布不随 <span data-tex="inline">x</span> 改变。对两个坐标的平移量分别求偏导，正边界 <span data-tex="inline">+z</span> 给正项，负边界 <span data-tex="inline">-z</span> 给负项。于是 (1) 是六条有向边贡献的和，其中每条为</p>
+<div data-tex="display">T_{ij}=\frac r s\int_{z_4}^\infty\sum_{l\in\{b,4\}}
+ \{D_+(z_l) F_l(ux+v z_l)-D_-(z_l) F_l(ux-v z_l)\}\,dx . \tag{2}</div>
+<p>求偏导时另一个坐标的平移量固定，只取其在该面的条件概率。重复项从一个秩跃过多个秩时已由 <span data-tex="inline">W_{l,m}</span> 计入。</p>
+<h2 id="s3">3　小相关 <span data-tex="inline">0\le R\le1/20</span></h2>
+<p>令 <span data-tex="inline">c=1/20</span>，<span data-tex="inline">s_0=\sqrt{1-c^2}</span>，<span data-tex="inline">\tau_0^2=1-2c^2/(1-c)</span>。由上节的表达式有</p>
+<div data-tex="display">|u|,|v|\le c/(1-c),\qquad \tau^2\ge\tau_0^2,
+ \qquad |uv|\le\frac{\alpha^2+\beta^2}{2(1-c)^2}.</div>
+<p>最后一式由 <span data-tex="inline">2|uv|\le u^2+v^2</span> 和矩阵 <span data-tex="inline">\begin{pmatrix}1&amp; r\\r&amp;1\end{pmatrix}^{-1}</span> 的算子范数不超过 <span data-tex="inline">1/(1-c)</span> 得到。</p>
+<p>函数 <span data-tex="inline">f_t</span> 为偶函数，且 <span data-tex="inline">\|f_t''\|_\infty\le2\phi(1)/\tau^2</span>，因为 <span data-tex="inline">\sup_y|y|\phi(y)=\phi(1)</span>。在矩形 <span data-tex="inline">[-|A|,|A|]\times[-|B|,|B|]</span> 上积分 <span data-tex="inline">f_t''(u'+v')</span>，用偶性可得</p>
+<div data-tex="display">|f_t(A+B)-f_t(A-B)|\le 4|A B|\phi(1)/\tau^2 . \tag{3}</div>
+<p>定义上界</p>
+<div data-tex="display">H(M)=
+ \begin{cases}
+ \bar\Phi(z_4-M)+\bar\Phi(z_4+M),&amp;0\le M&lt;z_4,\\
+ 1,&amp;M\ge z_4.
+ \end{cases}</div>
+<p>当 <span data-tex="inline">|m|\le M</span> 且 <span data-tex="inline">0&lt;\tau\le1</span> 时有 <span data-tex="inline">f_{z_4}(m)\le H(M)</span>。在 <span data-tex="inline">M&lt;z_4</span> 的范围内，两侧尾概率之和随 <span data-tex="inline">|m|</span> 及标准差均非降，由直接求导得到。</p>
+<p>将 (2) 内的差分写作 <span data-tex="inline">(D_+-D_-)F_l(ux+vz_l)+D_-[F_l(ux+vz_l)-F_l(ux-vz_l)]</span>。第一部分非负，对 <span data-tex="inline">l=b</span> 还用</p>
+<div data-tex="display">D_+(z_b)-D_-(z_b)
+ =D_-(z_b)(e^{2rxz_b/s^2}-1)
+ \ge 2rxz_b\phi((z_b+cx)/s_0).</div>
+<p>第二部分用 (3) 和 <span data-tex="inline">D_-(z)\le\phi(z)</span>。对 <span data-tex="inline">l=4</span>，两个系数绝对值之和至多 <span data-tex="inline">2W_4</span>。由此</p>
+<div data-tex="display">T_{ij}\ge r^2 P_{ab}-r\,\frac{\alpha^2+\beta^2}{2}N_{ab},</div>
+<p>其中</p>
+<div data-tex="display">P_{ab}=\int_{z_b}^\infty W_b\, 2xz_b\phi((z_b+cx)/s_0)
+ [1-H(c(x+z_b)/(1-c))] \, dx ,</div>
+<div data-tex="display">N_{ab}=\frac{4\phi(1)}{s_0(1-c)^2\tau_0^2}
+ \int_{z_4}^\infty x[W_b z_b\phi(z_b)+2W_4 z_4\phi(z_4)]\,dx .</div>
+<p><a href="../dawn/mixed4/repeated.py">区间程序</a>对 <span data-tex="inline">(a,b)=(1,2),(1,3),(2,3)</span> 都给出 <span data-tex="inline">P_{ab}&gt;1/20,N_{ab}&lt;1/2</span>。把负项中的 <span data-tex="inline">r</span> 换成 <span data-tex="inline">R</span>，在六条有向边上有 <span data-tex="inline">\sum(\alpha^2+\beta^2)/2=\sum r^2</span>。故</p>
+<div data-tex="display">\sum_{i\ne j}T_{ij}\ge (1/20-R/2)\sum_{i\ne j}\rho_{ij}^2\ge\frac1{40}\sum_{i\ne j}\rho_{ij}^2 .</div>
+<h2 id="s4">4　其余相关 <span data-tex="inline">1/20\le R\le5/8</span></h2>
+<p>取 <span data-tex="inline">U\ge R</span>。当 <span data-tex="inline">x\ge z_b</span> 时</p>
+<div data-tex="display">|ux+v z_b|\le U\max\left(\frac{x+z_b}{1+r},\frac{x-z_b}{1-r}\right)=:M_b.</div>
+<p>这是将 <span data-tex="inline">x-rz_b\ge0</span> 和 <span data-tex="inline">z_b-rx</span> 的绝对值之和除以 <span data-tex="inline">1-r^2</span> 后乘以 <span data-tex="inline">U</span>。在 <span data-tex="inline">x&lt;z_b</span> 时 <span data-tex="inline">W_b=0</span>。另有 <span data-tex="inline">|ux-v z_4|\le U(x+z_4)/(1-r)=:M_4</span>。在 (2) 中丢去第 4 秩的正项后得到</p>
+<div data-tex="display">T_{ij}\ge\frac r s\int_{z_4}^\infty
+ \left[ W_b\{D_+(z_b)[1-H(M_b)]-D_-(z_b)\}
+       -W_4 D_-(z_4) H(M_4)\right] dx . \tag{4}</div>
+<p>将 <span data-tex="inline">R</span> 分成下表八段。每段的右端取作 <span data-tex="inline">U</span>，并用所列步幅分割区间 <span data-tex="inline">[0,U]</span> 以约束任一边的 <span data-tex="inline">r</span>，最后一格允许缩短。前三列单位均为千分之一。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">左端</th>
+<th style="text-align:right">右端</th>
+<th style="text-align:right">步幅</th>
+<th style="text-align:right">合计下界大于</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">50</td>
+<td style="text-align:right">80</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.000135</td>
+</tr>
+<tr>
+<td style="text-align:right">80</td>
+<td style="text-align:right">140</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">0.000407</td>
+</tr>
+<tr>
+<td style="text-align:right">140</td>
+<td style="text-align:right">220</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.00135</td>
+</tr>
+<tr>
+<td style="text-align:right">220</td>
+<td style="text-align:right">320</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.00296</td>
+</tr>
+<tr>
+<td style="text-align:right">320</td>
+<td style="text-align:right">420</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.00427</td>
+</tr>
+<tr>
+<td style="text-align:right">420</td>
+<td style="text-align:right">500</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.00878</td>
+</tr>
+<tr>
+<td style="text-align:right">500</td>
+<td style="text-align:right">560</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.01402</td>
+</tr>
+<tr>
+<td style="text-align:right">560</td>
+<td style="text-align:right">625</td>
+<td style="text-align:right">10</td>
+<td style="text-align:right">0.00670</td>
+</tr>
+</tbody>
+</table></div>
+<p>对每个 <span data-tex="inline">r</span> 格，分别取 (4) 对 <span data-tex="inline">(a,b)=(1,2),(1,3),(2,3)</span> 的下界为 <span data-tex="inline">L_{12},L_{13},L_{23}</span>。一条无向边两个方向合计的下界是 <span data-tex="inline">\min(2 L_{12},L_{13}+L_{23})</span>，因为它的重数要么是两个 1，要么是一个 1 和一个 2。把所有 <span data-tex="inline">r</span> 格的最小下界记为 <span data-tex="inline">l</span>，与 <span data-tex="inline">R</span> 段相交且格右端严格超过该段左端的各格最小下界记为 <span data-tex="inline">m</span>。后者覆盖该段两端在内的全部最大边取值，因为相邻闭格共有端点。三条无向边中至少一条为最大边，故合计下界为 <span data-tex="inline">m+2l</span>。</p>
+<h2 id="s5">5　积分核验与边界</h2>
+<p>程序只依赖 Python 和 python-flint，使用 96 位 Arb 球算术。在</p>
+<div data-tex="display">z_4,z_3,z_2,z_1,3,4,6</div>
+<p>每两相邻点之间等分 16 格，共 96 格。各 <span data-tex="inline">W</span> 在每格单调，故可取端点的最小值、最大值。对 <span data-tex="inline">P_{ab}</span> 逐个非负因子取下界，对 <span data-tex="inline">N_{ab}</span> 取上界。对 (4) 中的 <span data-tex="inline">x</span> 格 <span data-tex="inline">[x_0,x_1]</span> 和 <span data-tex="inline">r</span> 格 <span data-tex="inline">[l_0,l_1]</span>，取 <span data-tex="inline">s_{\min}=\sqrt{1-l_1^2},s_{\max}=\sqrt{1-l_0^2}</span>。</p>
+<ul>
+<li><span data-tex="inline">D_+(z_b)</span> 取下界 <span data-tex="inline">\phi(\max(|z_b-l_0x_0|,|z_b-l_1x_1|)/s_{\min})</span>，<span data-tex="inline">D_-(z)</span> 取上界 <span data-tex="inline">\phi((z+l_0 x_0)/s_{\max})</span>。</li>
+<li><span data-tex="inline">M_b</span> 在两分式中分别用 <span data-tex="inline">x_1,l_0</span> 和 <span data-tex="inline">x_1,l_1</span> 求上界。<span data-tex="inline">M_4</span> 用 <span data-tex="inline">x_1,l_1</span>。将所得上界代入 <span data-tex="inline">H</span>，在无法严格判别小于 <span data-tex="inline">z_4</span> 时取 1。</li>
+<li>乘 <span data-tex="inline">W_b</span> 或 <span data-tex="inline">r/s</span> 时，用该因子区间两个端点所得积的最小值为下界，允许被乘数为负。按格宽乘入后相加。</li>
+</ul>
+<p>在 <span data-tex="inline">x\ge6</span> 上使用 <span data-tex="inline">0\le W_b,W_4\le p(x)</span>，并有</p>
+<div data-tex="display">\int_6^\infty x p(x)\,dx\le 160\bar\Phi(6),\qquad
+ \int_6^\infty p(x)\,dx\le 160\bar\Phi(6)/6 .</div>
+<p>第一式来自 <span data-tex="inline">x\bar\Phi(x)\le\phi(x)</span>，第二式随即成立。故 <span data-tex="inline">P</span> 可丢弃尾部，<span data-tex="inline">N</span> 以第一式支付，(4) 中的负项用第二式乘以 <span data-tex="inline">\phi(z_b)+\phi(z_4)</span> 支付。</p>
+<p>从本目录运行 <code>py -3.11 -B repeated.py</code>，可复算<a href="../dawn/mixed4/repeated.txt">完整记录</a>。八段合计 333 个相关系数格，格内按区间取界。若相关矩阵奇异，取 <span data-tex="inline">(1-\epsilon)\Sigma+\epsilon I</span> 逼近三坐标的相关矩阵后再复制第一项。各边界概率为零，故拒绝概率连续。若 <span data-tex="inline">R&gt;0</span>，以上两种下界沿该逼近保持正的统一余量。若 <span data-tex="inline">R=0</span>，(2) 中所有项均为零。引理得证。</p>
+<p>本证明使用解析分部积分与区间核，尚未在 Lean 中端到端验证或经外部同行评审。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

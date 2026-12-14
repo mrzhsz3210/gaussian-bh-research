@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>从七维起，光滑且严格偏小的备择也能超过全零 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　结论</a><a class="subitem" href="#s2">2　截短与逼近</a><a class="subitem" href="#s3">3　单个小值块的贡献</a><a class="subitem" href="#s4">4　至 10^{16} 维的比较</a><a class="subitem" href="#s5">5　对更高维数的同时触发估计</a><a class="subitem" href="#s6">6　维数不受限时的下界</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../advance/smooth/proof.md">Markdown ↗</a></div><div class="source-path">advance/smooth/proof.md</div></div><section lang="zh-CN" data-source="advance/smooth/proof.md"><h1>从七维起，光滑且严格偏小的备择也能超过全零</h1>
+<h2 id="s1">1　结论</h2>
+<p>在<a href="https://arxiv.org/abs/2611.19589v1">原文单侧模型</a>中，另外要求混合模型同时满足下列条件。</p>
+<ul>
+<li>潜变量的整个相关矩阵正定，真零之间的每一对相关系数均严格为正。真零和备择之间允许负相关。</li>
+<li>每个备择映射 <span data-tex="inline">a_i</span> 都是严格递增的实解析函数，且对每个有限实数 <span data-tex="inline">x</span> 都有 <span data-tex="inline">0&lt;a_i(x)&lt;\Phi(x)</span>。</li>
+</ul>
+<p>用 <span data-tex="inline">g_K(q)</span> 记符合这些要求、至少有一个真零和一个备择时的 FDR 上确界。用 <span data-tex="inline">s_K(q)</span> 记同维全零在<strong>全部</strong>半正定相关矩阵上的上确界。则</p>
+<div data-tex="display">\begin{array}{ll}
+ K=7,\quad 0&lt;q\le3\cdot10^{-7} &amp;\Longrightarrow\quad g_K(q)&gt;s_K(q),\\
+ K\ge8,\quad 0&lt;q\le1/2500 &amp;\Longrightarrow\quad g_K(q)&gt;s_K(q).
+ \end{array} \tag{1}</div>
+<p>这里的限制保证每个备择在逐点意义下都比对应真零小。允许备择与矩阵随水平和维数变化，结论没有限制到高斯均值平移。</p>
+<p>另有一个维数不受限制的定量结果。令 <span data-tex="inline">L=\log(1/q)</span>，当 <span data-tex="inline">q\downarrow0</span> 时</p>
+<div data-tex="display">L-\log L-\log(3/2)+o(1)\ \le\ \frac{\sup_K g_K(q)}q
+ \ \le\ \frac{\sup_K f_K(q)}q\ \le\ L+O(1). \tag{2}</div>
+<p>不要求上述备择限制时，<span data-tex="inline">\sup_K f_K(q)/q</span> 的下界可改为 <span data-tex="inline">L-\log L+o(1)</span>。这改进了<a href="../../research/next/general/highdim.md">先前分层构造</a>得到的下界。两边仍差约 <span data-tex="inline">\log L</span>，没有证明二阶项的精确系数。</p>
+<h2 id="s2">2　截短与逼近</h2>
+<p>七维由<a href="advance--rank2--proof.html">七维证明第 6 节</a>给出，先把真零相关选成非负。这里说明如何从非负加强到严格为正，也用于下文。先在允许奇异矩阵和非负真零相关时构造备择 <span data-tex="inline">m_i(\Phi(Y_i))</span>，其中 <span data-tex="inline">m_i</span> 非降、分段线性、可有跳跃，且 <span data-tex="inline">0\le m_i(u)\le u</span>。逐项取</p>
+<div data-tex="display">m_{i,N}(u)=(1-N^{-1/4})B_Nm_i(u)+N^{-1/2}u</div>
+<p>作为逼近，<span data-tex="inline">B_N</span> 为 Bernstein 多项式，<span data-tex="inline">N&gt;1</span>。这给出严格递增且在 <span data-tex="inline">0&lt;u&lt;1</span> 严格小于 <span data-tex="inline">u</span> 的解析函数。分段点以外，误差 <span data-tex="inline">B_Nm_i(u)-m_i(u)=O(N^{-1/2})</span>，因此正的 BH 门槛处也从通过的一边逼近。对每个固定模型，所有通过状态几乎处处最终保持，故 FDR 收敛。</p>
+<p>固定逼近函数后，把原 <span data-tex="inline">K</span> 维高斯向量 <span data-tex="inline">X</span> 改为</p>
+<div data-tex="display">\sqrt{1-2\eta}\,X+\sqrt{\eta}\,Z\mathbf1+\sqrt{\eta}\,G ,
+ \qquad 0&lt;\eta&lt;1/2 ,</div>
+<p><span data-tex="inline">Z</span> 为标准正态，<span data-tex="inline">G</span> 为独立标准高斯向量，三者相互独立。新矩阵正定，真零间相关至少为 <span data-tex="inline">\eta</span>。光滑备择严格递增，所有门槛边界的概率均为零，因而 <span data-tex="inline">\eta\downarrow0</span> 时 FDR 也收敛。由此，以下未光滑的具体下界都是 <span data-tex="inline">g_K(q)</span> 的下界。若下界已严格超过全零，取足够好的有限逼近就有真实的严格反例。</p>
+<h2 id="s3">3　单个小值块的贡献</h2>
+<p>选正整数 <span data-tex="inline">r,n,m</span>，共 <span data-tex="inline">D=r(n+m)</span> 项。令 <span data-tex="inline">U_i=\Phi(Z_i)</span>，<span data-tex="inline">Z_i</span> 为 <span data-tex="inline">r</span> 个独立标准正态。每块有 <span data-tex="inline">n</span> 个相同的 <span data-tex="inline">U_i</span> 真零，另有 <span data-tex="inline">m</span> 个用 <span data-tex="inline">-Z_i</span> 的备择。令 <span data-tex="inline">h=q'/D,\ k_j=n+jr</span>，<span data-tex="inline">0\le j\le m</span>。对 <span data-tex="inline">j\ge1</span> 取</p>
+<div data-tex="display">A_{ij}=\min\left(1-U_i,\ 
+ \begin{cases}
+ k_j h &amp; U_i&gt; k_{j-1}h,\\
+ 1 &amp; U_i\le k_{j-1}h .
+ \end{cases}\right). \tag{3}</div>
+<p>这里 <span data-tex="inline">0&lt;q'\le Q=1/2500</span>。与<a href="../../research/next/general/highdim.md">分层构造</a>相比，取最小值是为了保证逐点占优，但可能让其他块的备择过早通过，必须重新验证末次交叉。</p>
+<p>固定块 <span data-tex="inline">i</span>，若 <span data-tex="inline">U_i\le k_0h</span> 则取 <span data-tex="inline">j=0</span>，若 <span data-tex="inline">k_{j-1}h&lt;U_i\le k_jh</span> 则取该 <span data-tex="inline">j</span>。在此块中截短不会改变任何通过状态。若其他每个 <span data-tex="inline">U_b</span> 都在 <span data-tex="inline">(Q,1-Q)</span>，则其他真零不可能通过，它们的各层备择恰取 <span data-tex="inline">k_s h</span>。因此第 <span data-tex="inline">k_j</span> 秩通过。对更高的秩 <span data-tex="inline">l</span>，令 <span data-tex="inline">s</span> 为满足 <span data-tex="inline">k_s\le l</span> 的最大数。通过项数至多</p>
+<div data-tex="display">n+jr+(s-j)(r-1)=k_s-(s-j)&lt;l.</div>
+<p>最后一个严格不等式在 <span data-tex="inline">s=j</span> 时来自 <span data-tex="inline">k_j&lt;l</span>。故 FDP 恰为 <span data-tex="inline">n/k_j</span>。按 <span data-tex="inline">U_i</span> 的区间长度积分，再对互不相交的 <span data-tex="inline">r</span> 种选择相加，FDR 除以 <span data-tex="inline">q'</span> 至少为</p>
+<div data-tex="display">(1-2Q)^{r-1} D_m,\qquad
+ D_t=\frac n{n+m}\left(1+\sum_{j=1}^t\frac r{n+jr}\right).
+ \tag{4}</div>
+<p><strong>填充到任意维数。</strong> 设 <span data-tex="inline">0&lt;q\le Q</span>。若 <span data-tex="inline">K=bD+d</span>，<span data-tex="inline">b\ge1,d\ge0</span>，将每项各复制 <span data-tex="inline">b</span> 份，另用一个独立均匀真零变量重复 <span data-tex="inline">d</span> 份，取 <span data-tex="inline">q'=qbD/K</span>。填充块大于 <span data-tex="inline">q</span> 时，其他各组中最容易通过的是同值组的最后一秩，所以原模型的 FDP 保留。若 <span data-tex="inline">d&gt;0</span>，独立填充块本身对 FDR 的贡献恰为 <span data-tex="inline">dq/K</span>。事实上，先将整块置零求拒绝数 <span data-tex="inline">R_*</span>，恢复后拒绝这一块等价于填充值不超过 <span data-tex="inline">R_*q/K</span>，此时仍有 <span data-tex="inline">R_*</span> 个拒绝。条件期望为 <span data-tex="inline">d/R_*</span> 乘 <span data-tex="inline">R_*q/K</span>。若 <span data-tex="inline">d=0</span> 则不计此项。因此对原模型的任一已证下界 <span data-tex="inline">B\le\mathrm{FDR}/q'</span>，有</p>
+<div data-tex="display">g_K(q)/q\ \ge\ d/K+(bD/K)(1-Q)B. \tag{5}</div>
+<p>此处先处理截短后的未光滑模型，最后统一用第 2 节逼近。</p>
+<h2 id="s4">4　至 <span data-tex="inline">10^{16}</span> 维的比较</h2>
+<p><a href="../../research/next/general/highdim.md">有限维上界式 (1)</a>在 <span data-tex="inline">8\le K\le60</span> 给出</p>
+<div data-tex="display">s_K(q)/q\le1+4Q(K^2-1)/45 .</div>
+<p>确实，<span data-tex="inline">\bar\Phi(3)&gt;\frac3{10\sqrt{2\pi}}e^{-9/2}&gt;1/2500</span>，所以该式中的 <span data-tex="inline">t_l&gt;3</span>。又 <span data-tex="inline">e&gt;2.7,\ \log 60&lt;4.2</span>，故 <span data-tex="inline">B(t_l)\log l\le 4.2/(9e)&lt;8/45</span>。对更多维数用<a href="../../research/next/general/separate.md">有限网格不等式</a>的</p>
+<div data-tex="display">U(K;c,w)=\frac{c}{1-w/2}\left(1+\frac{Qc(J+1)}w\right),
+ \qquad J=\min\{j\ge0:c^j\ge K\}.</div>
+<p>对前三行取 <span data-tex="inline">r=\lfloor K/(n+m)\rfloor</span>，<span data-tex="inline">b=1</span>，<span data-tex="inline">d=K-D</span>。由 (4)、(5)，下界可取 <span data-tex="inline">d/K+(1-d/K)(1-2rQ)D_m</span>。表中差距全部按 <span data-tex="inline">q</span> 归一化，向下截到小数点后六位。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>维数</th>
+<th><span data-tex="inline">(n,m)</span></th>
+<th>全零上界</th>
+<th style="text-align:right">逐维最小差距至少</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 至 60</td>
+<td><span data-tex="inline">(3,1)</span></td>
+<td>上述二次式</td>
+<td style="text-align:right">0.030875</td>
+</tr>
+<tr>
+<td>61 至 1000</td>
+<td><span data-tex="inline">(5,2)</span></td>
+<td><span data-tex="inline">U(K;11/10,1/5)</span></td>
+<td style="text-align:right">0.033268</td>
+</tr>
+<tr>
+<td>1001 至 9999</td>
+<td><span data-tex="inline">(20,7)</span></td>
+<td><span data-tex="inline">U(K;11/10,1/5)</span></td>
+<td style="text-align:right">0.346244</td>
+</tr>
+</tbody>
+</table></div>
+<p>对 <span data-tex="inline">10^4\le K\le10^{16}</span>，用 <span data-tex="inline">r=30,n=20,m=7,D=810</span>。取 <span data-tex="inline">b=\lfloor K/D\rfloor</span>，则 <span data-tex="inline">bD/K\ge919/1000</span>。下界 <span data-tex="inline">(919/1000)(1-60Q)D_m</span> 至少为 1.939338，大于 <span data-tex="inline">U(10^{16};7/6,1/3)\le1.870400</span>。</p>
+<h2 id="s5">5　对更高维数的同时触发估计</h2>
+<p>当 <span data-tex="inline">r</span> 很大时，强制所有其他真零都在 <span data-tex="inline">(Q,1-Q)</span> 内代价太大。以下估计也适用于令 <span data-tex="inline">Q=q'</span> 随水平下降的情形。置</p>
+<div data-tex="display">h_*=Q/D,\quad a=k_m h_*,\quad b_*=(2n+mr)h_*,\quad
+ 0\le j_0&lt;m,\quad v=\lfloor(m+j_0)/2\rfloor+1,\quad w=a-k_v h_* .</div>
+<p>为区分两个用法，<span data-tex="inline">b_*</span> 是概率阈值，<span data-tex="inline">b</span> 仍只表示复制数。固定小值块 <span data-tex="inline">i</span>，其余 <span data-tex="inline">r-1</span> 块的以下两种事件互斥。</p>
+<ul>
+<li>事件一，全部在 <span data-tex="inline">(b_*,1-a)</span>，概率为 <span data-tex="inline">p=(1-a-b_*)^{r-1}</span>。用于所有 <span data-tex="inline">0\le j\le m</span>。</li>
+<li>事件二，恰有一块在 <span data-tex="inline">(1-a,1-k_v h_*)</span>，其余在 <span data-tex="inline">(b_*,1-a)</span>。概率为 <span data-tex="inline">(r-1)w(1-a-b_*)^{r-2}\ge(r-1)wp</span>。只用于 <span data-tex="inline">0\le j\le j_0</span>。</li>
+</ul>
+<p><strong>防止多块真零一同被拒。</strong> 两种事件都保证其余块真零大于 <span data-tex="inline">b_*</span>。若仍有 <span data-tex="inline">t\ge2</span> 块真零被拒，则至少 <span data-tex="inline">t-1</span> 个其他块的真零不超过 <span data-tex="inline">(tn+mr)h</span>。当 <span data-tex="inline">t=2</span> 不可能，当 <span data-tex="inline">t\ge3</span> 时必须有至少 <span data-tex="inline">t-1</span> 个其他真零块落在 <span data-tex="inline">(b_*,(tn+mr)h_*]</span>。按无条件概率求并集上界，事件一和二合在一起至多损失</p>
+<div data-tex="display">\sum_{t=3}^r \binom{r-1}{t-1}((t-2)nh_*)^{t-1}
+ \le \sum_{t=3}^\infty(3Q)^{t-1}
+ =E=\frac{(3Q)^2}{1-3Q} .</div>
+<p>用到了 <span data-tex="inline">rnh_*\le Q</span> 与 <span data-tex="inline">l!\ge(l/e)^l</span>。这一步的坏事件只依赖其他块，与 <span data-tex="inline">U_i</span> 独立。不同 <span data-tex="inline">i</span> 的贡献区域不重叠。</p>
+<p><strong>单独处理过早通过的一块。</strong> 排除上述多块事件后，任何达到 <span data-tex="inline">k_j</span> 或更高的最后交叉都已包括块 <span data-tex="inline">i</span> 的全部真零，且不可能再包括其他真零。事件一的末次交叉仍为 <span data-tex="inline">k_j</span>。在事件二中，异常块的截短值 <span data-tex="inline">1-U_b&gt;k_v h_*\ge k_v h</span>。若更大的候选末秩 <span data-tex="inline">l</span> 满足 <span data-tex="inline">k_s\le l&lt;k_{s+1}</span> 且 <span data-tex="inline">s&lt;v</span>，截短仍不起作用。若 <span data-tex="inline">s\ge v</span>，包含 <span data-tex="inline">l\ge k_m</span> 时取 <span data-tex="inline">s=m</span>，最多多出该块后 <span data-tex="inline">m-s</span> 个备择。此时 <span data-tex="inline">2s&gt;m+j_0\ge m+j</span>，所以</p>
+<div data-tex="display">k_s-(s-j)+(m-s)&lt;k_s\le l.</div>
+<p>于是事件二也没有更高的交叉。综合得到</p>
+<div data-tex="display">\mathrm{FDR}/q'\ \ge\ (p-E)D_m+p(r-1)wD_{j_0}. \tag{6}</div>
+<p>对 <span data-tex="inline">K\ge10^{16}</span>，取 <span data-tex="inline">r=100000,n=3000000,m=6000,j_0=1200</span>，<span data-tex="inline">D=300600000000</span>。用 <span data-tex="inline">p\ge\sum_{t=0}^3\binom{r-1}t(-a-b_*)^t</span>，此为三阶 Taylor 下界，四阶导数非负。将 (6) 代入 (5)，取 <span data-tex="inline">b=\lfloor K/D\rfloor</span> 及 <span data-tex="inline">bD/K\ge1-D/10^{16}</span>，得到</p>
+<div data-tex="display">g_K(q)/q\ge5.466770&gt;5.44&gt;2e\ge s_K(q)/q.</div>
+<p>最后一项为 <a href="https://arxiv.org/abs/2611.40273v1">Wei，推论 2.2</a> 的单侧全零界。这完成了 (1)。<a href="../advance/smooth/verify.py">有理数脚本</a>复核各表及最后的常数，并在小规模下用实际排序检查了 10,472 个分层状态，见<a href="../advance/smooth/verify.txt">输出</a>。有限枚举仅为末秩推导的交叉检查。</p>
+<h2 id="s6">6　维数不受限时的下界</h2>
+<p>令 <span data-tex="inline">Q=q'=q\downarrow0</span>，无需填充。取 <span data-tex="inline">Y=2/(3qL)</span>，<span data-tex="inline">r=\lceil q^{-2}\rceil</span>，<span data-tex="inline">n=r^2</span>，<span data-tex="inline">m=\lfloor rY\rfloor</span>，<span data-tex="inline">j_0=\lfloor m/\sqrt L\rfloor</span>。由于 <span data-tex="inline">m/n=O(q/L)</span>，用递减函数的积分比较可得</p>
+<div data-tex="display">\sum_{j=1}^t \frac r{n+jr}=\log(1+t/r)+O(1/r).</div>
+<p>于是 <span data-tex="inline">D_m=1+L-\log L-\log(3/2)+o(1)</span>，<span data-tex="inline">D_{j_0}\sim L</span>。由定义，<span data-tex="inline">ra=q(1+m/r)/(1+m/n)=2/(3L)+o(1/L)</span>，<span data-tex="inline">rb_*</span> 有相同首项，<span data-tex="inline">w/a\to1/2</span>。故</p>
+<div data-tex="display">p=1-\frac4{3L}+o(1/L),\qquad (r-1)w=\frac1{3L}+o(1/L),\qquad E=O(q^2).</div>
+<p>代回 (6) 即得 (2) 的下界。若撤销逐点占优限制，可直接用原阶梯取代 (3)，令 <span data-tex="inline">Y=1/(qL)</span>，只需其余块均大于 <span data-tex="inline">b_*</span>。此时 <span data-tex="inline">(1-b_*)^{r-1}=1-1/L+o(1/L)</span>，扣除 <span data-tex="inline">E</span> 后乘上 <span data-tex="inline">D_m=1+L-\log L+o(1)</span> 即得较强下界。</p>
+<p>为说明上界，令 <span data-tex="inline">S_0</span> 为真零的 Simes 值。由 <a href="../../research/next/general/highdim.md">Su 的逐点比较</a>，<span data-tex="inline">\mathrm{FDP}\le\min(1,q/S_0)</span>。由<a href="../../research/next/records2/proof.md">全零概率的一致误差界</a>，</p>
+<div data-tex="display">\mathbb E\min(1,q/S_0)=q+q\int_q^1\frac{\Pr(S_0\le x)}{x^2}\,dx
+ \le q\{L+O(1)\},</div>
+<p>因为 <span data-tex="inline">x^{-2/3}\log^{2/3}(1/x)</span> 在零点附近可积。在真零相关全非负时还可直接用 <span data-tex="inline">\Pr(S_0\le x)\le x</span> 得到 <span data-tex="inline">q(L+1)</span>。</p>
+<p>分层机制承接 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang 附录 E</a>及<a href="../../research/next/audit/superposition.md">既有多块扩展</a>。本节增加的是占优截短下的交叉控制、保留一个允许提前通过的块和相应的定量下界。它们仍使用一般解析变换，未解决仅允许均值平移时的最优常数。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

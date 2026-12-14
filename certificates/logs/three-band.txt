@@ -1,0 +1,13 @@
+Six tests with three true nulls. Left h 49879/6000000 right h 25067/3000000
+PASS 66 monotone paths per signal, 287496 labelled path triples
+angle ticks 0 128 twice intercept 0 upper x 10^8 rounded up 598049967
+angle ticks 128 160 twice intercept 0 upper x 10^8 rounded up 596280254
+angle ticks 160 176 twice intercept 3 upper x 10^8 rounded up 598271691
+angle ticks 176 184 twice intercept 3 upper x 10^8 rounded up 598837630
+angle ticks 184 188 twice intercept 3 upper x 10^8 rounded up 599214003
+angle ticks 188 192 twice intercept 7 upper x 10^8 rounded up 598994917
+angle ticks 192 208 twice intercept 7 upper x 10^8 rounded up 599545019
+angle ticks 208 224 twice intercept 7 upper x 10^8 rounded up 596862701
+angle ticks 224 256 twice intercept 8 upper x 10^8 rounded up 594288061
+angle ticks 256 512 twice intercept 8 upper x 10^8 rounded up 587984377
+PASS 3430 labelled price checks, uniform FDR/h below 6. Max rounded up 599545019

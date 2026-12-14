@@ -1,0 +1,4 @@
+received example q=1e-7: FDR/q central [1.00018701503853671527 +/- 1.33e-21] remainder <= [1.26131e-55 +/- 1.19e-61]
+received example q=.05: FDR central [0.046013251130750 +/- 1.17e-16] remainder <= [8.29591e-8 +/- 8.49e-15]
+received four-null value [0.050119354040744901 +/- 3.23e-19]
+PASS

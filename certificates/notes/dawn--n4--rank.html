@@ -1,0 +1,63 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>秩一真零的全水平比较及八维转折 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　全零值与两条延伸引理</a><a class="subitem" href="#s2">2　七维及以下</a><a class="subitem" href="#s3">3　八维的分界</a><a class="subitem" href="#s4">4　所有充分大维数</a><a class="subitem" href="#s5">5　所有维数的高水平上界</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n4/rank.md">Markdown ↗</a></div><div class="source-path">dawn/n4/rank.md</div></div><section lang="zh-CN" data-source="dawn/n4/rank.md"><h1>秩一真零的全水平比较及八维转折</h1>
+<p>设 <span data-tex="inline">K\ge1</span>，单侧模型的真零标准高斯潜变量的相关阵秩为一。每个备择仍为一个标准高斯潜变量的 Borel 非降函数，联合高斯相关任意。条件于相对真零方向的整个残差向量，每个备择成为同一个均匀变量 <span data-tex="inline">U</span> 的非降或非升函数。反向可直接用同向或反向标准正态实现。因此在求最坏 FDR 时允许备择残差不会提高上确界，这也是 Lyu、Wang 的投影归约在秩一情形的应用。</p>
+<p>记 <span data-tex="inline">f_K^{(1)}(q)</span> 为允许所有真零个数时的上述最坏 FDR，<span data-tex="inline">s_K^{(1)}(q)</span> 为其中全零的上确界。全零包含在 <span data-tex="inline">f_K^{(1)}</span> 的定义里。</p>
+<p><strong>结论。</strong> 对任意 <span data-tex="inline">0&lt;q&lt;1</span>，</p>
+<div data-tex="display">s_K^{(1)}(q)
+ =q+\min\{(2q-1)_+,\lfloor K/2\rfloor q/K,1-q\}.
+ \tag{1}</div>
+<p>对 <span data-tex="inline">K\le7</span>，所有 <span data-tex="inline">q</span> 均有 <span data-tex="inline">f_K^{(1)}(q)=s_K^{(1)}(q)</span>。八维的完整答案为</p>
+<div data-tex="display">f_8^{(1)}(q)=
+ \begin{cases}
+ 21q/20 &amp; 0&lt;q\le1/2,\\
+ 21q/20+(3/4)(2q-1) &amp; 1/2\le q\le5/9,\\
+ s_8^{(1)}(q)&amp; 5/9\le q&lt;1 .
+ \end{cases}
+ \tag{2}</div>
+<p>故八维秩一混合严格超过秩一全零的水平恰好是 <span data-tex="inline">0&lt;q&lt;5/9</span>。对每个固定 <span data-tex="inline">0&lt;q&lt;2/3</span>，当 <span data-tex="inline">K</span> 充分大时，也有 <span data-tex="inline">f_K^{(1)}(q)&gt;s_K^{(1)}(q)</span>。<strong>对所有 <span data-tex="inline">K</span> 和所有 <span data-tex="inline">2/3\le q&lt;1</span>，有 <span data-tex="inline">f_K^{(1)}(q)=s_K^{(1)}(q)</span></strong>。因此 <span data-tex="inline">2/3</span> 是固定水平下、充分大维数时出现秩一严格反例的精确边界。</p>
+<p><a href="../../research/reading.md">原文第 6 节的阅读报告</a>和<a href="../../research/reconstruction.md">已有证明重建</a>已说明小于 <span data-tex="inline">1/2</span> 时的低维结论、八维构造和跨维常数。下文将两尾控制和有限状态递推用于重叠区间。本文的全零比较限制在秩一类内，<strong>不能用它替换一般相关矩阵下的全零上确界</strong>。</p>
+<h2 id="s1">1　全零值与两条延伸引理</h2>
+<p>写 <span data-tex="inline">h=q/K,\ T=1/h,\ x=U/h</span>。真零为 <span data-tex="inline">a</span> 项 <span data-tex="inline">U</span> 与 <span data-tex="inline">b</span> 项 <span data-tex="inline">1-U</span>。以 <span data-tex="inline">h</span> 为单位，二者分别为 <span data-tex="inline">x</span> 和 <span data-tex="inline">T-x</span>。全零时 <span data-tex="inline">a+b=K</span>，拒绝事件是三个区间的并</p>
+<div data-tex="display">[0,a],\quad [T-b,T],\quad [T-K,K],</div>
+<p>其中左端大于右端的区间取空。前两段互不重叠，长度之和为 <span data-tex="inline">K</span>。第三段在中间空隙新增长度</p>
+<div data-tex="display">\big(\min(K,T-b)-\max(T-K,a)\big)_+
+ =\min\{(2K-T)_+,a,b,T-K\}.</div>
+<p>乘 <span data-tex="inline">h</span> 后对 <span data-tex="inline">a,b</span> 取最平衡的分配，得到 (1)。</p>
+<p><strong>两外尾引理。</strong> 固定 <span data-tex="inline">a,b</span>、备择个数和各自的单调方向。假设在 <span data-tex="inline">q=1/2</span> 的 FDR 至多为 <span data-tex="inline">c/2</span>。对 <span data-tex="inline">q&gt;1/2</span>，将中心段 <span data-tex="inline">[T-K,K]</span> 去掉后，两外尾的 FDR 总贡献至多 <span data-tex="inline">cq</span>。</p>
+<p>事实上，<span data-tex="inline">q=1/2</span> 对应 <span data-tex="inline">T'=2K</span>。把左外尾 <span data-tex="inline">[0,T-K)</span> 原位保留，把右外尾 <span data-tex="inline">(K,T]</span> 右移 <span data-tex="inline">2K-T</span>。左右两段的真零通过状态完全保持。把每个备择的首个通过秩按同样方式搬过去，在空隙中单调延拓。首个通过秩记为 <span data-tex="inline">r</span> 时可输出 <span data-tex="inline">r/(2K)</span>，没有可通过秩时输出 1。因此两外尾的 FDP 对 <span data-tex="inline">dx</span> 积分至多为 <span data-tex="inline">2K(c/2)=cK</span>，乘 <span data-tex="inline">h</span> 即得。相同搬运也说明 <span data-tex="inline">q=1/2</span> 时的最大 FDR 除以 <span data-tex="inline">q</span> 等于 <span data-tex="inline">q&lt;1/2</span> 时的值，因为后者两尾之间的空隙没有真零通过。</p>
+<p><strong>分段凸性。</strong> 对固定的组成和方向，令 <span data-tex="inline">M(T)</span> 为最大 FDR 除以 <span data-tex="inline">h</span>，即 FDP 对 <span data-tex="inline">dx</span> 的最大积分。它在任意相邻整数之间的闭区间上为凸函数。事实上，真零箱变化只在 <span data-tex="inline">x=j</span> 或 <span data-tex="inline">x=T-j</span>，<span data-tex="inline">0\le j\le K</span>。这些点的排列在相邻整数之间不变，每个小区间的长度是 <span data-tex="inline">T</span> 的仿射函数。端点处有的长度退化为零。</p>
+<p>对任何单调备择路径，每个小区间内真零状态固定，取路径在该区间达到的最大 FDP 所对应的备择秩向量，整段使用它，路径仍然逐坐标单调。反之，所有允许的分段常值路径都能通过阶梯函数实现。在退化区间可按序填充，不影响积分。因此 <span data-tex="inline">M(T)</span> 是同一有限组仿射函数的最大值，得证。</p>
+<h2 id="s2">2　七维及以下</h2>
+<p>已知 <span data-tex="inline">K\le7</span> 时，所有组成在 <span data-tex="inline">q=1/2</span> 的 FDR 均至多为 <span data-tex="inline">1/2</span>。对于 <span data-tex="inline">q&gt;1/2</span>，由外尾引理和中央段长度，有 <span data-tex="inline">\mathrm{FDR}\le q+2q-1</span>。在 <span data-tex="inline">T\ge K+\lceil K/2\rceil</span> 的这一范围内，式 (1) 正好等于 <span data-tex="inline">3q-1</span>。在 <span data-tex="inline">T\le K+\lfloor K/2\rfloor</span> 时，式 (1) 为 1，结论也成立。</p>
+<p>只剩奇数 <span data-tex="inline">K</span> 的两个整数 <span data-tex="inline">K+\lfloor K/2\rfloor</span>、<span data-tex="inline">K+\lceil K/2\rceil</span> 之间。这里 <span data-tex="inline">s_K^{(1)}(q)/h</span> 为常数 <span data-tex="inline">K+\lfloor K/2\rfloor</span>。两端均已证明比较，分段凸性覆盖整个区间。<span data-tex="inline">K=1</span> 时左端 <span data-tex="inline">T=1</span> 即 <span data-tex="inline">q=1</span>，可直接由全零一项 FDR 为 <span data-tex="inline">q</span> 处理。</p>
+<h2 id="s3">3　八维的分界</h2>
+<p>在 <span data-tex="inline">q\le1/2</span>，已有有限状态核验给出 <span data-tex="inline">f_8^{(1)}(q)=21q/20</span>，且只有 <span data-tex="inline">a=b=3</span>、两个备择方向相反这一类可能超过 <span data-tex="inline">q</span>。这一细分可以直接复核<a href="../../research/rank_one.py">整数程序</a>与<a href="../../research/results/rank_one.txt">逐项记录</a>。其他类用第 2 节的偶数维论证即可。</p>
+<p>设 <span data-tex="inline">a=b=3</span>。若 <span data-tex="inline">1/2\le q\le4/7</span>，则 <span data-tex="inline">T\ge14</span>，中央段内两个真零值均至少为 <span data-tex="inline">6h</span>。只拒绝一个真零块时末秩至多为 5，不可行。若两块都被拒且末秩至多为 7，需 <span data-tex="inline">x\le7</span> 且 <span data-tex="inline">T-x\le7</span>，也只可能发生在零测边界。故中央段的 FDP 至多为 <span data-tex="inline">6/8</span>。由两外尾引理得</p>
+<div data-tex="display">\mathrm{FDR}\le 21q/20+(3/4)(2q-1).</div>
+<p>仍用原文的备择对。左备择在 <span data-tex="inline">x\le3</span> 时为 1，在 <span data-tex="inline">x&gt;3</span> 时为 <span data-tex="inline">9h/2</span>。右备择对 <span data-tex="inline">T-x</span> 用相同规则。左外尾在 <span data-tex="inline">x\le3</span> 时拒绝 3 个真零，在 <span data-tex="inline">3&lt;x\le5</span> 时多拒绝两个备择，此后 FDP 为零，右外尾对称。中央段八项全拒，恰好达到上界。与 <span data-tex="inline">3q-1</span> 相比较，差为 <span data-tex="inline">1/4-9q/20</span>，分界即为 <span data-tex="inline">5/9</span>。</p>
+<p>当 <span data-tex="inline">4/7\le q\le2/3</span>，有 <span data-tex="inline">12\le T\le14</span>。中央段只拒绝一块真零时因 <span data-tex="inline">x,T-x\ge4</span>，FDP 至多为 <span data-tex="inline">3/4</span>。两块均拒绝时，除零测端点外秩至少为 7；秩 7 的区域包含于 <span data-tex="inline">[T-7,7]</span>。故</p>
+<div data-tex="display">\mathrm{FDR}-(3q-1)
+ \le 1/4-9q/20+(6/7-3/4)(14h-1)
+ =1/7-21q/80&lt;0.</div>
+<p>更大的水平已有 <span data-tex="inline">s_8^{(1)}=1</span>。式 (2) 得证。</p>
+<h2 id="s4">4　所有充分大维数</h2>
+<p>固定 <span data-tex="inline">0&lt;q&lt;2/3</span>，取 <span data-tex="inline">a=\lfloor(K-2)/2\rfloor,\ b=K-2-a</span>，有 <span data-tex="inline">b=a</span> 或 <span data-tex="inline">a+1</span>。仍取方向相反的两个备择，活跃时输出同一个 <span data-tex="inline">(a+2)h</span>，其余时间输出 1。左备择的活跃条件为 <span data-tex="inline">x&gt;a</span>。右备择的活跃条件在 <span data-tex="inline">b=a</span> 时为 <span data-tex="inline">T-x&gt;b</span>，在 <span data-tex="inline">b=a+1</span> 时为 <span data-tex="inline">T-x&gt;b+1</span>。</p>
+<p>因 <span data-tex="inline">T/K=1/q&gt;3/2</span>，充分大 <span data-tex="inline">K</span> 时两尾长度足以容下 <span data-tex="inline">b+2</span>，即 <span data-tex="inline">\min(K,T-K)&gt;b+2</span>。左端 <span data-tex="inline">x\le a</span> 时，只有右备择活跃，其取值大于 <span data-tex="inline">(a+1)h</span>，故只拒绝 <span data-tex="inline">a</span> 个真零。<span data-tex="inline">a&lt;x\le a+2</span> 时两备择都活跃，FDP 为 <span data-tex="inline">a/(a+2)</span>，左尾积分为 <span data-tex="inline">a+2a/(a+2)</span>。当 <span data-tex="inline">b=a</span>，右尾相同。当 <span data-tex="inline">b=a+1</span>，右端距离 <span data-tex="inline">T-x\le b+1</span> 时拒绝 <span data-tex="inline">b</span> 个真零与左备择，FDP 为 <span data-tex="inline">b/(b+1)</span>；随后一个单位区间内两备择都通过，FDP 为 <span data-tex="inline">b/(b+2)</span>。右尾积分为 <span data-tex="inline">b+b/(b+2)</span>。若 <span data-tex="inline">q&gt;1/2</span>，整个中央段内所有项都通过，FDP 为 <span data-tex="inline">(K-2)/K</span>。</p>
+<p>记 <span data-tex="inline">e_K=2</span> 当 <span data-tex="inline">b=a</span>，<span data-tex="inline">e_K=1</span> 当 <span data-tex="inline">b=a+1</span>。充分大 <span data-tex="inline">K</span> 时，式 (1) 为 <span data-tex="inline">q+(2q-1)_+</span>，所以该构造给出</p>
+<div data-tex="display">\mathrm{FDR}-s_K^{(1)}(q)
+ =\frac qK\left\{\frac{2a}{a+2}+\frac{e_K b}{b+2}-2
+ -2(2-1/q)_+\right\}.</div>
+<p>偶数维中大括号趋于 <span data-tex="inline">2-2(2-1/q)_+</span>，奇数维中趋于 <span data-tex="inline">1-2(2-1/q)_+</span>，在规定范围内均为正。</p>
+<h2 id="s5">5　所有维数的高水平上界</h2>
+<p>取任意 <span data-tex="inline">q\ge2/3</span>。<span data-tex="inline">K=1</span> 直接成立。若 <span data-tex="inline">T\le K+\lfloor K/2\rfloor</span>，式 (1) 给出 1，故只需处理奇数 <span data-tex="inline">K\ge3</span>、</p>
+<div data-tex="display">d=T-K\in(\lfloor K/2\rfloor,K/2].</div>
+<p>设有 <span data-tex="inline">m\ge1</span> 项备择，真零分成 <span data-tex="inline">a\ge b</span> 两块，<span data-tex="inline">n=a+b=K-m</span>。条件于全部备择残差，令 <span data-tex="inline">y=T-x</span> 表示较小一块的值（以 <span data-tex="inline">h</span> 为单位）。式 (1) 给出</p>
+<div data-tex="display">T-s_K^{(1)}(q)/h=d-\lfloor K/2\rfloor\le1/2.</div>
+<p>所以只要 <span data-tex="inline">\int_0^T(1-\mathrm{FDP})\,dy</span> 至少达到这个差额即可。</p>
+<p>在 <span data-tex="inline">b&lt;y&lt;d</span>，较大一块的值 <span data-tex="inline">T-y&gt;K</span>，不可能被拒。若较小一块也从未被拒，这个区间内的亏损为 <span data-tex="inline">d-b\ge d-\lfloor K/2\rfloor</span>，结论成立。这也处理了 <span data-tex="inline">b=0</span>。</p>
+<p>其余情形取区间内某个 <span data-tex="inline">y_0</span>，使较小一块被拒。由于 <span data-tex="inline">y_0&gt;b</span>，此时拒绝数必为 <span data-tex="inline">R=b+j</span>，其中 <span data-tex="inline">1\le j\le m</span>。考察所拒绝的 <span data-tex="inline">j</span> 项备择。</p>
+<ul>
+<li>若它们均随 <span data-tex="inline">y</span> 非降，则对 <span data-tex="inline">0&lt;y&lt;y_0</span>，这些备择和较小一块都仍能通过秩 <span data-tex="inline">R</span>，而较大一块都不能通过。亏损的积分至少为 <span data-tex="inline">y_0 j/(b+j)&gt;b/(b+1)\ge1/2</span>。</li>
+<li>若有一项随 <span data-tex="inline">y</span> 非升，它在 <span data-tex="inline">y\ge y_0</span> 时始终能通过秩 <span data-tex="inline">R</span>。在整个区间 <span data-tex="inline">b&lt;y&lt;T-a</span>，不可能只拒绝一个真零块而没有备择。因此若 FDP 等于 1，必须恰好拒绝两个真零块，且 <span data-tex="inline">y,T-y\le n</span>。这要求 <span data-tex="inline">y\ge T-n=d+m&gt;y_0</span>。若 <span data-tex="inline">R\le n</span>，上述备择也通过第 <span data-tex="inline">n</span> 秩，迫使末秩至少为 <span data-tex="inline">n+1</span>，矛盾。若 <span data-tex="inline">R&gt;n</span>，由 <span data-tex="inline">R\le b+m</span> 得 <span data-tex="inline">m&gt;a</span>，故 <span data-tex="inline">n&lt;2K/3</span>。此时 <span data-tex="inline">2n&lt;4K/3\le T</span>，两个真零块无法同时通过第 <span data-tex="inline">n</span> 秩。综上，该整个区间的 FDP 至多为 <span data-tex="inline">1-1/K</span>，亏损的积分至少为 <span data-tex="inline">(T-n)/K=(d+m)/K&gt;1/2</span>。</li>
+</ul>
+<p>两种情形都给出所需的上界。此论证对每个残差样本成立，故积分后对原模型也成立。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

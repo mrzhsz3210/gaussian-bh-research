@@ -1,0 +1,78 @@
+first bc48bd639f84e674efc9967c3d4ecdfab4c5c34ac13c3de89fc49fe1480ab76e
+second 50e39b45c43843d290a14dbbba71ff379ae00c4431e3788afd09791e9a5deb5d
+x2 3a7031c8dede907aecbf205dbcebc2362b6d3ebcb234d57f64048bb3faa1792b
+x3 47a94a97b1ba3ee763b89d1a740bcf46142539367c99f220f1f51a935f8e0a24
+y2 62fdd5392db764b50816bffac90d8107291a9476391eb4cf0523d00edda64959
+difference norm 1111420
+difference norm 1145637
+gate 1 100 1045701 target 1047000
+gate 1 62 27193046 target 27203000
+gate 1 528 4455657 target 4456000
+FDR upper 1 16029/320000
+difference norm 1119326
+difference norm 1131433
+gate 2 160 1058738 target 1063000
+gate 2 90 28345923 target 28346000
+gate 2 636 4400931 target 4402000
+FDR upper 2 120227/2400000
+difference norm 1213322
+difference norm 1105811
+gate 3 198 1040538 target 1041000
+gate 3 648 25659969 target 25660000
+gate 3 744 4362506 target 4363000
+FDR upper 3 40077/800000
+difference norm 901658
+difference norm 1063625
+gate 4 538 95841 target 96000
+gate 4 44 29464392 target 29468000
+gate 4 26824 2752947 target 2753000
+FDR upper 4 40073/800000
+difference norm 934789
+difference norm 1015946
+gate 5 824 71577 target 72000
+gate 5 40 30480939 target 30496000
+gate 5 35388 2606995 target 2607000
+FDR upper 5 12023/240000
+difference norm 1118531
+difference norm 1040662
+gate 6 776 38801 target 39000
+gate 6 668 27962908 target 27963000
+gate 6 62588 1354000 target 1354000
+FDR upper 6 20039/400000
+difference norm 1037688
+difference norm 1112645
+gate 7 206 298952 target 302000
+gate 7 366 25909593 target 25913000
+gate 7 18080 3531977 target 3532000
+FDR upper 7 60097/1200000
+difference norm 1066171
+difference norm 1280442
+gate 8 690 61965 target 64000
+gate 8 13194 26975 target 27000
+gate 8 29810 1910999 target 1911000
+FDR upper 8 48091/960000
+difference norm 437271
+difference norm 605477
+gate 9 150 8760366 target 8762000
+gate 9 8 0 target 339000
+gate 9 292 29808453 target 29814000
+FDR upper 9 240331/4800000
+difference norm 1033887
+difference norm 992666
+gate 10 134 25001979 target 25009000
+gate 10 8 0 target 338000
+gate 10 220 10601845 target 10603000
+FDR upper 10 60083/1200000
+difference norm 1066043
+difference norm 1020852
+gate 11 74 27987407 target 28000000
+gate 11 8 0 target 209000
+gate 11 210 7637565 target 7643000
+FDR upper 11 60097/1200000
+difference norm 1115340
+difference norm 1072439
+gate 12 34 32377213 target 32387000
+gate 12 8 0 target 107000
+gate 12 244 6225715 target 6226000
+FDR upper 12 240431/4800000
+PASS 31752 discrete cases and 36 gates, combined upper bound 20039/400000

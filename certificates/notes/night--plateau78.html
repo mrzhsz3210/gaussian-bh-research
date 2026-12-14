@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>七、八维全零错误率达到 1 的精确起点 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　化成投影条件</a><a class="subitem" href="#s2">2　秩至少三</a><a class="subitem" href="#s3">3　平面上的有限覆盖</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../night/plateau78.md">Markdown ↗</a></div><div class="source-path">night/plateau78.md</div></div><section lang="zh-CN" data-source="night/plateau78.md"><h1>七、八维全零错误率达到 1 的精确起点</h1>
+<p>沿用<a href="night--plateau.html">全零极值</a>的单侧高斯模型与记号。这里将其定理一推进两维。</p>
+<div data-tex="display">s_7(q)=1\iff q\ge7/10,\qquad s_8(q)=1\iff q\ge2/3 .</div>
+<p>证明中，秩至少三的部分是凸几何论证。平面部分使用整数扇区覆盖，有限覆盖命题已交由 Lean 4 核查。由<a href="night--plateau.html">全零极值式 (1)</a>，任意 <span data-tex="inline">n\le8</span> 且 <span data-tex="inline">1\le n&lt;K</span> 都有</p>
+<div data-tex="display">f_{n,K}(q)=1\iff q\ge\frac{K}{n+\lfloor n/2\rfloor}.</div>
+<p>特别地，八维第一次有混合配置并列达到 1 的水平为 <span data-tex="inline">8/10</span>，九维为 <span data-tex="inline">9/12</span>。九维这里只用了八真一假构造及真零数更少时的必要条件。</p>
+<h2 id="s1">1　化成投影条件</h2>
+<p>充分性仍取反向两组。令 <span data-tex="inline">n=7</span> 或 <span data-tex="inline">8</span>，<span data-tex="inline">m=\lfloor n/2\rfloor,\ b=n/(n+m),\ t=\Phi^{-1}(b)</span>。取任意单位 Gram 向量 <span data-tex="inline">u_1,\ldots,u_n</span>，它们张成的空间维数为 <span data-tex="inline">d</span>。根据<a href="night--plateau.html">开集与紧性论证</a>，只需找一个向量 <span data-tex="inline">v</span> 使升序排列的投影 <span data-tex="inline">h_i=\langle u_i,v\rangle</span> 满足</p>
+<div data-tex="display">\Phi(th_{(j)})\ge j/(n+m),\qquad 1\le j\le n .\tag{1}</div>
+<p>最后四秩的投影下限依次为 <span data-tex="inline">-\alpha,0,\alpha,1</span>，这里</p>
+<div data-tex="display">\alpha=\Phi^{-1}((1/2+b)/2)/t,\qquad
+ 47/100&lt;\alpha\le1/2 .</div>
+<p>上界由正半轴上的凹性得到。下界用 <span data-tex="inline">\Phi(y)-1/2\le y/\sqrt{2\pi}</span> 和 <span data-tex="inline">\Phi(y)-1/2\ge(y-y^3/6)/\sqrt{2\pi}</span>，后者由 <span data-tex="inline">e^{-x^2/2}\ge1-x^2/2</span> 积分得到。取 <span data-tex="inline">y=3/5</span> 可见 <span data-tex="inline">t&lt;3/5</span>，代入 <span data-tex="inline">\alpha\ge(1-t^2/6)/2</span> 即得。</p>
+<p>如果 <span data-tex="inline">|h_i|\le1</span>，则前 <span data-tex="inline">m</span> 秩已有 <span data-tex="inline">\Phi(th_i)\ge1-b</span>。余下只需一个投影等于 1、至少两个投影 <span data-tex="inline">\ge\alpha</span>、至少三个非负、严格小于 <span data-tex="inline">-\alpha</span> 的不超过 <span data-tex="inline">m</span> 个。对于 <span data-tex="inline">d=1</span>，取多数方向为正。下文将 <span data-tex="inline">|h_i|\ge\alpha</span> 的投影称为大投影，将等于 <span data-tex="inline">1</span> 或 <span data-tex="inline">-1</span> 的投影称为接触。</p>
+<p><strong>换向规则。</strong> 若正负接触同时存在且至少四个投影为大投影，则 <span data-tex="inline">v,-v</span> 中有一个满足 (1)。若两侧各有至少两个大投影，选非负个数较多的方向即可。若一侧只有一个大投影，另一侧至少有三个，选后者为正即可。这里和下文在换向时同时翻转所有投影。</p>
+<h2 id="s2">2　秩至少三</h2>
+<p>考察有界满维多面体</p>
+<div data-tex="display">P=\{v:|\langle u_i,v\rangle|\le1,\ i=1,\ldots,n\}.</div>
+<p>每个顶点至少有 <span data-tex="inline">d</span> 个独立接触。每条边的相邻两端至少共享 <span data-tex="inline">d-1</span> 个独立接触及其符号，因为边的相对内部点处的活跃法向量张成余维一的空间。若维数不足，存在不沿该边的双向可行微扰，与最小面只有一维矛盾。多面体的顶点和边构成连通图。比如选一个在顶点上互异的线性泛函，从任一非最大顶点都有上升的邻边，因为邻边方向生成该点的可行切锥。沿此上升最终到达同一个最大顶点。</p>
+<p>反设无解。每个顶点的接触符号必有严格多数。否则两侧都至少两个，可用换向规则。即使有严格多数，少数接触也至多一个。给顶点标上多数符号。相反顶点的标记相反，故有一条边的两端标记相反。两端共享的接触中每种符号至多一个，所以 <span data-tex="inline">d=3</span>，且恰共享一正一负。根据换向规则，两端都恰有三个接触，且其余投影的绝对值都严格小于 <span data-tex="inline">\alpha</span>。</p>
+<p>将多数为正的端点记为 <span data-tex="inline">v_+</span>，另一端记为 <span data-tex="inline">v_-</span>。在 <span data-tex="inline">v_+</span>，两个正接触以外的所有投影必严格为负。否则有三个非负投影，且只有一个负大投影，已经满足 (1)。同理在 <span data-tex="inline">v_-</span>，两个负接触以外的投影全正。</p>
+<p>设两端除共享接触外的第三个接触分别为标签 <span data-tex="inline">i,j</span>。</p>
+<ul>
+<li>若 <span data-tex="inline">i\ne j</span>，则第 <span data-tex="inline">i</span> 项在 <span data-tex="inline">v_+</span> 为 1，在 <span data-tex="inline">v_-</span> 严格为正。第 <span data-tex="inline">j</span> 项在 <span data-tex="inline">v_-</span> 为 <span data-tex="inline">-1</span>，在 <span data-tex="inline">v_+</span> 严格为负。取边中点，两项绝对值都大于 <span data-tex="inline">1/2</span>，共享两项仍是一正一负接触。由换向规则得矛盾。</li>
+<li>若 <span data-tex="inline">i=j</span>，同一项由 1 变为 <span data-tex="inline">-1</span>。写 <span data-tex="inline">p=(v_++v_-)/2</span>，<span data-tex="inline">e=(v_+-v_-)/2</span>。由共享接触和变号接触分别得到 <span data-tex="inline">\|p\|\ge1,\|e\|\ge1</span>，且 <span data-tex="inline">p,e</span> 线性无关。需要注意 <span data-tex="inline">p,e</span> 未必正交。下面单独处理这种情形。</li>
+</ul>
+<h3>同一接触变号时</h3>
+<p>令 <span data-tex="inline">A</span> 为两条共享接触所对应的单位向量张成的平面。<span data-tex="inline">e</span> 垂直于 <span data-tex="inline">A</span>。写 <span data-tex="inline">p=p_A+\beta\hat e</span>，<span data-tex="inline">\hat e=e/\|e\|</span>，则 <span data-tex="inline">\|p_A\|\ge1</span>。设 <span data-tex="inline">u</span> 为变号接触的单位向量，<span data-tex="inline">\langle u,p\rangle=0</span> 且 <span data-tex="inline">\langle u,e\rangle=1</span>。由此</p>
+<div data-tex="display">\frac{|\beta|}{\|e\|}=|\langle u,p_A\rangle|
+ \le\|p_A\|\sqrt{1-\|e\|^{-2}} .</div>
+<p>对其余 <span data-tex="inline">n-3</span> 个单位向量 <span data-tex="inline">w</span>，两端投影绝对值都小于 <span data-tex="inline">\alpha\le1/2</span>，所以</p>
+<div data-tex="display">|\langle w,p\rangle|+|\langle w,e\rangle|&lt;1/2 .</div>
+<p>把 <span data-tex="inline">w</span> 投影到 <span data-tex="inline">p,e</span> 张成的平面。记 <span data-tex="inline">a=\langle w,p\rangle,b'=\langle w,e\rangle</span>。在正交单位基 <span data-tex="inline">p_A/\|p_A\|,\hat e</span> 下，该投影的坐标为</p>
+<div data-tex="display">a(1/\|p_A\|,0)
+ +b'\big(-\beta/(\|e\|\|p_A\|),1/\|e\|\big).</div>
+<p>两个系数向量的长度均至多 1，所以平面投影长度严格小于 <span data-tex="inline">1/2</span>。在三维里，其正交补是一条直线。将这 <span data-tex="inline">n-3</span> 个向量逐个取适当正负号后，全部落在同一单位方向的 <span data-tex="inline">30^\circ</span> 开角范围内。调整后的任意两个向量内积严格大于 <span data-tex="inline">1/2</span>。</p>
+<p>若调整的符号全相同，直接令 <span data-tex="inline">v</span> 为其中一个<strong>原</strong>单位向量，原组内至少 <span data-tex="inline">n-3</span> 项投影大于 <span data-tex="inline">1/2</span>，且其中有 1。余项仅三个，满足 (1)。若符号不同，连接两个调整符号相反的调整后单位向量，在它们之间取线段。沿整条线段，调整后组内所有内积都大于 <span data-tex="inline">1/2</span>，线段上的点范数不超过 1。函数</p>
+<div data-tex="display">y\longmapsto\max_i\langle u_i,y\rangle+\min_i\langle u_i,y\rangle</div>
+<p>在两个端点分别非负和非正，因而有零点。将零点除以最大的绝对投影，得到正负接触同时存在、至少 <span data-tex="inline">n-3\ge4</span> 个大投影的方向。再次应用换向规则，得矛盾。这也覆盖有重复向量的情形。</p>
+<h2 id="s3">3　平面上的有限覆盖</h2>
+<p>任选七个原方向，若总数为八，暂时放下第八个。按一个角度单位 <span data-tex="inline">15^\circ</span>，将首个向量放在角度 0。其余六个方向各放入闭扇区 <span data-tex="inline">[a_i,a_i+1]</span>，<span data-tex="inline">a_i\in\{0,\ldots,23\}</span>，将六个编号排序。下列覆盖命题只涉及整数。</p>
+<p><strong>扇区引理。</strong> 存在整数 <span data-tex="inline">0\le k&lt;24</span> 和 <span data-tex="inline">0\le r\le3</span>，使以 <span data-tex="inline">k</span> 为中心、下表各角半径的闭弧，至少包含相应数量的整扇区。首项按单点 0 计算。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>半径</th>
+<th><span data-tex="inline">r</span></th>
+<th>4</th>
+<th>6</th>
+<th>7</th>
+<th><span data-tex="inline">12-r</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>至少包含个数</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>5</td>
+</tr>
+</tbody>
+</table></div>
+<p><a href="../night/audit/planar.py">逐格验证</a>按有序的六元组验证全部 <span data-tex="inline">\binom{29}{6}=475020</span> 格。还可以仅看 <a href="../night/audit/Circle.lean">Lean 4 证书</a>。它用一个有 242 个叶子的二叉树，每次按某个编号是否不超过一个整数切分，利用排序收紧其余范围。若某格编号在 <span data-tex="inline">[l,h]</span>，整格只可能在 <span data-tex="inline">[l,h+1]</span> 内。程序检查这个区间被以 <span data-tex="inline">k</span> 或 <span data-tex="inline">k\pm24</span> 为中心、给定半径的某一个实区间包含，半径达到 12 时自动允许。内部结点须通过两个子结点。证书由内核归约，另外证明了任意有序六元组均满足上述计数，见<a href="../night/audit/circle.log">公理输出</a>。这一步不依赖三角函数计算。另有<a href="../night/audit/circle.cpp">直接循环</a>核查，不用二叉树。</p>
+<p>取方向 <span data-tex="inline">k</span> 的单位向量 <span data-tex="inline">y</span>。以所有 <span data-tex="inline">n</span> 项原方向的<strong>最大正投影</strong> <span data-tex="inline">M</span> 除 <span data-tex="inline">y</span>，记 <span data-tex="inline">v=y/M</span>。上表保证 <span data-tex="inline">1\ge M\ge\cos(15^\circ r)\ge1/\sqrt2</span>。加回第八个向量时计数下界仍成立。因而有以下保证。</p>
+<ol>
+<li>最大投影等于 1，至少两项不小于 <span data-tex="inline">\cos60^\circ=1/2</span>，至少三项非负。</li>
+<li>至少四项不小于 <span data-tex="inline">\sqrt2\cos105^\circ=(1-\sqrt3)/2&gt;-\alpha</span>。</li>
+<li>至少五项不小于 <span data-tex="inline">-\cos(15^\circ r)/M\ge-1</span>。其余最小投影仍不小于 <span data-tex="inline">-\sqrt2</span>。</li>
+</ol>
+<p>最后用凹性得 <span data-tex="inline">\Phi(-\sqrt2\,t)\ge1/2-\sqrt2(b-1/2)</span>。七维时右端大于 <span data-tex="inline">2/10</span>，八维时大于 <span data-tex="inline">3/12</span>。这足以处理最小的 <span data-tex="inline">n-5</span> 项。第五大的一项按 <span data-tex="inline">1-b</span> 处理，最后四项由前两条处理，得到 (1)。平面证毕。</p>
+<p>至此得到单侧模型下 <span data-tex="inline">2\le n\le8</span> 的精确起点。这个结论只告诉我们何时上确界等于 1，低于起点时还需要另行研究全零与混合的比较。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

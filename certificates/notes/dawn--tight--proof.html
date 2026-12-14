@@ -1,0 +1,213 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四项单侧检验中，部分假设为真时的精确最坏值 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#four">四维精确值与等号</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　分箱及近乎完全相同的真零</a><a class="subitem" href="#s2">2　两道备择门槛要付出的代价</a><a class="subitem" href="#s3">3　小水平的统一界</a><a class="subitem" href="#s4">4　两道门槛的连续上界</a><a class="subitem" href="#s5">5　剩余参数的整数证书</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　四维精确值与等号</span><a href="../dawn/tight/proof.md">Markdown ↗</a></div><div class="source-path">dawn/tight/proof.md</div></div><section lang="zh-CN" data-source="dawn/tight/proof.md"><h1>四项单侧检验中，部分假设为真时的精确最坏值</h1>
+<p><strong>定理。</strong> 设 <span data-tex="inline">0&lt;q\le1/10</span>。在 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang §2 的单侧高斯模型</a>下，</p>
+<div data-tex="display">\boxed{\max_{0\le n&lt;4}f_{n,4}(q)=f_{3,4}(q)=15q/16 .}</div>
+<p>这里 <span data-tex="inline">n</span> 是真零数，<span data-tex="inline">f_{n,4}</span> 为 BH 错误发现率的上确界。所有潜变量联合中心高斯，边缘方差为一。相关矩阵允许任意半正定，真零取 <span data-tex="inline">\Phi(X_i)</span>，备择取自身潜变量的任意非降 Borel 函数。记 <span data-tex="inline">h=q/4</span>。重标号后，取等的充要条件为</p>
+<ol>
+<li>三个真零完全相同，均为 <span data-tex="inline">U=\Phi(X)</span>。</li>
+<li>唯一备择 <span data-tex="inline">A=a(Y)</span> 满足 <span data-tex="inline">Y=-X</span> 且 <span data-tex="inline">\{A\le q\}=\{U&gt;3h\}</span>，忽略零概率差异。</li>
+</ol>
+<p>例如 <span data-tex="inline">A=\mathbf1_{\{U\le3h\}}</span> 即可。即使只允许正定矩阵并只改变均值，混合最坏值作为上确界仍然相同，但不能取到。证明见<a href="dawn--audit--fewer.html">低真零数与等号</a>。<span data-tex="inline">q=0.05</span> 时精确值为 <span data-tex="inline">0.046875</span>。单用全同向全零即能达到 <span data-tex="inline">q</span>，所以全零最坏值至少高出 <span data-tex="inline">q/16</span>。这是对原来<a href="../../research/round2/README.md">四维全水平比较</a>的加强，后者在 <span data-tex="inline">q&gt;0.1</span> 时仍然适用。</p>
+<p>Lyu 与 Wang 的 §6 已给出秩一情形的上界和达到该数值的构造。本文需要排除所有更高秩以及一切趋近该构造的非重合情形。证明借用本项目五维的<a href="night--low--transport.html">条件移动法</a>和<a href="night--low--order.html">交点比较</a>，增加两道备择门槛同时受限的估计。证明涉及确定性程序检查，尚未经过外部同行评议。</p>
+<h2 id="s1">1　分箱及近乎完全相同的真零</h2>
+<p><span data-tex="inline">n=0</span> 时 FDR 为零。<a href="dawn--audit--fewer.html">少真零引理</a>给出 <span data-tex="inline">f_{1,4}=25q/48</span>，<span data-tex="inline">f_{2,4}\le59q/64</span>。只须处理 <span data-tex="inline">n=3</span>。令</p>
+<div data-tex="display">b(p)=\min\big(\{0\le j\le3:p\le(j+1)h\}\cup\{4\}\big).</div>
+<p>每个真零落在前四箱各有概率 <span data-tex="inline">h</span>。记 <span data-tex="inline">P_i=\Phi(X_i)</span>、<span data-tex="inline">b_i=b(P_i)</span>，对两个标准高斯坐标、相关系数 <span data-tex="inline">\rho</span> 定义</p>
+<div data-tex="display">C_{h,\rho}(x,t)=h^{-1}\Pr(\Phi(X)\le hx,\ \Phi(Z)\le ht),\qquad
+ d_{ij}=1-C_{h,\rho_{ij}}(1,1).</div>
+<p><span data-tex="inline">d_{ij}</span> 是两个真零通过首秩的事件的对称差概率除以 <span data-tex="inline">2h</span>，满足三角不等式。它为零恰当这两个潜变量相同。下文略去不致混淆的下标。记 <span data-tex="inline">z(t)=-\Phi^{-1}(t)</span>，<span data-tex="inline">m(z)=\Phi(-z)/\phi(z)</span>，<span data-tex="inline">z=z(h),m=m(z)</span>。</p>
+<p><strong>近簇。</strong> 假定三条 <span data-tex="inline">d_{ij}</span> 均至多 <span data-tex="inline">0.02</span>。把每个真零箱号的基本分数依次取为 <span data-tex="inline">8,8,8,6,0</span>。从三项总分中，每有一个无序对处在箱 3 与 4 就减 3，每有一个无序对箱号相差至少 2 就加 24。所得分数至少为 <span data-tex="inline">24\,\mathrm{FDP}</span>，包括任意备择箱号。<a href="../dawn/tight/analytic.py">精确枚举</a>和 <a href="../dawn/tight/Tight.lean">Lean 中的 close</a>均直接计算 <span data-tex="inline">5^4</span> 种状态的末次交叉。基本分数和的期望除以 24 正好是 <span data-tex="inline">15h/4</span>。</p>
+<p>下面固定一对，写 <span data-tex="inline">\theta=\arccos\rho</span>、<span data-tex="inline">d=d_{ij}</span>。若 <span data-tex="inline">d=0</span> 则没有增减分。对 <span data-tex="inline">d&gt;0</span>，由二元正态角度求导公式，</p>
+<div data-tex="display">d=\frac{\phi(0)}m\int_0^\theta
+  e^{-z^2\tan^2(v/2)/2}\,dv.</div>
+<p>有 <span data-tex="inline">z&gt;1.9</span>、<span data-tex="inline">zm&lt;1</span>。在 <span data-tex="inline">0\le v\le m/16</span> 上 <span data-tex="inline">\tan(v/2)\le v</span>，代入 <span data-tex="inline">\theta=m/16</span> 得 <span data-tex="inline">d\ge\phi(0)e^{-1/512}/16&gt;0.02</span>，故实际 <span data-tex="inline">\theta&lt;m/16</span>。同理 <span data-tex="inline">4-C(4,4)\ge d</span>，因为把积分原式中的 <span data-tex="inline">z</span> 换成较小的 <span data-tex="inline">z(4h)&gt;0</span> 只会增大角度导数的绝对值，归一化仍除以 <span data-tex="inline">h</span>。</p>
+<p>令 <span data-tex="inline">B</span> 为该对箱号相差至少 2 的概率。若发生此事，必有一个方向及某个 <span data-tex="inline">i=1,2,3</span> 使前者 <span data-tex="inline">\le ih</span>、后者 <span data-tex="inline">&gt;(i+1)h</span>。对 <span data-tex="inline">j=i+1</span>，写 <span data-tex="inline">z_i=z(ih)</span>。由同一角度公式，</p>
+<div data-tex="display">i-C(i,j)=\frac{\phi(0)}m
+ \sqrt{\frac{\phi(z_i)\phi(z_j)}{\phi(z)^2}}
+ \int_0^\theta
+ e^{-(z_i+z_j)^2\tan^2(v/2)/8-(z_i-z_j)^2\cot^2(v/2)/8}\,dv .</div>
+<p>根式至多 <span data-tex="inline">\sqrt{ij}&lt;4</span>，因为 <span data-tex="inline">\phi(z_i)/(ih)</span> 随 <span data-tex="inline">i</span> 递减。对 <span data-tex="inline">0&lt;v\le\theta</span> 有 <span data-tex="inline">\cot(v/2)\ge 1.99/v</span>。该不等式由 <span data-tex="inline">\sin(v/2)\le v/2</span>、<span data-tex="inline">\cos(v/2)\ge1-v^2/8</span> 和 <span data-tex="inline">v&lt;1/(16\cdot1.9)</span> 得到。</p>
+<p>由 <span data-tex="inline">z_i-z_j=\int_i^j m(z(uh))\,du/u\ge m\log(4/3)</span> 和 <span data-tex="inline">0.995\log(4/3)&gt;0.28</span>，</p>
+<div data-tex="display">B\le 2h\sum_{i=1}^3(i-C(i,i+1))
+ \le 2hd\,12\exp(1/512-(16\cdot0.28)^2/2)&lt;2hd/10 .</div>
+<p>箱 3 与 4 的无序对概率至少为 <span data-tex="inline">2h(4-C(4,4))-B\ge2hd-B</span>。所以该边的期望增量至多 <span data-tex="inline">27B-6hd</span>。代入上界，增量严格为负。所有边求和，除三点完全相同外均严格小于目标。完全相同的条件已在开头刻画。</p>
+<h2 id="s2">2　两道备择门槛要付出的代价</h2>
+<p>记 <span data-tex="inline">Z=-Y</span>，<span data-tex="inline">D_j=\mathbf1_{\{A&gt;jh\}}</span>。因备择函数单调，有 <span data-tex="inline">D_j=\mathbf1_{\{\Phi(Z)\le t_j h\}}</span> 几乎处处，且 <span data-tex="inline">0\le t_3\le t_2\le1/h</span>。对一个指定的真零 <span data-tex="inline">P</span>，定义</p>
+<div data-tex="display">J=\tfrac12 D_2(\mathbf1_{b(P)=0}-\mathbf1_{b(P)=1})
+       -\mu D_3\mathbf1_{b(P)=0}.</div>
+<p><span data-tex="inline">\mu\ge0</span>，下文仅在 <span data-tex="inline">t_2\ge3</span> 时用到。若 <span data-tex="inline">\rho=\operatorname{corr}(\Phi^{-1}(P),Z)</span>，则</p>
+<div data-tex="display">\mathbb E J/h=C(1,t_2)-C(2,t_2)/2-\mu C(1,t_3). \tag{1}</div>
+<p><span data-tex="inline">\rho\le0</span> 时条件通过 <span data-tex="inline">D_2</span> 的概率随 <span data-tex="inline">P</span> 非降，故 (1) 非正。以下考虑 <span data-tex="inline">0&lt;\rho&lt;1</span>。<span data-tex="inline">\rho=1</span> 时前两箱均满足 <span data-tex="inline">D_2=1</span>，同样无正贡献。</p>
+<p><strong>第一道界。</strong> 令</p>
+<div data-tex="display">B_w(x,t)=x\Phi(\log(t/x)/w-w/2)+t\Phi(\log(x/t)/w-w/2)</div>
+<p>为 <span data-tex="inline">h\downarrow0</span> 时的极限交点表，<span data-tex="inline">w=0,\infty</span> 取连续极限。匹配 <span data-tex="inline">B_v(1,3)=C(1,t_2)</span>，由<a href="night--low--order.html">交点引理</a>有 <span data-tex="inline">C(2,t_2)\ge B_v(2,3)</span>。因此</p>
+<div data-tex="display">C(1,t_2)-C(2,t_2)/2
+ \le \max_{v\ge0}\{B_v(1,3)-B_v(2,3)/2\}&lt;0.161 .</div>
+<p>实际上 <span data-tex="inline">\partial_v B_v(x,t)=-\sqrt{xt}\,\phi(0)\exp[-v^2/8-\log^2(t/x)/(2v^2)]</span>。最大点为 <span data-tex="inline">v=\sqrt{\log(9/2)}</span>，最大值在 <span data-tex="inline">0.16051079843715</span> 与 <span data-tex="inline">0.16051079843716</span> 之间。</p>
+<p><strong>另一种匹配。</strong> 取 <span data-tex="inline">w</span> 使 <span data-tex="inline">C(1,1)=2\Phi(-w/2)</span>。当 <span data-tex="inline">t_3\ge t\ge1</span> 时，从同一个首秩交点向右比较得 <span data-tex="inline">C(1,t_3)\ge B_w(1,t)</span>。两次匹配的参数 <span data-tex="inline">v,w</span> 可以不同。令 <span data-tex="inline">M(p)=\phi(z(p))/p</span>，<span data-tex="inline">\theta=\arccos\rho</span>。在前两箱内取同一个均匀分位，给定真零后，<span data-tex="inline">Z</span> 的均值差除以条件标准差即为真零潜变量差乘 <span data-tex="inline">\cot\theta</span>。由 <span data-tex="inline">\Phi</span> 的 Lipschitz 常数和截断正态一阶矩，</p>
+<div data-tex="display">C(1,t_2)-C(2,t_2)/2
+ \le \phi(0)\cot\theta\,\{M(h)-M(2h)\}. \tag{2}</div>
+<p>两个箱的均值差为 <span data-tex="inline">2(M(h)-M(2h))</span>，在 (2) 中与 <span data-tex="inline">1/2</span> 抵消。</p>
+<h2 id="s3">3　小水平的统一界</h2>
+<p>以下 <span data-tex="inline">q\le0.02</span>，故 <span data-tex="inline">z(2h)&gt;1.9</span>。证明</p>
+<div data-tex="display">w\le \tan\theta/m,\qquad M(h)-M(2h)\le m\log2 . \tag{3}</div>
+<p>先看第一式。把第 1 节的 <span data-tex="inline">d=1-C(1,1)</span> 与 <span data-tex="inline">2\Phi(\tan\theta/(2m))-1</span> 比较。设 <span data-tex="inline">u=\tan(\theta/2)</span>。两者对角度的导数之比取对数后为</p>
+<div data-tex="display">2\log(1-u^2)-2\log(1+u^2)+
+ \frac{u^2}{2}\left(\frac1{m^2(1-u^2)^2}-z^2\right).</div>
+<p>展开成 <span data-tex="inline">u^2</span> 的幂级数，首项系数 <span data-tex="inline">-4+(m^{-2}-z^2)/2&lt;0</span>，由 <span data-tex="inline">m^{-1}&lt;z+1/z</span> 即得。第 <span data-tex="inline">k\ge2</span> 项系数是 <span data-tex="inline">k/(2m^2)-4\mathbf1_{\{k\text{ 奇}\}}/k</span>，均为正。除以 <span data-tex="inline">u^2</span> 后严格递增，故两函数之差先减后增。左端差为零，右端差为 <span data-tex="inline">-h</span>，得到所需比较。</p>
+<p>对于第二式，写 <span data-tex="inline">a(x)=1/m(x)-x</span>。有 <span data-tex="inline">m'=-ma</span>，<span data-tex="inline">m</span> 递减且凸。由截断正态的正方差 <span data-tex="inline">1-a/m&gt;0</span> 知 <span data-tex="inline">a'=a/m-1&lt;0</span>。对 <span data-tex="inline">x\ge1.9</span> 有</p>
+<div data-tex="display">a(x)\le m(x)/(1+0.7m(x)^2). \tag{4}</div>
+<p>证明用 <span data-tex="inline">m(x)=\int_0^\infty e^{-xu-u^2/2}du</span>。在积分中再乘 <span data-tex="inline">u^k</span> 得 <span data-tex="inline">I_k</span>。分部积分给出 <span data-tex="inline">I_0=1/(x+I_1/I_0)</span> 及 <span data-tex="inline">I_k/I_{k-1}=k/(x+I_{k+1}/I_k)</span>。截取十层，在最后一层把后续正比值置零，由十次递减变换得到 <span data-tex="inline">m\ge A/B</span>。具体地从 <span data-tex="inline">(A,B)=(0,1)</span> 出发，按 <span data-tex="inline">k=10,\ldots,1</span> 更新为 <span data-tex="inline">(10B,10xB+10kA)</span>。<a href="../dawn/tight/analytic.py">整数程序</a>在 <span data-tex="inline">x=(19+u)/10</span> 检查</p>
+<div data-tex="display">100BA^2-(10B-10xA)(10B^2+7A^2)</div>
+<p>是 <span data-tex="inline">u</span> 的 26 次正系数多项式。由 <span data-tex="inline">y^2/(1+0.7y^2)+xy-1</span> 在 <span data-tex="inline">y&gt;0</span> 递增即得 (4)。</p>
+<p>取 <span data-tex="inline">x=z(2h)</span>，由 <span data-tex="inline">z-x\le m(x)\log2</span> 和凸性，</p>
+<div data-tex="display">m(z)\ge m(x)-m(x)^2 a(x)\log2\ge a(x).</div>
+<p>而 <span data-tex="inline">M(h)-M(2h)=\int_1^2 a(z(hs))\,ds/s\le a(x)\log2</span>，证明了 (3)。</p>
+<h2 id="s4">4　两道门槛的连续上界</h2>
+<p>下表按 <span data-tex="inline">t_3</span> 选取 <span data-tex="inline">\mu</span> 和常数 <span data-tex="inline">p</span>，使 <span data-tex="inline">t_2\ge3</span> 时 <span data-tex="inline">\mathbb E J/h\le p/1000</span>。区间端点可任选一行。<span data-tex="inline">q=0.02</span> 和 <span data-tex="inline">0.05</span> 也允许用相邻两列中的任意一列。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th><span data-tex="inline">t_3</span></th>
+<th style="text-align:right"><span data-tex="inline">1000\mu</span></th>
+<th style="text-align:right"><span data-tex="inline">0&lt;q\le0.02</span></th>
+<th style="text-align:right"><span data-tex="inline">0.02\le q\le0.05</span></th>
+<th style="text-align:right"><span data-tex="inline">0.05\le q\le0.10</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>至多 1.4 或至少 2.5</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">161</td>
+<td style="text-align:right">161</td>
+<td style="text-align:right">161</td>
+</tr>
+<tr>
+<td>1.4 至 1.7</td>
+<td style="text-align:right">230</td>
+<td style="text-align:right">58</td>
+<td style="text-align:right">50</td>
+<td style="text-align:right">41</td>
+</tr>
+<tr>
+<td>1.7 至 1.9</td>
+<td style="text-align:right">230</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">39</td>
+<td style="text-align:right">29</td>
+</tr>
+<tr>
+<td>1.9 至 2.0</td>
+<td style="text-align:right">230</td>
+<td style="text-align:right">56</td>
+<td style="text-align:right">33</td>
+<td style="text-align:right">22</td>
+</tr>
+<tr>
+<td>2.0 至 2.1</td>
+<td style="text-align:right">210</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">41</td>
+<td style="text-align:right">31</td>
+</tr>
+<tr>
+<td>2.1 至 2.2</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">57</td>
+<td style="text-align:right">44</td>
+<td style="text-align:right">35</td>
+</tr>
+<tr>
+<td>2.2 至 2.5</td>
+<td style="text-align:right">170</td>
+<td style="text-align:right">68</td>
+<td style="text-align:right">60</td>
+<td style="text-align:right">51</td>
+</tr>
+</tbody>
+</table></div>
+<p>第一行直接来自第 2 节。对其余行，令 <span data-tex="inline">t</span> 为该行的左端点。</p>
+<p><strong>小水平。</strong> 由 (1) 至 (3)，</p>
+<div data-tex="display">1000\mathbb E J/h\le\min(161,277/w)-1000\mu B_w(1,t).</div>
+<p>对 <span data-tex="inline">w\ge6</span> 第一项不超过 <span data-tex="inline">277/6</span>。对 <span data-tex="inline">0&lt;w\le6</span> 分成 6000 段，第一项用左端，零端取 161。<span data-tex="inline">B_w</span> 递减，故被减项用右端。<a href="../dawn/tight/analytic.log">128 位 Arb 记录</a>含此项、近簇常数、连分式及首个极值核验。</p>
+<p><strong>其余水平。</strong> 对 <span data-tex="inline">q</span> 分别用 <span data-tex="inline">[0.02,0.05]</span>、<span data-tex="inline">[0.05,0.075]</span>、<span data-tex="inline">[0.075,0.10]</span>。令相应的 <span data-tex="inline">h</span> 端点为 <span data-tex="inline">l,u</span>。按 <span data-tex="inline">a</span> 递减，(2) 中的 <span data-tex="inline">M(h)-M(2h)</span> 以 <span data-tex="inline">u</span> 代入即为上界。把相关系数 <span data-tex="inline">[0,1]</span> 等分为 384 格，在 <span data-tex="inline">[\alpha,\beta]</span> 中将 <span data-tex="inline">\cot\theta</span> 以 <span data-tex="inline">\beta/\sqrt{1-\beta^2}</span> 代替，最后一格只用 161 的界。另一方面，</p>
+<div data-tex="display">C(1,t)\ge\frac1{256}\sum_{j=1}^{256}
+ \Phi\left(\frac{\alpha z(lj/256)-z(lt)}{\sqrt{1-\alpha^2}}\right).</div>
+<p>这是 <span data-tex="inline">P/h</span> 在 <span data-tex="inline">(0,1)</span> 上条件均匀时对回归概率的右端和。相关系数取下端点由 Plackett 公式保证。固定 <span data-tex="inline">0&lt;v\le1</span>，分子 <span data-tex="inline">\alpha z(hv)-z(ht)</span> 关于 <span data-tex="inline">\log h</span> 的导数为 <span data-tex="inline">m(z(ht))-\alpha m(z(hv))\ge0</span>。<a href="../dawn/tight/finite.py">96 位 Arb 程序</a>取两项上界的较小者，扣去加权的右端和。<a href="../dawn/tight/finite.log">记录</a>逐行验证上表。</p>
+<h2 id="s5">5　剩余参数的整数证书</h2>
+<p>把三个 <span data-tex="inline">100d_{ij}</span> 从小到大排为 <span data-tex="inline">x,y,z'</span>。对以下分支只使用必要条件。<span data-tex="inline">z'\le2</span> 已由第 1 节处理。若 <span data-tex="inline">2\le z'\le48</span>，用 A 并标记最长边。若 <span data-tex="inline">z'\ge48</span> 且 <span data-tex="inline">x\ge60</span>，用 B。其余情况标记最短边，按其长度分支。若该边在 <span data-tex="inline">[a,b]</span> 中，则另两边均至少为 <span data-tex="inline">\max(a,48-b)</span>，由三角不等式得证。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>标记边</th>
+<th>其余两边</th>
+<th>观测的备择门槛</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>2 至 48</td>
+<td>0 至 48</td>
+<td>无需观测</td>
+</tr>
+<tr>
+<td>B</td>
+<td>三边均在 60 至 100</td>
+<td>同左</td>
+<td><span data-tex="inline">D_2</span></td>
+</tr>
+<tr>
+<td>C</td>
+<td>6 至 15</td>
+<td>33 至 100</td>
+<td><span data-tex="inline">D_2</span></td>
+</tr>
+<tr>
+<td>D</td>
+<td>15 至 30</td>
+<td>18 至 100</td>
+<td><span data-tex="inline">D_2</span></td>
+</tr>
+<tr>
+<td>E</td>
+<td>30 至 44</td>
+<td>30 至 100</td>
+<td><span data-tex="inline">D_2</span></td>
+</tr>
+<tr>
+<td>F</td>
+<td>0 至 6</td>
+<td>42 至 100</td>
+<td><span data-tex="inline">t_2\le3</span> 用 <span data-tex="inline">D_2</span>，<span data-tex="inline">t_2\ge3</span> 用 <span data-tex="inline">D_3</span> 并扣除 <span data-tex="inline">J</span></td>
+</tr>
+<tr>
+<td>G</td>
+<td>44 至 60</td>
+<td>44 至 100</td>
+<td><span data-tex="inline">D_2</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>在 F 的第二种情形，(1) 中的指定真零为标记边外的单点。记 <span data-tex="inline">L</span> 为 <span data-tex="inline">\mathrm{FDP}-J</span>，其余情形为 <span data-tex="inline">\mathrm{FDP}</span>。记所观测的单个指示为 <span data-tex="inline">D</span>，切点为 <span data-tex="inline">t</span>。下面用只与两两分布有关的量控制 <span data-tex="inline">\mathbb E L</span>。每个价格表仅需核验整数不等式和一系列二元高斯积分。</p>
+<h3>5.1　逐点不等式</h3>
+<p>有标记时两端点为第一组、单点为第二组。无标记时三点同组。真零依次作锚点，设它属于第 <span data-tex="inline">i</span> 组，落在箱 <span data-tex="inline">k&lt;4</span>。其余两项按各组内部排序，连同 <span data-tex="inline">D</span> 组成状态 <span data-tex="inline">c</span>。以 <span data-tex="inline">n_{j,l}(c)</span> 记第 <span data-tex="inline">j</span> 组余下的真零中箱号至多 <span data-tex="inline">l</span> 的个数。给锚点打分</p>
+<div data-tex="display">W_{i,k,0}+\sum_{j,l}W_{i,k,j,l}n_{j,l}(c)
+       +W^D_{i,k}D+U_{i,k-1}(c)-U_{i,k}(c).</div>
+<p>这里 <span data-tex="inline">0\le l\le3</span>，没有同伴的组不出现，<span data-tex="inline">U_{i,-1}=U_{i,3}=0</span>，箱 4 的锚点不给分。令 <span data-tex="inline">E</span> 表示至少一项真零不超过 <span data-tex="inline">4h</span>。在整数单位 <span data-tex="inline">S=600000</span> 上验证</p>
+<div data-tex="display">SL\le\sum_{\text{真零锚点}}\text{分数}
+              +\mathbf1_E D\sum_i\nu_i,\qquad \nu_i\ge0 .</div>
+<p><a href="../dawn/tight/cells.py">箱号核验</a>取每个状态下与 <span data-tex="inline">D</span> 相容的所有备择箱号，直接计算末次交叉、真零拒绝数和 <span data-tex="inline">SL</span> 的最大值，负的最大值还可放大到零。在 <span data-tex="inline">E^c</span> 上两边同为零。组内排序只压缩等价的离散状态，无需假定相关结构可交换。</p>
+<h3>5.2　共用回归残差</h3>
+<p>取一个独立均匀变量 <span data-tex="inline">V</span>。锚点在第 <span data-tex="inline">k</span> 箱的条件变量可以写成 <span data-tex="inline">\Phi^{-1}((k+V)h)</span>。对其余每个高斯变量作回归，各箱共用同一残差向量。这对奇异高斯同样成立。真零同伴或 <span data-tex="inline">Z</span> 与锚点非负相关时，真零箱号非降，<span data-tex="inline">D</span> 非增，称逐单位的这种变化为正向边。每条边后允许重新排序。负相关时只能反向走。</p>
+<p>程序逐条核对 <span data-tex="inline">U_{i,k}</span> 在正向边非增，对每类边 <span data-tex="inline">e</span> 计算其下降量的最大值 <span data-tex="inline">B_{i,k,e}</span>。从第 <span data-tex="inline">k</span> 到第 <span data-tex="inline">k+1</span> 箱的条件状态，<span data-tex="inline">U_{i,k}</span> 的增量至多是各反向步的 <span data-tex="inline">B_{i,k,e}</span> 之和。对一个同伴的同一门槛，至多反向穿越一次。四个条件箱等概率，所以把 <span data-tex="inline">U</span> 项的期望除以 <span data-tex="inline">h</span>，恰得到三次条件增量的期望之和。</p>
+<p>对同伴门槛 <span data-tex="inline">u</span> 写 <span data-tex="inline">c_k=C(k+1,u)-C(k,u)</span>，真零时 <span data-tex="inline">u=l+1</span>，备择时 <span data-tex="inline">u=t</span>。这就是锚点处于第 <span data-tex="inline">k</span> 箱的条件通过概率，备择处的通过指 <span data-tex="inline">D=1</span>。负相关时，反向经过门槛的概率恰为 <span data-tex="inline">c_{k+1}-c_k</span>。所以每个同伴门槛的价格除以 <span data-tex="inline">h</span> 后可用</p>
+<div data-tex="display">\sum_{k=0}^3 W_k c_k+
+ \mathbf1_{\{\rho&lt;0\}}\sum_{k=0}^2 B_{i,k,e}(c_{k+1}-c_k)</div>
+<p>作上界。这里 <span data-tex="inline">W_k</span> 取对应真零门槛或备择指示的系数。另有 <span data-tex="inline">\Pr(E,D=1)/h\le\min(t,12)</span>，由 <span data-tex="inline">\Pr(E)\le3\cdot4h</span> 得到。</p>
+<h3>5.3　连续积分与最终比较</h3>
+<p><a href="../dawn/tight/rules.py">汇总程序</a>将上式按正负两支展开，预乘组内有序对的个数，跨组边合并两个方向。每种真零边在允许的 <span data-tex="inline">d_{ij}</span> 区间取上界。每组的指示价格加 <span data-tex="inline">\nu_i\min(t,12)</span>，分别在相应门槛区间取上界。最后加各锚点常数的和，使用 <span data-tex="inline">J</span> 时还要加 <span data-tex="inline">S p/1000</span>。这样所得总数除以 <span data-tex="inline">S</span> 才是 <span data-tex="inline">\mathrm{FDR}/h</span> 的上界。分项最大点不必可同时实现。</p>
+<p><a href="../dawn/tight/check.cpp">角度程序</a>直接使用<a href="../night/low/copula.hpp">五维二元积分核</a>。适用理由、输入范围与逐项误差见<a href="dawn--tight--verify.html">复核说明</a>。对正相关真零对匹配 <span data-tex="inline">C(1,1)</span>，对负相关真零对按余切参数细分，对同一个备择指示按切点和匹配值包围。原始价格来自浮点搜索，只以整数表和重放结果作为证据。每一行的严格目标为 <span data-tex="inline">15/4</span>。所有有限区间包括端点，最后一个切点区间延伸至无穷，水平的零端使用支持比较的极限表。</p>
+<p>以上覆盖结合第 1 节的严格损失，说明只要三真零中至少两项不相同，就有 <span data-tex="inline">\mathrm{FDR}&lt;15q/16</span>。三真零完全相同时由开头的等号条件收尾。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#four">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

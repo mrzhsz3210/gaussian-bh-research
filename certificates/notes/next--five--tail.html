@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维三真二假，任意相关矩阵的统一尾部证书 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 将损失计入二元权重</a><a class="subitem" href="#s2">2. 一对真零共同通过的损失</a><a class="subitem" href="#s3">3. 缩放角与 Mills 比</a><a class="subitem" href="#s4">4. 二元概率表</a><a class="subitem" href="#s5">5. 整数分枝与复核</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../next/five/tail.md">Markdown ↗</a></div><div class="source-path">next/five/tail.md</div></div><section lang="zh-CN" data-source="next/five/tail.md"><h1>五维三真二假，任意相关矩阵的统一尾部证书</h1>
+<p><strong>结论。</strong> 设 <span data-tex="inline">h=q/5</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。在<a href="next--five--k5.html">三段耦合</a>约定的单侧模型中，</p>
+<div data-tex="display">\boxed{\ z\ge10\quad\Longrightarrow\quad
+ f_{3,5}(q)\le\frac{4999}{1000}h=\frac{4999}{5000}q.\ }</div>
+<p>这里覆盖 <span data-tex="inline">0&lt;q\le5\bar\Phi(10)\approx3.81\times10^{-23}</span>，包括退化相关矩阵和任意 Borel 非降备择。结合一真、二真的原文结果，五维若在这段出现超过全零上确界的混合配置，必有四真一假。本文不处理四真一假。</p>
+<p>证明只用二元高斯概率。其关键操作是先把孤立真零事件的损失和原逐点上界<strong>合并后</strong>寻找二元权重。这保留了真零聚集时两者间的抵消。所有数值主张都可用 <a href="../next/five/tail.py">Python 程序</a>、<a href="../next/five/tail.cpp">整数分枝器</a>、<a href="../next/five/weights.txt">整数权重表</a> 和 <a href="../next/five/k5.py">k5.py</a> 复核。</p>
+<h2 id="s1">1. 将损失计入二元权重</h2>
+<p>沿用<a href="next--five--k5.html">三段耦合第 1–3 节</a>，设</p>
+<div data-tex="display">B_i=\mathbf1\{b_i=1,C_i^c\},\qquad K_i=\Pr(C_i^{(1)})=1-\mathbb E B_i/h.</div>
+<p>此处 <span data-tex="inline">C_i</span> 是其余真零均大于 <span data-tex="inline">4h</span> 且至少一个大于 <span data-tex="inline">5h</span> 的事件，<span data-tex="inline">p_i=\Pr(C_i^{(1)}\cap C_i^{(2)}\cap C_i^{(3)})</span>。非负相关邻项从第 1 套到第 3 套只会增大其真零 <span data-tex="inline">p</span> 值，因此 <span data-tex="inline">C_i^{(1)}</span> 消失要求某个负相关邻项在第 3 套不超过 <span data-tex="inline">5h</span>。该套给定的 <span data-tex="inline">X_i&lt;0</span>，邻项条件均值非负、方差至多 1，故这个概率至多为 <span data-tex="inline">q</span>。合并两邻项得</p>
+<div data-tex="display">p_i\ge K_i-2q\ge K_i-2/S,\qquad S=10^7.</div>
+<p>程序核实 <span data-tex="inline">q\le5e^{-50}&lt;1/S</span>。</p>
+<p>记<a href="next--five--k5.html">三段耦合</a>第 3 节中四个切换上界为 <span data-tex="inline">a,b,c,d</span>，对每个真零 <span data-tex="inline">i</span> 单独定义</p>
+<div data-tex="display">e_i(0)=0,\quad e_i(1)=\min(a+b,c+d,b+d),\quad
+e_i(2)=a+c+2(b+d),\quad e_i(5)=7(a+c)+2(b+d).</div>
+<p>式 (2) 给出的该处损失除以 <span data-tex="inline">h</span> 至少为 <span data-tex="inline">(t_i p_i-e_i(t_i))/6</span>，其中 <span data-tex="inline">t_i\in\{0,1,2,5\}</span> 可任取。</p>
+<p>按三个真零间距离从小到大标为边 12、23、13。对每个 <span data-tex="inline">t\in\{0,1,2,5\}^3</span>，程序用 3 个整数矩阵 <span data-tex="inline">W^t_{ij}</span>，任一箱号为 6 时权重为 0，对全部 <span data-tex="inline">6^3</span> 个有序箱型核实</p>
+<div data-tex="display">120\left(H-\sum_i H(b_i)\right)+20\sum_i t_i B_i
+\le\sum_{ij=12,23,13}W^t_{ij}(b_i,b_j).\tag{1}</div>
+<p>权重是以缩放距离约为 <span data-tex="inline">(2.5,3.5,4.5)</span> 的二元极限分布为目标，通过线性规划寻找的候选，向整数转化后逐项检查。证明不使用浮点优化器的最优性或容差。权重文件按 <span data-tex="inline">t</span> 的字典序排列，一行依次给出三条边各自的 <span data-tex="inline">5\times5</span> 矩阵，矩阵按行优先存储。</p>
+<p>由 <span data-tex="inline">\sum_i\mathbb E H(b_i)/h=11/2</span>，结合上述损失和第 2 节的额外损失 <span data-tex="inline">J</span> 得</p>
+<div data-tex="display">\frac{120\mathrm{FDR}}h\le
+660-20(1-2/S)\sum_i t_i+
+\sum_{ij}\mathbb E[W^t_{ij}(b_i,b_j)]/h+
+20\sum_i e_i(t_i)-120J.\tag{2}</div>
+<p>对任意一组角度和水平，只需找到一个满足比较的 <span data-tex="inline">t</span>。特别接近重合时还有另一条逐点界</p>
+<div data-tex="display">120H\le\sum_{ij} W(b_i,b_j),</div>
+<p>其中 <span data-tex="inline">W</span> 为程序的对称 <span data-tex="inline">6\times6</span> 整数矩阵。对全部有序箱型直接核实。为免出现 <span data-tex="inline">1/h</span> 巨量，先减去 <span data-tex="inline">W_{u6}+W_{6v}</span>，使末行末列为零。由于 <span data-tex="inline">W_{66}=0</span>，减去的项在三条边上除以 <span data-tex="inline">h</span> 的期望总和为 <span data-tex="inline">6\sum_{u=1}^5 W_{u6}=810</span>。</p>
+<h2 id="s2">2. 一对真零共同通过的损失</h2>
+<p>仅用最短边 12，定义</p>
+<div data-tex="display">D=\{b_1,b_2\le3,b_3=6\},\quad E=\{b_1=4,b_2\in\{3,4\},b_3=6\},
+\quad A=\{\text{两个备择都}\le4h\}.</div>
+<p><span data-tex="inline">D,E</span> 互不相交，也与前述孤立区域不交。在 <span data-tex="inline">D\cap A</span> 上第 4 秩通过，实际 FDP 为 <span data-tex="inline">1/2</span>，<span data-tex="inline">H\ge2/3</span>，损失至少 <span data-tex="inline">1/6</span>。在 <span data-tex="inline">E\cap A^c</span> 上没有真零被拒，<span data-tex="inline">H=1/2</span>，损失为 <span data-tex="inline">1/2</span>。</p>
+<p>以相同回归残差耦合 <span data-tex="inline">P_1^-=3hU</span> 和 <span data-tex="inline">P_1^+=(3+U)h</span>。只要第一套满足 <span data-tex="inline">D</span>、第二套满足 <span data-tex="inline">E</span>，且 <span data-tex="inline">A</span> 未由假变真，就有一项上述损失。两套的条件段长为 <span data-tex="inline">3h,h</span>，与损失相乘都至少给出 <span data-tex="inline">h/2</span>。记两个备择在该耦合中各自通过 <span data-tex="inline">4h</span> 的切换概率上界为 <span data-tex="inline">g,g'</span>，交集使用并集下界，得额外损失除以 <span data-tex="inline">h</span> 至少为</p>
+<div data-tex="display">\tfrac12\left[\Pr(D)/(3h)+\Pr(E)/h-1-g-g'\right]_+.</div>
+<p>记 <span data-tex="inline">C_{rs}^{ij}=\Pr(b_i\le r,b_j\le s)/h</span>、<span data-tex="inline">m_{rs}^{ij}=\Pr(b_i=r,b_j=s)/h</span>。分别扣除 <span data-tex="inline">b_3\le5</span> 的部分，保留下界</p>
+<div data-tex="display">J=\tfrac12\left[C_{33}^{12}/3 +m_{43}^{12}+m_{44}^{12}
+                 -C_{45}^{13}+2C_{35}^{13}/3-1-g-g'\right]_+.\tag{3}</div>
+<p>程序第 192、193 列（自 0 起）分别是 <span data-tex="inline">-20C_{33}-60(m_{43}+m_{44})</span> 与 <span data-tex="inline">60C_{45}-40C_{35}</span> 的上界。</p>
+<h2 id="s3">3. 缩放角与 Mills 比</h2>
+<p>全部角度用弧度乘 <span data-tex="inline">z</span>。置 <span data-tex="inline">\delta=z^{-2}</span>，<span data-tex="inline">z_i=-\Phi^{-1}(ih)</span>，<span data-tex="inline">u_i=z(z-z_i)</span>、<span data-tex="inline">a_i=z_i/z</span>、<span data-tex="inline">m_i=\lambda(z_i)/z</span>，<span data-tex="inline">\lambda(x)=\phi(x)/\bar\Phi(x)</span>。这里 <span data-tex="inline">u_i,m_i</span> 是本节的分位数量，不是前文的相关平方或二元箱概率。</p>
+<p>对积分 <span data-tex="inline">I_j(x)=\int_0^\infty t^j e^{-xt-t^2/2}dt</span> 分部积分得</p>
+<div data-tex="display">\lambda(x)=1/I_0(x)=x+I_1(x)/I_0(x),\qquad
+I_j(x)/I_{j-1}(x)=j/(x+I_{j+1}(x)/I_j(x)).</div>
+<p>截断正项连分式即得 <span data-tex="inline">x+x/(x^2+2)\le\lambda(x)\le x+1/x</span>。又 <span data-tex="inline">\lambda'=\lambda(\lambda-x)&gt;0</span>。</p>
+<p>对 <span data-tex="inline">\delta\in[d,D]\subset[0,0.01]</span>，分位数包围与<a href="../../research/round2/tail/scaled.md">四维尾部</a>相同，此处写出完整公式。令 <span data-tex="inline">w=\log i</span>。由 <span data-tex="inline">w=\int_{z_i}^z\lambda(y)dy</span> 得 <span data-tex="inline">a_i\ge a_0=\sqrt{1-2Dw}&gt;0.98</span>，从而</p>
+<div data-tex="display">\ell=w/(1+D)\le u_i\le U=w/a_0.</div>
+<p>在积分区间内 <span data-tex="inline">y&gt;9</span>，<span data-tex="inline">y/(y^2+2)</span> 递减。将 <span data-tex="inline">\lambda(y)-y</span> 的上下界积分得</p>
+<div data-tex="display">w=u_i(1-\delta u_i/2+\delta c_i),\qquad
+1/(1+2D)\le c_i\le1/a_0.</div>
+<p>程序核实 <span data-tex="inline">U/2&lt;1/(1+2D)</span>，因此可重复四次</p>
+<div data-tex="display">\ell\gets w/[1+D(1/a_0-\ell/2)],\qquad
+U\gets w/[1+d(1/(1+2D)-U/2)].</div>
+<p>令 <span data-tex="inline">b=1-DU,B=1-d\ell</span>，则 <span data-tex="inline">a_i\in[b,B]</span>。为精确包围 <span data-tex="inline">m_i</span>，连分式中先以 <span data-tex="inline">[b,B+5D/b]</span> 包住从第 5 个分子开始的归一化分母，再从 <span data-tex="inline">j=4,3,2,1</span> 依次以 <span data-tex="inline">[r,R]\gets[b+jd/R,B+jD/r]</span> 递推。最终 <span data-tex="inline">r\le m_i\le R</span>。</p>
+<p>若某备择反向与真零的缩放夹角为 <span data-tex="inline">x</span>，原余切因子在锐角时至多 <span data-tex="inline">z/x</span>，钝角或直角时不利切换概率为 0。设两次耦合取 <span data-tex="inline">P^-&lt;P^+\le ih</span>，由 <span data-tex="inline">\lambda</span> 的单调性</p>
+<div data-tex="display">z(\Phi^{-1}(P^+)-\Phi^{-1}(P^-))\le\log(P^+/P^-)/m_i.</div>
+<p>所以三个切换概率上界均可取 <span data-tex="inline">\operatorname{erf}(w/(\sqrt8\, r x))</span>，<span data-tex="inline">x=0</span> 取 1。依次对第 1 至 2 箱、第 2 至 3 箱、第 1–3 至 4 箱，<span data-tex="inline">r</span> 取 <span data-tex="inline">m_2,m_3,m_4</span> 的下界，<span data-tex="inline">w=\mathbb E\log(P^+/P^-)</span> 依次为 <span data-tex="inline">2\log2,3\log3-4\log2,4\log(4/3)</span>。</p>
+<h2 id="s4">4. 二元概率表</h2>
+<p>对一条真零边，令 <span data-tex="inline">x=z\arccos\rho</span>，<span data-tex="inline">T=\tan(x\sqrt\delta/2)/(\sqrt\delta/2)</span>，在 <span data-tex="inline">\delta=0</span> 用 <span data-tex="inline">T=x</span>。按 <a href="https://doi.org/10.1093/biomet/41.3-4.351">Plackett 公式</a> 对高斯二元下尾求导，半角公式给出</p>
+<div data-tex="display">-C'_{ij}(x)=\sqrt{ijm_i m_j/(2\pi)}
+ \exp\left(-\frac{(a_i+a_j)^2T^2}{32}-\frac{(u_j-u_i)^2}{2T^2}\right).</div>
+<p>具体地，求导后密度中的正弦因子消去，剩下的指数是 <span data-tex="inline">-(z_i+z_j)^2/[4(1+\rho)]-(z_i-z_j)^2/[4(1-\rho)]</span>。提出 <span data-tex="inline">-(z_i^2+z_j^2)/4</span>，用 <span data-tex="inline">\phi(z_i)=ihzm_i</span> 即得上式。</p>
+<p><strong>从右端回积。</strong> 对 <span data-tex="inline">x=12</span>，两真零同时不超过 <span data-tex="inline">5h</span> 要求对应标准化和落入 <span data-tex="inline">z_5/\cos(6/z)</span> 以上的正态尾。由 <span data-tex="inline">\lambda(y)\ge y</span> 及 <span data-tex="inline">\tan v\ge v</span>，</p>
+<div data-tex="display">0\le C_{ij}(12)\le5\exp[-z_5^2\tan^2(6/z)/2]
+\le5\exp[-18(0.98)^2]&lt;2\cdot10^{-7}.</div>
+<p>在 <span data-tex="inline">[0,12]</span> 反向累加正导数质量。步长 <span data-tex="inline">s=8/(3N)</span>，<span data-tex="inline">N=4096</span>。<span data-tex="inline">T</span> 随 <span data-tex="inline">\delta</span> 非减，在每个中点按两端值和第 3 节的各系数区间得到正质量的上下界。固定实际参数时，上式关于 <span data-tex="inline">x</span> 单峰，因为 <span data-tex="inline">-aT^2-b/T^2</span> 的导数至多变号一次。于是从网格点 <span data-tex="inline">x</span> 到 12 的总变差至多为该段函数上确界的两倍。中点法误差至多为半步长乘总变差，故至多为</p>
+<div data-tex="display">s\,\sqrt{ijm_i m_j/(2\pi)}\exp[-(a_i+a_j)^2x^2/32].</div>
+<p>这里用了 <span data-tex="inline">T\ge x</span>。程序按上界计算此项。对 <span data-tex="inline">[0,8]</span> 的 <span data-tex="inline">N</span> 个闭格，由左端上界、右端下界包住每格的 <span data-tex="inline">C_{ij}</span>。末格延伸到无穷，取下界 0。只在实际可行的角度使用概率解释。</p>
+<h2 id="s5">5. 整数分枝与复核</h2>
+<p>将 <span data-tex="inline">\delta</span> 以十万分之一为单位，按 <span data-tex="inline">[0,420]</span> 步长 30、<span data-tex="inline">[420,700]</span> 步长 20、<span data-tex="inline">[700,1000]</span> 步长 10 分成 58 段，涵盖所有 <span data-tex="inline">z\ge10</span>。三角函数、分位数包围、积分用 100 位 Arb。对 <span data-tex="inline">C_{ij}</span> 和切换概率乘 <span data-tex="inline">S=10^7</span>，下界向下取整、上界向上取整。对每个权重矩阵先作混合差分再与 <span data-tex="inline">C_{ij}</span> 作有符号线性组合，负系数取下界，正系数取上界。所有整数运算都远小于 <span data-tex="inline">2^{63}</span>，例如权重绝对值至多 500，混合差分至多 2000，25 项各乘至多 <span data-tex="inline">5S</span>，三条边合计至多 <span data-tex="inline">7.5\times10^{12}</span>。</p>
+<p>真零三边的缩放长度按 <span data-tex="inline">x_{12}\le x_{23}\le x_{13}</span> 排序，以三个格号区间的乘积为盒。违反排序或三角不等式的盒直接剔除。无界末格的上端格号写成 <span data-tex="inline">N</span>，所有下端格号都严格小于 <span data-tex="inline">N</span>，故不会因此错误剔除。按最长区间二分，预先用二叉树记录每一列的最大值。</p>
+<p>对每个备择的反方向，枚举最近真零 <span data-tex="inline">i</span> 和最近距离所在小段 <span data-tex="inline">[l,u]</span>。若边 <span data-tex="inline">ij</span> 的区间下界为 <span data-tex="inline">x_{ij}^-</span>，则对真零 <span data-tex="inline">j</span> 的距离至少为 <span data-tex="inline">\max(l,x_{ij}^--u)</span>。两备择可交换，故只需六种最近真零组合。只枚举 <span data-tex="inline">[0,4]</span> 即可，最末段的右端点为 4，而所有 <span data-tex="inline">x_{ij}^-\le8</span>，此时所得距离下界至多为 4，也覆盖最近距离大于 4 的情形。若切换界过松，先二分备择最近距离段，再二分真零盒。每个通过的盒满足 (2) 右侧或额外重合界至多 <span data-tex="inline">600-0.12=599.88</span>。若最细盒仍不能判定，则抛出错误。</p>
+<p>在安装 numpy、python-flint 和支持 C++17 的 g++ 后，于本目录执行 <code>python tail.py</code>。程序在临时目录编译并用两个进程复算。见<a href="../next/five/tail.txt">完整日志</a>，共 121566 个待检真零盒、26473574 个备择方向盒，计入曾进一步细分的父盒。所有水平段均通过。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

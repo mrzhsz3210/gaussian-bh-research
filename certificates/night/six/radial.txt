@@ -1,0 +1,26 @@
+mesh 1 4 1 5 pad 6008
+mesh 4 20 2 5 pad 888
+mesh 20 80 5 2 pad 1124
+mesh 80 2400 10 1 pad 1180
+T 240 PASS
+T 220 PASS
+T 200 PASS
+T 180 PASS
+T 160 PASS
+T 140 PASS
+T 120 PASS
+T 100 PASS
+T 80 PASS
+T 60 PASS
+T 40 PASS
+T 20 PASS
+T 0 PASS
+PASS all 121 panels x 561 pairs, sum <= 1882000
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 1
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 5
+PASS sorted vertices 3729 permutations 24
+PASS asymmetric rows 4
+PASS excluded 37 largest upper margin -26400 / 300000000
+remaining 846 [  5   0  40 320 481]

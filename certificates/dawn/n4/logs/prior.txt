@@ -1,0 +1,10 @@
+replay duo gates.py
+PASS regenerated duo\gates.txt 66 lines
+replay trio costs.py
+PASS regenerated trio\costs.txt 76 lines
+replay duoplus check.py
+PASS duoplus center 1512664784295149/30198988800000000
+replay trio verify_trio.py
+PASS trio center 377684062848017/7549747200000000
+replay regular audit.py
+PASS regular center 589889597509/11796480000000

@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>四维中一项、两项真零的界及三项真零重合的等号 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#four">四维精确值与等号</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">一项真零</a><a class="subitem" href="#s2">两项真零</a><a class="subitem" href="#s3">三项真零完全重合</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　四维精确值与等号</span><a href="../dawn/audit/fewer.md">Markdown ↗</a></div><div class="source-path">dawn/audit/fewer.md</div></div><section lang="zh-CN" data-source="dawn/audit/fewer.md"><h1>四维中一项、两项真零的界及三项真零重合的等号</h1>
+<p>设 <span data-tex="inline">0&lt;q&lt;1</span>，<span data-tex="inline">h=q/4</span>，BH 临界值为 <span data-tex="inline">h,2h,3h,4h</span>，总拒绝数为 <span data-tex="inline">R</span>。真零 <span data-tex="inline">P_i=\Phi(X_i)</span>，其中 <span data-tex="inline">X_i</span> 为联合标准高斯坐标，允许相关阵奇异。记真零的箱号为 <span data-tex="inline">B_i=\min\{\ell:P_i\le\ell h,\ 1\le\ell\le4\}</span>，空集时定为 5。各真零落入每个前四箱的概率均为 <span data-tex="inline">h</span>。以下上界对备择的联合分布完全不设限制。讨论可达性时，备择为联合标准高斯坐标的非降 Borel 函数。</p>
+<h2 id="s1">一项真零</h2>
+<p>真零在第 <span data-tex="inline">i\le4</span> 箱被拒时 <span data-tex="inline">R\ge i</span>，故该箱上的 FDP 至多为 <span data-tex="inline">1/i</span>。第五箱的 FDP 恒为零。因此</p>
+<div data-tex="display">f_{1,4}(q)=h(1+1/2+1/3+1/4)=25q/48 .</div>
+<p>等号由下例实现。令真零为 <span data-tex="inline">U=\Phi(X)</span>，三个备择为 <span data-tex="inline">A_j=\mathbf 1\{U\le jh\}</span>，<span data-tex="inline">j=1,2,3</span>，均为 <span data-tex="inline">-X</span> 的非降函数。给定 <span data-tex="inline">B_1=i\le4</span>，恰有 <span data-tex="inline">i-1</span> 个备择为零，其余为 1，故 <span data-tex="inline">R=i</span> 且真零被拒。一般而言，取等的充要条件为在每个前四箱 <span data-tex="inline">i</span> 上几乎必然 <span data-tex="inline">R=i</span>。</p>
+<h2 id="s2">两项真零</h2>
+<p>对 <span data-tex="inline">0&lt;q\le \Phi(-1)</span> 有</p>
+<div data-tex="display">f_{2,4}(q)\le \frac{11q}{12}+\frac{5q^2}{96}.</div>
+<p>特别地，<span data-tex="inline">q\le 1/20</span> 时右边至多为 <span data-tex="inline">(353/384)q</span>，<span data-tex="inline">q\le 1/10</span> 时至多为 <span data-tex="inline">(59/64)q</span>，都严格小于 <span data-tex="inline">(15/16)q</span>。</p>
+<p>给定两箱号 <span data-tex="inline">i,j</span>，令 <span data-tex="inline">d_1=\min(i,j), d_2=\max(i,j)</span>。若有 <span data-tex="inline">r\ge1</span> 项真零被拒，则 <span data-tex="inline">r\le R\le r+2</span> 且 <span data-tex="inline">d_r\le R</span>。故逐点 FDP 上界为</p>
+<div data-tex="display">H_{ij}=\max\big(\{0\}\cup\{r/\ell: r=1,2,\ r\le\ell\le r+2,\ d_r\le\ell\}\big).</div>
+<p>取 <span data-tex="inline">b=(6,3,2,0,0)</span>，<span data-tex="inline">W_{ij}=6H_{ij}-b_i-b_j</span>，逐格得到</p>
+<div data-tex="display">6H=\begin{pmatrix}
+6&amp;6&amp;6&amp;6&amp;6\\6&amp;6&amp;4&amp;3&amp;3\\6&amp;4&amp;4&amp;3&amp;2\\6&amp;3&amp;3&amp;3&amp;0\\6&amp;3&amp;2&amp;0&amp;0
+\end{pmatrix},\qquad
+W=\begin{pmatrix}
+-6&amp;-3&amp;-2&amp;0&amp;0\\-3&amp;0&amp;-1&amp;0&amp;0\\-2&amp;-1&amp;0&amp;1&amp;0\\0&amp;0&amp;1&amp;3&amp;0\\0&amp;0&amp;0&amp;0&amp;0
+\end{pmatrix}.</div>
+<p>写 <span data-tex="inline">p_{ij}=\Pr(B_1=i,B_2=j)</span>，<span data-tex="inline">\rho=\operatorname{corr}(X_1,X_2)</span>。由对称性</p>
+<div data-tex="display">6\,\mathrm{FDR}\le22h+\mathbb E W_{B_1 B_2}
+ \le22h-6p_{11}+2p_{34}+3p_{44}.</div>
+<p><strong>非负相关。</strong> 事实上只需 <span data-tex="inline">q\le 1/2</span>。令 <span data-tex="inline">J(u)</span> 为两项 <span data-tex="inline">P</span> 值同时落在 <span data-tex="inline">(u,u+h]</span> 内的概率，<span data-tex="inline">0\le u\le 1/2-h</span>。它随 <span data-tex="inline">u</span> 非增。为证此，设 <span data-tex="inline">0\le \rho&lt;1</span>，<span data-tex="inline">a=\Phi^{-1}(u)</span>，<span data-tex="inline">b'=\Phi^{-1}(u+h)</span>，<span data-tex="inline">m=(a+b')/2</span>，<span data-tex="inline">s^2=1-\rho^2</span>。在区间内部，由对称性与变上限积分求导，</p>
+<div data-tex="display">J'(u)=2\big[\Pr\{N(\rho b',s^2)\in[a,b']\}-\Pr\{N(\rho a,s^2)\in[a,b']\}\big]\le0 .</div>
+<p>这是因为同方差正态分布落入固定区间的概率随均值到中点的距离增大而减小，且</p>
+<div data-tex="display">(\rho b'-m)^2-(\rho a-m)^2=\rho(b'-a)(\rho-1)(a+b')\ge0.</div>
+<p>端点由连续性得到，<span data-tex="inline">\rho=1</span> 时 <span data-tex="inline">J\equiv h</span>。于是 <span data-tex="inline">p_{33},p_{44}\le p_{11}</span>。又可写 <span data-tex="inline">X_i=\sqrt\rho Z+\sqrt{1-\rho}Z_i</span>，其中 <span data-tex="inline">Z,Z_1,Z_2</span> 独立标准正态。给定 <span data-tex="inline">Z</span> 后两箱号独立同分布，故由 Cauchy–Schwarz 不等式 <span data-tex="inline">p_{34}\le\sqrt{p_{33}p_{44}}\le p_{11}</span>。从而 <span data-tex="inline">6\,\mathrm{FDR}\le22h-p_{11}\le22h</span>。</p>
+<p><strong>负相关。</strong> <span data-tex="inline">\rho=-1</span> 时 <span data-tex="inline">p_{34}=p_{44}=0</span>。其余情形，给定 <span data-tex="inline">X_1=x\le-1</span> 后，<span data-tex="inline">X_2</span> 的均值 <span data-tex="inline">\rho x\ge0</span>，标准差 <span data-tex="inline">s\le1</span>。对 <span data-tex="inline">y\le-1</span> 有</p>
+<div data-tex="display">s^{-1}\phi((y-\rho x)/s)\le s^{-1}\phi(y/s)\le\phi(y),</div>
+<p>最后一步由 <span data-tex="inline">d\log(s^{-1}\phi(y/s))/ds=(y^2-s^2)/s^3\ge0</span>。前四箱均在该左尾区域，故 <span data-tex="inline">p_{34},p_{44}\le h^2</span>，进而 <span data-tex="inline">6\,\mathrm{FDR}\le22h+5h^2</span>，得证。</p>
+<h2 id="s3">三项真零完全重合</h2>
+<p>设四个 <span data-tex="inline">P</span> 值为 <span data-tex="inline">U,U,U,A</span>，<span data-tex="inline">U=\Phi(X)</span>，<span data-tex="inline">D=\{A\le q\}</span>。<span data-tex="inline">U\le3h</span> 时必有三项真零被拒，<span data-tex="inline">D</span> 发生会使 FDP 从 1 降到 <span data-tex="inline">3/4</span>。<span data-tex="inline">3h&lt;U\le4h</span> 时只有在 <span data-tex="inline">D</span> 发生时才有真零被拒，此时 FDP 为 <span data-tex="inline">3/4</span>。于是</p>
+<div data-tex="display">\mathrm{FDR}=\frac{15q}{16}
+ -\frac14\Pr(U\le3h,D)
+ -\frac34\Pr(3h&lt;U\le4h,D^c).</div>
+<p>取等当且仅当上式两个损失概率均为零。</p>
+<p>进一步，设 <span data-tex="inline">A=a(Y)</span>，其中 <span data-tex="inline">a</span> 非降，<span data-tex="inline">(X,Y)</span> 为联合标准高斯。取等当且仅当 <span data-tex="inline">Y=-X</span> 且 <span data-tex="inline">\Pr(D)=1-3h</span>，即 <span data-tex="inline">D=\{U&gt;3h\}</span> 几乎处处成立。事实上 <span data-tex="inline">D</span> 必为一条下半直线事件，两个零损失条件排除其概率为 0 或 1。若 <span data-tex="inline">|\operatorname{corr}(X,Y)|&lt;1</span>，联合密度处处正，第一项损失必正。若 <span data-tex="inline">Y=X</span>，下半直线也与 <span data-tex="inline">U\le3h</span> 有正概率相交。剩下 <span data-tex="inline">Y=-X</span> 时 <span data-tex="inline">D</span> 为 <span data-tex="inline">U</span> 的上半区间，两个条件恰好将其左端点固定为 <span data-tex="inline">3h</span>。</p>
+<p>例如可取 <span data-tex="inline">A=\mathbf1\{U\le3h\}</span>。在 <span data-tex="inline">0&lt;q\le1/10</span> 时还可取严格正均值位移</p>
+<div data-tex="display">A=\Phi(Y-\mu),\quad Y=-X,\qquad \mu=-\Phi^{-1}(3h)-\Phi^{-1}(q)&gt;0.</div>
+<p>若要求正定，以上奇异例可将每个潜变量 <span data-tex="inline">T</span> 替换为 <span data-tex="inline">\sqrt{1-\epsilon}\,T+\sqrt\epsilon\,E_T</span>，不同坐标分别加入独立标准正态噪声。随 <span data-tex="inline">\epsilon\downarrow0</span>，示例中所有秩比较几乎必然最终稳定，故 FDR 收敛到所给等号值。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#four">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

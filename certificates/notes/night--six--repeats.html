@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>用轴投影改进六维近距离分组的首项界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#small">六维的极限与聚类</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　路径上界</a><a class="subitem" href="#s2">2　对副本增益的上界</a><a class="subitem" href="#s3">3　对所有距离格同时取上界</a><a class="subitem" href="#s4">4　验收</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的极限与聚类</span><a href="../night/six/repeats.md">Markdown ↗</a></div><div class="source-path">night/six/repeats.md</div></div><section lang="zh-CN" data-source="night/six/repeats.md"><h1>用轴投影改进六维近距离分组的首项界</h1>
+<p><strong>范围。</strong> 仍取四个真零和两个有效备择在同一极值簇。沿用<a href="night--six--proof.html">轴投影证明</a>的模型、符号及表格。这里允许真零距离为零。通过两个和三个副本的辅助积分，把部分混合距离情形化为至多三个锚点的几何比较。</p>
+<h2 id="s1">1　路径上界</h2>
+<p>记 <span data-tex="inline">J_i^{(m)}</span> 为仅保留真零 <span data-tex="inline">i</span>、将这个真零复制成 <span data-tex="inline">m</span> 份、保留两个原备择及原检验网格时的积分。令 <span data-tex="inline">R_i^{(m)}=\mathbb E J_i^{(m)}-m</span>。这里的复制只用于不等式中的比较项。令 <span data-tex="inline">g</span> 表示一对的系数期望函数，系数字典采用下述两份前期工作。</p>
+<ul>
+<li>任取配对 <span data-tex="inline">i,j</span>，余下两点记为 <span data-tex="inline">k,l</span>。使用<a href="advance--critical--mixed.html">混合双副本证书</a>中 <span data-tex="inline">\mu=1</span> 的一行，记五个外部对和一个内部对的期望系数和为 <span data-tex="inline">H_2</span>。由其中式 (1)，</li>
+</ul>
+<div data-tex="display">\mathbb E I-6\le -\frac13+H_2+
+ \frac12\sum_{e\in\{i,j\}}\left(R_e^{(2)}+G_k+G_l\right).</div>
+<ul>
+<li>任取点 <span data-tex="inline">j</span> 作为单项，余下三点作为内部三角形。使用<a href="advance--critical--triple.html">三副本证书</a>中第二条路径不等式，记对应期望系数和为 <span data-tex="inline">H_3</span>，有</li>
+</ul>
+<div data-tex="display">\mathbb E I-6\le\frac32+H_3+
+ \frac13\sum_{e\ne j}\left(R_e^{(3)}+G_j\right).</div>
+<p><a href="../night/six/repeats.py">核验程序</a>分别复查 21157 与 14301 个有理顶点。每对的期望上界均使用原距离格的两个端点，无穷处用零。下文对每个括号中的和单独求上界，分别取最大值仍为合法放宽。</p>
+<h2 id="s2">2　对副本增益的上界</h2>
+<p>以副本方向为锚点。第 <span data-tex="inline">m+1,m+2</span> 秩切换点分别为 <span data-tex="inline">Y_\ell=c_{m+1,\ell}W_\ell</span> 和 <span data-tex="inline">X_\ell=c_{m+2,\ell}W_\ell</span>。令 <span data-tex="inline">v=\max(X_1,X_2),w=\min(v,Y_1,Y_2)</span>。则</p>
+<div data-tex="display">R_i^{(m)}=m\mathbb E\big[\phi_{m,m+1}(w)+\phi_{m+1,m+2}(v)\big].</div>
+<p>两个单项上界 <span data-tex="inline">G</span> 仍按<a href="night--six--proof.html">轴投影证明</a>计算。对所有 <span data-tex="inline">m=1,2,3</span> 还取<a href="advance--critical--mixed.html">前期混合副本证明</a>第二节的分段函数上界，网格末端延至 6。对 <span data-tex="inline">m=2,3</span> 又取以下两个上界的最小值。</p>
+<ol>
+<li>投影引理中的最大最小操作没有改变，得到</li>
+</ol>
+<div data-tex="display">R_i^{(m)}\le mF_{m,m+1}(\sigma_{22})+mF_{m+1,m+2}(\sigma_{11}).</div>
+<ol start="2">
+<li>由于 <span data-tex="inline">c_{m+2,\ell}\le c_{m+1,\ell}\le c_{3,\ell}</span>，有 <span data-tex="inline">w\le c_{3,\ell}W_\ell</span>，以及 <span data-tex="inline">v\le\max_\ell(c_{3,\ell}W_\ell)</span>。令 <span data-tex="inline">u_\ell</span> 为共用的 <span data-tex="inline">\log c_{3,\ell}</span> 所在类别的上端点，取</li>
+</ol>
+<div data-tex="display">A_\ell=\frac{m}{m+1}D(s_\ell,u_\ell-\log m),\qquad
+ B_\ell=\frac{m}{m+2}D(s_\ell,u_\ell-\log(m+1)).</div>
+<p>上端点为无穷时 <span data-tex="inline">D=1</span>。由 <span data-tex="inline">\phi_{L,L+1}(x)\le \min(1,x/L)/(L+1)</span>，以及最大值不超过非负数的和，可得</p>
+<div data-tex="display">R_i^{(m)}\le\min(A_1,A_2)+\min\{m/(m+2),B_1+B_2\}.</div>
+<h2 id="s3">3　对所有距离格同时取上界</h2>
+<p><a href="../night/six/front.cpp">几何程序</a>与<a href="../night/six/project.cpp">间距证明</a>共用<a href="../night/six/geometry.hpp">轴投影网格</a>。单位仍为 <span data-tex="inline">1/20</span>，轴向分面、轴向坐标和离轴坐标均用宽度 2。外部截断改为 80，即实际距离 4。此数只用于控制矩形外的自由项，真零对的间距下界仍使用旧格的各自下端点</p>
+<div data-tex="display">b=(0,6,12,20,30,44,55,70,90).</div>
+<p>对给定的 <span data-tex="inline">T</span> 分面和备择类别对，各自生成副本候选格和单项候选格。每一类内部可按同一轴向位置、离轴上端更大、分值不低的原则删去受支配格。自由项的分值来自第二节第一条的外部估计，在 <span data-tex="inline">T\ge240</span> 的末面板还需与两端距离均至少 120 的中间区间比较。单项自由格同<a href="night--six--proof.html">间距证明</a>第五节。</p>
+<p>对 <span data-tex="inline">m=3</span>，枚举一个副本格 <span data-tex="inline">V</span> 和一个单项格 <span data-tex="inline">X</span>，用两格在轴向差与离轴和上的上界确定可能的最大距离格。若两格分属末面板不同侧或含有自由项，该上界不作限制。得到 <span data-tex="inline">U_3(a)</span> 控制 <span data-tex="inline">R_e^{(3)}+G_j</span>，其中 <span data-tex="inline">d_{ej}\ge b_a/20</span>。</p>
+<p>对 <span data-tex="inline">m=2</span>，枚举一个副本格 <span data-tex="inline">V</span> 和两个单项格 <span data-tex="inline">X,Y</span>，两个单项按分值降序选取，允许同格。记三条边为 <span data-tex="inline">VX,VY,XY</span>，对应下端格号为 <span data-tex="inline">a,b,c</span>。目标是求出 <span data-tex="inline">U_2(a,b,c)</span>，它控制所有满足这三条下界的 <span data-tex="inline">R_e^{(2)}+G_k+G_l</span>。该表对前两坐标对称，存储时将它们按大小排序。</p>
+<p>从三个各自可行的最大格号开始，用<a href="night--six--proof.html">间距证明</a>第五节的三点离轴平方和必要条件检查。若通过，对所有逐坐标更小的格号同时更新最大值。若不通过，每个仍可能通过的子格号组合都必须降低至少一项当下严格为正的离轴距离平方下界，故只需分别将该类坐标减一后递归。已存最大值沿三轴非增。如果当前分值不超过所考察最大格号处的已存值，则所有后续更小格号都不需要更新。当只有一条边的最大格号已知时，其余取最大编号 8，仍可按此原则提前截断。枚举中的后续分值上界来自单项和副本各自按分值降序排列。</p>
+<h2 id="s4">4　验收</h2>
+<p><a href="../night/six/repeats.py">核验程序</a>从球算术重建表，重新编译几何程序，检查三个副本的 9 项和两个副本的 729 项全覆盖。每一项和每对的期望系数均以 <span data-tex="inline">10^{-6}</span> 计。将第一节两式乘 <span data-tex="inline">6\cdot10^6</span>，右边均为整数，只接受严格小于零的比较。</p>
+<p><a href="../night/six/repeats.txt">运行日志</a>以<a href="../advance/critical/open.csv">原始未排除表</a>的 2852 类为输入。按不重复计数，最短距离格号至少 6 的 63 类由<a href="night--six--proof.html">间距证明</a>排除，另有 429 类由双副本界排除，9 类由三副本界排除。上述 438 类的最大误差上界为 <span data-tex="inline">-3686/6000000</span>。其余 2351 类列于<a href="../night/six/remaining.csv">结果表</a>。格号沿用<a href="advance--critical--scan.html">旧表说明</a>，这里只保留六对格号。旧格彼此大小不同，也有端点重叠。剩余类数不能解释为概率或可行反例数。</p>
+<p>本目录下先复跑 <code>py -3.11 -B -u verify.py</code> 核验间距结论，再运行 <code>py -3.11 -B -u repeats.py</code>。后者重新计算全部副本表并与已存 CSV 逐行比较，无需试算时的缓存。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#small">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

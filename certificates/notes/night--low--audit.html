@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>小水平证明的第二套检查 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　逐个保留四个真零的编号</a><a class="subitem" href="#s2">2　直接积分抽查</a><a class="subitem" href="#s3">3　复验与重新找系数</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../night/low/audit.md">Markdown ↗</a></div><div class="source-path">night/low/audit.md</div></div><section lang="zh-CN" data-source="night/low/audit.md"><h1>小水平证明的第二套检查</h1>
+<p><a href="../night/low/prove.py">主验证</a>从 315 份整数表生成价格并对连续参数做区间核算。这里补充两条实现不同的检查路径，用来发现程序错误。两条都由本次研究编写，并未经外部同行评审。</p>
+<h2 id="s1">1　逐个保留四个真零的编号</h2>
+<p><a href="../night/low/labelled.py">重算程序</a>不导入主程序的分组、抽取、计价或积分模块。它单独写明八个分支的距离范围与各门槛段。对每张表，在五个带编号的箱号上取六进制笛卡尔积。将五项排序，在满足第 <span data-tex="inline">r</span> 项箱号小于 <span data-tex="inline">r</span> 的秩中取最大者，若集合为空则取 0。直接数前四个带编号项中有多少个通过此秩门槛。包括无拒绝、只有备择被拒和全部并列。</p>
+<p>重算状态索引时枚举实际带编号数据，分别删除一个锚点，再按组排序并合并重复的行。对相同组中每一个位置执行箱号加一后重新排序，另对门槛指示逐项减一，重建全部允许移动与最大下降幅度。价格转换用矩阵乘法。若 <span data-tex="inline">A</span> 是五阶单位矩阵减下副对角线全 1 的矩阵，<span data-tex="inline">B</span> 是去掉 <span data-tex="inline">A</span> 第一行得到的矩阵，则对一个有向真零对或门槛列，正相关价格为 <span data-tex="inline">A^\mathsf{T}W</span>，负相关价格为 <span data-tex="inline">A^\mathsf{T}(W+B^\mathsf{T}L)</span>。把每项按实际带编号对数乘好，再合并。各中间整数的绝对值都小于 <span data-tex="inline">10^{15}</span>，使用 64 位整数。将得到的每个数字与主程序生成的行比较，最后将常数和分项最大值重新相加。</p>
+<p><a href="../night/low/labelled.txt">记录</a>中 <span data-tex="inline">315\cdot 6^5=2\,449\,440</span> 个状态全部通过，两套程序对 1260 行的每个价格与合计均一致。后一项只检查已有的分项数值如何合并，完整分项最大值由主验证计算。</p>
+<h2 id="s2">2　直接积分抽查</h2>
+<p><a href="../night/low/samples.cpp">采样器</a>在主程序二次插值小段的内部取点，涵盖极限、极小但非零的水平、各段内部及右端，并包含一些超出正相关区域的角度。<a href="../night/low/direct.py">另一种积分</a>独立计算各段水平、角度和条件正态概率。若 <span data-tex="inline">h&gt;0</span>，令 <span data-tex="inline">x=\Phi^{-1}(ih),y=\Phi^{-1}(th)</span>，则归一化矩形值是</p>
+<div data-tex="display">\frac{\phi(x)}{h}\int_0^\infty
+ \exp(xu-u^2/2)\Phi\!\left(\frac{y-\rho(x-u)}{\sqrt{1-\rho^2}}\right)du .</div>
+<p>用 Acb 在 <span data-tex="inline">[0,10]</span> 上积分，复变量被积函数为整函数。变量平移 10 后，由 <span data-tex="inline">x&lt;0</span> 可见剩余尾部最多为 <span data-tex="inline">i e^{-50}</span>。在 <span data-tex="inline">h=0</span> 处则直接用<a href="night--low--order.html">显式极限式</a>。比较时对端点另用概率界 <span data-tex="inline">0\le C\le\min(i,t)</span>。</p>
+<p><a href="../night/low/direct.txt">记录</a>中的 900 点全部落在主程序声称的外包内。浮点中心与另一积分的差的绝对值不超过 <span data-tex="inline">7438/10^{12}</span>。这不能用来推断其余点的误差。对所有点有效的证明仍见<a href="night--low--integral.html">误差验证</a>。</p>
+<h2 id="s3">3　复验与重新找系数</h2>
+<p>在本目录先执行主验证，生成 run/rows.txt 和 run/table.bin。若仅复核带编号的部分，主验证可以用 --summary。另需 NumPy，直接积分使用 python-flint 0.9.0 的 Acb。</p>
+<pre><code class="language-powershell">py -3.11 -B prove.py
+py -3.11 -B labelled.py
+py -3.11 -B direct.py
+</code></pre>
+<p><a href="../night/low/design.py">寻找候选的程序</a>另需 SciPy。它从浮点线性规划的对偶解中取出分数与状态函数，四舍五入后按有向边修正单调性，必要时给常数补上最大欠额。默认尝试全部 315 张表，也可指定标签。候选只会写入 run/design，不改动正式整数表。</p>
+<pre><code class="language-powershell">py -3.11 -B design.py 0T0 0E7 4B8
+</code></pre>
+<p>这里三张样例均实际重新拟合过，得到的整数与本次所用的表一致。求解器版本、限时和训练网格会影响输出。A 和 B 的一部分候选原先以更宽区间训练，之后将 <span data-tex="inline">t\ge50</span> 分出单验。部分尾段用其它水平找候选，再在本段重新验证。即使重拟得到不同的整数，验收也必须从头重新执行主验证。正式上界只依赖附带的整数表和验证程序。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

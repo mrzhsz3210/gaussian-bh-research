@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维三真二假的复制与三段耦合 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1. 逐点上界和复制</a><a class="subitem" href="#s2">2. 耦合三段与切换损失</a><a class="subitem" href="#s3">3. 高斯概率界与一般降维</a><a class="subitem" href="#s4">4. 非正真零的完整证书</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../next/five/k5.md">Markdown ↗</a></div><div class="source-path">next/five/k5.md</div></div><section lang="zh-CN" data-source="next/five/k5.md"><h1>五维三真二假的复制与三段耦合</h1>
+<p>沿用 Lyu 与 Wang 的单侧模型。三个真零为 <span data-tex="inline">P_i=\Phi(X_i)</span>，另两个备择为 <span data-tex="inline">a_j(Y_j)</span>，其中 <span data-tex="inline">a_j</span> 是任意 Borel 非降函数。五个潜变量联合中心高斯、边缘方差为 1，允许退化。记 <span data-tex="inline">h=q/5</span>。本文证明</p>
+<div data-tex="display">\boxed{\ \rho_{12},\rho_{13},\rho_{23}\le0,\quad 0&lt;q\le0.11
+\quad\Longrightarrow\quad \mathrm{FDR}\le\frac{24943}{25000}q&lt;q.\ }</div>
+<p>备择与其他变量的相关系数符号不受限制。独立全零达到 <span data-tex="inline">q</span>，所以这类混合模型不可能超过全局零上确界。第 1–3 节的复制和损失不等式对所有相关矩阵成立。有限校验见 <a href="../next/five/k5.py">k5.py</a> 和<a href="../next/five/k5.txt">运行记录</a>。</p>
+<h2 id="s1">1. 逐点上界和复制</h2>
+<p>令真零箱号 <span data-tex="inline">b_i</span> 为使 <span data-tex="inline">P_i\le b_i h</span> 的最小正整数，超过 <span data-tex="inline">5h</span> 统一取 6。对真零子集的箱号向量 <span data-tex="inline">b</span>，记</p>
+<div data-tex="display">H(b)=\max\bigl(\{0\}\cup\{j/(j+m):m=0,1,2,\ b_{(j)}\le j+m\}\bigr).</div>
+<p>拒绝 <span data-tex="inline">j</span> 个真零和 <span data-tex="inline">m</span> 个备择时第 <span data-tex="inline">j</span> 小真零必须通过 <span data-tex="inline">(j+m)h</span>，因此 <span data-tex="inline">L=H(b)-\mathrm{FDP}\ge0</span>。</p>
+<p><strong>复制界。</strong> 取两种重数 <span data-tex="inline">(3,1,1)</span> 与 <span data-tex="inline">(2,2,1)</span>，等权平均其全部排列。每个排列都给出一个合法全零模型。记它们的越界指标平均为 <span data-tex="inline">J</span>。精确枚举 56 个排序三元组，得到</p>
+<div data-tex="display">H(b)\le J(b)+\tfrac16\mathbf1\{b_{(1)}=3,\ b_{(2)}\ge5,\ b_{(3)}=6\}.</div>
+<p>两个有缺口的排序箱型恰好是 356 和 366，缺口均等于 <span data-tex="inline">1/6</span>。</p>
+<p>还可将 <span data-tex="inline">H</span> 分解成一元项和二元上界。对无序箱对设置</p>
+<div data-tex="display">T_{34}=1/6,\quad T_{44}=1/2,\quad T_{45}=1/10,\quad T_{55}=2/5,</div>
+<p>其余为零。同一枚举验证</p>
+<div data-tex="display">H(b)\le\sum_i H(b_i)+\sum_{i&lt;j}T_{b_i b_j}.\tag{1}</div>
+<p>一元 <span data-tex="inline">H(b_i)</span> 在第 1、2、3 箱分别为 <span data-tex="inline">1,1/2,1/3</span>，其余为 0。故第一项的期望为 <span data-tex="inline">11h/2</span>。</p>
+<h2 id="s2">2. 耦合三段与切换损失</h2>
+<p>对每个真零 <span data-tex="inline">i</span>，令其他两个真零为 <span data-tex="inline">j,k</span>。称 <span data-tex="inline">C_i=\{b_j,b_k\ge5,\ \max(b_j,b_k)=6\}</span> 为孤立条件。区域 <span data-tex="inline">C_i\cap\{b_i\le3\}</span> 关于 <span data-tex="inline">i</span> 互斥。在其中，第 4、5 秩均不可能通过。设</p>
+<div data-tex="display">D=\{\text{至少一个备择}\le2h\}\cup B,\qquad B=\{\text{两个备择均}\le3h\}.</div>
+<p>按箱号 <span data-tex="inline">b_i</span> 为 1、2、3，实际损失依次是</p>
+<div data-tex="display">\tfrac12\mathbf1_D+\tfrac16\mathbf1_B,\qquad
+\tfrac12\mathbf1_{D^c}+\tfrac16\mathbf1_B,\qquad
+\tfrac13\mathbf1_{B^c}.</div>
+<p>固定 <span data-tex="inline">i</span>，用同一个 <span data-tex="inline">U\sim\mathrm{Unif}(0,1)</span> 及独立于它的一组联合高斯回归残差，构造三套条件样本</p>
+<div data-tex="display">P_i^{(r)}=(r-1+U)h,\quad X_i^{(r)}=\Phi^{-1}(P_i^{(r)}),\qquad
+W^{(r)}=\operatorname{corr}(W,X_i)X_i^{(r)}+\epsilon_W,\quad r=1,2,3 .</div>
+<p><span data-tex="inline">W</span> 遍历其余四个潜变量，残差允许相关、退化。第 <span data-tex="inline">r</span> 套样本具有原模型条件于 <span data-tex="inline">b_i=r</span> 的分布。记 <span data-tex="inline">I_i=\cap_{r=1}^3 C_i^{(r)}</span>，<span data-tex="inline">p_i=\Pr(I_i)</span>。</p>
+<p>对一个备择，用 <span data-tex="inline">x_r=1,2,3</span> 分别标记其在第 <span data-tex="inline">r</span> 套样本中属于 <span data-tex="inline">[0,2h],(2h,3h],(3h,1]</span>。定义三个由假变真的切换指标</p>
+<div data-tex="display">A=\mathbf1\{x_1&gt;1,x_2=1\},\quad
+B'=\mathbf1\{x_1=3,x_2\le2\},\quad
+C=\mathbf1\{x_2=3,x_3\le2\}.</div>
+<p>另一备择的三个指标记作 <span data-tex="inline">D',E,F</span>。在 <span data-tex="inline">I_i</span> 上，把三套样本的损失之和乘以 6，逐点至少是</p>
+<div data-tex="display">\max\{0,1-A-C,1-D'-F,1-C-F,2-B'-E-2(C+F),
+ 5-3(A+D')-4(B'+E)-2(C+F)\}.\tag{2}</div>
+<p>程序对全部 <span data-tex="inline">3^6=729</span> 个路径用 BH 直接计算有理得分并检查此式，不依赖路径一定单调。进入第 3 类时即便原备择通过更高秩，也不影响本区域的拒绝。</p>
+<h2 id="s3">3. 高斯概率界与一般降维</h2>
+<p>对 <span data-tex="inline">r=1,2</span> 令</p>
+<div data-tex="display">w_r=\mathbb E(X_i^{(r+1)}-X_i^{(r)})
+=\frac{2\phi(z_r)-\phi(z_{r-1})-\phi(z_{r+1})}h,
+\quad z_j=\Phi^{-1}(jh),\quad \phi(z_0)=0.</div>
+<p>令 <span data-tex="inline">u_i=(\operatorname{corr}(X_i,-Y_1)_+)^2</span>、<span data-tex="inline">v_i=(\operatorname{corr}(X_i,-Y_2)_+)^2</span>，其中 <span data-tex="inline">a_+=\max(0,a)</span>。定义</p>
+<div data-tex="display">G_r(t)=\operatorname{erf}\left(w_r\sqrt{\frac{t}{8(1-t)}}\right),\quad 0\le t&lt;1,\qquad G_r(1)=1.</div>
+<p>若 <span data-tex="inline">Y_1</span> 与 <span data-tex="inline">X_i</span> 非负相关，备择不可能由不通过变为通过。否则，给定 <span data-tex="inline">U</span>，标准化残差须落入长度为 <span data-tex="inline">\sqrt{u_i/(1-u_i)}(X_i^{(r+1)}-X_i^{(r)})</span> 的区间。长度 <span data-tex="inline">d</span> 的区间所容纳的标准正态概率至多为 <span data-tex="inline">\operatorname{erf}(d/\sqrt8)</span>，该函数在非负半轴凹。Jensen 不等式给出</p>
+<div data-tex="display">\mathbb E A,\ \mathbb E B'\le G_1(u_i),\qquad \mathbb E C\le G_2(u_i).</div>
+<p>完全负相关时使用概率至多 1。另一备择同理。</p>
+<p>令 <span data-tex="inline">a=G_1(u), b=G_2(u), c=G_1(v), d=G_2(v)</span>，定义</p>
+<div data-tex="display">6\Lambda(p,u,v)=\max\{0,p-a-b,p-c-d,p-b-d,
+2p-a-c-2(b+d),5p-7(a+c)-2(b+d)\}.</div>
+<p>对 (2) 中每个线性式分别乘 <span data-tex="inline">\mathbf1_{I_i}</span> 取期望，负项用无条件切换概率上界。三个箱等长且各真零的孤立区域不交，故</p>
+<div data-tex="display">\frac{\mathrm{FDR}}h\le\frac{\mathbb E H}{h}-\sum_i\Lambda(p_i,u_i,v_i).\tag{3}</div>
+<p>此式不要求两个备择独立。各真零单独使用自己的回归耦合即可。</p>
+<h2 id="s4">4. 非正真零的完整证书</h2>
+<p>假设三个真零两两非正相关，<span data-tex="inline">h\le h_*=11/500</span>。第 3 套样本的两个邻项最小，故 <span data-tex="inline">I_i=C_i^{(3)}</span>。给定 <span data-tex="inline">X_i^{(3)}&lt;0</span>，邻项的条件均值非负、方差至多 1，因此其落在 <span data-tex="inline">th</span> 以下的概率至多 <span data-tex="inline">th</span>，<span data-tex="inline">t=4,5</span>。由</p>
+<div data-tex="display">\mathbf1_{C_i^c}\le\tfrac12\sum_{j\ne i}(\mathbf1_{b_j\le4}+\mathbf1_{b_j\le5})</div>
+<p>可取 <span data-tex="inline">p_i\ge1-9h_* =0.802</span>。</p>
+<p>又因 <span data-tex="inline">\Phi^{-1}(5h_*)&lt;-1</span>，二元高斯 copula 密度在所需区域不超过 1。具体地，对相关 <span data-tex="inline">-r\le0</span>、两个分位数 <span data-tex="inline">-x,-y</span>，<span data-tex="inline">x,y\ge1</span>，其对数等于</p>
+<div data-tex="display">-\tfrac12\log(1-r^2)-\frac{r^2(x^2+y^2)+2rxy}{2(1-r^2)}\le0.</div>
+<p>这里 <span data-tex="inline">0\le r&lt;1</span>，用了 <span data-tex="inline">-\log(1-r^2)\le r^2/(1-r^2)</span>。<span data-tex="inline">r=1</span> 时两项落入所需下尾的概率为零。由 (1) 及每边有序权重之和 <span data-tex="inline">43/30</span>，</p>
+<div data-tex="display">\mathbb E H/h\le11/2+43h_*/10.</div>
+<p><strong>方向约束。</strong> 取任意单位潜变量 <span data-tex="inline">W</span>，令 <span data-tex="inline">d_i=\operatorname{corr}(X_i,W)_+</span>。由 Cauchy–Schwarz 和真零两两非正相关，</p>
+<div data-tex="display">\left(\sum_i d_i^2\right)^2
+=\operatorname{Cov}\left(W,\sum_i d_iX_i\right)^2
+\le\operatorname{Var}\left(\sum_i d_iX_i\right)\le\sum_i d_i^2.</div>
+<p>故 <span data-tex="inline">\sum_i u_i,\sum_i v_i\le1</span>。</p>
+<p><strong>二维闭格。</strong> <span data-tex="inline">w_r</span> 随 <span data-tex="inline">h</span> 非减。固定 <span data-tex="inline">U</span> 后每个分位数对 <span data-tex="inline">\log h</span> 的导数是 <span data-tex="inline">\Phi(x)/\phi(x)</span>，其关于 <span data-tex="inline">x</span> 的导数为 <span data-tex="inline">1+x\Phi(x)/\phi(x)&gt;0</span>，可由 <span data-tex="inline">x\Phi(x)+\phi(x)=\int_{-\infty}^x(x-t)\phi(t)dt</span> 看出。因此只需在 <span data-tex="inline">h_*</span> 检查</p>
+<div data-tex="display">\Lambda(0.802,u,v)\ge0.592-0.585(u+v),\qquad 0\le u,v\le1.</div>
+<p>两轴各分为 1024 等份，左侧取右上角，右侧取左下角。利用对称性共有 524800 个闭格。程序以 100 位 Arb 计算 <span data-tex="inline">G_r</span> 并乘 <span data-tex="inline">10^7</span> 向上取整，此后只用 Python 任意精度整数。下验得 <span data-tex="inline">\Lambda+0.585(u+v)\ge569627417/960000000&gt;0.592</span>。这给出</p>
+<div data-tex="display">\mathrm{FDR}/h\le11/2+43h_*/10-3(0.592)+2(0.585)=24943/5000.</div>
+<p>在装有 python-flint 的环境中运行 <code>python k5.py</code> 可复核上述三项有限校验。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

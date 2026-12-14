@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>所有真零方向均较远时的改进 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/wide4.md">Markdown ↗</a></div><div class="source-path">advance/critical/wide4.md</div></div><section lang="zh-CN" data-source="advance/critical/wide4.md"><h1>所有真零方向均较远时的改进</h1>
+<p>在四真零与双有效备择同簇的六维情形中，如果所有真零对距离均不小于 <span data-tex="inline">D=39/10</span>，则 <span data-tex="inline">\lim\mathrm{FDR}/q&lt;1</span>。本节改进<a href="advance--critical--README.html">先前的充分条件</a> <span data-tex="inline">9/2</span>。</p>
+<p>由 <a href="../advance/critical/diameter.py">diameter.py</a> 的 far 证书，<span data-tex="inline">\mathbb E I\le\sum_i\mathbb E I_i+6\max(g_{\rm far}(D),0)</span>。为估计单真零项和，使用 <a href="advance--critical--mixed.html">mixed.md</a> 中的 <span data-tex="inline">m=1</span> 表和两类第 3 秩共同切点。再加一种约束。若两个备择的第 3 秩切点系数均至多为 6，给定残差，令 <span data-tex="inline">v</span> 为两个通过起点的较大者，<span data-tex="inline">w\le v</span> 为第 2 秩实际起点。由<a href="next--seven--same.html">单组公式</a>，增益为</p>
+<div data-tex="display">\phi_{1,2}(w)+\phi_{2,3}(v)
+ \le\tfrac12\min(v,1)+\tfrac16\min(v,2).</div>
+<p>由于 <span data-tex="inline">v\le\max_\ell 6W_{s_\ell}</span>，取期望后至多为</p>
+<div data-tex="display">\sum_\ell \left\{\tfrac12\mathbb E\min(6W_{s_\ell},1)
+ +\tfrac13\mathbb E\min(3W_{s_\ell},1)\right\}.</div>
+<p>两项都是距离的非增函数，程序中用精确正态积分公式计算。若有一项切点系数较大，则回到<a href="advance--critical--mixed.html">混合重数计算</a>第 3 节对最近单真零的约束。</p>
+<p>对每个备择，将到各真零的距离按从小到大排列。若最近距离在 <span data-tex="inline">[k/20,(k+1)/20]</span> 中，<span data-tex="inline">0\le k&lt;39</span>，则其余距离均不小于 <span data-tex="inline">(77-k)/20</span>。若最近距离至少为 <span data-tex="inline">39/20</span>，则四项均不小于此数。还可以利用欧氏距离性质。对任意 <span data-tex="inline">r</span> 个真零，位置向量为 <span data-tex="inline">x_i</span>，反向备择为 <span data-tex="inline">y</span>，则</p>
+<div data-tex="display">\sum_i\|x_i-y\|^2\ge\sum_i\|x_i-\bar x\|^2
+ =r^{-1}\sum_{i&lt;j}\|x_i-x_j\|^2\ge(r-1)D^2/2 .</div>
+<p>因此第 3 和第 4 小距离分别至少为 <span data-tex="inline">D/\sqrt3</span> 与 <span data-tex="inline">\sqrt{3/8}D</span>，可向下取整至 <span data-tex="inline">45/20</span> 和 <span data-tex="inline">47/20</span>。</p>
+<p>对两备择分别记录最近距离格、切点类别，再枚举两个排列的 24 种相对次序。<a href="../advance/critical/wide4.py">计算</a>及<a href="../advance/critical/wide4.txt">日志</a>给出</p>
+<div data-tex="display">\sum_i(\mathbb E I_i-1)\le1.952070,\qquad
+ 6\max(g_{\rm far}(D),0)\le0.032406.</div>
+<p>相加得增益至多 <span data-tex="inline">1.984476&lt;2</span>，完成证明。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

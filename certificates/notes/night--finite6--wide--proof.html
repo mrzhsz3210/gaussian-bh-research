@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维五真一假，相关上限扩展至 \cos(5\pi/32) · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">范围</a><a class="subitem" href="#s2">两个备择切点</a><a class="subitem" href="#s3">连续参数核验的改动</a><a class="subitem" href="#s4">用局部条件概率控制门槛插值</a><a class="subitem" href="#s5">全零下界与中心附近水平</a><a class="subitem" href="#s6">独立复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../night/finite6/wide/proof.md">Markdown ↗</a></div><div class="source-path">night/finite6/wide/proof.md</div></div><section lang="zh-CN" data-source="night/finite6/wide/proof.md"><h1>六维五真一假，相关上限扩展至 <span data-tex="inline">\cos(5\pi/32)</span></h1>
+<h2 id="s1">范围</h2>
+<p>采用<a href="night--finite6--proof.html">六维单备择证明</a>中的高斯模型。五个真零的 <span data-tex="inline">p</span> 值为 <span data-tex="inline">\Phi(X_i)</span>，第六个为 <span data-tex="inline">a(Y)</span>，其中 <span data-tex="inline">a:\mathbb R\to[0,1]</span> 非降、Borel 可测。所有潜变量联合高斯，均值为零，方差为一，相关矩阵允许奇异。假设</p>
+<div data-tex="display">\rho_{ij}\le\cos(5\pi/32)=0.881921\ldots,\quad 1\le i&lt;j\le5.</div>
+<p>在下列水平范围内，这类模型的 FDR 上确界严格小于六维全零模型的 FDR 上确界 <span data-tex="inline">s_6(q)</span>：</p>
+<div data-tex="display">0.04999\le q\le0.050002.</div>
+<p>在中心水平 <span data-tex="inline">q=1/20</span>，下文的统一上界为 <span data-tex="inline">28853/576000</span>，约 <span data-tex="inline">0.0500920</span>。这个数高于 <span data-tex="inline">q</span>，所以需要另给一个更大的全零下界。结论不涉及真零对相关超过上述上限的模型，也未处理其他真零个数。</p>
+<h2 id="s2">两个备择切点</h2>
+<p>先令 <span data-tex="inline">h=1/120</span>。仍按<a href="night--finite6--proof.html">原箱号定义</a>取 <span data-tex="inline">b_i\in\{0,\ldots,6\}</span>，令 <span data-tex="inline">Z=-Y</span>。对 <span data-tex="inline">s=2,3</span>，存在 <span data-tex="inline">c_s</span> 使</p>
+<div data-tex="display">D_s=\mathbf1_{\{b_6\ge s\}}=\mathbf1_{\{\Phi(Z)\le c_s\}}\quad\text{几乎处处},\qquad 0\le c_3\le c_2\le1.</div>
+<p>这是由 <span data-tex="inline">a</span> 非降和 <span data-tex="inline">Y</span> 的无原子性得到的。下表的区间端点均为 <span data-tex="inline">1/120000</span> 的整数倍。每行用一组三真零价格和一组或两组带门槛的两真零价格。最后一列给出合并后的整数分子。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><a href="../night/finite6/wide/inputs/triple.txt">三真零价格</a>行号</th>
+<th style="text-align:right"><span data-tex="inline">120000c_2</span></th>
+<th style="text-align:right"><span data-tex="inline">120000c_3</span></th>
+<th style="text-align:right"><a href="../night/finite6/wide/inputs/gate.txt">门槛价格</a>行号，依次对应 <span data-tex="inline">D_2,D_3</span></th>
+<th style="text-align:right"><span data-tex="inline">U+\sum_s V_s</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right"><span data-tex="inline">[0,2400]</span></td>
+<td style="text-align:right">不限</td>
+<td style="text-align:right">1</td>
+<td style="text-align:right">144239</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right"><span data-tex="inline">[2400,3600]</span></td>
+<td style="text-align:right">不限</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">144258</td>
+</tr>
+<tr>
+<td style="text-align:right">3</td>
+<td style="text-align:right"><span data-tex="inline">[3600,114000]</span></td>
+<td style="text-align:right"><span data-tex="inline">[0,2450]</span></td>
+<td style="text-align:right">3、4</td>
+<td style="text-align:right">144254</td>
+</tr>
+<tr>
+<td style="text-align:right">4</td>
+<td style="text-align:right"><span data-tex="inline">[3600,114000]</span></td>
+<td style="text-align:right"><span data-tex="inline">[2450,114000]</span></td>
+<td style="text-align:right">5、6</td>
+<td style="text-align:right">144265</td>
+</tr>
+<tr>
+<td style="text-align:right">5</td>
+<td style="text-align:right"><span data-tex="inline">[114000,120000]</span></td>
+<td style="text-align:right">不限</td>
+<td style="text-align:right">7</td>
+<td style="text-align:right">144254</td>
+</tr>
+</tbody>
+</table></div>
+<p>因为 <span data-tex="inline">c_3\le c_2</span>，这五个区域覆盖所有允许的切点。公共边界任选。<span data-tex="inline">t_{ij}=\arccos(\rho_{ij})/\pi</span>，<span data-tex="inline">u_i=\arccos(\operatorname{corr}(X_i,Z))/\pi</span>，<span data-tex="inline">x_i=\cos(\pi u_i)</span>。输入首行末项为 5，即所需最小真零对角度为 <span data-tex="inline">5/32</span>。三真零行与<a href="night--finite6--proof.html">单门槛表</a>格式相同，依次为 84 个 <span data-tex="inline">C</span>、33 个 <span data-tex="inline">P</span> 值及 <span data-tex="inline">U</span>。每个门槛行依次含两个切点区间端点、28 个 <span data-tex="inline">W_s</span>、33 个 <span data-tex="inline">P_s</span> 值、33 个 <span data-tex="inline">A_s</span> 值以及 <span data-tex="inline">K_s\ge0,V_s</span>。最后三个函数 <span data-tex="inline">P,P_s,A_s</span> 都是在 <span data-tex="inline">j/32</span> 的 33 个函数值之间作线性插值，<span data-tex="inline">C,W_s</span> 对称延拓。</p>
+<p><a href="../night/finite6/wide/check.py">逐点程序</a>用整数检查</p>
+<div data-tex="display">10\cdot24000\,\mathrm{FDP}\le\sum_{i&lt;j&lt;k} C(b_i,b_j,b_k)
+   +\sum_s D_s\sum_{i&lt;j} W_s(b_i,b_j). \tag{1}</div>
+<p>每个区域有 462 种非降真零箱号和 7 种备择箱号，共 <span data-tex="inline">16170</span> 种输入。在每一行，程序还逐结点核对 <span data-tex="inline">\sum_s P_s=P</span> 和 <span data-tex="inline">\sum_s A_s=0</span>，故线性插值后仍成立。连续验证分为两类：</p>
+<div data-tex="display">\mathbb E C(b_i,b_j,b_k)/h
+   -\{P(t_{ij})+P(t_{jk})+P(t_{ki})\}/3&lt;U, \tag{2}</div>
+<div data-tex="display">\mathbb E[D_sW_s(b_i,b_j)]/h +P_s(t_{ij})
+ +\{A_s(u_i)+A_s(u_j)\}/2+K_s M(x_i,x_j,\rho_{ij})&lt;V_s. \tag{3}</div>
+<p>这里 <span data-tex="inline">M</span> 沿用<a href="night--finite6--proof.html">六维单备择证明第 3 节</a>，其十对之和为一个向量的平方范数的两倍。对十个三元组和十个二元组求和，每条真零边属于三个三元组，故 <span data-tex="inline">P</span> 与 <span data-tex="inline">\sum_s P_s</span> 恰好抵消，<span data-tex="inline">A_s</span> 也相消。由 (1) 至 (3) 得</p>
+<div data-tex="display">\mathrm{FDR}&lt;\frac{U+\sum_s V_s}{120\cdot24000}
+ \le\frac{28853}{576000}. \tag{4}</div>
+<p>全部核验只有有限个通过的闭盒，其严格余量的最小值为正，可取统一严格界。</p>
+<h2 id="s3">连续参数核验的改动</h2>
+<p>三元正态积分、逐边导数、角度闭盒覆盖和退化边界处理见<a href="night--finite6--proof.html">原证明第 4 至 7 节</a>。这里列出需要另行检查的改动。所有计算在有限的价格表上进行，GCC 的有符号溢出检查和断言均保持启用。</p>
+<ol>
+<li><a href="../night/finite6/wide/refine.py">三真零程序</a>在 <span data-tex="inline">A=32768</span> 个角度微格上运行。<span data-tex="inline">N=65536</span> 的二元中点积分及 Abel 求和误差预算保持不变。清除 (2) 的分母 3 后，粗界仍对每条边扣去格内的 <span data-tex="inline">P_{\min}</span>。细界则从基点扣去 <span data-tex="inline">P_{\rm center}</span>，对朝角度减小的导数加 <span data-tex="inline">P'</span>，相反方向加 <span data-tex="inline">-P'</span>，分别乘以该方向可移动的距离。比较这两种上界时，程序向细界的增量加 <span data-tex="inline">P_{\min}-P_{\rm center}</span>，使二者共享粗界的基准值。三阶差分绝对值之和最大为 6516183。</li>
+<li><a href="../night/finite6/wide/build.py">门槛程序</a>仍取 <span data-tex="inline">A=16384</span>，将 <span data-tex="inline">A_s</span> 计入基点并按方向把其斜率的一半加进对应导数。二元门槛预算 <span data-tex="inline">E'</span> 由 <a href="../night/finite6/wide/nodes.py">budget</a> 对每个切点从 4 开始按 2 的幂递增，直到所有六个二元阈值对的中点误差加 2 都被严格覆盖，且 <span data-tex="inline">E'\le65536</span>。互补的分位数与相等的分位数具有相同的总变差预算。切点网格、首尾余段和相邻区间的误差均按原证明第 4 节处理。</li>
+<li><a href="../night/finite6/wide/tight.hpp">条件分布区间</a>对三元相关行列式和条件正态分子作中心展开。设三条相关的盒心为 <span data-tex="inline">a,b,c</span>，半径为 <span data-tex="inline">\alpha,\beta,\gamma</span>，盒心是定点格上向零取整的中点，半径按半宽向上取整。记</li>
+</ol>
+<div data-tex="display">f=1-a^2,\quad u=c-ab,\quad v=b-ac,\quad w=a-bc,\quad L=\alpha+\beta+\gamma.</div>
+<p>行列式在盒心的值为 <span data-tex="inline">\Delta=f(1-b^2)-u^2</span>。展开 <span data-tex="inline">1-a^2-b^2-c^2+2abc</span>，可用半径</p>
+<div data-tex="display">2(|w|\alpha+|v|\beta+|u|\gamma)+L^2+2\alpha\beta\gamma.</div>
+<p>条件正态分子的盒心为 <span data-tex="inline">fz-ux-vy</span>，其中 <span data-tex="inline">x,y,z</span> 是标准正态阈值。其展开半径可用</p>
+<div data-tex="display">|bx+cy-2az|\alpha+|ax-y|\beta+|ay-x|\gamma
+ +\alpha(\beta|x|+\gamma|y|+\alpha|z|).</div>
+<p>分母用 <span data-tex="inline">\sqrt{(1-a^2)\Delta}</span> 的区间形式，在整个盒上直接给 <span data-tex="inline">1-a^2</span> 上下界。</p>
+<p>上述两项半径各加 <span data-tex="inline">32/Q</span> 和 <span data-tex="inline">64/Q</span>，<span data-tex="inline">Q=2^{27}</span>。为核对取整，以下均按 <span data-tex="inline">1/Q</span> 记误差单位。每次向零整除损失小于 1，盒心在 <span data-tex="inline">[-1,1]</span> 内，<span data-tex="inline">L&lt;1/5</span>，真阈值和读数的绝对值都小于 4。<span data-tex="inline">f,1-b^2,u,v,w</span> 每项误差小于 1，故行列式中心误差小于 8，线性半径损失小于 <span data-tex="inline">2L</span>，三次项的中间整除及半径最后整除合计损失小于 2。分子中心的三项乘数误差至多 12，阈值误差至多 <span data-tex="inline">1+2+2</span>，再计最后整除后小于 19。半径线性部分的各绝对值误差至多 5，乘半宽后合计小于 <span data-tex="inline">5L</span>。二次部分和半径的末次整除合计误差小于 <span data-tex="inline">L^2+L+1</span>。这些和都落在程序预留的范围内。</p>
+<h2 id="s4">用局部条件概率控制门槛插值</h2>
+<p>门槛第 1 至 3 行使用<a href="night--finite6--proof.html">原证明式 (4)</a>的全局系数。第 4 至 7 行使用<a href="../night/finite6/wide/local.py">局部系数</a>。原公式针对门槛行 <span data-tex="inline">s</span> 和真零 <span data-tex="inline">i</span> 的第 <span data-tex="inline">m</span> 条箱边界，把</p>
+<div data-tex="display">H_m(v)=\mathbb E[W_s(m,b_j)-W_s(m+1,b_j)\mid X_i=z_m,\ Z=\Phi^{-1}(v)]</div>
+<p>按全部箱号上的最大值或最小值取界。在一个角度盒和相邻切点段内，仍可对 <span data-tex="inline">x_i&gt;0</span> 使用 <span data-tex="inline">\max(0,\sup H_m)</span> 的上界，对 <span data-tex="inline">x_i&lt;0</span> 使用 <span data-tex="inline">\max(0,-\inf H_m)</span> 的上界。原因是与 <span data-tex="inline">H_m</span> 相乘的 <span data-tex="inline">B''_{im}</span> 符号只取决于 <span data-tex="inline">x_i</span> 的符号，原来的积分核保持非负。程序取全局界与局部界的较小者。</p>
+<p>具体而言，将 <span data-tex="inline">W_s(m,k)-W_s(m+1,k)</span> 写成其末箱值加相邻差分乘以 <span data-tex="inline">\mathbf1_{\{X_j\le z_k\}}</span> 的和。对每个条件概率使用上一节的分子分母区间。由于条件变量的第二个阈值从本结点的 <span data-tex="inline">y</span> 变到相邻结点之间的 <span data-tex="inline">y'</span>，只需把分子半径再增加 <span data-tex="inline">|v|\cdot|y'-y|</span> 的上界。此处 <span data-tex="inline">v=b-ac</span> 指上一节的相关组合。整个盒内 <span data-tex="inline">|v|</span> 不超过盒心读数的绝对值加 <span data-tex="inline">L+8/Q</span>，因为乘积 <span data-tex="inline">ac</span> 的改变量至多 <span data-tex="inline">\alpha+\gamma</span>。阈值差按两侧相邻结点的最大读数差加 <span data-tex="inline">2/Q</span>，再向上取整。按差分的符号选择每个条件概率的相应端点，即可得到所需单侧界。两端点分别支付所在段的完整误差，连续的切点区间随之覆盖。</p>
+<h2 id="s5">全零下界与中心附近水平</h2>
+<p>令 <span data-tex="inline">U,V</span> 为两个标准高斯潜变量经 <span data-tex="inline">\Phi</span> 得到的均匀变量，潜变量相关为 <span data-tex="inline">-1/5</span>。在全零模型取三个 <span data-tex="inline">U</span> 和三个 <span data-tex="inline">V</span>。令 <span data-tex="inline">C(x,y)=\Pr(U\le x,V\le y)</span>。拒绝事件为 <span data-tex="inline">\min(U,V)\le q/2</span> 或 <span data-tex="inline">\max(U,V)\le q</span>。因此</p>
+<div data-tex="display">s_6(q)\ge q+C(q,q)-2C(q/2,q).</div>
+<p>右侧随 <span data-tex="inline">q</span> 非降。用 <a href="../night/finite6/wide/check.py">Arb 核验</a>从独立点积分 Plackett 二元导数，独立部分恰好消去。以 112 位精度得到在 <span data-tex="inline">q=0.04999</span> 时该值大于 <span data-tex="inline">0.05010929</span>，在 <span data-tex="inline">q=0.05</span> 时大于 <span data-tex="inline">0.05011935</span>。</p>
+<p><a href="advance--variation.html">水平变化引理</a>对相关上限固定的子族仍成立，因其构造只缩放备择函数，潜在高斯相关不变。在 <span data-tex="inline">n=5,m=1,K=6</span> 下，由 <span data-tex="inline">0.05</span> 向下移动时每单位水平的上界增量至多 <span data-tex="inline">1</span>，向上移动到 <span data-tex="inline">0.050002</span> 时至多 <span data-tex="inline">25/3</span>。把相应增量加到 (4)，在左、右小区间分别得到上界 <span data-tex="inline">721469/14400000</span> 和 <span data-tex="inline">144313/2880000</span>，均小于各自左端的全零下界。这证明了开头给出的范围。</p>
+<h2 id="s6">独立复算</h2>
+<p>使用 Python 3.11、python-flint 和含 OpenMP 的 GCC。在当前目录执行以下命令。两次运行都会先核对全部逐点状态和价格，再在临时目录生成积分表与整数程序。核验不依赖搜索程序、浮点优化器或旧二进制文件。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../../.deps&quot;
+$env:OMP_NUM_THREADS = &quot;2&quot;
+py -3.11 -B recheck.py triple
+py -3.11 -B recheck.py gate
+py -3.11 -B audit.py
+</code></pre>
+<p><a href="../night/finite6/wide/search.py">可选搜索</a>与<a href="../night/finite6/wide/split.py">双门槛线性规划</a>只解释整数表的来源。本次记录按门槛行分为三个区段，合并覆盖所有切点。记录见<a href="../night/finite6/wide/log14.txt">第 1 至 4 行</a>、<a href="../night/finite6/wide/log57.txt">第 5 和 7 行</a>、<a href="../night/finite6/wide/log6.txt">第 6 行</a>、<a href="../night/finite6/wide/logT.txt">三真零</a>。<a href="../night/finite6/wide/audit.py">记录核对程序</a>检查随附的分段日志是否完整，逐个结点核对相邻区间、价格目标和严格余量。<a href="../night/finite6/wide/audit.txt">汇总记录</a>显示，三真零 5 行共有 852389 个角度盒，最深 2048 等分。门槛 7 行覆盖 281 个结点，共 23672858 个角度盒，最深 8192 等分。计数含细分前的父盒。这是计算机辅助证明，未经 Lean 全程形式化或外部独立审稿。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

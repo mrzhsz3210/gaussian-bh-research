@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>水平变化对最坏 FDR 的影响 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　一次只移动一个真零的阈值</a><a class="subitem" href="#s2">2　能造成秩上升的次数</a><a class="subitem" href="#s3">3　两个方向的损益</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../advance/variation.md">Markdown ↗</a></div><div class="source-path">advance/variation.md</div></div><section lang="zh-CN" data-source="advance/variation.md"><h1>水平变化对最坏 FDR 的影响</h1>
+<p><strong>引理。</strong> 在<a href="https://arxiv.org/abs/2611.19589v1">原模型</a>中有 <span data-tex="inline">n\ge1</span> 个真零，<span data-tex="inline">m\ge0</span> 个备择，<span data-tex="inline">K=n+m</span>。令 <span data-tex="inline">0&lt;l&lt;u\le1/2</span>，<span data-tex="inline">\delta=u-l</span>。则</p>
+<div data-tex="display">\begin{aligned}
+ f_{n,K}(u)-f_{n,K}(l)
+ &amp;\le \frac nK\left[n(m+1)+(n-1)((K+1)u-m-1)_+\right]\delta,\\
+ f_{n,K}(l)-f_{n,K}(u)
+ &amp;\le \frac nK\left[\frac{m(m+1)}2+m(n-1)u\right]\delta .
+\end{aligned}</div>
+<p>其中 <span data-tex="inline">x_+=\max(x,0)</span>。两个方向分开估计，允许相关矩阵和备择随水平改变。本节只需初等条件概率，不使用数值积分。</p>
+<p>特别地，<span data-tex="inline">n=4,m=1,u\le1/3</span> 时，上式两项的系数分别为 <span data-tex="inline">32/5</span> 与 <span data-tex="inline">4(1+3u)/5</span>。直接将四个均匀变量越过五个阈值的概率相加只会得到两个方向均为 12。</p>
+<h2 id="s1">1　一次只移动一个真零的阈值</h2>
+<p>任选一个端点水平 <span data-tex="inline">q</span> 的固定模型，在另一个端点 <span data-tex="inline">q'</span> 使用相同潜变量，把每个备择映射 <span data-tex="inline">a</span> 换为 <span data-tex="inline">\min(1,q'a/q)</span>。因第 <span data-tex="inline">K</span> 个阈值仍小于 1，备择在每个秩上的通过状态相同，等号也保留。新映射是合法的 Borel 非降函数。以下把备择状态固定，依次把每个真零的阈值从 <span data-tex="inline">jl/K</span> 调到 <span data-tex="inline">ju/K</span>，其他真零保留各自当时的阈值。中途只用确定性的通过计数。</p>
+<p>在任一状态中，记 <span data-tex="inline">R</span> 为通过项数至少为 <span data-tex="inline">j</span> 的最大正秩 <span data-tex="inline">j</span>，没有取 0。若 <span data-tex="inline">R&gt;0</span>，该秩正好有 <span data-tex="inline">R</span> 个通过项，否则下一秩也能通过。只改变真零 <span data-tex="inline">i</span> 的阈值时，<span data-tex="inline">R</span> 不会降低。若秩不变，则拒绝名单也不变。若增至 <span data-tex="inline">k</span>，则 <span data-tex="inline">i</span> 必须在新状态中通过第 <span data-tex="inline">k</span> 秩，在旧状态中未通过，即</p>
+<div data-tex="display">kl/K&lt;P_i\le ku/K.</div>
+<p>这些断言对同值和奇异分布均成立。</p>
+<h2 id="s2">2　能造成秩上升的次数</h2>
+<p>在上式区间内换元 <span data-tex="inline">P_i=kt/K</span>，<span data-tex="inline">l&lt;t\le u</span>。固定 <span data-tex="inline">t</span> 和其余潜变量关于 <span data-tex="inline">X_i</span> 的同一个高斯回归残差向量，分别为 <span data-tex="inline">k=1,\ldots,K</span> 生成样本。在第 <span data-tex="inline">k</span> 个样本中，任一其余坐标为</p>
+<div data-tex="display">\rho_{ij}\Phi^{-1}(kt/K)+\varepsilon_j .</div>
+<p>残差联合分布不随 <span data-tex="inline">k,t</span> 改变，可以退化。把确实从较小秩升到 <span data-tex="inline">k</span> 的样本称为有效的 <span data-tex="inline">k</span>。</p>
+<p>将其余的真零中与 <span data-tex="inline">i</span> 负相关的 <span data-tex="inline">N</span> 项及全部 <span data-tex="inline">m</span> 个备择放在一起。有效的 <span data-tex="inline">k</span> 中，令 <span data-tex="inline">b_k</span> 为这一组在新状态第 <span data-tex="inline">k</span> 秩通过的项数。另有 <span data-tex="inline">k-1-b_k</span> 个非负相关真零邻项通过。</p>
+<p><strong>若 <span data-tex="inline">k&lt;j</span> 均有效，则 <span data-tex="inline">b_k&lt;b_j</span>。</strong> 第 <span data-tex="inline">j</span> 个样本里通过第 <span data-tex="inline">j</span> 秩的 <span data-tex="inline">j-1-b_j</span> 个非负相关真零邻项，在第 <span data-tex="inline">k</span> 个样本里只会更小，按第 <span data-tex="inline">j</span> 秩也都能通过。第 <span data-tex="inline">k</span> 个样本里，第 <span data-tex="inline">k</span> 秩通过的 <span data-tex="inline">i</span> 和上述组内 <span data-tex="inline">b_k</span> 项在第 <span data-tex="inline">j</span> 秩仍通过。因此若 <span data-tex="inline">b_k\ge b_j</span>，第 <span data-tex="inline">k</span> 个样本中至少有 <span data-tex="inline">1+(j-1-b_j)+b_k\ge j</span> 项通过第 <span data-tex="inline">j</span> 秩，与实际最大秩为 <span data-tex="inline">k</span> 矛盾。</p>
+<p>令 <span data-tex="inline">M</span> 为第 <span data-tex="inline">K</span> 个样本里能通过最后一秩的负相关真零邻项数，这个样本无需有效。由于这些项随样本编号增加而变小，每个有效的 <span data-tex="inline">k</span> 都有 <span data-tex="inline">0\le b_k\le M+m</span>。所以有效样本最多有 <span data-tex="inline">M+m+1</span> 个。对固定 <span data-tex="inline">t</span> 取残差期望，因 <span data-tex="inline">\Phi^{-1}(t)\le0</span>，各负相关邻项的条件高斯均值非负，方差不大于 1。其通过概率至多为 <span data-tex="inline">u</span>，相关为 <span data-tex="inline">-1</span> 且阈值正好 <span data-tex="inline">1/2</span> 的端点只需忽略 <span data-tex="inline">t=1/2</span> 这一零测集。因此几乎处处 <span data-tex="inline">\mathbb E M\le Nu</span>。</p>
+<h2 id="s3">3　两个方向的损益</h2>
+<p>记一次移动带来的新旧 FDP 之差为 <span data-tex="inline">D</span>。有效 <span data-tex="inline">k</span> 的正向收益 <span data-tex="inline">kD_+</span> 至多为新的真零拒绝数，不超过 <span data-tex="inline">n-N+M</span>。逐样本相加，用 <span data-tex="inline">M\le N</span> 即得</p>
+<div data-tex="display">\sum_{\text{有效 }k} k D_+
+ \le (M+m+1)(n-N+M)
+ \le (m+1)(n-N)+(K+1)M .</div>
+<p>最后一步的两边之差为 <span data-tex="inline">M(N-M)</span>。取残差期望并用 <span data-tex="inline">0\le N\le n-1</span>，得到第一行中括号里的系数。</p>
+<p>反向损失 <span data-tex="inline">k(-D)_+</span> 至多为新状态通过的备择数，故至多为 <span data-tex="inline">\min(b_k,m)</span>。因为有效的 <span data-tex="inline">b_k</span> 不重复，</p>
+<div data-tex="display">\sum_{\text{有效 }k} k(-D)_+
+ \le \sum_{b=0}^{M+m}\min(b,m)=m(m+1)/2+mM .</div>
+<p>取残差期望给出第二行的系数。</p>
+<p>最后，<span data-tex="inline">P_i</span> 均匀，每个事件按上式作变量代换时概率微元为 <span data-tex="inline">k\,dt/K</span>。即使不同 <span data-tex="inline">k</span> 的换元区间重叠，同一次秩变化也只对应唯一的最终秩。把两项估计分别从 <span data-tex="inline">l</span> 积分到 <span data-tex="inline">u</span>，再对 <span data-tex="inline">n</span> 次移动作望远镜求和。求正向上界时从任意 <span data-tex="inline">u</span> 水平的模型出发，另一个端点的值不超过 <span data-tex="inline">f_{n,K}(l)</span>，最后对原模型取上确界。反向交换端点即可。这也解释了为什么不必假设存在使混合 FDR 达到上确界的参数。</p>
+<p><a href="../advance/bridge/Variation.lean">Lean 文件</a>验证了进入第 <span data-tex="inline">k</span> 秩的必要条件、两次有效秩的严格次序、严格递增整数的个数上界及正向二次式不等式。非负邻项在相邻样本中的通过数比较作为确定性假设输入。高斯条件化、换元和期望仍由上文证明。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

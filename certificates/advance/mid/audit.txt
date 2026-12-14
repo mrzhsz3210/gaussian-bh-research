@@ -1,0 +1,5 @@
+PASS shifted truth bins and both helper bins 47916
+PASS switch path pairs 729
+PASS q = [1/20,307/500], levels 209 truth boxes 5543861
+Depth counts [(32, 2), (64, 13), (128, 28), (256, 98), (512, 68)]
+inputs.bin SHA256 cc2682acb6ed8e17ef029283abc4004d889cb60d271e5b92a91b079d285166b7

@@ -1,0 +1,25 @@
+Fresh package
+PASS advance/price tables.py
+PASS advance/bridge lower.py
+PASS advance/bridge check.py
+PASS close/dual verify_dual.py
+PASS advance/star check.py
+PASS advance/thin check.py
+PASS advance/thin build.py
+PASS advance/thin g++
+PASS advance/thin verify.exe
+PASS advance/thin verify.exe
+PASS advance/thin verify.exe
+PASS advance/thin verify.exe
+PASS advance/thin audit.py
+PASS advance/seven32 check.py
+PASS advance/seven32 g++
+PASS advance/seven32 verify.exe
+PASS advance/seven32 check.py
+PASS advance/seven32 check.py
+PASS advance/seven32 check.py
+PASS advance/close validate.py
+PASS close/mixed check.py
+PASS advance/bridge audit.py
+K=5 four-truth numerical checks passed
+Fresh five passed

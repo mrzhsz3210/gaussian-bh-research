@@ -1,0 +1,126 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>任意维数的两个单侧高斯 BH 上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　六维中可直接使用的范围</a><a class="subitem" href="#s2">2　末秩的条件分布</a><a class="subitem" href="#s3">3　用正交方向同时比较所有同伴</a><a class="subitem" href="#s4">4　完全放开真零的相关结构</a><a class="subitem" href="#s5">5　六维常数复算</a><a class="subitem" href="#s6">6　Lean 4 核验范围</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/cone.md">Markdown ↗</a></div><div class="source-path">dawn/n5/cone.md</div></div><section lang="zh-CN" data-source="dawn/n5/cone.md"><h1>任意维数的两个单侧高斯 BH 上界</h1>
+<p>取 <span data-tex="inline">K\ge2</span> 项检验、<span data-tex="inline">n\ge1</span> 个真零和 <span data-tex="inline">m=K-n</span> 个备择。令 <span data-tex="inline">X_i=\langle v_i,G\rangle</span>，其中 <span data-tex="inline">G</span> 为有限维标准高斯向量，<span data-tex="inline">v_i</span> 是任意单位向量，允许线性相关。记 <span data-tex="inline">\rho_{ij}=\langle v_i,v_j\rangle</span>。真零取 <span data-tex="inline">P_i=\Phi(X_i)</span>，备择取各自潜变量的任意非降 Borel 函数。记 <span data-tex="inline">0&lt;q&lt;1</span>、<span data-tex="inline">h=q/K</span>。下文给出两项充分条件。它们分别限制相关结构的不同部分，在六维中都能给出不依赖三元价格表的水平段。</p>
+<h2 id="s1">1　六维中可直接使用的范围</h2>
+<p>第一种条件对真零之间的相关完全不作限制。对每个真零 <span data-tex="inline">i</span> 和每个备择 <span data-tex="inline">j</span>，要求 <span data-tex="inline">\rho_{ij}\ge-w</span>。第二种条件允许对每个真零 <span data-tex="inline">i</span> 选一个向量 <span data-tex="inline">u_i</span> 满足</p>
+<div data-tex="display">u_i\perp v_i,\qquad
+ \langle v_i+u_i,v_j\rangle\ge0\quad(j\ne i),\qquad
+ \frac1n\sum_{i\,\mathrm{真零}}\|u_i\|\le L.</div>
+<p>只须满足对应列的一种条件，就有 <strong><span data-tex="inline">\mathrm{FDR}&lt;q\le s_6(q)</span></strong>。每行适用于从零到所列水平的整个区间，零端点除外。横线表示这一列没有给出充分条件。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right">水平上端</th>
+<th style="text-align:right">五真一假 <span data-tex="inline">w</span></th>
+<th style="text-align:right">四真两假 <span data-tex="inline">w</span></th>
+<th style="text-align:right">五真一假 <span data-tex="inline">L</span></th>
+<th style="text-align:right">四真两假 <span data-tex="inline">L</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">0.020</td>
+<td style="text-align:right">0.207</td>
+<td style="text-align:right">0.272</td>
+<td style="text-align:right">0.839</td>
+<td style="text-align:right">2.099</td>
+</tr>
+<tr>
+<td style="text-align:right">0.050</td>
+<td style="text-align:right">0.150</td>
+<td style="text-align:right">0.234</td>
+<td style="text-align:right">0.755</td>
+<td style="text-align:right">1.888</td>
+</tr>
+<tr>
+<td style="text-align:right">0.100</td>
+<td style="text-align:right">0.057</td>
+<td style="text-align:right">0.186</td>
+<td style="text-align:right">0.684</td>
+<td style="text-align:right">1.711</td>
+</tr>
+<tr>
+<td style="text-align:right">0.129</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.159</td>
+<td style="text-align:right">0.656</td>
+<td style="text-align:right">1.642</td>
+</tr>
+<tr>
+<td style="text-align:right">0.200</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.092</td>
+<td style="text-align:right">0.606</td>
+<td style="text-align:right">1.515</td>
+</tr>
+<tr>
+<td style="text-align:right">0.287</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">0.560</td>
+<td style="text-align:right">1.401</td>
+</tr>
+<tr>
+<td style="text-align:right">0.400</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.514</td>
+<td style="text-align:right">1.287</td>
+</tr>
+<tr>
+<td style="text-align:right">0.630</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">—</td>
+<td style="text-align:right">0.442</td>
+<td style="text-align:right">1.106</td>
+</tr>
+</tbody>
+</table></div>
+<p>例如，若四真两假的八条真零与备择的相关都非负，则 <span data-tex="inline">q\le0.287</span> 即可使用第一种条件，真零之间允许负相关。再如五真一假，令 <span data-tex="inline">v</span> 表示备择的单位方向，<span data-tex="inline">x_i=-\langle v_i,v\rangle</span>。若 <span data-tex="inline">0\le x_i\le0.518</span> 且真零对满足 <span data-tex="inline">\rho_{ij}\ge x_i x_j</span>，则</p>
+<div data-tex="display">u_i=\frac{x_i}{1-x_i^2}(v+x_i v_i)</div>
+<p>满足第二种条件，且 <span data-tex="inline">\|u_i\|=x_i/\sqrt{1-x_i^2}&lt;0.606</span>，所以所有 <span data-tex="inline">q\le0.2</span> 均适用。这里 <span data-tex="inline">\rho_{ij}-x_i x_j</span> 是给定备择潜变量后的真零条件协方差。</p>
+<h2 id="s2">2　末秩的条件分布</h2>
+<p>设 <span data-tex="inline">R_i</span> 是将一个真零 <span data-tex="inline">P_i</span> 改成零后的 BH 最大拒绝秩。原样本拒绝 <span data-tex="inline">i</span> 当且仅当 <span data-tex="inline">P_i\le hR_i</span>，此时原拒绝秩就是 <span data-tex="inline">R_i</span>。记 <span data-tex="inline">F_{ik}(t)=\Pr(R_i\ge k\mid P_i\le t)</span>。每个真零的贡献除以 <span data-tex="inline">h</span> 恰为</p>
+<div data-tex="display">\begin{aligned}
+ \frac1h\sum_{k=1}^K\frac{\Pr(P_i\le kh,R_i=k)}k
+ &amp;=\sum_{k=1}^K\Pr(R_i=k\mid P_i\le kh)\\
+ &amp;=1+\sum_{k=2}^K[F_{ik}(kh)-F_{ik}((k-1)h)].
+ \end{aligned} \tag{1}</div>
+<p>固定 <span data-tex="inline">0&lt;u&lt;1</span>，取 <span data-tex="inline">x_j(u)=\Phi^{-1}(jhu)</span>。将锚点设为 <span data-tex="inline">X_i=x_j(u)</span>，其余坐标由同一个 <span data-tex="inline">Z</span> 生成，其中 <span data-tex="inline">Z</span> 是 <span data-tex="inline">v_i^\perp</span> 上的标准高斯向量。此时潜变量向量由 <span data-tex="inline">G=x_j(u)v_i+Z</span> 给出。对 <span data-tex="inline">u</span> 作均匀积分即为 (1) 所需的条件分布。定义</p>
+<div data-tex="display">M(t)=\frac{\phi(\Phi^{-1}(t))}{t},\qquad
+ D_l=M(h)-M(lh)=\int_0^1(x_l(u)-x_1(u))\,du.</div>
+<p>这里用到 <span data-tex="inline">\int_0^p\Phi^{-1}(s)\,ds=-\phi(\Phi^{-1}(p))</span>。固定 <span data-tex="inline">l</span> 和 <span data-tex="inline">u</span>，差 <span data-tex="inline">x_l(u)-x_1(u)</span> 随 <span data-tex="inline">q</span> 非降。确实，对 <span data-tex="inline">\log q</span> 求导得到 <span data-tex="inline">\Phi(x_l)/\phi(x_l)-\Phi(x_1)/\phi(x_1)</span>，而 <span data-tex="inline">\Phi(x)/\phi(x)=\int_0^\infty e^{xt-t^2/2}\,dt</span> 递增。</p>
+<h2 id="s3">3　用正交方向同时比较所有同伴</h2>
+<p>假设每个真零有第 1 节的 <span data-tex="inline">u_i</span>。取 <span data-tex="inline">k\ge2</span>，记 <span data-tex="inline">d=x_k(u)-x_{k-1}(u)&gt;0</span>。在 <span data-tex="inline">G=x_k(u)v_i+Z</span> 中把 <span data-tex="inline">Z</span> 改成 <span data-tex="inline">Z+d u_i</span>。与 <span data-tex="inline">G=x_{k-1}(u)v_i+Z</span> 相比，所有其他潜变量均不减，因此 <span data-tex="inline">R_i\ge k</span> 的指标不增。两种残差分布之间的全变差距离为 <span data-tex="inline">2\Phi(d\|u_i\|/2)-1</span>。这可由比较两密度并在两均值中点的垂直平分超平面两侧积分得到，零位移时距离为零。因此 (1) 中每一差值至多为此距离在 <span data-tex="inline">u</span> 上的积分。用 <span data-tex="inline">2\Phi(t/2)-1\le\phi(0)t</span>，再按 <span data-tex="inline">k</span> 望远镜求和，得到</p>
+<div data-tex="display">\boxed{\displaystyle
+ \frac{\mathrm{FDR}}q\le\frac1K\left(n+A\sum_{i\,\mathrm{真零}}\|u_i\|\right),\qquad A=\phi(0)D_K .} \tag{2}</div>
+<p>该比较对任何 <span data-tex="inline">0&lt;q&lt;1</span> 成立，也允许相关矩阵奇异。若按每个 <span data-tex="inline">k</span> 使用凹函数的 Jensen 不等式，可把 <span data-tex="inline">A\|u_i\|</span> 收紧为</p>
+<div data-tex="display">\sum_{k=2}^K\left[2\Phi\left(\frac{\|u_i\|}{2}(D_k-D_{k-1})\right)-1\right].</div>
+<p><strong>从相关矩阵求最小范数。</strong> 设 <span data-tex="inline">C_i</span> 是其余单位向量的非负线性组合形成的锥。令</p>
+<div data-tex="display">\kappa_i=\sup_{w\in C_i,\ \|w\|=1}(-\langle v_i,w\rangle)_+ .</div>
+<p>这是锚点与其他潜变量的非负线性组合所能有的最大负相关绝对值。若 <span data-tex="inline">\kappa_i&lt;1</span>，可取 <span data-tex="inline">\|u_i\|=\kappa_i/\sqrt{1-\kappa_i^2}</span>，且这是最小可能值。若 <span data-tex="inline">\kappa_i=1</span> 则无可行向量。为证明这一点，令 <span data-tex="inline">w</span> 为 <span data-tex="inline">-v_i</span> 在闭凸锥 <span data-tex="inline">C_i</span> 上的欧氏投影。有限生成锥是闭的。投影最优性给出 <span data-tex="inline">z=v_i+w</span> 与该锥中各向量内积非负，且 <span data-tex="inline">z\perp w</span>，从而 <span data-tex="inline">\|w\|=\kappa_i</span>。任何满足条件的 <span data-tex="inline">y=v_i+u_i</span> 都有 <span data-tex="inline">1=\langle v_i,y\rangle\le\langle z,y\rangle\le\|z\|\|y\|</span>。若 <span data-tex="inline">z\ne0</span>，取 <span data-tex="inline">y=z/\|z\|^2</span> 达到等号，且 <span data-tex="inline">\langle y,v_i\rangle=1</span>，故 <span data-tex="inline">u_i=y-v_i</span> 达到所述范数。</p>
+<h2 id="s4">4　完全放开真零的相关结构</h2>
+<p>本节设 <span data-tex="inline">q&lt;1/2</span>。仍用 (1)，但改为直接比较各个秩的通过状态。固定 <span data-tex="inline">u</span>，若在第 <span data-tex="inline">k</span> 个样本中 <span data-tex="inline">R_i\ge k</span> 而在第 <span data-tex="inline">k-1</span> 个样本中没有，则对某一秩 <span data-tex="inline">l\ge k</span> 至少一个同伴在这次移动中新通过第 <span data-tex="inline">l</span> 秩。因为备择非降，只有与锚点负相关的同伴才能这样改变。对所有 <span data-tex="inline">k=2,\ldots,l</span> 求和，固定同伴通过第 <span data-tex="inline">l</span> 秩的指标非降，所以该同伴在这一秩的增量之和至多为第 <span data-tex="inline">l</span> 个样本与第 1 个样本间的通过概率之差。</p>
+<p>若同伴为备择且 <span data-tex="inline">-1&lt;\rho_{ij}=-r&lt;0</span>，该项通过第 <span data-tex="inline">l</span> 秩的条件是其潜变量不超过某个切点。残差标准差为 <span data-tex="inline">\sqrt{1-r^2}</span>，两端均值之差为 <span data-tex="inline">r(x_l(u)-x_1(u))</span>。故其在该秩的增量积分至多为 <span data-tex="inline">\phi(0)D_l r/\sqrt{1-r^2}</span>。允许空集、全空间或备择有原子。记 <span data-tex="inline">B=\phi(0)\sum_{l=2}^K D_l</span>，若所有真零与备择之间的相关都至少为 <span data-tex="inline">-w</span>，<span data-tex="inline">0\le w&lt;1</span>，则每个备择的合计成本至多 <span data-tex="inline">B w/\sqrt{1-w^2}</span>。</p>
+<p>若同伴是真零，令 <span data-tex="inline">y_l=-\Phi^{-1}(lh)&gt;0</span>，仍记 <span data-tex="inline">\rho_{ij}=-r</span>。当 <span data-tex="inline">0&lt;r&lt;1</span> 时，第 <span data-tex="inline">l</span> 秩的增量积分恰为</p>
+<div data-tex="display">J_l(r,q)=\int_0^1\int_{x_1(u)}^{x_l(u)}
+ \frac r{\sqrt{1-r^2}}\phi\left(\frac{y_l-rx}{\sqrt{1-r^2}}\right) dx\,du.</div>
+<p>该表达式随 <span data-tex="inline">q</span> 非降，因为内积分区间右移且加长，<span data-tex="inline">y_l</span> 减小，在 <span data-tex="inline">x&lt;0</span> 时被积函数随 <span data-tex="inline">x</span> 增加而增加。<span data-tex="inline">r=1</span> 时两个真零反向，在所考虑的各样本处不可能共同通过，增量为零。</p>
+<p>固定上端 <span data-tex="inline">q</span> 后，以 <span data-tex="inline">C_\rho</span> 表示相关为 <span data-tex="inline">\rho</span> 的高斯 copula。负相关同伴的条件增量还可写成</p>
+<div data-tex="display">J_l(r,q)=\frac{C_{-r}(lh,lh)}{lh}-\frac{C_{-r}(h,lh)}{h}.</div>
+<p>在 <span data-tex="inline">r=0</span> 时该差为零。按 Plackett 公式对相关系数积分，换元 <span data-tex="inline">r=\sin\theta</span>，得到</p>
+<div data-tex="display">J_l(r,q)=\frac1h\int_0^{\arcsin r}
+ \left[\phi(y_1)\phi\left(\frac{y_l+y_1\sin\theta}{\cos\theta}\right)
+ -\frac{\phi(y_l)}l\phi\left(\frac{y_l(1+\sin\theta)}{\cos\theta}\right)\right]d\theta.</div>
+<p>括号内两项均随角度非增，末端均取零。将差替换为正部并积至 <span data-tex="inline">\pi/2</span>，再按 <span data-tex="inline">l</span> 求和，把该上界记为 <span data-tex="inline">M_*</span>。于是</p>
+<div data-tex="display">\boxed{\displaystyle
+ \frac{\mathrm{FDR}}q\le\frac nK\left(1+(n-1)M_*+mB\frac{w}{\sqrt{1-w^2}}\right).} \tag{3}</div>
+<p>若真零之间只有部分负相关，式中 <span data-tex="inline">(n-1)</span> 可换为每个真零与其他真零负相关的平均条数。备择项也能按锚点与备择逐对使用实际的负相关幅度。</p>
+<h2 id="s5">5　六维常数复算</h2>
+<p><a href="../dawn/n5/cone.py">程序</a>从第 1 节各水平段的上端计算 <span data-tex="inline">A,B</span>。在需要式 (3) 时，将 <span data-tex="inline">[0,\pi/2]</span> 等分成 4096 格，对第 4 节的两项分别取左端与右端，取差的正部后乘格宽并求和，使用 96 位 Arb 球算术。对每个上限，严格验证 <span data-tex="inline">m-n A L&gt;0</span> 或 <span data-tex="inline">m-n[(n-1)M_*+mBw/\sqrt{1-w^2}]&gt;0</span>。对任一更低的水平，前两节已说明 <span data-tex="inline">D_l</span> 非增，且第 4 节的各个 <span data-tex="inline">J_l(r,q)</span> 非增，故同一上端核验足够。全零六个坐标可以完全相同，从而 <span data-tex="inline">s_6(q)\ge q</span>。</p>
+<p>从本目录运行 <code>py -3.11 -B cone.py</code>，需 python-flint 和断言。<a href="../dawn/n5/cone.txt">记录</a>中的水平以千分之一为单位。此处给出的是充分范围，未证明两种条件能覆盖所有相关矩阵，也未作端到端 Lean 形式化。</p>
+<h2 id="s6">6　Lean 4 核验范围</h2>
+<p><a href="../dawn/n5/Conditional.lean">Conditional.lean</a> 仅导入 Init，形式化了任意维数的离散路径。令 <span data-tex="inline">K=n'+1</span>，对每个固定的 <span data-tex="inline">u,Z</span>，以 <span data-tex="inline">k</span> 表示把第 <span data-tex="inline">i</span> 项潜变量取成 <span data-tex="inline">x_k(u)</span> 的样本行。计算秩时把该锚点的 <span data-tex="inline">P</span> 值强制设为零。令 <code>count k l</code> 为该行通过第 <span data-tex="inline">l</span> 秩的人数，<code>p k l</code> 为其中与锚点负相关的同伴数，<code>invoice K p k</code> 为 <span data-tex="inline">\sum_{l=1}^K p_{\min(k,l),l}</span>。记该行最大通过秩为 <span data-tex="inline">R_i(k)</span>，则 <code>exactHit</code> 给出 <span data-tex="inline">1_{\{R_i(k)=k\}}</span>。强制锚点保证首行通过第一秩。其余条件是 <span data-tex="inline">p_{k,l}</span> 在 <span data-tex="inline">1\le k\le l</span> 随 <span data-tex="inline">k</span> 非降，且总人数增加时 <span data-tex="inline">p_{k,l}</span> 严格增加。由于非负相关同伴的通过指标非增，这两条条件都成立。</p>
+<p><code>total</code> 给出式 (1) 取均值前的离散恒等式。<code>path</code> 从上述条件证明</p>
+<div data-tex="display">\sum_{k=1}^{K}1_{\{R_i(k)=k\}}\le 1+\sum_{l=1}^K(p_{l,l}-p_{1,l}),</div>
+<p>正是第 4 节中秩增量的上界。运行 <code>lean -j1 Conditional.lean</code> 即可核验。<a href="../dawn/n5/conditional.txt">Lean 4.36.0 日志</a> 中九条定理只依赖标准公理，未使用占位证明。高斯条件分布、从概率到积分的步骤、凸锥与数值界仍属单独的数学证明和区间验证。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

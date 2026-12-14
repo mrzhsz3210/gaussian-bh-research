@@ -1,0 +1,5 @@
+'BH.Sparse.sigmaMono' depends on axioms: [propext, Quot.sound]
+'BH.Sparse.sigmaStrict' depends on axioms: [propext, Quot.sound]
+'BH.Sparse.distinctCost' depends on axioms: [propext, Quot.sound]
+'BH.Sparse.smallHits' depends on axioms: [propext, Quot.sound]
+'BH.Sparse.joined' depends on axioms: [propext, Classical.choice, Quot.sound]

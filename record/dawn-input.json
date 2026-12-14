@@ -1,0 +1,29 @@
+{
+  "title": "Gaussian BH Research. Four through seven tests and two-sided comparisons",
+  "project_contributors": [
+    "Zhehan Tan",
+    "Di Wu",
+    "Xizhi Yang",
+    "Jialuo Zhang"
+  ],
+  "source_archive": {
+    "name": "BH-dawn.zip",
+    "sha256": "473a2447f846d08b8455b44e61d0a01819e315d0801b26f1e12fc1e4be225a27",
+    "file_count": 1296,
+    "bytes": 15508718,
+    "uncompressed_bytes": 96489773
+  },
+  "verified_manifests": [
+    {
+      "name": "SHA256DAWN.txt",
+      "sha256": "69deefed5c4f1ae8bc6b0c4d230d6d6e253046992a2a662b68a232d203f9e5ad",
+      "entries_verified": 1295
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "sha256": "e96fccbc635f9f994cc16b2b07cf8d24190f63fa9d76dc8795725003b5492577",
+      "entries_verified": 898
+    }
+  ],
+  "source_scope": "The two manifests overlap. The first covers all files except itself. The second covers an earlier subset. Three historical document hashes in the comparison note match our earlier records. The original ZIP is retained privately. This digest identifies the input. It makes no claim of authorship, priority, peer review or correctness."
+}

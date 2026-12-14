@@ -1,0 +1,67 @@
+[weak]
+pair gain x 1000000000000 65521314571 shared losses 57311416580
+[triangles]
+mesh 800 quadrature cells 812
+negative, scaled by 1000000000000 3214452465 last cell 11213090
+triangle (0, 72) 1 boxes 77 twice lower x P^2 -340965165835962565094
+triangle (72, 500) 1 boxes 3011 twice lower x P^2 404979399459263578122
+triangle (0, 72) -1 boxes 88 twice lower x P^2 -353251452073999082362
+triangle (72, 500) -1 boxes 281 twice lower x P^2 413047333315191701126
+[triangles --uniform]
+mesh 800 quadrature cells 812
+triangle (0, 80) 1 boxes 71 twice lower x P^2 -593026016141404796049
+triangle (80, 500) 1 boxes 3072 twice lower x P^2 646775127099509240180
+triangle (0, 80) -1 boxes 93 twice lower x P^2 -597640218626435337384
+triangle (80, 500) -1 boxes 336 twice lower x P^2 661810186712512612014
+[path]
+boxes 17 positive lower x 1000000000000 16529041821
+boundary, -4 through 0, lower x 1000000000000 16943838125
+[contract]
+one sign loss per unit spread x 1000000000000 284873489
+size 2 gain/(size-1) x 1000000000000 638442549
+size 3 gain/(size-1) x 1000000000000 1605450735
+size 4 gain/(size-1) x 1000000000000 6332717519
+[../audit/weak_all]
+gain [1.9626191460133 +/- 2.79e-14]
+region beginning at [1.9599640 +/- 1.55e-8] loss [1.9092838404378 +/- 1.55e-14]
+region beginning at [2.3000000 +/- 3e-12] loss [1.8212148554616 +/- 2.66e-14]
+[../audit/contract_all]
+2 cells 65 gain [0.019730349661122 +/- 2.29e-16] twice loss [0.018577243944404 +/- 1.26e-17]
+3 cells 82 gain [0.035027108926790 +/- 2.02e-16] twice loss [0.012430521200959 +/- 2.43e-16]
+4 cells 200 gain [0.10835332288673 +/- 1.85e-15] twice loss [0.0097484181016307 +/- 4.64e-17]
+[../mixed4/mixed]
+maximum charge per peer [0.0303375026251951773143442085 +/- 6.54e-29]
+PASS mixed FDR/q < [0.9840000000000000000000000000 +/- 2.75e-29]
+[../mixed4/repeated]
+small 1 2 P [0.0576436249 +/- 1.67e-11] N [0.371088928 +/- 2.23e-10]
+small 1 3 P [0.124959377 +/- 2.94e-10] N [0.425541264 +/- 4.39e-10]
+small 2 3 P [0.0930436974 +/- 4.85e-11] N [0.392388517 +/- 2.99e-10]
+50 80 counts 40 all [-3.685058223e-5 +/- 1.17e-15] largest [0.0002091217634 +/- 4.51e-16] net [0.0001354205989 +/- 4.19e-14]
+80 140 counts 28 all [-9.002535998e-5 +/- 3.41e-15] largest [0.0005879780081 +/- 2.18e-14] net [0.0004079272881 +/- 1.15e-14]
+140 220 counts 22 all [-0.0002848866778 +/- 6.10e-15] largest [0.001925085666 +/- 3.29e-13] net [0.001355312311 +/- 2.84e-13]
+220 320 counts 32 all [-0.0007857651711 +/- 2.98e-14] largest [0.004538055711 +/- 7.89e-14] net [0.002966525369 +/- 1.81e-13]
+320 420 counts 42 all [-0.003180603404 +/- 3.53e-13] largest [0.01063202492 +/- 1.09e-12] net [0.004270818112 +/- 3.78e-13]
+420 500 counts 50 all [-0.005503438863 +/- 3.70e-13] largest [0.01978750043 +/- 2.01e-12] net [0.008780622703 +/- 2.65e-13]
+500 560 counts 56 all [-0.006151053109 +/- 1.77e-13] largest [0.02633203526 +/- 2.33e-12] net [0.01402992904 +/- 3.98e-12]
+560 625 counts 63 all [-0.006151053109 +/- 1.77e-13] largest [0.01900856820 +/- 4.70e-12] net [0.006706461977 +/- 4.38e-14]
+PASS 2+1+1 absolute correlations <= 5/8
+[../mixed4/audit]
+PASS contraction 1875 labelled states
+PASS pivot 75 labelled states
+PASS mesh 812 cells, endpoints, breakpoints and weight signs
+[../mix4/mixed]
+maximum charges: moderate [0.03035663060 +/- 2.41e-12] large [0.02636709587 +/- 1.94e-12]
+PASS 0<q<=0.05 mixed, n=3, FDR/q < 0.984
+[../mix4/repeated]
+small 1 2 [2.43345153 +/- 1.03e-9] [34.1626033 +/- 3.20e-8]
+small 1 3 [5.80826870 +/- 2.03e-9] [39.4755814 +/- 2.42e-8]
+small 2 3 [4.31394902 +/- 2.90e-9] [24.8880693 +/- 2.47e-8]
+50 80 min [-0.0076872679 +/- 1.55e-11] maxedge [0.028556697 +/- 7.67e-12] sum [0.013182161 +/- 1.62e-10]
+80 140 min [-0.018700277 +/- 7.83e-11] maxedge [0.083622829 +/- 2.31e-10] sum [0.046222275 +/- 7.34e-11]
+140 220 min [-0.057584458 +/- 2.77e-10] maxedge [0.28366458 +/- 4.24e-9] sum [0.16849566 +/- 3.23e-10]
+220 320 min [-0.15889593 +/- 4.57e-9] maxedge [0.66608710 +/- 2.73e-9] sum [0.34829525 +/- 1.87e-9]
+320 420 min [-0.63053678 +/- 3.15e-9] maxedge [1.6430033 +/- 4.51e-8] sum [0.38192979 +/- 1.37e-9]
+420 500 min [-1.0313103 +/- 7.99e-9] maxedge [3.1376356 +/- 1.83e-8] sum [1.0750150 +/- 2.32e-9]
+500 560 min [-1.1428992 +/- 3.39e-8] maxedge [4.1792141 +/- 2.95e-9] sum [1.8934156 +/- 2.94e-8]
+560 625 min [-1.1428992 +/- 3.39e-8] maxedge [3.0041583 +/- 4.71e-9] sum [0.71835984 +/- 3.03e-9]
+PASS 2+1+1 all 0<q<=0.05

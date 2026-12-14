@@ -1,0 +1,56 @@
+finite paired AA bound 72161/1440000
+finite paired BB bound 3383/67500
+finite paired CC bound 7217/144000
+finite paired AB bound 216503/4320000
+finite paired AC bound 8019/160000
+finite paired BC bound 18043/360000
+target paired AA 82920
+target paired BB 84088
+target paired CC 92314
+target paired AB 87607
+target paired AC 90771
+target paired BC 93690
+PASS improved triple rows 6 nodes 0 boxes 61371 depth 4096
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+target a AA 241533
+target a CC 305379
+target a BC 301973
+PASS improved triple rows 3 nodes 0 boxes 519447 depth 2048
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+target b AB 268552
+target b AC 281434
+PASS improved triple rows 2 nodes 0 boxes 881673 depth 4096
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+target c BB 301050
+PASS improved triple rows 1 nodes 0 boxes 1092329 depth 8192
+finite wide AA bound 360961/7200000
+finite wide BB bound 180509/3600000
+finite wide CC bound 15041/300000
+finite wide AB bound 90253/1800000
+finite wide AC bound 72203/1440000
+finite wide BC bound 180497/3600000
+new gate AA 1 2912
+new gate BB 1 22755
+new gate BB 2 36781
+new gate CC 2 38811
+new gate AB 3 552
+new gate AC 3 3216
+new gate BC 1 10398
+target BB gate 2 36641
+PASS improved gate rows 1 nodes 29 boxes 1186556 depth 8192
+PASS center 180223/3600000 margins 49/1125000000 711199/9000000000000

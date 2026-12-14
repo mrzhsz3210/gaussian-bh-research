@@ -1,0 +1,103 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维四真两备择的统一上界与加宽区间 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　对照原价格的三元组比较</a><a class="subitem" href="#s2">2　两对接近时的较紧门槛</a><a class="subitem" href="#s3">3　附近水平</a><a class="subitem" href="#s4">4　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n4/center.md">Markdown ↗</a></div><div class="source-path">dawn/n4/center.md</div></div><section lang="zh-CN" data-source="dawn/n4/center.md"><h1>六维四真两备择的统一上界与加宽区间</h1>
+<p>在<a href="dawn--n4--proof.html">基准证明</a>的单侧标准高斯、真零单侧均匀、备择任意非降 Borel、相关阵允许奇异的模型中，</p>
+<div data-tex="display">\boxed{ f_{4,6}(1/20)\le \frac{180223}{3600000},\qquad
+ f_{4,6}(q)&lt;s_6(q)\quad(0.0499448\le q\le0.0500527). }</div>
+<p>此结果尚未确定中心上确界的精确值。由<a href="dawn--n4--lower.html">两个重合对的区间下界</a>可知</p>
+<div data-tex="display">0.05000674928594084519411997&lt;f_{4,6}(1/20)\le\frac{180223}{3600000}.</div>
+<p>中心上界只能与全零配置的严格下界比较，用标称 <span data-tex="inline">5\%</span> 代替后者将导致错误结论。</p>
+<h2 id="s1">1　对照原价格的三元组比较</h2>
+<p>沿用<a href="dawn--n4--proof.html">基准证明</a>式 (1) 至 (11)、角度积分及几何覆盖。下面是第 4、5 节中用于计算最终上界的变动项。无标号门槛沿用<a href="dawn--n4--sharp.html">较紧证书</a>，仅将 BB 第 2 行再从 <span data-tex="inline">36781</span> 改成 <span data-tex="inline">36641</span>。表中 <span data-tex="inline">U</span> 指无标号式 (4)，<span data-tex="inline">U_0</span> 指分对式 (9)，其余价格和目标全部保持原值。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>备择类别</th>
+<th style="text-align:right"><span data-tex="inline">U</span></th>
+<th style="text-align:right"><span data-tex="inline">U_0</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AA</td>
+<td style="text-align:right">241533</td>
+<td style="text-align:right">82920</td>
+</tr>
+<tr>
+<td>BB</td>
+<td style="text-align:right">301050</td>
+<td style="text-align:right">84088</td>
+</tr>
+<tr>
+<td>CC</td>
+<td style="text-align:right">305379</td>
+<td style="text-align:right">92314</td>
+</tr>
+<tr>
+<td>AB</td>
+<td style="text-align:right">268552</td>
+<td style="text-align:right">87607</td>
+</tr>
+<tr>
+<td>AC</td>
+<td style="text-align:right">281434</td>
+<td style="text-align:right">90771</td>
+</tr>
+<tr>
+<td>BC</td>
+<td style="text-align:right">301973</td>
+<td style="text-align:right">93690</td>
+</tr>
+</tbody>
+</table></div>
+<p>式 (6) 对 BB 的分子为 360446，其余五种类别的分子均为 360396，分母均为 7200000。故统一中心上界为 <span data-tex="inline">180223/3600000=0.0500619444\ldots</span>。在式 (11) 中的分子均为 216000，分母 4320000。每项更紧的连续界均用<a href="../dawn/n4/center.py">新程序</a>从头构建公共表及必要的门槛积分表，并编译对应核验器后逐一复核。记录见无标号三元的 <a href="../dawn/n4/logs/center_a.txt">AA、CC、BC</a>、<a href="../dawn/n4/logs/center_b.txt">AB、AC</a>、<a href="../dawn/n4/logs/center_c.txt">BB</a>，<a href="../dawn/n4/logs/center_paired.txt">第一对三元</a>及 <a href="../dawn/n4/logs/center_gate.txt">BB 第 2 行门槛</a>。其中 BB 三元目标 301050 在最细分母 8192 处通过，累计 1092329 个角盒。BB 第 2 行门槛共 29 个结点，角格最细分母 8192，共 1186556 个角盒。</p>
+<h2 id="s2">2　两对接近时的较紧门槛</h2>
+<p>第 1 节没有处理旧的三个分支。三点簇及其补充区间的原上界均小于 <span data-tex="inline">0.050055</span>。剩下的<a href="night--finite6--duoplus--proof.html">两对比较</a>保留所有价格，只需改进第三秩门槛的数值估计。</p>
+<p>仍令 <span data-tex="inline">h=1/120</span>。对相关为 <span data-tex="inline">\cos(\pi t)</span> 的两个标准高斯变量 <span data-tex="inline">X,Z</span> 定义</p>
+<div data-tex="display">C_j(t,v)=\Pr(\Phi(X)\le jh,\Phi(Z)\le v),\qquad
+ D(t,v)=120(2C_2(t,v)-C_3(t,v))-1.</div>
+<p>注意这里 <span data-tex="inline">C_j</span> 未除以 <span data-tex="inline">h</span>。由<a href="night--finite6--duo--proof.html">两个重合对的门槛公式</a>，若两真零间的归一化角度至少为 <span data-tex="inline">b/64</span>，则门槛价格可以使用</p>
+<div data-tex="display">B_b\ge\sup_{v,t_1,t_2\in[0,1]\ ;\ t_1+t_2\ge b/64}
+       \{D(t_1,v)+D(t_2,v)\}.</div>
+<p>对 <span data-tex="inline">16\le b\le44</span>，取下述<a href="../dawn/n4/logs/duogate.txt">新门槛上界</a>与原上界的较小者。其他 <span data-tex="inline">b</span> 复用原上界。</p>
+<h3>切点方向</h3>
+<p>记 <span data-tex="inline">x_j=\Phi^{-1}(jh)</span>，<span data-tex="inline">y=\Phi^{-1}(v)</span>，<span data-tex="inline">\rho=\cos(\pi t)</span>，<span data-tex="inline">\sigma=\sqrt{1-\rho^2}</span>。在非退化时</p>
+<div data-tex="display">\partial_v C_j=\Phi((x_j-\rho y)/\sigma).</div>
+<p><span data-tex="inline">\rho&gt;0</span> 时该导数非增，故 <span data-tex="inline">D</span> 高于弦的部分只需考虑 <span data-tex="inline">240C_2</span>。<span data-tex="inline">\rho&lt;0</span> 时只需考虑 <span data-tex="inline">-120C_3</span>。<span data-tex="inline">\rho=0</span> 时没有误差。对导数单调的一项，长度为 <span data-tex="inline">\delta</span> 的段上偏离弦至多为 <span data-tex="inline">\delta</span> 乘导数总变差的 <span data-tex="inline">1/4</span>。这是将弦两侧的平均斜率之差乘以 <span data-tex="inline">\delta u(1-u)</span> 得到的，其中 <span data-tex="inline">u</span> 是相对位置。</p>
+<p>取 <span data-tex="inline">z_0=x_2</span> 对应正相关，取 <span data-tex="inline">z_0=-x_3</span> 对应负相关，令 <span data-tex="inline">r=|\rho|,\ d=(z_0-ry)/\sigma</span>。由</p>
+<div data-tex="display">r|y-z_0|/\sigma\le |d|+|z_0|(1-r)/\sigma\le |d|+|z_0|,</div>
+<p>相应 <span data-tex="inline">\partial_v C_j</span> 关于 <span data-tex="inline">y</span> 的导数绝对值至多为</p>
+<div data-tex="display">\frac{\phi(1)+|z_0|\phi(0)}{|y-z_0|}&lt;\frac{1.1}{|y-z_0|}.</div>
+<p>所以切点段 <span data-tex="inline">[l,u]</span> 上，记 <span data-tex="inline">Y=[\Phi^{-1}(l),\Phi^{-1}(u)]</span>，单项 <span data-tex="inline">D</span> 超过线性插值的部分至多为</p>
+<div data-tex="display">c(u-l)\min\left(1,\frac{1.1|Y|}{\operatorname{dist}(z_0,Y)}\right),</div>
+<p>其中正相关取 <span data-tex="inline">c=60</span>，负相关取 <span data-tex="inline">c=30</span>。分母为零或 <span data-tex="inline">Y</span> 无界时，直接用导数总变差至多为 1。由连续性，退化相关也满足同一弦界。<a href="../dawn/n4/duogate.py">门槛程序</a>自适应二分切点，直到两组误差均至多 <span data-tex="inline">0.00045</span>。共得到 1369 段。两项 <span data-tex="inline">D</span> 使用相同切点，所以可在两端比较和，再支付两项误差。</p>
+<h3>角度方向</h3>
+<p>取 <span data-tex="inline">M=65536,\ P=2^{27},\ J=MP</span>。在切点固定时按<a href="night--finite6--duo--proof.html">二元角度积分式</a>从 <span data-tex="inline">t=0</span> 的精确值 <span data-tex="inline">\min(jh,v)</span> 出发，用 <span data-tex="inline">M</span> 格中点函数做积分，即得到关于角度的分段线性函数。对 <span data-tex="inline">j=2,3</span>，角度导数的绝对值分别至多 <span data-tex="inline">1/18,1/13</span>，总变差分别至多相应上界的两倍。到任意角度的中点积分误差至多为总变差除以 <span data-tex="inline">2M</span>。对每格的左右半段分别估计，最后一格即使仅积到中间某点也成立。每个中点经 Arb 保证取整误差小于 <span data-tex="inline">1/P</span>，因此每项 <span data-tex="inline">D</span> 在两方向的总误差至多为</p>
+<div data-tex="display">0.00045+120\left(\frac{2/18+1/13}{M}+\frac3P\right)
+ &lt;0.0008 .</div>
+<p>对固定切点，在角度网格的任一小正方形内，两项线性插值之和是仿射函数。约束 <span data-tex="inline">t_1+t_2\ge b/64</span> 的斜线恰好通过网格结点，所以裁剪后最大值仍可在网格点取得。令 <span data-tex="inline">d_j</span> 是角度 <span data-tex="inline">j/M</span> 的插值结点值，<span data-tex="inline">s_j=\max_{i\ge j}d_i</span>，<span data-tex="inline">k=bM/64</span>。最大值等于 <span data-tex="inline">\max_{0\le j\le k}(s_j+s_{k-j})</span>。切点为 0 和 1 时 <span data-tex="inline">D</span> 分别恒为 <span data-tex="inline">-1</span> 和 0，程序初值覆盖这两种情形。每个最大值增加 <span data-tex="inline">2\cdot0.0008</span> 并向上取整至 <span data-tex="inline">10^{-6}</span>。整数数组以 <span data-tex="inline">J</span> 为单位，单次累加的角度积分绝对值至多 <span data-tex="inline">J/2</span>，门槛总和的中间量小于 <span data-tex="inline">400J&lt;2^{62}</span>。</p>
+<p><a href="../dawn/n4/duoprice.py">两对程序</a>将这一估计用于旧证明的 63 行价格，重算离散比较、区间覆盖与真零二元积分。最坏行是第 9 行，<a href="../dawn/n4/logs/duoprice.txt">最终记录</a>给出的共同上界为</p>
+<div data-tex="display">\frac{503818410302543}{10066329600000000}
+ =0.0500498622956418\ldots&lt;0.050055 .</div>
+<h2 id="s3">3　附近水平</h2>
+<p>据此取统一中心上界 <span data-tex="inline">B=\frac{180223}{3600000}</span>。设 <span data-tex="inline">G</span> 为六维全零、潜在等相关 <span data-tex="inline">-68207/500000</span> 的拒绝概率。由<a href="dawn--audit--hermite.html">全零核验</a>、<a href="dawn--n4--loss.html">下移估计</a>及<a href="dawn--n5--rate.html">归一化上移估计</a>，在 <span data-tex="inline">0.0499\le q\le0.0501</span> 上有</p>
+<div data-tex="display">\begin{aligned}
+ G(q_0-\delta)-f_{4,6}(q_0-\delta)
+ &amp;&gt;0.05014534-B-\delta(21/20+0.46),\\
+ G(q_0+\delta)-f_{4,6}(q_0+\delta)
+ &amp;&gt;0.05014534-B-\delta\left(20B+\frac{501}{500}\frac{229}{150}-\frac{19}{20}\right),
+ \end{aligned}</div>
+<p>其中 <span data-tex="inline">q_0=1/20</span>，<span data-tex="inline">\delta\ge0</span> 分别取到所考察的端点。左边使用 <span data-tex="inline">\delta=0.0000552</span>，右边使用 <span data-tex="inline">\delta=0.0000527</span>，两式右侧分别为 <span data-tex="inline">49/1125000000</span> 和 <span data-tex="inline">711199/9000000000000</span>，均严格为正。</p>
+<h2 id="s4">4　复算</h2>
+<p>保留<a href="dawn--n4--proof.html">基准证明</a>和<a href="dawn--n4--sharp.html">较紧证书</a>的核验，并按<a href="dawn--n4--loss.html">下移估计</a>核对斜率。在本目录继续执行下列命令。<a href="../dawn/n4/logs/center_audit.txt">最后一条的运行记录</a>读取随附的三元及门槛日志，核对各行上界、批次、角盒数、相邻切点和终点有理数。两对程序默认读取随附的门槛表，可用另一文件名作为参数核对重放结果。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+$env:OMP_NUM_THREADS=&quot;1&quot;
+py -3.11 -B -u duogate.py
+py -3.11 -B -u duoprice.py
+py -3.11 -B -u center.py paired
+py -3.11 -B -u center.py a
+py -3.11 -B -u center.py b
+py -3.11 -B -u center.py c
+py -3.11 -B -u center.py gate
+py -3.11 -B center.py audit
+</code></pre>
+<p>这是数学论证加整数和区间计算机辅助证明。现有 Lean 文件的范围仍限于<a href="dawn--n4--proof.html">基准证明第 8 节</a>列出的结构性引理。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

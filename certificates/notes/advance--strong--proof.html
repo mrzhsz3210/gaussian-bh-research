@@ -1,0 +1,40 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>五维全零下界，等相关系数为 -1/7 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#five">五维的全水平比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">截至三元项的逐点下界</a><a class="subitem" href="#s2">一维积分与四元余项</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　五维的全水平比较</span><a href="../advance/strong/proof.md">Markdown ↗</a></div><div class="source-path">advance/strong/proof.md</div></div><section lang="zh-CN" data-source="advance/strong/proof.md"><h1>五维全零下界，等相关系数为 <span data-tex="inline">-1/7</span></h1>
+<p>令 <span data-tex="inline">s_5(q)</span> 为五维全零高斯模型下 BH 至少拒绝一次的概率上确界。取一个固定的五维中心高斯向量，各方差为 1，各相关系数均为 <span data-tex="inline">\rho=-1/7</span>。相关矩阵的特征值为 <span data-tex="inline">1+4\rho=3/7</span> 和四个 <span data-tex="inline">1-\rho=8/7</span>，故可行。<a href="../advance/strong/verify.txt">严格计算</a>给出</p>
+<div data-tex="display">\begin{aligned}
+ s_5(0.049975)&amp;&gt;0.05012098,\\
+ s_5(0.05)&amp;&gt;0.05014615,\\
+ s_5(0.050007)&amp;&gt;0.05015320 .
+ \end{aligned}</div>
+<p>全零时 FDR 等于至少拒绝一次的概率。固定矩阵下该事件随 <span data-tex="inline">q</span> 增大而扩张，故第一项下界也适用于整个 <span data-tex="inline">[0.049975,0.050008]</span>。这里无须对混合配置的 FDR 假定单调性。</p>
+<h2 id="s1">截至三元项的逐点下界</h2>
+<p>令 <span data-tex="inline">p_i=\overline\Phi(X_i)</span>，与同时反号后用 <span data-tex="inline">\Phi</span> 的模型同分布。置 <span data-tex="inline">h=q/5</span>，<span data-tex="inline">b_i</span> 为首个满足 <span data-tex="inline">p_i\le jh</span> 的箱号 <span data-tex="inline">j\in\{1,\ldots,5\}</span>，没有则记 6。定义</p>
+<div data-tex="display">\begin{aligned}
+L(i)&amp;=\mathbf1_{\{b_i=1\}},\\
+P(i,j)&amp;=\mathbf1_{\{b_i,b_j\le2\}}(1-L(i)-L(j)),\\
+T(I)&amp;=\mathbf1_{\{\max_{i\in I} b_i\le3\}}
+\left(1-\sum_{i\in I}L(i)-\sum_{\{i,j\}\subset I}P(i,j)\right),\quad |I|=3 .
+\end{aligned}</div>
+<p>记 <span data-tex="inline">G</span> 为全部单项、二元项和三元项之和，<span data-tex="inline">n</span> 为落入前三箱的坐标数，<span data-tex="inline">F</span> 为 BH 至少拒绝一次的指示函数。则</p>
+<div data-tex="display">F\ge G-3\binom n4 .</div>
+<p>当 <span data-tex="inline">n\le3</span> 时，<span data-tex="inline">G</span> 恰好表示前三个秩是否至少一个通过。若 <span data-tex="inline">n=4,5</span>，必有 <span data-tex="inline">F=1</span>。设第一、第二箱计数分别为 <span data-tex="inline">u,v</span>，则二元和为 <span data-tex="inline">\binom v2-\binom u2</span>。按每个坐标和每对坐标出现的次数收集三元和，得</p>
+<div data-tex="display">G=\binom n3+\bigg(1-\binom{n-1}2\bigg)u+
+ (3-n)\bigg(\binom v2-\binom u2\bigg).</div>
+<p>当 <span data-tex="inline">n=4</span> 时 <span data-tex="inline">G\le4-2u+\binom u2\le4</span>，当 <span data-tex="inline">n=5</span> 时 <span data-tex="inline">G\le10-5u+2\binom u2\le10</span>。这就证明了上式。<a href="../advance/strong/verify.py">程序</a>还枚举了全部 252 个非降箱型。<a href="../advance/strong/Strong.lean">Lean 4</a>直接检查了全部 <span data-tex="inline">6^5=7776</span> 个有序输入，逐点命题不依赖任何公理。</p>
+<h2 id="s2">一维积分与四元余项</h2>
+<p>记 <span data-tex="inline">z_j=\overline\Phi^{-1}(jh)</span>，<span data-tex="inline">C(i_1,\ldots,i_m)=\Pr(X_k\ge z_{i_k},\ 1\le k\le m)</span>。由交换性，</p>
+<div data-tex="display">\mathbb E G=q+10[C(2,2)-2C(1,2)]
+ +10[C(3,3,3)-3C(1,3,3)-3C(2,2,3)+6C(1,2,3)].</div>
+<p>二元及三元矩形概率均从相关系数 0 的独立值 <span data-tex="inline">h^m\prod i_k</span> 出发，把所有相关系数同时变为 <span data-tex="inline">t</span>，由 0 积分至 <span data-tex="inline">\rho</span>。按 Plackett 公式，导数为所有无序对 <span data-tex="inline">(i,j)</span> 的二元边界密度之和，每项在三元情形还须乘以剩余坐标的条件尾概率。若对应阈值为 <span data-tex="inline">a,b</span>，密度为</p>
+<div data-tex="display">\frac{\exp[-(a^2+b^2-2tab)/(2(1-t^2))]}{2\pi\sqrt{1-t^2}}.</div>
+<p>给定这两个坐标等于 <span data-tex="inline">a,b</span> 时，第三坐标的条件均值和方差分别为 <span data-tex="inline">t(a+b)/(1+t)</span> 与 <span data-tex="inline">(1-t)(1+2t)/(1+t)</span>，均由二元相关矩阵求逆得到。程序以 python-flint 的 acb.integral 执行带误差界的积分，平方根使用积分器传入的解析性检查。整个实线段上各分母均正。</p>
+<p>最后 <span data-tex="inline">\mathbb E[3\binom n4]=15C(3,3,3,3)</span>。令 <span data-tex="inline">\Sigma</span> 为四元子矩阵，<span data-tex="inline">s=1+3\rho</span>，<span data-tex="inline">z=z_3&gt;0</span>。有 <span data-tex="inline">\det\Sigma=s(1-\rho)^3</span>，<span data-tex="inline">\Sigma^{-1}\mathbf1=\mathbf1/s</span>。在正交区域写 <span data-tex="inline">x=z\mathbf1+y</span>，其中 <span data-tex="inline">y_i\ge0</span>。由正定性</p>
+<div data-tex="display">\tfrac12 x^\top\Sigma^{-1}x=\frac{2z^2}s+\frac zs\sum y_i+\tfrac12 y^\top\Sigma^{-1}y
+ \ge \frac{2z^2}s+\frac zs\sum y_i .</div>
+<p>在高斯密度中代入后分坐标积分即得</p>
+<div data-tex="display">s_5(q)\ge \mathbb E G-
+ \frac{15(s/z)^4\exp(-2z^2/s)}{(2\pi)^2\sqrt{s(1-\rho)^3}} .</div>
+<p><a href="../advance/strong/verify.txt">日志</a>中的球区间包围此式右端。所用版本为 python-flint 0.9.0，精度 112 比特。复算时在本目录运行并保留断言。</p>
+<pre><code class="language-powershell">$env:PYTHONPATH = &quot;../../.deps&quot;
+py -3.11 -B verify.py
+</code></pre>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#five">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

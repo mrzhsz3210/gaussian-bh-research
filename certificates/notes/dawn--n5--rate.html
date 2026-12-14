@@ -1,0 +1,96 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>以单个真零为条件的归一化水平变化界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#six">六维的 5% 区间与高水平</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　条件化和切点移动</a><a class="subitem" href="#s2">2　单个分界的影响</a><a class="subitem" href="#s3">3　接近退化的相关</a><a class="subitem" href="#s4">4　其余相关的区间核验</a><a class="subitem" href="#s5">5　合并和外推</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　六维的 5% 区间与高水平</span><a href="../dawn/n5/rate.md">Markdown ↗</a></div><div class="source-path">dawn/n5/rate.md</div></div><section lang="zh-CN" data-source="dawn/n5/rate.md"><h1>以单个真零为条件的归一化水平变化界</h1>
+<p>沿用<a href="dawn--n5--proof.html">六维模型</a>。设 <span data-tex="inline">q_0=0.05,\ q_1=0.0501</span>。令 <span data-tex="inline">n</span> 为真零数，<span data-tex="inline">1\le n\le6</span>。在 <span data-tex="inline">q_0\le l&lt;u\le q_1</span> 上有</p>
+<div data-tex="display">\frac{f_{n,6}(u)}{u}-\frac{f_{n,6}(l)}{l}
+ \le D_n\log(u/l),\qquad
+ D_n=\frac n6\{0.29(n-1)+0.71(6-n)\}. \tag{1}</div>
+<p>特别地 <span data-tex="inline">D_5=187/120,\ D_4=229/150</span>。这里的 <span data-tex="inline">D_n</span> 用于归一化上移，与<a href="dawn--n5--change.html">直接估计下移</a>的常数分开使用。</p>
+<p>这个估计只需要一维高斯量的区间核验。关键是在比较两个水平时一同移动备择切点，使几乎与真零同向或反向的备择仍有一致的导数界。</p>
+<h2 id="s1">1　条件化和切点移动</h2>
+<p>记 <span data-tex="inline">h=q/6</span>，<span data-tex="inline">R_i</span> 为把第 <span data-tex="inline">i</span> 个真零替换为 0 后的 BH 拒绝秩，故 <span data-tex="inline">R_i\ge1</span>。原样本拒绝 <span data-tex="inline">i</span> 当且仅当 <span data-tex="inline">p_i\le hR_i</span>，此时原拒绝秩等于 <span data-tex="inline">R_i</span>。事实上，若它原先已被拒绝，在更高秩上它本来就通过，替换成 0 不会再增加秩。反向若 <span data-tex="inline">p_i\le hR_i</span>，还原它不影响秩 <span data-tex="inline">R_i</span> 的通过。对任一固定模型有</p>
+<div data-tex="display">\frac{\mathrm{FDR}}q=\frac16\sum_{i=1}^n\int_0^6
+ \mathbb E\left[\psi_t(R_i)\mid p_i=th\right]\,dt,\qquad
+ \psi_t(k)=\frac{\mathbf1_{\{t\le k\}}}{k}. \tag{2}</div>
+<p>这是按真零均匀边缘作的换元。</p>
+<p>以 <span data-tex="inline">s=\log q</span> 为自变量，记 <span data-tex="inline">x=-\Phi^{-1}(th)</span>。定义</p>
+<div data-tex="display">m(x)=\frac{\Phi(-x)}{\phi(x)}=\int_0^\infty e^{-xv-v^2/2}\,dv,\qquad
+ a=1.64,\qquad c=m(a)/a.</div>
+<p>则 <span data-tex="inline">dx/ds=-m(x)</span>，且对 <span data-tex="inline">0&lt;t\le6</span>，有 <span data-tex="inline">x\ge a</span>。令</p>
+<div data-tex="display">g(y)=
+ \begin{cases}
+ cy,&amp;|y|\le a,\\
+ \operatorname{sign}(y)m(|y|),&amp; |y|\ge a.
+ \end{cases}</div>
+<p>任一同伴在秩 <span data-tex="inline">k</span> 通过的条件写成潜变量不超过 <span data-tex="inline">-y_k</span>。若同伴是真零，<span data-tex="inline">y_k=-\Phi^{-1}(kh)</span>。若为备择，固定上端 <span data-tex="inline">u</span> 的模型后，让它的所有有限切点按 <span data-tex="inline">dy/ds=-g(y)</span> 移动，无穷端点固定。真零的 <span data-tex="inline">y_k</span> 也服从这个方程。</p>
+<p>函数 <span data-tex="inline">g</span> 有界且全局 Lipschitz，因此该方程的流 <span data-tex="inline">L_b</span> 在任意时间差 <span data-tex="inline">b</span> 都是保序双射。若原备择函数为 <span data-tex="inline">A</span>，在 <span data-tex="inline">q</span> 取</p>
+<div data-tex="display">A_q(Y)=\min\{1,(q/u)A(-L_{-\log(q/u)}(-Y))\}.</div>
+<p>这是合法的非降 Borel 函数。其在每个秩的通过区间正好有上述移动后的切点。重合门槛仍重合，端点开闭不影响边缘概率。</p>
+<p>先考虑正定相关矩阵。条件于 <span data-tex="inline">p_i=th</span> 后，其余潜变量的残差向量与 <span data-tex="inline">X_i</span> 独立，分布不随水平变化。对一个与 <span data-tex="inline">X_i</span> 相关为 <span data-tex="inline">\rho</span> 的同伴，令 <span data-tex="inline">\sigma=\sqrt{1-\rho^2}</span>。在它的标准化残差坐标中，秩 <span data-tex="inline">k</span> 的分界为 <span data-tex="inline">(\rho x-y_k)/\sigma</span>。其通过概率的导数为</p>
+<div data-tex="display">B_\rho(x,y_k)=\phi((y_k-\rho x)/\sigma)
+ \frac{g(y_k)-\rho m(x)}{\sigma}. \tag{3}</div>
+<h2 id="s2">2　单个分界的影响</h2>
+<p>改变一个同伴在第 <span data-tex="inline">k</span> 秩的通过状态，原来的 <span data-tex="inline">R_i</span> 若改变，只能从某个 <span data-tex="inline">j&lt;k</span> 增大为 <span data-tex="inline">k</span>。这里比较方向是未通过到通过。令</p>
+<div data-tex="display">W^+_k(t)=\frac{\mathbf1_{\{1&lt;t\le k\}}}k,\qquad
+ W^-_k(t)=\left(\frac1{\lceil t\rceil}-\frac1k\right)_+.</div>
+<p>则 <span data-tex="inline">\psi_t(k)-\psi_t(j)</span> 在 <span data-tex="inline">[-W^-_k(t),W^+_k(t)]</span> 内。若多个秩共用一个分界，把一次跨越拆成按秩从大到小逐位改为通过。每一步的比较仍成立，也可直接在该分界上用望远镜求和。秩 1 的状态不影响 <span data-tex="inline">R_i</span>。</p>
+<p>对 (2) 的条件期望按 <span data-tex="inline">s</span> 求导，每个分界贡献为 (3) 乘上该分界处的条件平均跳量。这可对其余坐标的有限矩形分割逐一求导得到，分界上的其他潜变量仍有连续密度。故对单个同伴，只需上界</p>
+<div data-tex="display">I=\sum_{k=2}^6\int_0^6
+ \max\{W_k^+(t) B_\rho(x,y_k),\ -W_k^-(t)B_\rho(x,y_k),\ 0\}\,dt. \tag{4}</div>
+<p>固定正定矩阵后，所有 <span data-tex="inline">\sigma</span> 均严格大于零，<span data-tex="inline">m(x),g(y)</span> 在所用范围有界，允许在积分号下求导。真零同伴的 (3) 在 <span data-tex="inline">t\le k</span> 时非负，因为 <span data-tex="inline">y_k\le x</span> 且 <span data-tex="inline">m</span> 非增。只需积分 <span data-tex="inline">1&lt;t\le k</span> 的第一项。对备择同伴由 <span data-tex="inline">g</span> 的奇性，有 <span data-tex="inline">B_{-\rho}(x,-y)=-B_\rho(x,y)</span>，只需在非负相关一侧把两种符号分别估计。我们将证明</p>
+<div data-tex="display">I\le0.29\quad\text{真零同伴},\qquad
+ I\le0.71\quad\text{备择同伴}. \tag{5}</div>
+<h2 id="s3">3　接近退化的相关</h2>
+<p>由 <span data-tex="inline">m</span> 的积分表示，<span data-tex="inline">m</span> 递减且凸，<span data-tex="inline">-m'(x)\le1/x^2</span> 对 <span data-tex="inline">x&gt;0</span> 成立。另有 <span data-tex="inline">-m'(a)=1-am(a)&lt;0.204,\ c&lt;0.297,\ m(a)&lt;0.49</span>。因此 <span data-tex="inline">g</span> 的 Lipschitz 常数可取 <span data-tex="inline">0.297</span>。</p>
+<p>先设 <span data-tex="inline">0.98\le\rho&lt;1</span>。这里</p>
+<div data-tex="display">0\le \frac{g(\rho x)-\rho m(x)}\sigma
+ \le b:=\left(0.49+\frac1{0.98^2a}\right)\sqrt{\frac{1-0.98}{1+0.98}}.</div>
+<p>左侧在 <span data-tex="inline">\rho x\ge a</span> 时来自 <span data-tex="inline">m</span> 的单调性，在 <span data-tex="inline">\rho x&lt;a</span> 时来自 <span data-tex="inline">m(x)\le cx</span>。右侧先用 <span data-tex="inline">g(\rho x)\le m(\rho x)</span>，再将 <span data-tex="inline">m(\rho x)-m(x)</span> 估计为 <span data-tex="inline">(1-\rho)/(\rho^2x)</span>。</p>
+<p>令 <span data-tex="inline">d=|y-\rho x|/\sigma</span>。由 (3) 得 <span data-tex="inline">B_\rho\le(b+0.297d)\phi(d)</span> 且 <span data-tex="inline">-B_\rho\le0.297d\phi(d)</span>，后者也可用更精确的 <span data-tex="inline">cd\phi(d)</span>。对真零同伴 <span data-tex="inline">y\ge a</span>，在上界中用 <span data-tex="inline">m(\rho x)</span> 代替 <span data-tex="inline">g(\rho x)</span> 后，若 <span data-tex="inline">y\le\rho x</span>，<span data-tex="inline">m(y)-m(\rho x)\le0.204(\rho x-y)</span>，若 <span data-tex="inline">y\ge\rho x</span> 差非正。故上界中可改用 <span data-tex="inline">0.204d</span>。对任一 <span data-tex="inline">L&gt;0</span>，<span data-tex="inline">(b+Ld)\phi(d)</span> 的最大值在 <span data-tex="inline">d=(\sqrt{b^2+4L^2}-b)/(2L)</span>。由此得到</p>
+<div data-tex="display">-0.073\le B_\rho\le0.102,\qquad
+ B_\rho\le0.081\quad\text{对真零同伴}.</div>
+<p>代入 (4)，在每段 <span data-tex="inline">j-1&lt;t\le j</span> 用常值权重相加，备择再验符号互换的情形。对于 <span data-tex="inline">\rho\le-0.98</span> 的真零同伴，<span data-tex="inline">y-\rho x\ge a,\ 1/\sigma\ge5</span>，用 <span data-tex="inline">0\le B_\rho\le5\phi(5a)&lt;0.001</span>。这里 <span data-tex="inline">2m(a)&lt;1</span> 且 <span data-tex="inline">w\phi(aw)</span> 在 <span data-tex="inline">w\ge5</span> 非增。上述各项均满足 (5)。</p>
+<h2 id="s4">4　其余相关的区间核验</h2>
+<p><a href="../dawn/n5/rate.py">程序</a>仅用 Python 分数和 python-flint 的 96 位 Arb 球算术。以下给出每一步的外包范围。</p>
+<ul>
+<li>相关系数按 <span data-tex="inline">1/100</span> 分格。真零取 <span data-tex="inline">[-0.98,0.98]</span>，备择取 <span data-tex="inline">[0,0.98]</span> 并分别验证 (3) 的两种符号。每个相关格在整个 <span data-tex="inline">t</span> 积分中固定。</li>
+<li>对 <span data-tex="inline">1/4096\le t\le6</span>，用从 <span data-tex="inline">1/8</span> 起的全部八分点，另加 <span data-tex="inline">1/16,1/32,1/64,1/128,1/512,1/4096</span>。格 <span data-tex="inline">[u,v]</span> 内的 <span data-tex="inline">x</span> 介于 <span data-tex="inline">-\Phi^{-1}(v q_1/6)</span> 和 <span data-tex="inline">-\Phi^{-1}(u q_0/6)</span> 之间，<span data-tex="inline">m</span> 用相反顺序的端点。各段除零测端点外的 <span data-tex="inline">\lceil t\rceil</span> 恒定。</li>
+<li>真零的 <span data-tex="inline">y_k</span> 直接用水平范围的两个端点。备择的 <span data-tex="inline">y_k</span> 在 <span data-tex="inline">[-7,7]</span> 按 <span data-tex="inline">1/25</span> 分格，含两个折点 <span data-tex="inline">\pm a</span>，故可用端点给出 <span data-tex="inline">g</span> 的范围。对每个 <span data-tex="inline">k</span> 都允许任意格，取最大前先在相同 <span data-tex="inline">y_k</span> 格上完成 <span data-tex="inline">t</span> 积分。</li>
+<li>对每个小盒给 <span data-tex="inline">y-\rho x</span> 取区间，采用其离零的最小距离除以 <span data-tex="inline">\sigma</span> 上界作为正态密度自变量绝对值的下界。将密度上界除以 <span data-tex="inline">\sigma</span> 下界，分别乘上 <span data-tex="inline">g(y)-\rho m(x)</span> 和相反数的正部上界，得到 (3) 两个方向的界。按 <span data-tex="inline">10^{-8}</span> 向上取整。<span data-tex="inline">t</span> 段宽乘 4096、权重乘 60 都是整数，因此 (4) 的上和分母为 <span data-tex="inline">60\cdot4096\cdot10^8</span>。</li>
+<li>在 <span data-tex="inline">0&lt;t&lt;1/4096</span> 用 <span data-tex="inline">|B_\rho|\le2.1</span>，由 <span data-tex="inline">2m(a)&lt;1</span> 及 <span data-tex="inline">\phi(0)/\sqrt{1-0.98^2}&lt;2.1</span> 得到。另在 <span data-tex="inline">t\ge1/4096,\ |y|&gt;7</span> 时，<span data-tex="inline">x&lt;4.7</span>，且 <span data-tex="inline">(y-\rho x)^2/(1-\rho^2)\ge y^2-x^2</span>。故 <span data-tex="inline">|B_\rho|\le 2.1\exp(-(49-4.7^2)/2)&lt;10^{-5}</span>。外侧的界统一再加到网格结果上。</li>
+</ul>
+<p><a href="../dawn/n5/rate.txt">实际记录</a>给出真零上和 <span data-tex="inline">13743308557/48000000000</span>。备择在两种符号下的上和较大者为 <span data-tex="inline">8624261584111/12288000000000</span>，已含最左的 <span data-tex="inline">t</span> 段，再加外侧的 <span data-tex="inline">221/3000000</span>。均满足 (5)。从本目录运行 <code>py -3.11 -B rate.py</code> 即可核验，运行时保留所有断言。</p>
+<h2 id="s5">5　合并和外推</h2>
+<p>每个真零锚点有 <span data-tex="inline">n-1</span> 个真零同伴、<span data-tex="inline">6-n</span> 个备择同伴。把 (5) 代入 (2)，沿 <span data-tex="inline">s</span> 积分。若相关矩阵奇异，先以 <span data-tex="inline">(1-\epsilon)\Sigma+\epsilon I</span> 逼近原矩阵。移动备择的规则与 <span data-tex="inline">\epsilon</span> 无关，两个端点的箱概率均连续，因为单个高斯边缘无原子。最后从 <span data-tex="inline">u</span> 处任意模型出发，<span data-tex="inline">l</span> 处的构造值不超过对应最坏值，取上确界即得 (1)。</p>
+<p>若已有 <span data-tex="inline">f_{n,6}(q_0)\le U</span>，由 <span data-tex="inline">\log(1+x)\le x</span> 得</p>
+<div data-tex="display">f_{n,6}(q)\le U+(q-q_0)\left(\frac U{q_0}+\frac{q_1}{q_0}D_n\right).</div>
+<p>对于<a href="dawn--n5--proof.html">固定负等相关全零构造</a>第 5 节，向右增长系数还可从 <span data-tex="inline">3/4</span> 提高至 <span data-tex="inline">19/20</span>。指定一个 <span data-tex="inline">p_i</span> 落入 <span data-tex="inline">(q_0/6,q/6]</span>。要求对每个 <span data-tex="inline">2\le k\le6</span>，至多 <span data-tex="inline">k-2</span> 个其他值落在 <span data-tex="inline">[0,kq_0/6]</span>。此时在 <span data-tex="inline">q_0</span> 不拒绝，在 <span data-tex="inline">q</span> 拒绝。由 <span data-tex="inline">k=2</span> 的要求和 <span data-tex="inline">q&lt;2q_0</span>，对不同 <span data-tex="inline">i</span> 的事件互不相交。给定这个 <span data-tex="inline">p_i</span> 的任一值，违反要求的条件概率由并集界至多为</p>
+<div data-tex="display">\sum_{k=2}^6\binom5{k-1}(kq_0/6)^{k-1}B_k&lt;\frac1{20},</div>
+<p>其中 <span data-tex="inline">B_2=11/20,\ B_k=(3/4)^{\binom k2}</span>，<span data-tex="inline">k\ge3</span>。这些<a href="dawn--n5--proof.html">密度界</a>仍适用于给定一个坐标值，因为它自身的边缘密度为 1。故六项全零上确界至少为 <span data-tex="inline">0.05014534+(19/20)(q-q_0)</span>。</p>
+<p>下表每行都是以上界 <span data-tex="inline">U</span> 为前提的推论，右端指该行保证严格小于全零上确界的闭区间右端。三行的前提分别由<a href="dawn--n5--proof.html">五真一假证明</a>、<a href="dawn--n4--sharp.html">四真两备择较紧证书</a>与<a href="dawn--n4--proof.html">四真两备择基准证明</a>给出。程序只核对数值蕴含，中心价格本身需另行核验。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>真零数</th>
+<th>中心上界 <span data-tex="inline">U</span></th>
+<th>右端</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td><span data-tex="inline">28853/576000</span></td>
+<td><span data-tex="inline">0.050033</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td><span data-tex="inline">0.050089916</span></td>
+<td><span data-tex="inline">0.050035</span></td>
+</tr>
+<tr>
+<td>4</td>
+<td><span data-tex="inline">180509/3600000</span></td>
+<td><span data-tex="inline">0.050002</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>结合<a href="dawn--n5--change.html">下移估计</a>，五真一假比较已覆盖 <strong><span data-tex="inline">[0.049965,0.050033]</span></strong>。以上导数证明未作 Lean 形式化。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#six">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

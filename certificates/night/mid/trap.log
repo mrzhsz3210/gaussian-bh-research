@@ -1,0 +1,8 @@
+BINARY trap 79f0017e9afa5d18c9a653238c1c2890c223cfa874cea24b58e7f153adf5f0e6
+PASS signed-overflow trap build 50000 boxes 1386857 slack 20538
+PASS signed-overflow trap build 315000 boxes 4605675 slack 62280
+PASS signed-overflow trap build 397000 boxes 5489363 slack 6290
+PASS signed-overflow trap build 467000 boxes 4578987 slack 165068
+PASS signed-overflow trap build 500000 boxes 5286429 slack 10241
+PASS signed-overflow trap build 555000 boxes 898376 slack 5686875
+PASS signed-overflow trap build 614000 boxes 276123 slack 2838147

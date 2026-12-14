@@ -1,0 +1,254 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>只限制真零间相关的六维单侧比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#more">辅助推导及历史比较</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　单独保留一个真零</a><a class="subitem" href="#s2">2　对一个备择的单个相关系数计价</a><a class="subitem" href="#s3">3　负相关系数在全部真零上的分配</a><a class="subitem" href="#s4">4　多个真零同时参与</a><a class="subitem" href="#s5">5　复算</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　辅助推导及历史比较</span><a href="../dawn/audit/obtuse.md">Markdown ↗</a></div><div class="source-path">dawn/audit/obtuse.md</div></div><section lang="zh-CN" data-source="dawn/audit/obtuse.md"><h1>只限制真零间相关的六维单侧比较</h1>
+<p>考虑六项检验，<span data-tex="inline">k=1,2</span> 个备择，<span data-tex="inline">d=6-k</span> 个真零。所有潜变量是标准正态且联合高斯，允许奇异。真零为 <span data-tex="inline">P_i=\Phi(X_i)</span>，备择为 <span data-tex="inline">A_j=a_j(Y_j)</span>，每个 <span data-tex="inline">a_j</span> 是取值在 <span data-tex="inline">[0,1]</span> 的非降 Borel 函数。以 <span data-tex="inline">q</span> 运行 BH，置 <span data-tex="inline">h=q/6</span>。记 <span data-tex="inline">s_6(q)</span> 为同一模型的全零拒绝概率上确界。</p>
+<p><strong>定理。</strong> 设不同真零间的每个相关系数均至多为 <span data-tex="inline">w</span>。无需对任何涉及备择的相关系数另加限制。下表每一行保证在整个 <span data-tex="inline">0&lt;q\le Q</span> 上有</p>
+<div data-tex="display">\mathrm{FDR}\le q-h\cdot10^{-6}m &lt; q \le s_6(q).</div>
+<p>最后一步可取全零的六个潜变量相同。表中 <span data-tex="inline">g,a</span> 是下文的两项上界乘以 <span data-tex="inline">10^6</span> 后向上取整，<span data-tex="inline">m=10^6k-kg-a</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">k</span></th>
+<th style="text-align:right"><span data-tex="inline">Q</span></th>
+<th style="text-align:right"><span data-tex="inline">w</span></th>
+<th style="text-align:right"><span data-tex="inline">g</span></th>
+<th style="text-align:right"><span data-tex="inline">a</span></th>
+<th style="text-align:right"><span data-tex="inline">m</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.085</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">500795</td>
+<td style="text-align:right">487477</td>
+<td style="text-align:right">11728</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.050</td>
+<td style="text-align:right">0.060</td>
+<td style="text-align:right">523816</td>
+<td style="text-align:right">448545</td>
+<td style="text-align:right">27639</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.020</td>
+<td style="text-align:right">0.180</td>
+<td style="text-align:right">565600</td>
+<td style="text-align:right">399819</td>
+<td style="text-align:right">34581</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.010</td>
+<td style="text-align:right">0.250</td>
+<td style="text-align:right">589005</td>
+<td style="text-align:right">371145</td>
+<td style="text-align:right">39850</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.005</td>
+<td style="text-align:right">0.300</td>
+<td style="text-align:right">605576</td>
+<td style="text-align:right">326378</td>
+<td style="text-align:right">68046</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">0.001</td>
+<td style="text-align:right">0.380</td>
+<td style="text-align:right">708959</td>
+<td style="text-align:right">230347</td>
+<td style="text-align:right">60694</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.100</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">668542</td>
+<td style="text-align:right">626837</td>
+<td style="text-align:right">36079</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.050</td>
+<td style="text-align:right">0.080</td>
+<td style="text-align:right">728991</td>
+<td style="text-align:right">492368</td>
+<td style="text-align:right">49650</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.020</td>
+<td style="text-align:right">0.165</td>
+<td style="text-align:right">794908</td>
+<td style="text-align:right">339667</td>
+<td style="text-align:right">70517</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.010</td>
+<td style="text-align:right">0.220</td>
+<td style="text-align:right">842231</td>
+<td style="text-align:right">273601</td>
+<td style="text-align:right">41937</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.005</td>
+<td style="text-align:right">0.260</td>
+<td style="text-align:right">874176</td>
+<td style="text-align:right">216558</td>
+<td style="text-align:right">35090</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">0.001</td>
+<td style="text-align:right">0.330</td>
+<td style="text-align:right">933345</td>
+<td style="text-align:right">131705</td>
+<td style="text-align:right">1605</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个条件与<a href="dawn--n5--cone.html">对真零和备择之间相关的下界</a>可以分别使用。下面先把每个真零单独与所有备择配合，再控制多个真零同时参与时的误差。</p>
+<h2 id="s1">1　单独保留一个真零</h2>
+<p>把除 <span data-tex="inline">i</span> 以外的真零均置为 1，仍用原来的六项门槛。记此样本的 FDP 为 <span data-tex="inline">T_i</span>。作高斯回归，在给定与 <span data-tex="inline">X_i</span> 独立的全部残差向量后，令 <span data-tex="inline">X_i=\Phi^{-1}(ht)</span>。在此样本中仅将 <span data-tex="inline">P_i</span> 强制置零计算最大拒绝秩 <span data-tex="inline">R(t)</span>，原来的 <span data-tex="inline">A_j</span> 仍由 <span data-tex="inline">X_i</span> 和残差给出。于是 <span data-tex="inline">1\le R\le k+1</span>。原样本拒绝 <span data-tex="inline">i</span> 恰在 <span data-tex="inline">t\le R(t)</span> 时发生，且发生时拒绝秩不变。事实上，强制置零只会增加通过人数，且在 <span data-tex="inline">t\le R(t)</span> 时不会改变第 <span data-tex="inline">R(t)</span> 秩的通过人数。故</p>
+<div data-tex="display">\frac{\mathbb ET_i}{h}=\mathbb E_{\text{残差}}\int_0^{k+1}
+                  \frac{\mathbf1_{t\le R(t)}}{R(t)}\,dt .</div>
+<p>对于每个备择和每个秩，它的通过状态随 <span data-tex="inline">t</span> 单调，因而 <span data-tex="inline">R</span> 是有限阶梯函数。令</p>
+<div data-tex="display">f_l(t)=\min(1,t)-\min(1,t/l).</div>
+<p>逐个常值段积分，得到积分值等于 <span data-tex="inline">1</span> 加上各跳点处的
+<span data-tex="inline">f_{R(t+)}(t)-f_{R(t-)}(t)</span> 之和。各 <span data-tex="inline">f_l</span> 在 1 处达到峰值，且 <span data-tex="inline">0=f_1\le f_2\le f_3</span>。</p>
+<p>若 <span data-tex="inline">\rho(X_i,Y_j)&lt;0</span>，备择的通过状态非降，记第 <span data-tex="inline">l</span> 秩从不通过变为通过的位置为 <span data-tex="inline">u_{jl}</span>，恒过和恒不过分别用 0 与 <span data-tex="inline">+\infty</span> 表示，并取 <span data-tex="inline">f_l(+\infty)=0</span>。该项的净贡献上界取</p>
+<div data-tex="display">B_{ij}=\max_{2\le l\le k+1} f_l(u_{jl}).</div>
+<p>其余相关符号下通过状态非增，取 <span data-tex="inline">B_{ij}=0</span>。下面证明</p>
+<div data-tex="display">\mathbb ET_i/h\le1+\sum_{j=1}^k\mathbb E B_{ij}. \tag{1}</div>
+<p>一个备择时只涉及第 2 秩，直接成立。两个备择时，<span data-tex="inline">R=3</span> 当且仅当两项均过 3，否则 <span data-tex="inline">R=2</span> 当且仅当有一项过 2。两项状态均非增时无上升。均非降时，若直接升至 3，可记入最后过 3 的一项。若先升至 2 再升至 3，先过 2 的那项当时已过 3，后一次上升可记入另一项。只有一次升至 2 时只需记入过 2 的一项。</p>
+<p>剩下一项状态非降，进入位置为 <span data-tex="inline">u_3\le u_2</span>，另一项状态非增，退出位置为 <span data-tex="inline">v_2\le v_3</span>。秩 3 所在区间为 <span data-tex="inline">[u_3,v_3]</span>，忽略端点。若为空或零长，只可能在 <span data-tex="inline">u_2</span> 上升。若区间有正长度且 <span data-tex="inline">u_2\le v_3</span>，只在 <span data-tex="inline">u_3</span> 上升。若 <span data-tex="inline">u_2&gt;v_3</span>，在 <span data-tex="inline">v_3</span> 处从 3 降至 1，净增量至多</p>
+<div data-tex="display">f_3(u_3)-f_3(v_3)+f_2(u_2)
+ \le \max(f_3(u_3),f_2(u_2)).</div>
+<p>这里 <span data-tex="inline">f_3(v_3)\ge\min(f_3(u_3),f_3(u_2))</span>。并列点、常事件和区间端点均不影响积分。以上逐条路径的论证不要求两个残差独立。</p>
+<h2 id="s2">2　对一个备择的单个相关系数计价</h2>
+<p>记 <span data-tex="inline">z(p)=-\Phi^{-1}(p)</span>，<span data-tex="inline">b(p)=\phi(z(p))</span>，<span data-tex="inline">b(0)=0</span>。对 <span data-tex="inline">\rho(X_i,Y_j)=-r</span>，<span data-tex="inline">0&lt;r&lt;1</span>，写 <span data-tex="inline">Y_j=-rX_i+\sqrt{1-r^2}\,E</span>，其中 <span data-tex="inline">E</span> 标准正态且独立于 <span data-tex="inline">X_i</span>。若过 <span data-tex="inline">l</span> 的条件为 <span data-tex="inline">Y_j\le y_l</span>，则</p>
+<div data-tex="display">u_{jl}=\Phi((\sqrt{1-r^2}\,E-y_l)/r)/h.</div>
+<p>严格或非严格不等号对应同一个跳点。对 <span data-tex="inline">0&lt;s&lt;(l-1)/l</span>，有 <span data-tex="inline">f_l(u)&gt;s</span> 当且仅当 <span data-tex="inline">ls/(l-1)&lt;u&lt;l(1-s)</span>。由此 <span data-tex="inline">E</span> 所在区间长度为</p>
+<div data-tex="display">\frac r{\sqrt{1-r^2}}\big[z(lhs/(l-1))-z(lh(1-s))\big].</div>
+<p>对常事件可取长度零。用密度上界 <span data-tex="inline">\phi(0)</span>，对秩求并集上界，再对 <span data-tex="inline">s</span> 从截断点 <span data-tex="inline">v</span> 到 <span data-tex="inline">k/(k+1)</span> 积分。低于 <span data-tex="inline">v</span> 的部分直接用概率上界 1，得到</p>
+<div data-tex="display">\begin{aligned}
+ \mathbb E B_{ij}&amp;\le F(r^2),\\
+ F(x)&amp;=\min_{v\in\{0,1/96,\ldots,k/(k+1)\}}
+             \{v+J(v)\sqrt{x/(1-x)}\},\\
+ J(v)&amp;=\phi(0)\sum_{\substack{2\le l\le k+1\\ v&lt;(l-1)/l}}
+ \frac{l b(h)-(l-1)b(lhv/(l-1))-b(lh(1-v))}{lh}.
+ \end{aligned} \tag{2}</div>
+<p>此式用到 <span data-tex="inline">\int_0^p z(u)\,du=b(p)</span>。在 <span data-tex="inline">x=0,1</span> 分别取 <span data-tex="inline">0,k/(k+1)</span>，覆盖独立和完全负相关的情形。函数 <span data-tex="inline">F</span> 随 <span data-tex="inline">x</span> 非降。每个分位差也随 <span data-tex="inline">h</span> 非降，因为 <span data-tex="inline">\Phi(y)/\phi(y)=\int_0^\infty e^{yt-t^2/2}\,dt</span> 递增，对分位差求 <span data-tex="inline">\log h</span> 导数即可。因此可统一用 <span data-tex="inline">h=Q/6</span> 计算本节的函数。</p>
+<h2 id="s3">3　负相关系数在全部真零上的分配</h2>
+<p>固定 <span data-tex="inline">j</span>，令 <span data-tex="inline">v_i</span> 为真零的单位方向，<span data-tex="inline">e</span> 为 <span data-tex="inline">-Y_j</span> 的单位方向。设 <span data-tex="inline">r_i=(e\cdot v_i)_+</span>，重排使 <span data-tex="inline">r_1</span> 最大。对 <span data-tex="inline">n</span> 个真零方向与非负系数 <span data-tex="inline">u_i</span>，有</p>
+<div data-tex="display">\|\textstyle\sum u_i v_i\|^2\le (1+(n-1)w)\sum u_i^2</div>
+<p>且投影到任意子空间后仍成立。取 <span data-tex="inline">u_i=r_i</span> 并与 <span data-tex="inline">e</span> 作内积，得到 <span data-tex="inline">\sum r_i^2\le1+(d-1)w</span>。记 <span data-tex="inline">x=r_1^2</span>。当 <span data-tex="inline">x&gt;0</span> 时分解 <span data-tex="inline">e=\sqrt x\,v_1+e_\perp</span>，对 <span data-tex="inline">i&gt;1</span> 有 <span data-tex="inline">r_i\le w\sqrt x+(e_\perp\cdot v_i)_+</span>。再次应用上述不等式并用三角不等式得到</p>
+<div data-tex="display">\sum_{i&gt;1}r_i^2\le
+ \min\{1+(d-1)w-x,\ 
+ (\sqrt{d-1}\,w\sqrt x+\sqrt{1+(d-2)w}\sqrt{1-x})^2\}. \tag{3}</div>
+<p><span data-tex="inline">x=0</span> 时同样成立。</p>
+<p>记 <span data-tex="inline">c=J(0)</span>。将 <span data-tex="inline">x</span> 分为 <span data-tex="inline">M=1024</span> 个区间</p>
+<div data-tex="display">[L_i,U_i]=[1-((i+1)/M)^2,\ 1-(i/M)^2],\quad 0\le i&lt;M .</div>
+<p>下标在本段表示区间。要在 <span data-tex="inline">0\le t\le U_i</span> 上保证 <span data-tex="inline">F(t)\le c\sqrt t+D_i t</span>，先在单格内对 <span data-tex="inline">(F(t)-c\sqrt t)_+/t</span> 作如下两种估计，取可用项之小者。</p>
+<div data-tex="display">\frac{c\sqrt{U_i}}{\sqrt{1-U_i}(1+\sqrt{1-U_i})}\quad(U_i&lt;1),
+ \qquad
+ \frac{(F(U_i)-c\sqrt{L_i})_+}{L_i}\quad(L_i&gt;0).</div>
+<p>第一项来自 <span data-tex="inline">F(t)\le c\sqrt{t/(1-t)}</span>，第二项来自单调性。对所有下标至少为 <span data-tex="inline">i</span> 的格取最大即得 <span data-tex="inline">D_i</span>。</p>
+<p>若 <span data-tex="inline">x\in[L_i,U_i]</span>，在 (3) 中把 <span data-tex="inline">x</span> 的增加项用 <span data-tex="inline">U_i</span>、减少项用 <span data-tex="inline">L_i</span> 代入得到 <span data-tex="inline">b_i</span>。此时 <span data-tex="inline">r_l^2\le\min(U_i,b_i)</span> 对所有 <span data-tex="inline">l&gt;1</span> 成立。取 <span data-tex="inline">U_j\ge\min(U_i,b_i)</span>，由柯西不等式</p>
+<div data-tex="display">\sum_{l=1}^d F(r_l^2)
+ \le F(U_i)+c\sqrt{(d-1)b_i}+b_iD_j .</div>
+<p>取所有格的最大值得到表中 <span data-tex="inline">g/10^6</span> 所控制的量。这里每个备择可分别取上界。</p>
+<h2 id="s4">4　多个真零同时参与</h2>
+<p>把 <span data-tex="inline">P</span> 值放入七箱，第 <span data-tex="inline">l\le6</span> 箱表示首次通过第 <span data-tex="inline">l</span> 秩，最后一箱表示从未通过。给定真零箱号向量 <span data-tex="inline">t</span> 和备择箱号向量 <span data-tex="inline">g'</span>，令 <span data-tex="inline">f(t,g')</span> 为按原六个门槛计算的 <span data-tex="inline">60</span> 倍 FDP，省略的真零一律视作第七箱。对 <span data-tex="inline">n=2,\ldots,d</span> 与 <span data-tex="inline">t\in\{1,\ldots,6\}^n</span> 递归取</p>
+<div data-tex="display">C(t)=\left[
+ \max_{g'\in\{1,\ldots,7\}^k}\left(f(t,g')-\sum_i f((t_i),g')\right)
+ -\sum_{\substack{J\subsetneq[n]\\ |J|\ge2}} C(t_J)
+ \right]_+ .</div>
+<p>将全部落入前六箱的真零记为 <span data-tex="inline">I</span>。由定义直接有</p>
+<div data-tex="display">60\,\mathrm{FDP}\le60\sum_i T_i+\sum_{J\subseteq I,\ |J|\ge2}C(t_J).</div>
+<p>对所有有序箱号，程序算出 <span data-tex="inline">S_n=\sum_t C(t)</span>、<span data-tex="inline">M_n=\max_t C(t)</span>，并检查每个正项均满足 <span data-tex="inline">\max t_i\le n+k</span>。</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th style="text-align:right"><span data-tex="inline">k</span></th>
+<th style="text-align:right"><span data-tex="inline">n</span></th>
+<th style="text-align:right"><span data-tex="inline">S_n</span></th>
+<th style="text-align:right"><span data-tex="inline">M_n</span></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">200</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">435</td>
+<td style="text-align:right">45</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">2892</td>
+<td style="text-align:right">48</td>
+</tr>
+<tr>
+<td style="text-align:right">1</td>
+<td style="text-align:right">5</td>
+<td style="text-align:right">27390</td>
+<td style="text-align:right">50</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">2</td>
+<td style="text-align:right">370</td>
+<td style="text-align:right">60</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">3</td>
+<td style="text-align:right">534</td>
+<td style="text-align:right">36</td>
+</tr>
+<tr>
+<td style="text-align:right">2</td>
+<td style="text-align:right">4</td>
+<td style="text-align:right">3644</td>
+<td style="text-align:right">40</td>
+</tr>
+</tbody>
+</table></div>
+<h3>4.1　<span data-tex="inline">w=0</span></h3>
+<p>每个 <span data-tex="inline">n</span> 元前六箱格子的概率均至多 <span data-tex="inline">h^n</span>。先设正定，逐个给定前面的坐标。已给定坐标的相关阵为 <span data-tex="inline">I-A</span>，其中 <span data-tex="inline">A</span> 对称逐项非负，最大特征值小于 1，故谱半径小于 1。由 Neumann 级数，逆矩阵逐项非负。新坐标的回归系数因而均非正，旧坐标均不超过 <span data-tex="inline">\Phi^{-1}(q)&lt;-1</span>，故条件均值非负且条件标准差不超过 1。在 <span data-tex="inline">y\le-1</span> 上，这个条件密度至多为 <span data-tex="inline">\phi(y)</span>，因为均值右移或标准差从 1 缩小都不增加密度。依次积分即得断言。奇异阵可与单位阵凸组合再取极限，箱边界因单坐标连续而零测。于是表中 <span data-tex="inline">a/10^6</span> 所控制的总补偿除以 <span data-tex="inline">h</span> 至多</p>
+<div data-tex="display">\sum_{n=2}^d \binom dn S_n h^{n-1}/60.</div>
+<h3>4.2　<span data-tex="inline">w&gt;0</span></h3>
+<p>记 <span data-tex="inline">T_H(p)=\Phi(\Phi^{-1}(p)/\sqrt H)</span>，<span data-tex="inline">T_H(0)=0</span>，<span data-tex="inline">B_i=T_{1+w}(ih)-T_{1+w}((i-1)h)</span>。对真零二元格，概率至多</p>
+<div data-tex="display">\sqrt{(1+w)/(1-w)}\,B_iB_j.</div>
+<p>相关非正时由上一节的密度上界可知。相关在 <span data-tex="inline">[0,w]</span> 时，协方差矩阵的最大特征值至多 <span data-tex="inline">1+w</span>，行列式至少 <span data-tex="inline">1-w^2</span>，故联合密度至多为两个独立 <span data-tex="inline">N(0,1+w)</span> 的密度之积乘以上述系数。此密度上界也覆盖相关非正时的独立上界。</p>
+<p>对 <span data-tex="inline">n\ge3</span>，可将补偿集中到全部 <span data-tex="inline">n</span> 个真零都在前 <span data-tex="inline">n+k</span> 箱的事件，取单价 <span data-tex="inline">M_n</span>。该事件的概率由 Slepian 不等式至多为等相关 <span data-tex="inline">w</span> 的对应概率。具体地，正定时沿原阵至等相关阵作线性插值，阈下矩形概率对每一非对角相关的偏导均非负，因为密度对该相关的导数是对两坐标的混合偏导，积分后得到其余坐标在阈下、这两坐标取边界值时的密度积分。奇异情形同样由极限得到。等相关阵的最大特征值为 <span data-tex="inline">H_n=1+(n-1)w</span>，行列式为 <span data-tex="inline">H_n(1-w)^{n-1}</span>，故仍可用独立的放大方差密度。合计所得上界为</p>
+<div data-tex="display">\frac1{60h}\left[
+ \binom d2\sqrt{\frac{1+w}{1-w}}\sum_{i,j=1}^6 C((i,j))B_iB_j
+ +\sum_{n=3}^d\binom dn M_n
+ \left(\frac{H_n}{1-w}\right)^{(n-1)/2}T_{H_n}((n+k)h)^n
+ \right]. \tag{4}</div>
+<p>式 (4) 随 <span data-tex="inline">h</span> 非降。对任意 <span data-tex="inline">H\ge1</span>、<span data-tex="inline">z=z(p)&gt;0</span>，</p>
+<div data-tex="display">T'_H(p)=H^{-1/2}\exp((1-1/H)z^2/2),\quad
+ \frac{d\log(p T'_H(p))}{d\log p}
+ =1-(1-1/H)\frac{zp}{\phi(z)}\ge 1/H .</div>
+<p>最后一步由 <span data-tex="inline">z\Phi(-z)\le\phi(z)</span>。所以把 <span data-tex="inline">T_H(bh)-T_H(ah)</span> 写成 <span data-tex="inline">\int_a^b hT'_H(hu)\,du</span> 并除以 <span data-tex="inline">h^{1/H}</span>，即得非降函数。每个 <span data-tex="inline">n</span> 元项含有 <span data-tex="inline">n</span> 个此类因子，<span data-tex="inline">n/H_n&gt;1</span>，故除以 <span data-tex="inline">h</span> 后仍非降。</p>
+<h2 id="s5">5　复算</h2>
+<p>由 (1) 至 (4)，<span data-tex="inline">\mathrm{FDR}/h\le d+10^{-6}(kg+a)</span>，即所述结论。<a href="../dawn/audit/obtuse.py">程序</a>用整数生成并复核全部点态比较，在真零置换对称性下分别检查了 3234 和 10290 个状态。正态函数和全部实数不等式用 112 位 Arb 球算术，最终以向上取整的整数检查严格余量。在本目录运行</p>
+<pre><code class="language-powershell">$env:PYTHONPATH=&quot;../../.deps&quot;
+py -3.11 -B obtuse.py
+</code></pre>
+<p><a href="../dawn/audit/obtuse.log">核验记录</a>仅供对照。此处证明了表中各行的充分条件，未覆盖所有真零相关阵，也没有把高斯概率步骤形式化为 Lean 定理。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#more">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

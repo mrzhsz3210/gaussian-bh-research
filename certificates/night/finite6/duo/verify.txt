@@ -1,0 +1,66 @@
+PASS states 2401 unrestricted scores then residuals
+[[30 30 30 30 30 30 30]
+ [30 30 30 30 30 30 30]
+ [30 30 30 30 24 20 20]
+ [30 30 30 30 24 20 15]
+ [30 30 24 24 24 20  0]
+ [30 30 20 20 20 20  0]
+ [30 30 20 15  0  0  0]]
+[[-20 -20 -15 -15   0   0   0]
+ [-20 -20 -15 -15   0   0   0]
+ [-15 -15   0   0   9   5   0]
+ [-15 -15   0   0   9   5   0]
+ [  0   0   9   9  24  20   0]
+ [  0   0   5   5  20  20   0]
+ [  0   0   0   0   0   0   0]]
+PASS residual and envelope tables 21 262144 error 9234958680
+0 upper in h^2 millionths -63976377
+1 upper in h^2 millionths -90892855
+2 upper in h^2 millionths -116466306
+3 upper in h^2 millionths -135064530
+4 upper in h^2 millionths -145325439
+5 upper in h^2 millionths -147937027
+6 upper in h^2 millionths -143677288
+7 upper in h^2 millionths -137222002
+8 upper in h^2 millionths -129278181
+9 upper in h^2 millionths -120340516
+10 upper in h^2 millionths -110763856
+11 upper in h^2 millionths -100809875
+12 upper in h^2 millionths -90676842
+13 upper in h^2 millionths -80518794
+14 upper in h^2 millionths -70458057
+15 upper in h^2 millionths -60593556
+16 upper in h^2 millionths -51006412
+17 upper in h^2 millionths -41763740
+18 upper in h^2 millionths -32921253
+19 upper in h^2 millionths -25690881
+20 upper in h^2 millionths -22403971
+21 upper in h^2 millionths -19280430
+22 upper in h^2 millionths -16346167
+23 upper in h^2 millionths -13622163
+24 upper in h^2 millionths -11124347
+25 upper in h^2 millionths -8864211
+26 upper in h^2 millionths -6848831
+27 upper in h^2 millionths -5080856
+28 upper in h^2 millionths -3558778
+29 upper in h^2 millionths -2276796
+30 upper in h^2 millionths -1225114
+31 upper in h^2 millionths -389977
+32 upper in h^2 millionths 246041
+33 upper in h^2 millionths 593419
+34 upper in h^2 millionths 960373
+35 upper in h^2 millionths 1173584
+36 upper in h^2 millionths 1265305
+37 upper in h^2 millionths 1267192
+38 upper in h^2 millionths 1236999
+39 upper in h^2 millionths 1187612
+40 upper in h^2 millionths 1110145
+41 upper in h^2 millionths 1020518
+42 upper in h^2 millionths 930147
+43 upper in h^2 millionths 851073
+44 upper in h^2 millionths 789481
+worst excess in h^2 22292671801375/17592186044416 1.2671916807320827
+PASS separated copies, total normalized angle <= 1/100000
+levels 49999/1000000 1/20 mixed at most 39653824825733694059/791648371998720000000 all-null example [0.050118348386412316834 +/- 4.04e-22]
+levels 1/20 50001/1000000 mixed at most 7931683277258257327/158329674399744000000 all-null example [0.050119354040744901323 +/- 2.35e-22]
+PASS

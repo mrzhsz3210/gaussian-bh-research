@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>双侧四维混合模型在所有 0&lt;q\le 1/20 下的上界 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#two">双侧检验与均值平移</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　需要统一控制的量</a><a class="subitem" href="#s2">2　分位差的统一估计</a><a class="subitem" href="#s3">3　相关系数的两个区间</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　双侧检验与均值平移</span><a href="../dawn/mix4/mixed.md">Markdown ↗</a></div><div class="source-path">dawn/mix4/mixed.md</div></div><section lang="zh-CN" data-source="dawn/mix4/mixed.md"><h1>双侧四维混合模型在所有 <span data-tex="inline">0&lt;q\le 1/20</span> 下的上界</h1>
+<p>在<a href="dawn--mixed4--mixed.html">中心水平证明</a>的双侧均值平移模型下，对任意半正定相关矩阵、<span data-tex="inline">0&lt;q\le1/20</span> 有</p>
+<div class="scroll-table" tabindex="0" role="region" aria-label="Table · 表格"><table>
+<thead>
+<tr>
+<th>真零数</th>
+<th>FDR 上界</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td><span data-tex="inline">25q/48</span></td>
+</tr>
+<tr>
+<td>2</td>
+<td><span data-tex="inline">q-q^2/12</span></td>
+</tr>
+<tr>
+<td>3</td>
+<td><span data-tex="inline">0.984q</span></td>
+</tr>
+</tbody>
+</table></div>
+<p>令 <span data-tex="inline">h=q/4</span>，<span data-tex="inline">z_j=\bar\Phi^{-1}(jq/8)</span>。中心证明第 1 节的一真与二真推导适用于任意 <span data-tex="inline">0&lt;q&lt;1</span>。二真的余量来自两个真零的 <span data-tex="inline">p</span> 值同时落入 <span data-tex="inline">(q/2,q]</span> 的事件，其概率至少为 <span data-tex="inline">(q/2)^2</span>。只在 <span data-tex="inline">q=1/20</span> 时将结论写成 <span data-tex="inline">239q/240</span>。</p>
+<h2 id="s1">1　需要统一控制的量</h2>
+<p>三真一假时，中心证明第 2、3 节的同残差路径及第 4 节合并公式保持有效，因为仅用到了 <span data-tex="inline">x(t)=\bar\Phi^{-1}(tq/8)</span> 严格递减而且 <span data-tex="inline">x(4)&gt;0</span>。具体地，给定真零锚点的绝对值，两个可能的符号中至少一个使备择绝对值随 <span data-tex="inline">t</span> 非增。除去同伴在反向尾通过的事件，这一方向的积分至多 1。另一个方向的通常上界为 <span data-tex="inline">3/2</span>，只有一个同伴在 <span data-tex="inline">t=1</span> 未通过第 2 秩却在 <span data-tex="inline">t=2</span> 通过第 4 秩时，才需另付 <span data-tex="inline">1/4</span>。由此每名真零锚点的期望积分至多是 <span data-tex="inline">5/4</span> 加两名真零同伴各自的费用。下面证明每一费用均严格小于 <span data-tex="inline">0.031</span>。</p>
+<p>设 <span data-tex="inline">y=z_4</span>，<span data-tex="inline">v=z_2</span>，<span data-tex="inline">w=z_1</span>，<span data-tex="inline">d=v-y</span>，<span data-tex="inline">e=w-v</span>。以大写 <span data-tex="inline">Y,V,D</span> 表示 <span data-tex="inline">y,v,d</span> 在 <span data-tex="inline">q=1/20</span> 处的值。记 <span data-tex="inline">r</span> 为锚点与该同伴相关的绝对值，<span data-tex="inline">s=\sqrt{1-r^2}</span>，<span data-tex="inline">t=\sqrt{(1-r)/(1+r)}</span>。对 <span data-tex="inline">0\le r&lt;1</span>，中心证明的式 (2)、(3) 给出费用</p>
+<div data-tex="display">\frac{13}{12}\bar\Phi(y/t)+\frac14 S,\qquad
+ S=\Phi(tv-re/s)-\Phi(tv-d/s).</div>
+<p>这里 <span data-tex="inline">d\ge e&gt;0</span>，故差非负。<span data-tex="inline">r=1</span> 时原来的两个事件都不可能发生。</p>
+<h2 id="s2">2　分位差的统一估计</h2>
+<p>令 <span data-tex="inline">m(x)=\bar\Phi(x)/\phi(x)</span>，<span data-tex="inline">L=\log 2</span>，<span data-tex="inline">u(a)=\bar\Phi^{-1}(e^{-a}\bar\Phi(y))</span>。则 <span data-tex="inline">u(0)=y,u(L)=v,u(2L)=w</span> 且 <span data-tex="inline">u'=m(u)</span>。由</p>
+<div data-tex="display">m(x)=\int_0^\infty e^{-xt-t^2/2}\,dt,
+ \qquad xm(x)=\int_0^\infty e^{-t-t^2/(2x^2)}\,dt\quad(x&gt;0)</div>
+<p>可知 <span data-tex="inline">m</span> 递减而 <span data-tex="inline">xm(x)</span> 递增。将 <span data-tex="inline">u'</span> 在相邻两个长度为 <span data-tex="inline">L</span> 的区间积分，得 <span data-tex="inline">0&lt;e\le d\le D</span>，并有 <span data-tex="inline">ve\le Lv m(v)\le L</span>。后一个积分表达式也说明 <span data-tex="inline">xm(x)\le1</span>。</p>
+<p>对 <span data-tex="inline">0\le a\le L</span>，由 <span data-tex="inline">xm(x)</span> 递增及 <span data-tex="inline">u'</span> 递减，</p>
+<div data-tex="display">\frac{u'(a)}{u'(a+L)}
+ \le\frac{u(a+L)}{u(a)}
+ \le 1+\frac d y\le 1+\frac D Y .</div>
+<p>故 <span data-tex="inline">d-e\le (D/Y)e</span>。</p>
+<h2 id="s3">3　相关系数的两个区间</h2>
+<p>若 <span data-tex="inline">0\le r\le3/5</span>，以 <span data-tex="inline">1/100</span> 为步幅。对每个 <span data-tex="inline">[a,b]</span> 令 <span data-tex="inline">T=\sqrt{(1-b)/(1+b)}</span>，<span data-tex="inline">H=D/\sqrt{1-b^2}</span>。有 <span data-tex="inline">tv\ge TV&gt;H</span>，后一个严格不等式逐格核验。先把 <span data-tex="inline">S</span> 的第一项增大为 <span data-tex="inline">\Phi(tv)</span>，再利用正半轴正态密度递减得</p>
+<div data-tex="display">S\le\Phi(TV)-\Phi(TV-H),\qquad
+ \bar\Phi(y/t)\le\bar\Phi\left(Y\sqrt{(1+a)/(1-a)}\right).</div>
+<p>若 <span data-tex="inline">3/5\le r&lt;1</span>，则 <span data-tex="inline">t\le1/2</span>。令 <span data-tex="inline">B=re/s&gt;0</span>，有 <span data-tex="inline">Btv=rve/(1+r)\le L/2</span>。构成 <span data-tex="inline">S</span> 的区间宽度至多为</p>
+<div data-tex="display">(d-re)/s=td+r(d-e)/s\le D/2+(D/Y)B.</div>
+<p>其上端点为 <span data-tex="inline">tv-B</span>，故区间内密度至多 <span data-tex="inline">\phi((B-tv)_+)</span>。利用 <span data-tex="inline">(B-tv)_+^2\ge B^2-2Btv\ge B^2-L</span>，得到</p>
+<div data-tex="display">B\phi((B-tv)_+)\le\sqrt2 B\phi(B)\le\sqrt2\phi(1).</div>
+<p>从而</p>
+<div data-tex="display">S\le D\phi(0)/2+(D/Y)\sqrt2\phi(1),\qquad
+ \bar\Phi(y/t)\le\bar\Phi(2Y).</div>
+<p><a href="../dawn/mix4/mixed.py">程序</a>用 96 位 Arb 球算术核验常数，两段的费用分别小于 <span data-tex="inline">0.030357</span> 与 <span data-tex="inline">0.026368</span>。故在整个所述范围，三真一假的 <span data-tex="inline">\mathrm{FDR}/q&lt;3(1.25+2\cdot0.031)/4=0.984</span>。</p>
+<p>从本目录运行 <code>py -3.11 -B mixed.py</code> 可复算<a href="../dawn/mix4/mixed.txt">记录</a>，需要 python-flint 和断言。没有在均值平移以外的一般双侧备择模型中声称这一结论。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#two">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>

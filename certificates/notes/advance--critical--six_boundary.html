@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>六维两个双真零簇在首项等号附近的严格比较 · Gaussian BH Research</title><link rel="stylesheet" href="reading.css"><script defer src="katex.min.js"></script><script defer src="notes.js"></script></head><body id="top" class="sheet-note"><nav aria-label="内容"><a class="home" href="../library.html">← 证明目录</a><div class="title">Gaussian BH</div><small>14 DEC 2026　/　v1.4.0</small><a class="jump" href="../reader.html">本版导读 · Main guide</a><a href="../library.html#seven">七维及更高维度</a><span class="source">READING　 /　 阅读</span><a class="subitem" href="#s1">1　定理</a><a class="subitem" href="#s2">2　近重合坐标的误差</a><a class="subitem" href="#s3">3　两组主元没有同时进入尾部时</a><a class="subitem" href="#s4">4　同时进入尾部及全零比较</a><a class="subitem" href="#s5">5　核算范围</a><a class="subitem" href="#s6">6　与早期技术稿核对</a></nav><main><div class="topline"><div><span>WORKING NOTE　/　七维及更高维度</span><a href="../advance/critical/six_boundary.md">Markdown ↗</a></div><div class="source-path">advance/critical/six_boundary.md</div></div><section lang="zh-CN" data-source="advance/critical/six_boundary.md"><h1>六维两个双真零簇在首项等号附近的严格比较</h1>
+<h2 id="s1">1　定理</h2>
+<p>沿 <a href="https://arxiv.org/abs/2611.19589v1">Lyu 与 Wang</a> 的单侧高斯模型，令 <span data-tex="inline">K=6</span>，<span data-tex="inline">h=q/6</span>，<span data-tex="inline">z=-\Phi^{-1}(h)</span>。有四个真零 <span data-tex="inline">U_i=\Phi(X_i),U'_i=\Phi(X'_i)</span>，<span data-tex="inline">i=1,2</span>。两个备择为 <span data-tex="inline">A_i=a_i(Y_i)</span>，<span data-tex="inline">a_i</span> 是 Borel 非降函数。记 <span data-tex="inline">V_i=\Phi(-Y_i)</span>，则存在 <span data-tex="inline">c_i\in[0,1/h]</span> 使</p>
+<div data-tex="display">\{A_i&gt;4h\}=\{V_i\le c_i h\}</div>
+<p>在零测集外成立。下文 <span data-tex="inline">\theta(P,Q)</span> 表示生成两个均匀值的高斯坐标之间的夹角，即相关系数的反余弦。</p>
+<p><strong>定理。</strong> 沿任意 <span data-tex="inline">q\downarrow0</span> 的序列，若</p>
+<div data-tex="display">z\theta(U_1,U_2)\to\infty,\qquad
+ \epsilon=\max_{i=1,2}\{z\theta(U_i,U'_i),z\theta(U_i,V_i),|c_i-2|\}\to0, \tag{1}</div>
+<p>则序列最终满足 <span data-tex="inline">\mathrm{FDR}&lt;s_6(q)</span>。相关矩阵和备择函数都可随 <span data-tex="inline">q</span> 改变，允许秩亏。</p>
+<p>结合<a href="next--seven--README.html">首项等号判定</a>可知，在它覆盖的情形里，首项取等也无法沿趋于零的水平序列给出六维反例。这包括任一固定的六维高斯矩阵。该证明不处理首项定理未覆盖的多个方向同簇情形，也未给出六维全模型的统一有限水平界。</p>
+<p>以下若结论不成立，取子列使 <span data-tex="inline">\mathrm{FDR}\ge s_6(q)\ge q</span>。第二个不等式可取全部坐标相同。继续取子列使 <span data-tex="inline">\rho=\operatorname{corr}(X_1,X_2)</span> 收敛，且 <span data-tex="inline">\epsilon</span> 恒为零或恒为正。在后一情形，再令 (1) 中每个有符号偏差或角度量除以 <span data-tex="inline">\epsilon</span> 后收敛。下文 <span data-tex="inline">o(h\epsilon)</span> 在 <span data-tex="inline">\epsilon=0</span> 的分支中均表示严格为零。</p>
+<h2 id="s2">2　近重合坐标的误差</h2>
+<p>设 <span data-tex="inline">U=\Phi(X),W=\Phi(X\cos\theta+Z\sin\theta)</span>，其中 <span data-tex="inline">Z</span> 标准正态且与 <span data-tex="inline">X</span> 独立，<span data-tex="inline">s=z\theta=O(\epsilon)</span>。若 <span data-tex="inline">\epsilon&gt;0</span>，<span data-tex="inline">s/\epsilon\to b</span>，<span data-tex="inline">\delta/\epsilon\to d</span>，固定 <span data-tex="inline">r&gt;0</span>，则</p>
+<div data-tex="display">\frac{\Pr(\{U\le rh\}\triangle\{W\le(r+\delta)h\})}{h\epsilon}
+ \ \longrightarrow\ \mathbb E|d-rbZ| . \tag{2}</div>
+<p><span data-tex="inline">\triangle</span> 表示两个事件中恰有一个发生。角度为零时可添加无关的独立 <span data-tex="inline">Z</span>。</p>
+<p>证明时设 <span data-tex="inline">F_z(u)=\Phi(-z+u/z)/h</span>，<span data-tex="inline">u_z(r)=F_z^{-1}(r)</span>。正态 Mills 比给出</p>
+<div data-tex="display">F_z(0)=1,\qquad F'_z(u)=\frac{\phi(z)}{zh}e^{u-u^2/(2z^2)} .</div>
+<p>故在固定紧区间上 <span data-tex="inline">F_z,F'_z</span> 均一致趋于 <span data-tex="inline">e^u</span>，<span data-tex="inline">u_z(r)\to\log r</span>，<span data-tex="inline">u'_z(r)\to1/r</span> 在正轴紧区间上一致成立。给定 <span data-tex="inline">Z</span>，第二个事件相当于 <span data-tex="inline">z(X+z)\le v</span>，其中</p>
+<div data-tex="display">v=\frac{u_z(r+\delta)}{\cos\theta}-z^2(1/\cos\theta-1)-z\tan\theta\, Z.</div>
+<p>所以 <span data-tex="inline">(v-u_z(r))/\epsilon\to d/r-bZ</span>，绝对值至多 <span data-tex="inline">C(1+|Z|)</span>。给定 <span data-tex="inline">Z</span> 后两事件的差异概率为 <span data-tex="inline">h|F_z(v)-r|</span>。由 <span data-tex="inline">F'_z(u)\le2e^u</span>，除以 <span data-tex="inline">h\epsilon</span> 后可用 <span data-tex="inline">C(1+|Z|)e^{C|Z|}</span> 控制。支配收敛证明 (2)。</p>
+<p>还有两个推论。</p>
+<ol>
+<li>固定 <span data-tex="inline">0&lt;r&lt;l</span> 时，<span data-tex="inline">\Pr(U\le rh,W&gt;lh)=o(h\epsilon)</span>，交换 <span data-tex="inline">U,W</span> 同理。事实上这是 (2) 中 <span data-tex="inline">\delta=0</span> 的差异事件的子集，对每个有界的 <span data-tex="inline">Z</span> 最终为空。</li>
+<li>设事件 <span data-tex="inline">B</span> 满足给定 <span data-tex="inline">U=th</span> 的概率在 <span data-tex="inline">t</span> 的正轴紧区间上一致趋于零。则 (2) 中差异事件与 <span data-tex="inline">B</span> 的交集概率为 <span data-tex="inline">o(h\epsilon)</span>。先限制 <span data-tex="inline">|Z|\le M</span>，这时差异必落在 <span data-tex="inline">|U/h-r|\le C_M\epsilon</span> 内，直接按 <span data-tex="inline">U</span> 积分即可。剩下部分用上面的可积控制函数令 <span data-tex="inline">M\to\infty</span>。此论证无需 <span data-tex="inline">Z</span> 与 <span data-tex="inline">B</span> 独立。</li>
+</ol>
+<p>对两个不同组的主元，<span data-tex="inline">B=\{U_j\le6h\}</span> 在给定 <span data-tex="inline">U_i=th</span> 时满足第 2 条。事实上在 <span data-tex="inline">\rho&gt;-1</span> 时，条件高斯分布的标准化阈值为</p>
+<div data-tex="display">\frac{-(1-\rho)z+O(1/z)}{\sqrt{1-\rho^2}}\to-\infty,</div>
+<p>因为 <span data-tex="inline">z^2(1-\rho)\to\infty</span>，在 <span data-tex="inline">\rho=-1</span> 时直接成立。<span data-tex="inline">U_j</span> 换成 <span data-tex="inline">U'_j</span> 或 <span data-tex="inline">V_j</span> 时由夹角三角不等式仍成立。按 <span data-tex="inline">0&lt;t\le6</span> 积分，记</p>
+<div data-tex="display">C=\{U_1\le6h,U_2\le6h\},\qquad \Pr(C)=o(h). \tag{3}</div>
+<h2 id="s3">3　两组主元没有同时进入尾部时</h2>
+<p>以</p>
+<div data-tex="display">g(u)=\frac{\mathbf1_{\{u\le2h\}}+\mathbf1_{\{u\le4h\}}}{2},
+ \qquad L_i=\frac{g(U_i)+g(U'_i)}2,\qquad L=L_1+L_2</div>
+<p>为基线，<span data-tex="inline">\mathbb E L=6h=q</span>。定义</p>
+<div data-tex="display">D_i=\left|\mathbf1_{\{U_i\le2h\}}-\mathbf1_{\{U'_i\le2h\}}\right|
+ +\left|\mathbf1_{\{U_i\le2h\}}-\mathbf1_{\{A_i&gt;4h\}}\right|.</div>
+<p>由 (2)，<span data-tex="inline">\sum_i\mathbb E D_i=O(h\epsilon)</span>。若 <span data-tex="inline">\epsilon&gt;0</span>，有</p>
+<div data-tex="display">\sum_i\mathbb E D_i/(h\epsilon)\ \longrightarrow\ \kappa&gt;0 , \tag{4}</div>
+<p>因为至少一个归一化偏差的绝对值趋于 1，而 <span data-tex="inline">\mathbb E|d-2bZ|</span> 只在 <span data-tex="inline">d=b=0</span> 时为零。由第 2 节两个推论，<span data-tex="inline">D_i</span> 在 <span data-tex="inline">C</span> 或 <span data-tex="inline">\{U_i&gt;6h\}</span> 上的期望均为 <span data-tex="inline">o(h\epsilon)</span>。</p>
+<p>若两个主元均大于 <span data-tex="inline">6h</span>，则除概率 <span data-tex="inline">o(h\epsilon)</span> 外，两个副本也均大于 <span data-tex="inline">4h</span>，FDP 与 <span data-tex="inline">L</span> 都为零。以下设 <span data-tex="inline">U_i\le6h,U_j&gt;6h</span>，<span data-tex="inline">j\ne i</span>。忽略总概率 <span data-tex="inline">o(h\epsilon)</span> 的事件后可同时假设以下各项。</p>
+<ul>
+<li><span data-tex="inline">U'_j&gt;6h</span>。若不满足，组 <span data-tex="inline">j</span> 在 <span data-tex="inline">6h</span> 处有差异，且 <span data-tex="inline">U_i\le6h</span>，可用第 2 节推论 2。</li>
+<li><span data-tex="inline">A_j\le4h</span>。否则 <span data-tex="inline">V_j\le c_j h&lt;3h</span>，与 <span data-tex="inline">U_j&gt;6h</span> 构成固定间隔，适用推论 1。</li>
+<li>对组 <span data-tex="inline">i</span> 内各值按阈值 <span data-tex="inline">h,2h,\ldots,6h</span> 分箱，超过 <span data-tex="inline">6h</span> 记第 7 箱，记 <span data-tex="inline">U_i,U'_i,A_i,A_j</span> 的箱号为 <span data-tex="inline">x,y,a,b</span>。有 <span data-tex="inline">|x-y|\le1</span>，且 <span data-tex="inline">x&gt;3</span> 时 <span data-tex="inline">a\le4</span>。否则出现固定间隔，后一个判断用到 <span data-tex="inline">c_i&lt;5/2</span>。</li>
+</ul>
+<p>在这些条件下，若 <span data-tex="inline">D_i=0</span>，则 <span data-tex="inline">\mathrm{FDP}\le L_i</span>，而当 <span data-tex="inline">x\le2,b\le3</span> 时至少损失 <span data-tex="inline">1/3</span>。具体地，<span data-tex="inline">x,y\le2</span> 时基线为 1，若 <span data-tex="inline">b\le3</span> 则第 3 秩可行。<span data-tex="inline">x,y&gt;2</span> 时本组备择通过第 4 秩，若 <span data-tex="inline">x,y\le4</span> 得恰好 <span data-tex="inline">1/2</span>，否则由相邻箱号条件不能拒绝真零。</p>
+<p>先将 <span data-tex="inline">D_1+D_2&gt;0</span> 以及 <span data-tex="inline">C</span> 的全部概率作误差，均为 <span data-tex="inline">o(h)</span>。由 <span data-tex="inline">\mathrm{FDR}\ge q</span>，上述损失必须为 <span data-tex="inline">o(h)</span>，即</p>
+<div data-tex="display">\Pr(U_i\le2h,A_j\le3h)=o(h),\qquad i\ne j . \tag{5}</div>
+<p>事件 <span data-tex="inline">B=\{A_j\le3h\}</span> 是 <span data-tex="inline">V_j</span> 的上尾事件。它也满足第 2 节推论 2 的条件。若 <span data-tex="inline">U_i,V_j</span> 的高斯相关系数非正，条件概率随 <span data-tex="inline">U_i</span> 非增，对 <span data-tex="inline">t\ge l&gt;0</span> 用 (5) 除以 <span data-tex="inline">\min(l,2)h</span> 即可。若相关系数为正，记夹角为 <span data-tex="inline">\eta</span>，则 <span data-tex="inline">z\sin\eta\to\infty</span>。对固定正轴紧区间内的任意两个 <span data-tex="inline">t</span>，条件正态的标准化阈值变化至多 <span data-tex="inline">O(1/(z\sin\eta))=o(1)</span>。将紧区间扩大到包含 <span data-tex="inline">[1,2]</span>，由 (5) 得到一致结论。</p>
+<p>现在恢复 <span data-tex="inline">D_i&gt;0</span> 的情形。除去</p>
+<div data-tex="display">2&lt;x,y\le4,\quad a&gt;4,\quad b\le3 \tag{6}</div>
+<p>后，逐点有</p>
+<div data-tex="display">L_i-\mathrm{FDP}\ \ge\ D_i/24 . \tag{7}</div>
+<p>(6) 要求第二个差异指标为 1 且 <span data-tex="inline">A_j\le3h</span>，刚证明的条件和第 2 节推论 2 说明它的概率是 <span data-tex="inline">o(h\epsilon)</span>。为验 (7)，两真零都在前两箱时，若有差异则两备择都通过第 4 秩，损失 <span data-tex="inline">1/2</span>。两真零分居第 2、3 箱时，基线为 <span data-tex="inline">3/4</span>，FDP 至多 <span data-tex="inline">2/3</span>，损失至少 <span data-tex="inline">1/12</span>。都在第 3、4 箱且有差异时 <span data-tex="inline">a&gt;4</span>，去掉 (6) 后两真零都不能被拒。其余箱号有 <span data-tex="inline">D_i=0</span>。依据 (4)，</p>
+<div data-tex="display">\mathbb E[(\mathrm{FDP}-L)\mathbf1_{C^c}]
+ \le-\frac1{24}\sum_i\mathbb E D_i+o(h\epsilon). \tag{8}</div>
+<h2 id="s4">4　同时进入尾部及全零比较</h2>
+<p>在 <span data-tex="inline">C</span> 上直接用 <span data-tex="inline">\mathrm{FDP}\le1</span>。若全部四个真零均大于 <span data-tex="inline">4h</span>，任何含真零的拒绝至少在第 5 秩。最多只能有四个真零被拒，因此 FDP 至多为 <span data-tex="inline">4/5</span>。
+由第 2 节推论 2，在 <span data-tex="inline">C</span> 上用 <span data-tex="inline">U_i</span> 代替 <span data-tex="inline">U'_i</span> 判断 <span data-tex="inline">2h,4h</span> 阈值只产生 <span data-tex="inline">o(h\epsilon)</span> 的误差。故</p>
+<div data-tex="display">\mathbb E[(\mathrm{FDP}-L)\mathbf1_C]
+ \le \mathbb E\left[
+ \left(1-g(U_1)-g(U_2)-\tfrac15\mathbf1_{\{\min(U_1,U_2)&gt;4h\}}\right)\mathbf1_C
+ \right]+o(h\epsilon). \tag{9}</div>
+<ul>
+<li>若 <span data-tex="inline">\rho\ge0</span>，则给定 <span data-tex="inline">U_1=u</span> 后 <span data-tex="inline">U_2\le6h</span> 的概率随 <span data-tex="inline">u</span> 非增。由此 <span data-tex="inline">\Pr(U_i\le th\mid C)\ge t/6</span> 对 <span data-tex="inline">0&lt;t\le6</span> 成立。所以条件基线 <span data-tex="inline">g(U_1)+g(U_2)</span> 的期望至少为 1，(9) 主项非正。</li>
+<li>若 <span data-tex="inline">\rho\to0</span>，则给定 <span data-tex="inline">C</span> 的 <span data-tex="inline">(U_1/h,U_2/h)</span> 弱收敛到 <span data-tex="inline">(0,6)^2</span> 上的均匀分布。证明时写 <span data-tex="inline">b=-\Phi^{-1}(6h)</span>，在联合密度中代入 <span data-tex="inline">X_i=-b-t_i/b</span>，<span data-tex="inline">t_i\ge0</span>，略去归一化常数，密度为</li>
+</ul>
+<div data-tex="display">\exp\left(-\frac{t_1+t_2}{1+\rho}-
+ \frac{t_1^2-2\rho t_1t_2+t_2^2}{2b^2(1-\rho^2)}\right).</div>
+<p>该式被 <span data-tex="inline">e^{-(t_1+t_2)/2}</span> 控制，极限为独立标准指数密度。又 <span data-tex="inline">\Phi(-b-t_i/b)/h\to6e^{-t_i}</span>，结论成立。故 (9) 主项除以 <span data-tex="inline">\Pr(C)</span> 后趋于 <span data-tex="inline">-1/45</span>，严格为负。</p>
+<ul>
+<li>若 <span data-tex="inline">\lim\rho&lt;0</span>，则将 <span data-tex="inline">X_1,X_2</span> 相加得 <span data-tex="inline">\Pr(C)\le\bar\Phi(b\sqrt{2/(1+\rho)})=o(h^2/z^2)</span>，因为 <span data-tex="inline">b/z\to1</span> 且 <span data-tex="inline">1/(1+\rho)</span> 最终与 1 保持固定正间隔。<span data-tex="inline">\rho=-1</span> 时概率为零。</li>
+</ul>
+<p>为比较最后一种情形，取两个各含三个相同坐标的全零块，两个代表元 <span data-tex="inline">U,V</span> 的高斯相关系数为 <span data-tex="inline">-1/z^2</span>。BH 发生拒绝当且仅当 <span data-tex="inline">U\le3h</span> 或 <span data-tex="inline">V\le3h</span> 或二者均不超过 <span data-tex="inline">6h</span>。记</p>
+<div data-tex="display">p(u)=\Pr(V\le6h\mid U=u)
+ =\Phi\left(\frac{-b+\Phi^{-1}(u)/z^2}{\sqrt{1-z^{-4}}}\right).</div>
+<p>则 <span data-tex="inline">p</span> 递增，容斥给出</p>
+<div data-tex="display">s_6(q)-q\ \ge\ \int_0^{3h}\big[p(3h+u)-p(u)\big]\,du
+ \ \ge\ h[p(4h)-p(2h)] .</div>
+<p>对 <span data-tex="inline">2\le t\le4</span>，置 <span data-tex="inline">z_t=-\Phi^{-1}(th)</span>。由第 2 节的分位数展开，</p>
+<div data-tex="display">z^2p'(th)=
+ \frac{\phi((b+z_t/z^2)/\sqrt{1-z^{-4}})}
+ {\sqrt{1-z^{-4}}\phi(z_t)}
+ \longrightarrow\frac6{et}</div>
+<p>一致成立。于是 <span data-tex="inline">s_6(q)-q\ge c h^2/z^2</span>，其中 <span data-tex="inline">c&gt;0</span> 为某个固定常数。</p>
+<p>综上，若极限相关系数非负，(8)、(9) 给出 <span data-tex="inline">\mathrm{FDR}\le q</span>，其中 <span data-tex="inline">\epsilon&gt;0</span> 时由 (4) 吸收全部 <span data-tex="inline">o(h\epsilon)</span> 项。若极限相关系数为负，则 <span data-tex="inline">\mathrm{FDR}\le q+o(h^2/z^2)</span>。两种情形均与假设相矛盾。</p>
+<h2 id="s5">5　核算范围</h2>
+<p><a href="../advance/critical/six_boundary.py">有限状态程序</a>以有理数复核第 3 节的两次逐点比较，覆盖 224 个初步状态和 350 个精细状态。<a href="../advance/critical/six_boundary.txt">核算记录</a>中的最小差异单位损失为 <span data-tex="inline">1/24</span>。连续部分依赖正文给出的极限论证，未完整形式化。</p>
+<p><a href="../advance/critical/Critical.lean">Lean 4.36 源文件</a>用内核判定逐点不等式，七维为第 2 节式 (1)，六维为第 3 节两次比较。两条有限命题均报告无公理依赖。运行 <code>py -3.11 check_lean.py</code> 可在临时目录重编译，<a href="../advance/critical/lean.txt">结果</a>记录了所用版本和依赖。正态分布、积分及极限论证仍由正文给出。</p>
+<h2 id="s6">6　与早期技术稿核对</h2>
+<p>早期公开技术稿 第 16–20 页的第 27–35 节已证明五、六维固定真零矩阵及其一类随水平变化的推广。该材料允许组间相关系数与 1 的差乘 <span data-tex="inline">\log(1/q)</span> 趋于无穷，但同组真零必须完全相同。这里第 1 节的条件 (1) 允许组内两个真零相关系数严格小于 1，只要求其与 1 的差乘 <span data-tex="inline">\log(1/q)</span> 趋于零。两份论证都将首项取等归结为两个双真零簇，并用负相关的两个三元全零块比较。本稿用第 2 节的阈值变化公式和第 3 节的有限秩损失吸收组内误差，第 4 节直接对同时入尾事件条件化。固定真零结论本身及两组三元全零比较的思路并非本稿独有。</p>
+</section><div class="bottom"><a href="#top">↑ 页首 · Top</a><a href="../library.html#seven">证明目录 · Index</a></div><div class="notice">AI-assisted research draft. Earlier stages retain their original scope. <a href="../reader.html#audit">Checks and limitations</a> · <a href="../../CONTRIBUTORS.md">Contributors</a></div></main></body></html>
