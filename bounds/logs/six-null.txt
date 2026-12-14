@@ -1,0 +1,6 @@
+PASS 7^6 = 117649 labelled cells, 100842 with a crossing
+rho -341/2500 step 1/5 N 55 bits 208 error [7.22379e-28 +/- 4.18e-34] interval [0.05014534687018779217385597 +/- 2.12e-27]
+rho -341/2500 step 1/6 N 72 bits 256 error [6.71650e-33 +/- 2.05e-39] interval [0.050145346870187792173855971 +/- 3.92e-28]
+rho -68207/500000 step 1/5 N 55 bits 208 error [7.22463e-28 +/- 3.88e-34] interval [0.05014534687120033159627254 +/- 4.19e-27]
+rho -68207/500000 step 1/6 N 72 bits 256 error [6.71728e-33 +/- 1.31e-39] interval [0.050145346871200331596272543 +/- 4.66e-28]
+PASS two nearby matrices, no optimization or mixed upper bound assumed.

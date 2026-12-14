@@ -1,0 +1,5 @@
+K=203 n=201 L=26. All parameters exact rationals.
+Late crossing cost [1.3847088e-10 +/- 2.67e-18] Fourier error [8.0592841e-14 +/- 1.74e-22]
+Gauss nodes 769 cost [1.4594418e-12 +/- 1.93e-21] perturbation [4.2112347e-13 +/- 1.20e-21]
+Truncated integral [0.05000101787240731991 +/- 4.16e-21] FDR lower expression [0.05000101773197527913 +/- 4.76e-21]
+PASS two-sided FDR > 0.050001 > 0.05000095 at q=0.05 with positive definite covariance.

@@ -11,10 +11,10 @@ authors:
     given-names: Xizhi
   - family-names: Zhang
     given-names: Jialuo
-version: 1.1.0
+version: 1.2.0
 date-released: "2026-12-14"
 repository-code: "https://github.com/mrzhsz3210/gaussian-bh-research"
-url: "https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.1.0"
+url: "https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.2.0"
 keywords:
   - false discovery rate
   - Gaussian dependence

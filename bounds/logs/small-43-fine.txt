@@ -1,0 +1,3 @@
+K 43 bits 288 frequency denominator 5 outer nodes 1226
+Error bound [1.406166e-11 +/- 3.66e-18] proxy integral [1.0001857325 +/- 3.84e-11]
+PASS 43 finite transfer, conditional on the comparison in small-level.md

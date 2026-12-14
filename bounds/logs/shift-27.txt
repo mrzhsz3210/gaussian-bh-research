@@ -1,0 +1,4 @@
+K 27, q 1/1000000, a 17/25, mu 9. Restricted to -2 <= Z <= 7.
+Arb integral and reverse recursion [1.000625054418237 +/- 7.17e-16]
+Gauss rule and forward recursion [1.0006250544182 +/- 4.64e-14] nodes 1196
+PASS FDR/q > 1.00062 > 1.000351 >= s_27(q)/q

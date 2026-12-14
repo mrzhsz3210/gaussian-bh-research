@@ -15,7 +15,29 @@ $env:OPENBLAS_NUM_THREADS = "1"
 $env:PYTHONUTF8 = "1"
 ~~~
 
-## Update checks
+## Current calculations in bounds
+
+A C++17 compiler named g++ is needed for the full suite. The quick run uses the Python environment above. All commands below start at the repository root.
+
+~~~powershell
+& $py -B bounds/run.py --quick
+& $py -B bounds/run.py --jobs 3
+~~~
+
+The quick command runs 10 checks, including finite prices but skipping the long continuous price calculations. The second runs 23 checks, including both resolutions of the four- and five-test certificates, the original three-null finite and tail sweeps, an exact level replay, both six-null matrices and the six-test level band, two-sided mixed upper bounds, rational recursions and the one- and two-signal witnesses. The numerical computations can take many minutes. Omit --jobs 3 to run sequentially on a machine with less RAM. Each program checks its own conditions and the runner compares its pass statements with the recorded ones. It does not require identical last digits from other builds of the numerical libraries.
+
+Each check has a direct command. For example, to examine the five-test comparison in isolation use
+
+~~~powershell
+& $py -B bounds/check_five.py
+& $py -B bounds/check_five_range.py
+& $py -B bounds/check_three.py
+& $py -B bounds/refine.py range
+~~~
+
+Read the [evidence map](bounds/README.md) for the analytical inputs and limitations. The full five-test range argument also uses the original three-null level sweeps, both included in the full command. All work under bounds is computer assisted. The supplied Lean modules listed below concern earlier, selected lemmas.
+
+## Earlier update checks in advances
 
 From the repository root, after the environment setup above, run
 

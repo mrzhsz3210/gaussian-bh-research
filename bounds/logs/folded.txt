@@ -1,0 +1,8 @@
+Two true nulls, upper x 10^8 rounded up 363961624
+angle ticks 0 32 upper x 10^8 rounded up 396994104
+angle ticks 32 64 upper x 10^8 rounded up 388873803
+angle ticks 64 96 upper x 10^8 rounded up 394229360
+angle ticks 96 128 upper x 10^8 rounded up 396383645
+angle ticks 128 256 upper x 10^8 rounded up 392083437
+PASS mixed two-sided K=4 at 5 percent. Three-null maximum bound x 10^8 rounded up 396994104
+This check does not bound the four-null Simes event.

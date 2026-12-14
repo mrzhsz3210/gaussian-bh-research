@@ -1,0 +1,4 @@
+Grid 5 55 level panels 512 least left probability minus right level [0.000144265450635 +/- 4.69e-16]
+Grid 6 72 level panels 640 least left probability minus right level [0.000144350216260 +/- 4.69e-16]
+PASS six all-null tests, p(q) > q+0.000144 for every 0.049900 <= q <= 0.050117.
+No mixed-case estimate is used.

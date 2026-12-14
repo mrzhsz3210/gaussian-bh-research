@@ -1,5 +1,15 @@
 # Release history
 
+## v1.2.0 · 14 December 2026
+
+[Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.2.0) · [Evidence](bounds/README.md) · [中文导读](bounds/README.zh-CN.md)
+
+- Reconstruct the sharp four-test mixed value for levels through 10% with 875 fresh integer rows, including an equality analysis and separate near-diagonal check.
+- Cover five one-sided tests from zero (excluded) through 5.0175%. Verify the 5% level independently with separate four-null prices and an exact-level replay of the three-null tables.
+- Verify a six-test global-null lower bound and the upper bound for at most three true nulls throughout 4.9900% to 5.0117%. Keep the two missing mixed cases explicit.
+- Supply ordinary single-shift examples at 20, 27 and 43 tests. For two-sided tests at 5%, prove a bound for the four-test mixed case and give a positive definite counterexample with 203 tests.
+- Add 112-bit and 160-bit rechecks where documented, finite state tests, full price data and a new bilingual reader. Retain the earlier release manifests and signed receipts. No source ZIP from the new report or further Lean development is included.
+
 ## v1.1.0 · 14 December 2026
 
 [Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.1.0) · [Evidence map](advances/README.md) · [中文导读](advances/README.zh-CN.md)

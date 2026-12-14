@@ -1,0 +1,13 @@
+PASS complete levels and cuts, boxes 1030 price sets 253
+PASS 1967328 labelled states with all elementary moves
+A boxes 11 upper numerator 2996362768833760 gap 3637231166240
+B boxes 206 upper numerator 2999959209926588 gap 40790073412
+C boxes 123 upper numerator 2999970161729472 gap 29838270528
+D boxes 88 upper numerator 2995575964725800 gap 4424035274200
+E boxes 88 upper numerator 2998894101849900 gap 1105898150100
+F boxes 93 upper numerator 2997642893516710 gap 2357106483290
+G boxes 88 upper numerator 2989702454433842 gap 10297545566158
+H boxes 55 upper numerator 2953611744476000 gap 46388255524000
+N boxes 93 upper numerator 2999727687406282 gap 272312593718
+P boxes 185 upper numerator 2999967462408420 gap 32537591580
+PASS FDR/h < 5 up to q=2007/40000. Target 3000000000000000 units of 1/ 600000000000000

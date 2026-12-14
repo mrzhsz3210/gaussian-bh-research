@@ -17,11 +17,17 @@ The two collections have separate histories. The research collection contains th
 
 This material is offered for independent scrutiny. Successful computations check particular inequalities under the documented assumptions. They do not establish novelty, peer review or end-to-end verification. See [the precise scope of the Lean development](research/next/lean/README.md).
 
-## December 14 update
+## v1.1.0 update
 
 This update incorporates additional AI-assisted review materials supplied for the joint project. They include an affine-envelope correction, a monotonicity step for the six-test argument, a larger seven-test range, and a one-signal Gaussian mean-shift construction. The seven-test extension to three parts in ten million and the five-null Fourier computation are reconstructions of targets reported in a separate progress summary. The source files underlying other stronger reports were unavailable in the integrated archive. [Evidence map](advances/README.md)
 
 The new calculations, verification programs, editorial integration and English presentations involved substantial assistance from OpenAI Codex. Agreement between algorithms sharing software or analytic reductions is not independent external validation. No additional affiliations or per-person contribution claims are made.
+
+## v1.2.0 update
+
+A project research summary and preview of a four-test manuscript supplied the targets and the core four-test strategy. The source archive described in that report was unavailable here. The new interval certificates, parameter choices, independent reconstructions, code and exposition in [bounds](bounds/README.md) were developed with substantial OpenAI Codex assistance. They must be distinguished from the unexamined original price files and from earlier work of other authors. The names at the top of this page are project credit. The release does not apportion individual mathematical contributions.
+
+The two-sided work draws on the questions and constructions studied by [Dobriban](https://arxiv.org/abs/2607.12208), [Zhang](https://arxiv.org/abs/2611.02513v1) and [Meng](https://hexagonmath.org/2612.00070v1). The reported seven-test construction may overlap an earlier technical note mentioned in the supplied material. We make no priority claim for that example or any other item.
 
 ## Source material
 

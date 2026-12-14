@@ -1,0 +1,12 @@
+PASS 66 monotone paths per signal, 287496 labelled path triples
+angle ticks 0 128 twice intercept 0 upper x 10^8 rounded up 597595032
+angle ticks 128 160 twice intercept 0 upper x 10^8 rounded up 595830589
+angle ticks 160 176 twice intercept 3 upper x 10^8 rounded up 597799594
+angle ticks 176 184 twice intercept 3 upper x 10^8 rounded up 598364092
+angle ticks 184 188 twice intercept 3 upper x 10^8 rounded up 598739540
+angle ticks 188 192 twice intercept 7 upper x 10^8 rounded up 598495009
+angle ticks 192 208 twice intercept 7 upper x 10^8 rounded up 599044150
+angle ticks 208 224 twice intercept 7 upper x 10^8 rounded up 596362312
+angle ticks 224 256 twice intercept 8 upper x 10^8 rounded up 593782271
+angle ticks 256 512 twice intercept 8 upper x 10^8 rounded up 587468722
+PASS 3430 labelled price checks, uniform FDR/h below 6. Max rounded up 599044150

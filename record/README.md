@@ -7,14 +7,15 @@ An RFC 3161 timestamp binds a digest to a signed time. The GitHub release and So
 - [First input record](input-commitments.json) · The hashes of two earlier research archives and the contributor names. DigiCert issued the token on 13 December 2026 at 09:05:00 UTC.
 - [First public manifest](v1.0.0/README.md) · Exact copies of the manifest and receipt from the first tag. The original publication is retained.
 - [Supplementary input record](supplement-input.json) · Archive hash, manifest hash and the four extra files found in the supplied ZIP. DigiCert signed its imprint on 14 December 2026 at 00:53:01 UTC. The four were outside the original manifest. These hashes identify the received files without retroactively extending the older record.
+- [Second public manifest](v1.1.0/README.md) · Exact copies of the v1.1.0 public manifest, request and DigiCert token, signed on 14 December 2026 at 01:16:46 UTC.
 - [Current public manifest](../SHA256SUMS.txt) · All distributed files except itself and the two files generated for its own signature. It covers the earlier records. All digest lists use UTF-8 and LF.
-- Separately downloaded release assets have their own digest list, request and signed response on the [release page](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.1.0). This list is generated after tagging.
+- Separately downloaded release assets have their own digest list, request and signed response on the [release page](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.2.0). This list is generated after tagging.
 
-Only file imprints and protocol metadata were sent to the timestamp service. The public release excludes raw input archives, copies of the third-party preprint, private paths and chat exports. Selected mathematical material was edited for clarity and verification, and some derivations were reconstructed. See the [evidence map](../advances/README.md).
+Only file imprints and protocol metadata were sent to the timestamp service. The public release excludes raw input archives, copies of the third-party preprint, private paths and chat exports. Selected mathematical material was edited for clarity and verification, and some derivations were reconstructed. See the [current evidence map](../bounds/README.md) and [v1.1.0 evidence](../advances/README.md). The new material was reconstructed from accessible summaries and a manuscript preview. This version makes no claim to hold a digest or a timestamp of the unavailable research ZIP.
 
 ## Check the files and signatures
 
-Run the following from the extracted repository root. Supply an independently trusted CA bundle with the requisite DigiCert root. The first command checks the file lists with the Python standard library. The second also checks all four repository tokens against both the exact data and the original timestamp queries.
+Run the following from the extracted repository root. Supply an independently trusted CA bundle with the requisite DigiCert root. The first command checks the file lists with the Python standard library. The second also checks all five repository tokens against both the exact data and the original timestamp queries.
 
 ~~~sh
 python -B verify_files.py

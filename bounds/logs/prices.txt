@@ -1,0 +1,10 @@
+PASS closed h and signal-cut coverage, all eight regions, rows 875
+A rows 8 upper numerator 224969178883278 gap 30821116722
+B rows 390 upper numerator 224987624481144 gap 12375518856
+C rows 48 upper numerator 224990409427924 gap 9590572076
+D rows 49 upper numerator 224851539719127 gap 148460280873
+E rows 60 upper numerator 224975841193176 gap 24158806824
+F rows 37 upper numerator 224970627533621 gap 29372466379
+X rows 125 upper numerator 224997645496354 gap 2354503646
+G rows 158 upper numerator 224985530833585 gap 14469166415
+PASS all rows, strict target 225000000000000 units of 1/ 60000000000000 for FDR/h

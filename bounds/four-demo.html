@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四项检验，4.6875% 从哪里来 · Gaussian BH Research</title>
+<style>
+:root{--page:#f7f6f0;--paper:#fffefa;--ink:#122e39;--light:#4a656a;--teal:#006b61;--sand:#ead6b2;--ochre:#ad4a25;--line:#c7d6d1;--quiet:#eef3ef}
+*{box-sizing:border-box}
+body{font:16px/1.7 "Microsoft YaHei","PingFang SC",system-ui,sans-serif;background:var(--page);color:var(--ink);margin:0;min-height:100vh;font-variant-numeric:tabular-nums}
+main,header,footer{width:min(1080px,91vw);margin:auto}
+header,footer,.label,.line,.seg-labels,.panelhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font-size:13px;letter-spacing:.045em;padding:20px 0;border-bottom:1px solid var(--line)}
+header b,.label{color:var(--teal);font-weight:650}
+a{color:var(--teal);text-underline-offset:4px}
+h1{font-size:clamp(26px,3.5vw,43px);letter-spacing:-.04em;font-weight:650;line-height:1.22;margin:25px 0 11px}
+h2{font-weight:650;font-size:21px;margin:0}
+.lead{max-width:890px;color:var(--light);margin:0 0 23px}
+p{margin:7px 0 12px}
+.wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:stretch}
+.box{background:var(--paper);border:1px solid var(--line);border-radius:12px;min-width:0;padding:clamp(17px,2vw,26px)}
+.sub{font-size:14px;color:var(--light);line-height:1.65}
+.label{font-size:12px;letter-spacing:.08em;justify-content:start;margin-bottom:8px}
+.label span{font-size:14px;color:#426568;letter-spacing:0}
+label{font-weight:650}
+input{width:100%;accent-color:var(--teal);height:19px;margin:12px 0 0;cursor:ew-resize}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid #c54c1b;outline-offset:4px}
+button{background:var(--paper);color:var(--teal);font:inherit;font-size:13.5px;line-height:1.45;cursor:pointer;border-radius:6px;border:1px solid var(--line);padding:7px 13px}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true],button.fit{color:#fff;background:var(--teal);border-color:var(--teal)}
+.line output{color:var(--teal);font:bold 23px/1.3 Georgia,serif}
+.seg-labels{font-size:12px;line-height:1.25;color:var(--light);margin-bottom:16px}
+.values{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:15px 0 12px;border-bottom:1px solid var(--line);border-top:1px solid var(--line)}
+.values strong{display:block;font:normal clamp(27px,3vw,38px)/1.35 Georgia,serif;letter-spacing:-.035em}
+.values div:first-child strong{color:var(--teal)}
+.values small{display:block;font-size:13px;color:var(--light)}
+.buttons,.modes{display:flex;flex-wrap:wrap;gap:7px}
+.graph{display:block;width:100%;min-height:125px;margin:2px 0 0}
+.graph text{font:14px "Microsoft YaHei",system-ui,sans-serif;fill:var(--light)}
+#reason{margin:5px 0 10px;color:var(--ink);font-size:14px}
+.meter{margin:19px 0 4px;position:relative;display:flex;align-items:stretch;height:47px;border-radius:5px;box-shadow:0 0 0 1px var(--line)}
+.meter i{display:block;transition:none}
+#lost{background:repeating-linear-gradient(-45deg,#edf1ec,#edf1ec 4px,#dce3df 4px,#dce3df 8px)}
+#all{background:var(--ochre);border-radius:4px 0 0 4px}
+#part{background:var(--sand);border-radius:0 4px 4px 0}
+.meter .lines{position:absolute;inset:0;background:linear-gradient(to right,transparent calc(25% - 1px),#fff 25%,transparent calc(25% + 1px), transparent calc(50% - 1px),#fff 50%,transparent calc(50% + 1px), transparent calc(75% - 1px),#fff 75%,transparent calc(75% + 1px));pointer-events:none}
+#lever{position:absolute;top:-7px;bottom:-7px;width:2px;background:#102d35;transform:translateX(-1px)}
+#lever:before{content:"";position:absolute;top:-1px;left:-4px;border:5px solid transparent;border-top:7px solid #102d35}
+.ticks{position:relative;height:19px;font:13px Georgia,serif;color:var(--light)}
+.ticks span{position:absolute;white-space:nowrap;transform:translateX(-50%)}
+.ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
+.legend{display:flex;gap:7px 18px;flex-wrap:wrap;font-size:13px;color:var(--light);margin-top:8px}
+.legend b{display:inline-block;width:10px;height:10px;margin-right:6px}
+.sample{margin-top:18px}
+.modes{margin:12px 0 0}
+.sample-in{display:grid;grid-template-columns:1.25fr 1fr;gap:20px;align-items:center;margin-top:15px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.card{display:flex;flex-direction:column;gap:4px;text-align:center;background:var(--quiet);padding:15px 4px;color:var(--light);border-radius:6px;border:1px solid transparent;font-size:14px}
+.card strong{font-size:16px}.card em{font:17px Georgia,serif}
+.card.wrong{background:#f9ece3;color:#913315;border-color:#e4b693}
+.card.right{background:#e3f3ea;color:#075d52;border-color:#9acdbd}
+.explain{border-left:2px solid var(--teal);padding:2px 0 2px 17px}
+.explain strong{font-size:19px}.explain p{margin:5px 0 0}
+details{margin:18px 0 0;border-top:1px solid var(--line);padding:12px 0 0}
+summary{cursor:pointer;color:var(--teal);font-weight:600}
+footer{margin-top:24px;padding:17px 0 32px;border-top:1px solid var(--line);color:var(--light);font-size:13px}
+footer span{display:block}
+@media(max-width:750px){.wrap,.sample-in{grid-template-columns:1fr;gap:13px}.sample{margin-top:13px}.card{font-size:12px;padding:9px 2px}.card strong{font-size:13px}.card em{font-size:14px}button{padding:7px 10px}.values strong{font-size:clamp(21px,6.3vw,31px)}.modes{gap:5px}.modes button{flex:auto}.legend{gap:7px 11px}.line output{font-size:20px}h2{font-size:19px}header{padding:14px 0}.box{padding:16px}h1{margin-top:19px}.graph{min-height:105px}}
+</style>
+</head>
+<body>
+<header><b>GAUSSIAN BH &nbsp; / &nbsp; 四维交互演示</b><a href="https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.2.0">研究记录 ↗</a></header>
+<main>
+<h1>四项检验，4.6875% 从哪里来</h1>
+<p class="lead">假设三个无效项目共用同一个随机数 <i>U</i>，第四个项目真的有效。拖动第二个滑块，看看第四项何时入选，怎样改变长期平均的错误比例。</p>
+<section class="wrap">
+<div class="box">
+<div class="label">01　/　改变规则</div>
+<div class="line"><label for="q">设定水平 q</label><output id="qout" for="q">5%</output></div>
+<input type="range" id="q" min="1" max="100" value="50" step="1" aria-label="设定水平，百分数的十分之一">
+<div class="seg-labels"><span>0.1%</span><span>10%</span></div>
+<div class="line"><label for="cut">第四项的切换位置</label><output for="cut" id="tout">3 h</output></div>
+<input type="range" id="cut" min="0" max="400" value="300" step="1" aria-label="第四项通过的切换位置，单位为 h">
+<div class="seg-labels"><span>一开始就通过</span><span>到 q 之后才通过</span></div>
+<div class="buttons"><button class="fit" id="fit">移到最坏位置</button><button id="reset">恢复 5% 示例</button></div>
+<p class="sub">下图只放大 <i>U</i> 从 0 到 q 的部分，每段宽度 h = q / 4。黑线右侧，第四项的 p 值为 0，左侧及线上为 1。</p>
+<div class="meter" id="bar" role="img" aria-label="各段错误比例"><i id="all"></i><i id="lost"></i><i id="part"></i><i class="lines"></i><b id="lever"></b></div>
+<div class="ticks"><span>0</span><span style="left:25%">h</span><span style="left:50%">2h</span><span style="left:75%">3h</span><span style="left:100%">4h = q</span></div>
+<div class="legend"><span><b style="background:#ad4a25"></b>全错</span><span><b style="background:#ead6b2"></b>错 3 项，共 4 项</span><span><b style="background:#dce3df"></b>没有入选</span></div>
+</div>
+<div class="box">
+<div class="label">02　/　比较所有轮的平均值</div>
+<div class="values" aria-live="polite"><div><small>当前配置的 FDR</small><strong id="fdr">4.6875%</strong></div><div><small>四项全无效且同步</small><strong id="baseline">5%</strong></div></div>
+<svg class="graph" viewBox="0 0 410 178" role="img" aria-labelledby="titleGraph descGraph">
+<title id="titleGraph">第四项切换位置与平均错误发现率</title>
+<desc id="descGraph">曲线在三倍 h 处达到峰值。</desc>
+<path d="M37 27H380 M37 139H380" fill="none" stroke="#aac1bd" stroke-dasharray="4 4"/>
+<path d="M37 139 L294.25 55 L380 139 L37 139Z" fill="#e0f0ea"/>
+<path d="M37 139 L294.25 55 L380 139" stroke="#006b61" fill="none" stroke-width="3.1"/>
+<path d="M294.25 55V139" stroke="#006b61" stroke-dasharray="4 4"/>
+<text x="38" y="20" id="baseText">全零同步 5%</text><text x="294" y="46" text-anchor="middle" id="peakText">峰值 4.6875%</text>
+<text x="37" y="162" text-anchor="middle">0</text><text x="123" y="162" text-anchor="middle">h</text><text x="209" y="162" text-anchor="middle">2h</text><text x="294" y="162" text-anchor="middle">3h</text><text x="380" y="162" text-anchor="middle">4h</text>
+<circle cx="294.25" cy="55" r="5.8" fill="#ad4a25" stroke="white" stroke-width="2" id="dot"/>
+</svg>
+<p id="reason"></p>
+<div class="sub" id="math"></div>
+</div>
+</section>
+<section class="box sample">
+<div class="panelhead"><div><div class="label">03　/　看其中一轮</div><h2>抽到这个 U，谁会入选</h2></div><span class="sub" id="pick"></span></div>
+<div class="modes" id="modes" aria-label="选择随机数所在的位置"><button data-b="0">第 1 段中心</button><button data-b="1">第 2 段中心</button><button data-b="2">第 3 段中心</button><button data-b="3">第 4 段中心</button><button data-b="4">大于 q</button></div>
+<div class="sample-in">
+<div class="cards" id="cards"></div>
+<div class="explain" aria-live="polite"><strong id="round"></strong><p class="sub" id="why"></p></div>
+</div>
+<details><summary>计算原理与适用范围</summary>
+<p>前三个项目的 p 值均为 U，且 U 在 0 到 1 之间均匀分布。第四项由与前三项完全负相关的高斯变量做阶梯变换得到。把切换位置写成 t 倍的 h。当 U &gt; th 时第四项的 p 值为 0，其余时候为 1。</p>
+<p>按 BH 规则把四个 p 值从小到大排列，寻找能让第 j 个 p 值不超过 jh 的最大 j。取前 j 项。没有这样的 j 时一个也不取。单轮错误比例等于选错的数量除以入选数量，没入选时记 0。</p>
+<p>从 0 到 min(t,3)h，每轮错误比例为 1。从 th 到 4h，第四项与三个无效项目共同入选，每轮错误比例为 3/4。其他位置贡献为 0。以各段长度为权重就得到图中折线。纵轴从 0.75q 到 q。五个按钮展示各自的例子，它们的简单平均不能代替区间加权。</p>
+<p>这个演示说明等号怎样达到。证明其他任意允许的相关矩阵与备择都无法更高，还需要<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.2.0/bounds/four.md">完整单侧证明</a>和<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.2.0/bounds/four-certificate.md">连续证书</a>。</p>
+</details>
+</section>
+<noscript>请在浏览器内启用本地 JavaScript，以便改变参数并查看计算结果。</noscript>
+</main>
+<footer><div><span>项目共同参与者　Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang</span><span>AI 辅助研究稿，尚待独立专业审查。仅限四维单侧模型，0 &lt; q ≤ 10%。</span></div><a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.2.0/README.zh-CN.md">中文说明 ↗</a></footer>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id), set=(id,t)=>byId(id).textContent=t;
+const pretty=x=>String(+x.toFixed(8)),pct=x=>pretty(x)+'%';
+let bin=3;
+function show(){
+ const q=Number(byId('q').value)/10,t=Number(byId('cut').value)/100,h=q/4;
+ const first=Math.min(t,3), last=4-t, middle=4-last-first;
+ const f=(first+last*.75)*h,peak=15*q/16;
+ set('qout',pct(q));set('tout',pretty(t)+' h');set('fdr',pct(f));set('baseline',pct(q));
+ byId('q').setAttribute('aria-valuetext',pct(q));
+ byId('cut').setAttribute('aria-valuetext',pretty(t)+' h');
+ set('baseText','全零同步 '+pct(q));set('peakText','峰值 '+pct(peak));
+ byId('dot').setAttribute('cx',String(37+343*t/4));byId('dot').setAttribute('cy',String(139-448*(f/q-.75)));
+ set('descGraph','当前平均值 '+pct(f)+'。最高点在第三段末尾，达到 '+pct(peak)+'。');
+ for(const [id,x] of [['all',first],['part',last],['lost',middle]])byId(id).style.width=pretty(25*x)+'%';
+ byId('lever').style.left=pretty(t*25)+'%';
+ byId('bar').setAttribute('aria-label','全错区间长 '+pretty(first)+' h，未入选区间长 '+pretty(middle)+' h，错三项区间长 '+pretty(last)+' h。');
+ set('reason',t===3?'此时平均值正好是 15q / 16，达到混合配置的上限。比四项全无效且完全同步时低 '+pretty(q-peak)+' 个百分点。':t<3?'第四项提前入选，让部分原本全错的轮次变成四项中错三项。平均值离峰值还差 '+pretty(peak-f)+' 个百分点。':'第四项切换得太晚，一些原本会选四项的轮次现在一项也不选。平均值离峰值还差 '+pretty(peak-f)+' 个百分点。');
+ set('math','平均值 = '+pct(first*h)+' × 1 ＋ '+pct(last*h)+' × 3/4 = '+pct(f)+'。其余位置的错误比例为 0。');
+ const u=bin<4?(bin+.5)*h:(100+q)/2,pass=bin===4||bin+.5>t;
+ const values=[u,u,u,pass?0:100];
+ let r=0;
+ values.slice().sort((a,b)=>a-b).forEach((v,i)=>{if(v<=(i+1)*h)r=i+1});
+ const vp=values.slice(0,3).filter(v=>v<=r*h).length;
+ set('pick','U = '+pct(u)+'　·　h = '+pct(h));
+ byId('cards').replaceChildren();
+ for(let i=0;i<4;i++){
+  const active=r>0&&values[i]<=r*h;
+  const item=document.createElement('div');
+  item.className='card'+(active?(i===3?' right':' wrong'):'');
+  const title=document.createElement('span');title.textContent=i===3?'有效项':'无效项 '+(i+1);
+  const number=document.createElement('em');number.textContent=pct(values[i]);
+  const result=document.createElement('strong');result.textContent=active?(i===3?'正确入选':'误选'):'没入选';
+  item.append(title,number,result);byId('cards').append(item);
+ }
+ set('round','本轮错误比例 '+(r?vp+' / '+r+' = '+pct(vp*100/r):'0%'));
+ set('why',r===0?'没有项目通过，所以本轮错误比例按 0 计算。':r===1?'只有真正有效的第四项入选，没有误选。':r===3?'第四项没通过，前三个无效项目都入选了，本轮全错。':'四项都入选了，其中三项无效。这个 75% 只描述当前这一轮。');
+ for(const b of document.querySelectorAll('[data-b]'))b.setAttribute('aria-pressed',String(+b.dataset.b===bin));
+}
+for(const id of ['q','cut'])byId(id).addEventListener('input',show);
+for(const b of document.querySelectorAll('[data-b]'))b.addEventListener('click',()=>{bin=+b.dataset.b;show()});
+byId('fit').addEventListener('click',()=>{byId('cut').value=300;show()});
+byId('reset').addEventListener('click',()=>{byId('cut').value=300;byId('q').value=50;bin=3;show()});
+show();
+</script>
+</body>
+</html>

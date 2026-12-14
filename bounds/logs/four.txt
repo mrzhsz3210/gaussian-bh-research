@@ -1,0 +1,4 @@
+PASS four-test scores, all 625 labelled bins. Includes ties at BH thresholds.
+PASS elementary bounds for one or two nulls and the near-diagonal constants.
+PASS arithmetic of the seven reported summaries. Individual row inputs unavailable.
+Run check_prices.py for the separate 875-row continuous reconstruction.
