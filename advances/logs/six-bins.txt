@@ -1,0 +1,2 @@
+PASS 343 labelled rank triples, equation (7a) and initial mismatch inequality.
+The extension from 4h to 6h uses conditional monotonicity in the written proof.

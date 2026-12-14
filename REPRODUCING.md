@@ -9,13 +9,26 @@ The integrity check uses only Python 3. It reads files and does not execute thei
 ~~~powershell
 python -B verify_files.py
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r review/requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r advances/requirements.txt
 $py = (Resolve-Path .venv/Scripts/python.exe).Path
 $env:OPENBLAS_NUM_THREADS = "1"
 $env:PYTHONUTF8 = "1"
 ~~~
 
-## Seven-test witness
+## Update checks
+
+From the repository root, after the environment setup above, run
+
+~~~powershell
+& $py -B advances/run.py --quick
+& $py -B advances/run.py
+~~~
+
+The quick run covers the five-test Fourier calculation, six-test bin inequalities, and the seven-test and mean-shift endpoint computations. The full run also checks the corrected affine envelope, supplementary results, floating-point diagnostics and the four-test input digest. These are **13 programs** in the full run, including the four quick checks. An exception or nonzero exit is a failure. The exact and interval tests check inequalities at runtime. The numerical diagnostics can vary in their last digits. See [what the checks cover](advances/README.md). The files under advances/logs and supplement/logs were generated on 14 December 2026.
+
+For the mathematical details see [the English interval argument](advances/seven-extension.md), [one Gaussian signal](advances/one-signal.md), [the five-test calculation](advances/five-null.md) and [the Section 31 correction](review/paper/notes.md). The original review PDF is the historical twenty-page note.
+
+## Original seven-test witness
 
 ~~~powershell
 & $py -B review/run_checks.py --seven

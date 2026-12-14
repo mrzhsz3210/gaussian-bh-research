@@ -1,0 +1,36 @@
+{
+  "title": "Gaussian BH Research. Supplementary working materials and arithmetic review",
+  "project_contributors": [
+    "Zhehan Tan",
+    "Di Wu",
+    "Xizhi Yang",
+    "Jialuo Zhang"
+  ],
+  "source_archive": {
+    "name": "Gaussian-BH-Integrated.zip",
+    "sha256": "8a6d4bbbb43416d31adf48249df3f3684d0d0b21b992d008d0e7f7c8847045ef",
+    "file_count": 288,
+    "bytes": 14588709
+  },
+  "covered_by_supplied_manifest": 283,
+  "supplied_manifest_sha256": "8fb4823a91c134276e8d59b30cb725a38308b56cead9e8e8813be8b0cce6ff9f",
+  "review_files_outside_supplied_manifest": [
+    {
+      "path": "本次审查/七维加强.md",
+      "sha256": "02b6c97268af244bef772252bab1f3dcfa531191b3ba1df0b2c895b1d0ce9408"
+    },
+    {
+      "path": "本次审查/核验新增推导.py",
+      "sha256": "c2c9dde7eeac5d22d8b18488373c05df15f2b99b4ed7ec561918127de811e185"
+    },
+    {
+      "path": "本次审查/正态均值平移.md",
+      "sha256": "09a85887e28d672f755450c9050a9a5ee4b3835c275fc3d9c544f8893c602fd9"
+    },
+    {
+      "path": "本次审查/证明审查报告.md",
+      "sha256": "ed2a331f15e72b581ab706b02f3295bf2c7aeab68a4c1488c498f6d58b63ffef"
+    }
+  ],
+  "note": "The four listed files were present in the received archive but absent from its internal checksum list. These hashes identify the received copies. The source archive, third-party preprint and private material are not redistributed."
+}

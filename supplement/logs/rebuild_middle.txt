@@ -1,0 +1,4 @@
+23 pair-table entries close to rounding midpoint
+repaired 1075 214313387 214313388
+4aade30f3314e821f2820041e9436dd78c34c2338ba031857be429b5a9bfa1a4
+PASS: 121 targets and SHA-256 of the complete input match the archive

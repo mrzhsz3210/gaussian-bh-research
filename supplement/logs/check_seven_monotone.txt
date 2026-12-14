@@ -1,0 +1,4 @@
+PASS clipping on 2048 open cells (boundaries have zero probability)
+PASS y=29/1000, fixed lower bound in units 1e-6: 20038823/1000000
+PASS y=1, fixed lower bound in units 1e-6: 138/5
+PASS rational comparisons, conditional on the cited bivariate endpoint bounds

@@ -1,0 +1,2 @@
+Mixed 0.05000620047130851 Feasible all-null 0.05011935404074486
+PASS numerical diagnostic only, no rigorous enclosure

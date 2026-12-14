@@ -1,30 +1,32 @@
-# Verifiable date and contents
+# Verifying the research records
 
-This project uses two kinds of records.
+An RFC 3161 timestamp binds a digest to a signed time. The GitHub release and Software Heritage visit record public availability separately. None of these records certifies who originated a result, authorship rank, mathematical correctness or peer review.
 
-1. The [input commitments](input-commitments.json) identify the two original working archives by name, size, entry count and SHA-256. The metadata includes the four project contributors. A DigiCert RFC 3161 token for this file was issued on **13 December 2026 at 09:05:00 UTC**. Only a message imprint and protocol metadata were sent to the timestamp service.
-2. The public manifest at the repository root lists the files of this release. A second query and response bind that manifest to an independently signed time. The GitHub release time separately records public availability.
+## What the signed data cover
 
-These receipts show that committed bytes existed by the indicated times, subject to validation of the timestamp authority. They do not prove original authorship, establish that an idea was first, or validate a mathematical statement.
+- [First input record](input-commitments.json) · The hashes of two earlier research archives and the contributor names. DigiCert issued the token on 13 December 2026 at 09:05:00 UTC.
+- [First public manifest](v1.0.0/README.md) · Exact copies of the manifest and receipt from the first tag. The original publication is retained.
+- [Supplementary input record](supplement-input.json) · Archive hash, manifest hash and the four extra files found in the supplied ZIP. DigiCert signed its imprint on 14 December 2026 at 00:53:01 UTC. The four were outside the original manifest. These hashes identify the received files without retroactively extending the older record.
+- [Current public manifest](../SHA256SUMS.txt) · All distributed files except itself and the two files generated for its own signature. It covers the earlier records. All digest lists use UTF-8 and LF.
+- Separately downloaded release assets have their own digest list, request and signed response on the [release page](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.1.0). This list is generated after tagging.
 
-## Verify
+Only file imprints and protocol metadata were sent to the timestamp service. The public release excludes raw input archives, copies of the third-party preprint, private paths and chat exports. Selected mathematical material was edited for clarity and verification, and some derivations were reconstructed. See the [evidence map](../advances/README.md).
 
-Use OpenSSL with a trusted CA bundle containing the relevant DigiCert root. The token carries the signing certificate and intermediates. Choose a trust store independently. Run these examples in the repository root and substitute the path to your own CA bundle.
+## Check the files and signatures
+
+Run the following from the extracted repository root. Supply an independently trusted CA bundle with the requisite DigiCert root. The first command checks the file lists with the Python standard library. The second also checks all four repository tokens against both the exact data and the original timestamp queries.
 
 ~~~sh
 python -B verify_files.py
-openssl ts -reply -in record/input-commitments.digicert.tsr -text
-openssl ts -verify -data record/input-commitments.json -in record/input-commitments.digicert.tsr -CAfile /path/to/ca-bundle.crt
-openssl ts -verify -queryfile record/input-commitments.tsq -in record/input-commitments.digicert.tsr -CAfile /path/to/ca-bundle.crt
+python -B verify_files.py --cafile /path/to/ca-bundle.crt
+~~~
+
+Use the optional --openssl argument to give the full path to the OpenSSL executable. For direct inspection of the newest pair use
+
+~~~sh
 openssl ts -reply -in record/public-files.digicert.tsr -text
 openssl ts -verify -data SHA256SUMS.txt -in record/public-files.digicert.tsr -CAfile /path/to/ca-bundle.crt
 openssl ts -verify -queryfile record/public-files.tsq -in record/public-files.digicert.tsr -CAfile /path/to/ca-bundle.crt
 ~~~
 
-The public manifest is UTF-8 with LF line endings. Use the exact bytes in the tagged release. To avoid self-reference it omits itself and its own query and response. It includes the input commitments and their query and response. A later edit to any covered file requires a new manifest and a new timestamp.
-
-## Original inputs and public edition
-
-The original input digests deliberately differ from the public bundle digest. The original archives remain with their holders. The first included a third-party article, so it is not redistributed. The public edition replaces that PDF with arXiv links, normalizes text line endings, adds project credit and AI disclosures, gives the two collections distinct folders and regenerates their checksums. A private-context reference in the introductory reader was made neutral. Small-screen formatting was adjusted in the two Chinese research readers. The mathematical arguments, computational inputs and source algorithms are preserved.
-
-An independent reader can verify the public manifest and run the public mathematics checks without possession of the input archives. The input hashes can additionally be compared by anyone holding the originals. For the timestamp protocol see [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161) and [DigiCert's TSA documentation](https://knowledge.digicert.com/general-information/rfc3161-compliant-time-stamp-authority-server).
+See [RFC 3161](https://www.rfc-editor.org/rfc/rfc3161) and [DigiCert's TSA documentation](https://knowledge.digicert.com/general-information/rfc3161-compliant-time-stamp-authority-server). A modified tree must receive a new manifest and matching signature before it can be verified as a new version.

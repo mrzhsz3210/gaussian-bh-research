@@ -1,0 +1,11 @@
+PASS x >= 4.9, coefficient comparisons, gain exponent 3/40, cost exponent 1/6
+PASS direct BH on 729 cells; two-variable coefficients and marginals exact.
+q 1/4000000 D x 10^6 [416.7445819365893891 +/- 1.35e-17] E x 10^6 [391.7770258112963452 +/- 2.08e-17]
+PASS two integrations per probability, strict endpoint inequalities
+PASS direct BH on 729 cells; two-variable coefficients and marginals exact.
+q 3/10000000 D x 10^6 [421.1539035000118489 +/- 1.36e-17] E x 10^6 [420.5022020707528007 +/- 1.48e-17]
+PASS two integrations per probability, strict endpoint inequalities
+PASS joins to moving-parameter proof, conditional on its analytic estimates
+K=45  q [3.4289338608722367e-22 +/- 2.97e-39] mu [17.07255438660007 +/- 3.56e-15]
+G [0.0275726583043583 +/- 2.54e-17] ordered pair cost / h [0.000336148252198243 +/- 2.53e-19] FDR / q lower bound [1.004730240380879241 +/- 1.14e-19]
+PASS conditional-integral checks for a Gaussian mean shift

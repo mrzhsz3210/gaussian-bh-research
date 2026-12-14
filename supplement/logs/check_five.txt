@@ -1,0 +1,6 @@
+PASS Gaussian quantiles, two conditional gaps, density and angle bounds
+PASS 3 nulls, 56 sorted bin types and 36 neighbour vectors
+PASS 4 nulls, 126 sorted bin types and 216 neighbour vectors
+PASS 729 switching paths, 4096 closed rectangles, intercept >= 39722033/60000000
+PASS small correlations n=4,3 248667/5000000 246377/5000000
+PASS close correlations n=4,3 62787/1256000 14023/314000

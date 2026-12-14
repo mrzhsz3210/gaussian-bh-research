@@ -82,7 +82,7 @@ def affine(a,b,r,v):
     # A line above all radial chords, with a strict gap on an open interval.
     f0,tail,weights=chords(a,b,r,v)
     X=[F(0)]+list(weights)
-    Y=[f0+sum(c*min(x,u) for u,c in weights.items()) for x in X]
+    Y=[f0+tail*x+sum(c*min(x,u) for u,c in weights.items()) for x in X]
     intercept=max(y-tail*x for x,y in zip(X,Y))
     require(any(y<intercept+tail*x for x,y in zip(X,Y)),(a,b,r,v))
     return intercept+tail

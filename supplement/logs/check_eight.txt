@@ -1,0 +1,4 @@
+PASS: 17 x 17 rectangles, exact on 0 < q < 1/2
+Mixed FDR = 42*h/5 - 2643*h^2/140 = 21*q/20 - 2643*q^2/8960
+Same-matrix global-null rejection probability = q
+PASS: for 0 < q <= 1/100, global upper = 1138/1089 < mixed lower = 938157/896000 (both divided by q)

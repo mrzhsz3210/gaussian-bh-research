@@ -1,0 +1,4 @@
+PASS all 6^5 = 7776 labelled bin assignments and the crossing polynomial
+step 1/4, indices +/-40, bits 192 bound for discarded terms [2.488634e-23 +/- 4.24e-30] probability [0.0501461736948326664072 +/- 5.43e-23]
+step 1/5, indices +/-53, bits 256 bound for discarded terms [4.865997e-26 +/- 2.95e-33] probability [0.0501461736948326664072 +/- 2.95e-23]
+PASS s_5(0.05) >= witness > 0.05014617. No mixed upper bound is tested.

@@ -1,0 +1,3 @@
+PASS endpoint decimals, exact powers and clipped gap at r=11/10
+Lower comparison at this endpoint in units 1e-6: 8649/5000 = 1.7298
+Conditional on the archived enclosures and the analytic slope inequalities.

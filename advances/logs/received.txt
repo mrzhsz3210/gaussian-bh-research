@@ -1,0 +1,7 @@
+PASS five [0.0501154672300880565 +/- 4.82e-21]
+PASS direct BH on 729 cells; two-variable coefficients and marginals exact.
+10^6 D [4.17e+2 +/- 0.535] 10^6 E [391.8 +/- 0.0496]
+Plackett [416.7445819365894 +/- 1.10e-14] [391.7770258112963 +/- 4.52e-14]
+PASS seven
+K=45, q [3.42893386087224e-22 +/- 3.28e-37] FDR/q lower bound [1.00473024038088 +/- 7.60e-16]
+PASS shifts

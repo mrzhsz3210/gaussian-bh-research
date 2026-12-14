@@ -1,0 +1,7 @@
+Units: millionths of FDR/q, except q itself
+q=1e-07  D=726.018860642  L=233.463144661  pair=446.097431733  B0=15.204354485  E=694.764930879  D-E=31.253929763
+  Sum of QUADPACK error estimates: 1.71e-09
+q=1.1e-07  D=729.948023011  L=239.608795865  pair=463.254679747  B0=16.354740460  E=719.218216072  D-E=10.729806939
+  Sum of QUADPACK error estimates: 1.74e-09
+PASS floating-point cross-check only; no rigorous probability bounds
+PASS exact rational comparisons conditional on endpoint bounds

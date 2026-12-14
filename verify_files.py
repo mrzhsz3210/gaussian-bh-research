@@ -1,5 +1,7 @@
 """Verify the signed manifest with the Python standard library, without running the payload."""
+import argparse
 import hashlib
+import subprocess
 from pathlib import Path
 import re
 
@@ -26,10 +28,33 @@ def check(folder):
     return paths
 
 
-if __name__ == "__main__":
-    main = check(ROOT)
-    for collection in ("research", "review"):
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--openssl", default="openssl")
+    parser.add_argument("--cafile", type=Path, help="trusted CA bundle for optional RFC 3161 checks")
+    args = parser.parse_args()
+    files = check(ROOT)
+    for collection in ("research", "review", "supplement", "advances"):
         sub = ROOT / collection
-        if (sub / "SHA256SUMS.txt") not in main or not check(sub).issubset(main):
+        if (sub / "SHA256SUMS.txt") not in files or not check(sub).issubset(files):
             raise ValueError(collection)
-    print("File contents checked. Verify the RFC 3161 responses separately as described in record/README.md.")
+    records = [
+        ("record/input-commitments.json", "record/input-commitments"),
+        ("record/v1.0.0/SHA256SUMS.txt", "record/v1.0.0/public-files"),
+        ("record/supplement-input.json", "record/supplement-input"),
+        ("SHA256SUMS.txt", "record/public-files"),
+    ]
+    if args.cafile:
+        for data, key in records:
+            token = ROOT / (key+".digicert.tsr")
+            for flag, name in [("-data", data), ("-queryfile", key+".tsq")]:
+                subprocess.run([args.openssl, "ts", "-verify", flag, str(ROOT / name),
+                                "-in", str(token), "-CAfile", str(args.cafile)], check=True)
+        print("PASS four RFC 3161 responses, each checked against the data and query.")
+    else:
+        print("File hashes checked. Add --cafile and use OpenSSL to verify timestamp signatures.")
+    print("Unlisted local files and the underlying mathematics are outside this check.")
+
+
+if __name__ == "__main__":
+    main()

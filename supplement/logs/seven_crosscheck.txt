@@ -1,0 +1,4 @@
+q=1e-07  FDR/q=1.000187015038534  FDR=1.00018701503853e-07  estimated integration error (ratio)=1.9e-14  discrepancy from logged ratio=2.7e-15
+q=0.05  FDR/q=0.920265022067244  FDR=0.0460132511033622  estimated integration error (ratio)=1.1e-14  discrepancy from logged ratio=2.2e-16
+q=1e-24  FDR/q=1.001839675556466  FDR=1.00183967555647e-24  estimated integration error (ratio)=1.2e-14  discrepancy from logged ratio=4.4e-11
+PASS three numerical comparisons. No interval certificate is claimed.
