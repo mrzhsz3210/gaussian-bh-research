@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>高斯 BH 检验 · 5% 的维数边界与七维反例</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<header class="mast"><div>
+<a class="mark" href="#top">Gaussian <i>BH</i></a><span class="caption">最坏错误发现率研究</span>
+<span class="stamp"><time>2026.12.19</time> 未发布研究稿</span>
+<button type="button" id="menu" aria-controls="side" aria-expanded="false">目录</button>
+</div></header>
+<div class="wrap">
+<aside class="side" id="side">
+<nav aria-label="阅读目录">
+<div class="overline">研究结论</div>
+<a href="#top"><span>01</span>5% 时的维数边界</a>
+<a href="#compare"><span>02</span>对照 8 至 50 维</a>
+<a href="#seven-summary"><span>03</span>七维为什么还没定论</a>
+<a href="#scope"><span>04</span>各区间适用范围</a>
+<div class="overline">技术证明</div>
+@@TOC@@
+<div class="overline">复算资料</div><a href="#files"><span>＋</span>程序、证书与记录</a>
+</nav>
+<div class="links"><a href="https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0">查看 v1.4.0 公开版 ↗</a></div>
+</aside>
+<main>
+<section id="top" class="lead">
+<div class="kicker">单侧高斯模型　/　研究续稿</div>
+<h1>5% 时，八项检验已有反例</h1>
+<p class="intro">按现有证明，第一次出现严格反例的维数只剩 <strong>7 或 8</strong>。在八维，一种混合配置的平均误报比例，已经高过所有全零配置的统一上界。七维还没有定论。</p>
+<p>这里的误报比例，是每轮入选项中原假设实际成立的比例。没有入选项时记为 0。把它取平均，就是错误发现率（FDR）。如果每一项的原假设都成立，FDR 就等于至少选中一项的概率。</p>
+<p class="note">模型源自 <a href="https://arxiv.org/abs/2611.19589">Lyu 与 Wang</a>。真零使用标准正态的均匀变换。每个备择只读自己的高斯坐标，可以采用任意非降函数。两边各自选择相关矩阵。</p>
+</section>
+<section id="compare" class="block">
+<h2>同样是 5%，两边能到多高</h2>
+<p>左边给全零配置划出一条上界。右边用可直接构造的混合例子给出下界。只要右边更高，就能判定全零并非最不利的配置。</p>
+<div class="compare">
+<div class="row"><h3>检验总数 <i>K</i></h3><div class="quick" aria-label="跳到指定维数">@@PICKS@@</div></div>
+<div class="controls">
+<label for="dim">当前 <output id="current" for="dim">8</output> 维</label>
+<button type="button" id="prev" aria-label="减少一维">−</button>
+<input id="dim" type="range" min="8" max="50" value="8" step="1" aria-label="检验总数">
+<button type="button" id="next" aria-label="增加一维">＋</button>
+</div>
+<div class="figures" aria-live="polite">
+<div class="hi">全零最坏值至多<strong id="up">5.119715%</strong></div>
+<div class="lo">混合最坏值至少<strong id="lo">5.176255%</strong></div>
+</div>
+<div id="rail" role="img" aria-label="比较两种配置的界"><div class="axis"><b></b><b></b></div>
+<div class="ticks"><span>5.00% 名义水平</span><span id="midTick"></span><span id="maxTick"></span></div></div>
+<div class="delta"><span>已证差距至少</span><strong id="gap"></strong></div>
+<p id="group"></p><p class="note" id="rankword"></p>
+<div class="footline note">上界用<a id="method" href="#global">负边计数</a>，下界用<a href="#blocks">分组公式</a>。横轴从 5% 起，右端随维数调整。上下界分别向上、向下舍入。差距按未缩短的小数计算后向下舍入。</div>
+</div>
+<details id="list"><summary>展开 43 个维数的数值和构造参数</summary>
+<p class="note">每个主组含 n 个真零和 1 个备择。r 是主组数，d 是额外的真零副本数，K = r(n + 1) + d。点击第一列可在上方切换维数。</p>
+<div class="table"><table id="numbers"><thead><tr><th>维数</th><th>r</th><th>n</th><th>d</th><th>全零上界</th><th>混合下界</th><th>差距下界<br>百分点</th></tr></thead><tbody>@@TABLE@@</tbody></table></div>
+</details>
+</section>
+<section id="seven-summary" class="block">
+<h2>七维的例子超过了 5%，为什么还不够</h2>
+<p>要找到严格反例，目标是超过全零配置能够达到的最坏值。单看 5% 这条线会得出错误判断。</p>
+<ul class="sevenList">
+<li><b>5.00187766%</b><span>一个混合例子的近似值。五个真零分成两对重复值和一个单独值。</span></li>
+<li><b>≤ 5.01171429%</b><span>在这五个真零的结构下，若两项备择分别由两对的反向坐标生成，即使重新选择相关矩阵和单调函数，整族也过不了这个上界。</span></li>
+<li><b>5.01439490%</b><span>一个七维全零例子的近似值。任意两项的相关系数都是 −0.131127。这一个例子已经超过上一行。</span></li>
+</ul>
+<div class="demo">
+<h3>亲手算一轮拒绝数</h3>
+<p class="note">这个演示只算上面第一个例子的单轮比例。步长 h = 1/140。第 j 箱表示在第 j 秩首次通过。两个重复对分别用 U 和 V，另有一个 W。每对代表值在前两箱时，对应备择取 1，否则取 4h。</p>
+<div class="selects">@@SELECTS@@</div>
+<div class="examples"><button type="button" data-test="2,8,8">只选真零</button><button type="button" data-test="3,8,8">跳到第 4 秩</button><button type="button" data-test="4,5,7">第 7 秩通过</button><button type="button" data-test="8,8,8">全部未过</button></div>
+<p class="note"><span id="gateState"></span>下方大数字是低于或等于该秩门槛的项数，达到秩号即可行。</p>
+<div id="stages">@@STAGES@@</div>
+<div class="outcomes"><span>入选 <strong id="exR"></strong></span><span>其中真零 <strong id="exV"></strong></span><span>本轮误报比例 <strong id="exD"></strong></span></div>
+<p id="demoText" class="note" aria-live="polite"></p>
+</div>
+<div class="callout"><p><strong>七维还需要查哪些情况？</strong> 真零数只剩 4、5、6。若在 5% 存在严格反例，至少一对真零的相关系数必须分别超过 1/300、1/50、2/125。这些只是必要条件。<a href="#weak-positive">看推导</a></p></div>
+</section>
+<section id="scope" class="block">
+<h2>不同维数下的适用范围</h2>
+<div class="table"><table><thead><tr><th>检验总数</th><th>名义水平</th><th>已有结论</th></tr></thead><tbody>
+<tr><td>至多 5 项</td><td>全部水平</td><td>沿用<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/README.zh-CN.md">公开版及前人工作</a>，全零可以达到最坏值。</td></tr>
+<tr><td>6 项</td><td>4.9879% 至 5.0134%</td><td>公开版证明混合最坏值较低。另有充分小和高水平结果，<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/wider.md">全水平尚未解决</a>。</td></tr>
+<tr><td>7 项</td><td>0 &lt; q ≤ 0.000127%</td><td><a href="#seven-tiny">存在严格反例</a>。这个区间与名义水平 5% 相距很远。</td></tr>
+<tr><td>8 至 50 项</td><td>0 &lt; q ≤ 5%</td><td><a href="#crossings">每个整数维数均有反例</a>，允许正定、真零严格正相关和光滑备择。</td></tr>
+<tr><td>所有 8 项及以上</td><td>0 &lt; q ≤ 0.2%</td><td><a href="#bridge">混合最坏值高于全零最坏值，差距大于 q/50</a>。还要求备择函数处处低于其零假设变换时，保证至 0.18%。</td></tr>
+</tbody></table></div>
+<p>8 至 31 维在整个 5% 以内的差距超过 0.008q，32 至 50 维超过 0.002q。部分维数的证明还能再往上走，例如反向分组给出八维到 8.6% 的反例。<a data-file="logs/compare-fine.txt" href="#files">查额外区间的计算</a>。</p>
+<div class="compare longrange">
+<h3>所有八维及以上，差距有多大</h3>
+<p class="note">下表按一整段维数保守估计。选择区间和备择条件，查看共同上端点的数值。名义水平更小时，按比例缩放这些界仍成立。</p>
+<div class="regime">
+<label>检验总数<select id="largeDim">@@BINS@@</select></label>
+<label>备择条件<select id="clip"><option value="0">一般单调备择</option><option value="1">处处低于自身零假设变换</option></select></label>
+</div>
+<p><strong id="allCaption"></strong></p>
+<div class="figures" aria-live="polite">
+<div class="hi">全零最坏值至多<strong id="allUpper"></strong></div>
+<div class="lo">混合最坏值至少<strong id="allLower"></strong></div></div>
+<div class="delta"><span>已证差距至少</span><strong id="allGap"></strong></div>
+<p class="note">各段都保留了大于名义水平 1/50 的余量。界随采用的证明而变，不能据此推断哪一维的真实最坏值更大。<a href="#uniform">全零的统一上界</a>　<a href="#bridge">各段的分组构造</a></p>
+</div>
+<p>若允许自由选择水平，首次严格反例仍可能在 6 或 7 维。当前的 50 是在 5% 连续验证到的维数。51 维以上在 5% 的一般比较还没有解决。</p>
+<div class="brief"><h3>阅读与引用</h3>
+<p>项目共同参与者为 Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang。单篇论文署名另议。生成式 AI 深度参与推演、反例构造、编程和写作。以下均为本地未发布研究稿，未经独立同行评审。旧版签名不覆盖这些新增内容。</p>
+<p>下文含十二章证明。代码和记录可直接在本页查看。外部链接指向论文或 v1.4.0 的历史依据，访问时需要联网。</p>
+</div>
+</section>
+@@CHAPTERS@@
+<section class="block" id="files">
+<h2>复算资料</h2>
+<p>点击文件名即可离线查看并另存。完整复算包有 24 次核验记录。解压后，在 Python 3.12 独立环境中安装 requirements.txt 所列依赖。运行 <code>python -B reproduce.py --all</code> 可重做两档核验。价格表无需重新搜索。可选的重新搜索另用 SciPy。</p>
+<h3>源程序和整数证书</h3><div class="codeLinks">@@CODE@@</div>
+<h3>随稿运行记录</h3><div class="codeLinks">@@LOGS@@</div>
+</section>
+<footer class="footer">Gaussian BH Research　·　未发布研究续稿　·　<a href="#top">回到开头</a></footer>
+</main>
+</div>
+<dialog id="sheet" aria-labelledby="sourceTitle"><header><strong id="sourceTitle"></strong><a class="button" id="saveSource" download>另存</a><button id="closeSheet">关闭</button></header><pre id="sourceText" tabindex="0"></pre></dialog>
+<script id="bridgeRows" type="application/json">@@BRIDGE@@</script>
+<script id="results" type="application/json">@@ROWS@@</script>
+<script id="sources" type="application/json">@@SOURCES@@</script>
+<script>@@JS@@</script>
+</body></html>

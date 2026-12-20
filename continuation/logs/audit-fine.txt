@@ -1,0 +1,5 @@
+PASS seven nulls, real series, order 600 tail [8.4377e-28 +/- 7.5e-35] FDR [0.05014394904800373470971342 +/- 1.69e-27]
+PASS 444 overlaps of direct weight and correlation integrals at 5%
+PASS 468012 multisets of monotone residual paths for k=3,4,5
+PASS 33864 labelled sign graphs for k=3,...,6
+PASS supplementary audit

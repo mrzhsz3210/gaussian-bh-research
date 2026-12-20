@@ -1,0 +1,19 @@
+Arb bits 100
+Mixed paths, m = 2 favorable = 1 vertices = 4 slack = 0
+Mixed paths, m = 3 favorable = 1 vertices = 6 slack = 0
+Mixed paths, m = 3 favorable = 2 vertices = 45 slack = 0
+m = 1 height panels per unit 240 budget 1000 min index 0 upper in 1e-9 536617735
+m = 2 height panels per unit 240 budget 1000 min index 0 upper in 1e-9 717203641
+m = 3 height panels per unit 240 budget 1000 min index 810 upper in 1e-9 847749338
+Small x slope [0.44179948 +/- 3.02e-9] and affine majorant verified
+m = 3, moderate x, step 1 / 100 intervals 190 minimum slack in 1e-12 6696625
+n = 6 sorted states 13728 terms 5/14 29/3920 723/2744000 2739/384160000 39061/376476800000
+n = 6 overlap / h <= 137343078881/376476800000 = 0.3648115338873471
+n = 6 FDR / h (upper) 324778500822131/47059600000000 FDR / q ceiling in 1e-9 985918467
+n = 5 sorted states 28512 terms 37/84 89/19600 911/8232000 13591/8067360000
+n = 5 overlap / h <= 1197006257/2689120000 = 0.4451293571874814
+n = 5 FDR / h (upper) 14453046536853/2100875000000 FDR / q ceiling in 1e-9 982790949
+n = 4 sorted states 39600 terms 139/350 199/98000 103/3430000
+n = 4 overlap / h <= 342317/857500 = 0.39920349854227405
+n = 4 FDR / h (upper) 11990943/1715000 FDR / q ceiling in 1e-9 998829072
+PASS nonpositive null correlations for every 0 < q <= 1/20

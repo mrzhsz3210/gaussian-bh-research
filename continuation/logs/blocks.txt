@@ -1,0 +1,26 @@
+PASS direct sorting 322286 cells including fillers and clipping
+8 2 3 0 simple and exact floor 1e-9 1032187500 1035251116
+9 3 2 0 simple and exact floor 1e-9 1032987654 1036411065
+10 2 4 0 simple and exact floor 1e-9 1050666666 1053511111
+11 2 4 1 simple and exact floor 1e-9 1041021788 1045565740
+12 3 3 0 simple and exact floor 1e-9 1094108072 1097590393
+13 3 3 1 simple and exact floor 1e-9 1081505812 1085823195
+14 3 3 2 simple and exact floor 1e-9 1076778677 1080500651
+15 3 4 0 simple and exact floor 1e-9 1114986666 1118311148
+16 4 3 0 simple and exact floor 1e-9 1136276419 1139740947
+17 4 3 1 simple and exact floor 1e-9 1122864629 1126853833
+18 3 5 0 simple and exact floor 1e-9 1120657310 1123769919
+19 4 3 3 simple and exact floor 1e-9 1112264618 1115449343
+20 5 3 0 simple and exact floor 1e-9 1165951759 1169312386
+21 5 3 1 simple and exact floor 1e-9 1152628213 1156352655
+22 5 3 2 simple and exact floor 1e-9 1147113184 1150498287
+23 5 3 3 simple and exact floor 1e-9 1141961433 1145051516
+24 6 3 0 simple and exact floor 1e-9 1187277679 1190530674
+25 5 4 0 simple and exact floor 1e-9 1196724994 1200002362
+26 5 4 1 simple and exact floor 1e-9 1184117552 1187825966
+27 5 4 2 simple and exact floor 1e-9 1178334821 1181768438
+28 7 3 0 simple and exact floor 1e-9 1202768396 1205930973
+29 7 3 1 simple and exact floor 1e-9 1190346575 1193717264
+30 6 4 0 simple and exact floor 1e-9 1223335869 1226510376
+31 6 4 1 simple and exact floor 1e-9 1211082177 1214580942
+PASS mixed lower bounds

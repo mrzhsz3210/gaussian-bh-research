@@ -1,0 +1,4 @@
+Arb bits 128
+mixed 50 rectangle terms [0.0500187765626176415374685808 +/- 3.06e-29]
+all-null 7 L 24 tail [4.6048e-25 +/- 1.16e-30] FDR [0.050143949048003734709713 +/- 8.82e-25]
+PASS lower witnesses and separation of the restricted family.

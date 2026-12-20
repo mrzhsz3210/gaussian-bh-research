@@ -1,0 +1,4 @@
+Arb bits 192
+mixed 512 cells [0.0500187765626176415374685808 +/- 3.06e-29]
+all-null 7 L 29 tail [5.4218e-36 +/- 2.61e-41] FDR [0.0501439490480037347097134 +/- 2.09e-26]
+PASS lower witnesses and separation of the restricted family.

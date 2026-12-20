@@ -1,0 +1,8 @@
+PASS rank and delay checks on 32768 labelled states
+PASS 12167 elementary boxes, 6436 retained in each of the three cases
+PASS 277 triples of price tables, 141824 integer inequalities
+Arb bits 160 panels 61440 error per rectangle <= 2.152855611509747e-06
+case 0 row 101 upper in units 1e-9 15724600
+case 2 row 176 upper in units 1e-9 15654893
+case 3 row 231 upper in units 1e-9 16216326
+PASS upper for all aligned nonincreasing signal functions

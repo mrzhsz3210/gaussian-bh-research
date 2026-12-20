@@ -1,0 +1,15 @@
+K*=450, orientation ceiling 250219/125000000 weight interval [0.00028499840769070383872991857951117962 +/- 2.86e-39]
+8..50 mixed floor, all-null ceiling (1e-8) 104928750 101531235
+51..450 mixed floor, all-null ceiling (1e-8) 128920214 124319493
+451..999 mixed floor, all-null ceiling (1e-8) 187180358 184457213
+1000..3999 mixed floor, all-null ceiling (1e-8) 201639054 192124757
+4000..9999 mixed floor, all-null ceiling (1e-8) 237672498 196945374
+10000..99999 mixed floor, all-null ceiling (1e-8) 210375106 207341985
+100000..99999999 mixed floor, all-null ceiling (1e-8) 266310208 236237297
+100000000..99999999999999999999 mixed floor, all-null ceiling (1e-8) 360054398 327316986
+Unclipped S, event floor (1e-12) 4671838679873 805733669696
+>=10^20 mixed floor, all-null ceiling (1e-8) 476371512 465400000
+Clipped S, event floor (1e-12) 4355722146780 793474746999
+>=10^20 mixed floor, all-null ceiling (1e-8) 445577787 443400000
+PASS direct clipped increment event, 62362 cells
+PASS gap above q/50 for K >= 8 through 1/500 and clipped through 9/5000

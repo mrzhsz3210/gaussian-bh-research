@@ -1,0 +1,4 @@
+PASS 512 ordered null states, 49 symmetrized price comparisons
+Upper bound divided by h: 137/20 + 257/70 * h
+At q=1/20: FDR <= 67387/1372000
+At q=2/7: FDR/q <= 48019/48020

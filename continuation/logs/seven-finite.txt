@@ -1,0 +1,3 @@
+PASS rank and delay checks on 32768 labelled states
+PASS 12167 elementary boxes, 6436 retained in each of the three cases
+PASS 277 triples of price tables, 141824 integer inequalities

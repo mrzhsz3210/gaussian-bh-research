@@ -1,0 +1,7 @@
+PASS direct multilevel comparisons, 45367 sorted cells
+51..1000 mixed floor, all-null ceiling (1e-8) 130725643 123579148
+1001..9999 mixed floor, all-null ceiling (1e-8) 204811938 165872393
+10000..999999 mixed floor, all-null ceiling (1e-8) 197612879 179246546
+1000000..99999999999999999999 mixed floor, all-null ceiling (1e-8) 311836894 242933334
+>= 10^20 mixed floor, all-null ceiling (1e-8) 543900385 543700000
+PASS bridge K >= 51 for q <= 11/12500 and with clipping for q <= 11/25000

@@ -1,0 +1,10 @@
+Mixed paths, m = 2 favorable = 1 vertices = 4 slack = 0
+Mixed paths, m = 3 favorable = 1 vertices = 6 slack = 0
+Mixed paths, m = 3 favorable = 2 vertices = 45 slack = 0
+n = 4 sorted states 39600 terms 139/350 199/98000 103/3430000
+n = 4 overlap / h <= 342317/857500 = 0.39920349854227405
+n = 5 sorted states 28512 terms 37/84 89/19600 911/8232000 13591/8067360000
+n = 5 overlap / h <= 1197006257/2689120000 = 0.4451293571874814
+n = 6 sorted states 13728 terms 5/14 29/3920 723/2744000 2739/384160000 39061/376476800000
+n = 6 overlap / h <= 137343078881/376476800000 = 0.3648115338873471
+PASS jump and overlap checks

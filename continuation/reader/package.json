@@ -1,0 +1,15 @@
+{
+  "name": "gaussian-bh-continuation-reader",
+  "private": true,
+  "description": "Static offline research reader and print layout",
+  "scripts": {
+    "build": "node build.cjs",
+    "print": "node print.cjs",
+    "test": "node check.cjs"
+  },
+  "dependencies": {
+    "katex": "0.16.22",
+    "markdown-it": "14.1.0",
+    "playwright": "1.58.2"
+  }
+}
