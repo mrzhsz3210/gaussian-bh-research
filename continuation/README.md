@@ -1,5 +1,7 @@
 # Gaussian BH continuation
 
+**Paused, unpublished.** The [supplement](through70/incidence.md) extends the 5% comparison through 70 tests in the general model and 60 under the additional restrictions. The main reader and PDF retain the earlier coverage.
+
 **Unreleased local research draft.** This directory supplements the [public v1.4.0 record](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0). It has no release tag or signed timestamp of its own. The proofs and computations have not been independently refereed. OpenAI Codex contributed substantially to the mathematical arguments, searches, code, verification and writing.
 
 Project contributors in family-name order are Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang. The credit line refers to the project. Individual paper authorship remains open.

@@ -1,5 +1,7 @@
 # 高斯 BH 检验的未发布续稿
 
+**已暂停。** 最新范围见[第 51 至 70 维补篇](through70/incidence.md)和[续接记录](PROGRESS.zh-CN.md)。下文与离线主稿保留补篇前的范围。
+
 [打开交互导读与完整证明](index.html) · [打开中文技术稿](Gaussian-BH-Continuation-zh-CN.pdf) · [已发布的 v1.4.0](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0)
 
 **在名义水平 5% 下，按本项目已有证明和本次续稿，首次出现严格反例的维数只剩 7 或 8。** 八维已经给出严格反例。七维的若干整类配置已排除，任意相关和任意备择方向仍待解决。如果名义水平可以自由选择，首次严格反例的维数仍是 6 或 7。
