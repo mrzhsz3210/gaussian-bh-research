@@ -1,0 +1,25 @@
+paths 2 2 1 vertices 4
+paths 3 2 1 vertices 4
+paths 2 3 1 vertices 7
+paths 2 3 2 vertices 62
+Arb bits 160 panels 61440 error per rectangle <= 2.152855611509747e-06
+path 2 3 peak 6/5 slope <= 16329767297/125000000000
+path 1 2 peak 1/4 slope <= 177779780617/1000000000000
+path 1 2 peak 1/3 slope <= 128083671177/1000000000000
+path 2 2 peak 1/3 slope <= 45584513479/200000000000
+path 3 2 peak 2/5 slope <= 131939505617/500000000000
+path 4 2 peak 2/5 slope <= 299527952179/1000000000000
+three signals budget 20000 panels 960 peak index 19999 value 2.721617366
+groups (1, 1, 2) overlap 0.2675160942042333 bonus 2.721617366 upper / h times 1e9 6989133461
+gate 3 2 joint upper per signal 0.46111931213
+groups (1, 1, 1, 2) overlap 0.3344293839988295 bonus 1.5989052909266666 upper / h times 1e9 6933334675
+gate 3 3 joint upper per signal 0.354419156802
+groups (1, 1, 3) overlap 0.22293313100761267 bonus 1.694338313604 upper / h times 1e9 6917271445
+groups (1, 1, 1, 1, 2) overlap 0.27558637934355423 bonus 0.684320048 upper / h times 1e9 6959906428
+groups (1, 1, 1, 3) overlap 0.20894577848018459 bonus 0.763454597 upper / h times 1e9 6972400376
+groups (1, 1, 2, 2) overlap 0.2159392502826856 bonus 0.680861606 upper / h times 1e9 6896800857
+groups (1, 1, 4) overlap 0.1394858911475275 bonus 0.809255814 upper / h times 1e9 6948741706
+groups (1, 2, 3) overlap 0.149504651383923 bonus 0.759996155 upper / h times 1e9 6909500807
+groups (2, 2, 2) overlap 0.1514174333857968 bonus 0.677184511 upper / h times 1e9 6828601945
+overlap arrays 28
+PASS all remaining patterns, 5 percent with nonpositive representatives

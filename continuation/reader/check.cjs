@@ -6,6 +6,7 @@ const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
 const assert=require('node:assert/strict');
 const {root,percent}=require('./build.cjs');
+require('./screen-check.cjs');
 const folder=process.env.BH_WORK||fs.mkdtempSync(path.join(os.tmpdir(),'bh-reader-'));
 async function test(browser,width,name,source){
   const page=await browser.newPage({viewport:{width,height:width<500?860:990}});
@@ -26,9 +27,10 @@ async function test(browser,width,name,source){
   });
   console.log(name,JSON.stringify(layout));
   assert.equal(layout.errors,0);
-  assert.equal(layout.articles,12);
+  assert.equal(layout.inline.length,0);
+  assert.equal(layout.articles,24);
   assert.equal(layout.rows,43);
-  assert(layout.formula>1500);
+  assert(layout.formula>2200);
   assert(!layout.broken.length);
   await page.screenshot({path:path.join(folder,'reader-'+name+'.png')});
   const results=await page.evaluate(()=>{
@@ -93,6 +95,77 @@ async function test(browser,width,name,source){
     return count;
   });
   assert.equal(demo,512);
+  const grouped=await page.evaluate(()=>{
+    const e=id=>document.getElementById(id);
+    const p=e('repParts'),m=e('repMode');
+    let count=0,open=0;
+    for(const val of [...p.options].map(x=>x.value)){
+      p.value=val;p.dispatchEvent(new Event('change'));
+      for(const mode of ['nonpos','loose','near','any']){
+        m.value=mode;m.dispatchEvent(new Event('change'));
+        const num=[...val].reduce((a,b)=>a+Number(b),0);
+        if(e('repTiles').children.length!==7 || e('repTiles').querySelectorAll('.other').length!==7-num)throw Error('group markers');
+        const text=e('repAnswer').textContent;
+        const expected=val.length<=2?(mode==='near'?'5%':'4.989%'):mode==='any'?'open':
+          val.length===num?'5%':val==='221'?
+            (mode==='near'?'5.01277%':'5.004715%'):'5%';
+        if(text!==(expected==='open'?'一般情况尚未排除':'FDR < '+expected))throw Error('group charge '+val);
+        if(!e(e('repProof').hash.slice(1)))throw Error('group jump');
+        if(expected==='open')open++;
+        count++;
+      }
+    }
+    p.value='221';m.value='nonpos';m.dispatchEvent(new Event('change'));
+    return {count,open};
+  });
+  assert.equal(grouped.count,92);assert.equal(grouped.open,13);
+  await page.locator('#repCard').screenshot({path:path.join(folder,'rep-'+name+'.png')});
+  await page.locator('#repProof').click();
+  assert(page.url().endsWith('#separated'));
+  await page.locator('#repMode').selectOption('near');
+  await page.locator('#repCard').screenshot({path:path.join(folder,'near-'+name+'.png')});
+  await page.locator('#repProof').click();
+  assert(page.url().endsWith('#compression'));
+  const input=page.locator('#rhoInput');
+  for(const [key,status,text] of [
+    ['example','separated','FDR < 5.004715%'],['near','separated','FDR < 5.01277%'],
+    ['nominal','nominal','FDR < 5%'],['open','open','现有判据未排除']]){
+    await page.locator('[data-matrix="'+key+'"]').click();
+    assert.equal(await page.locator('#matrixScreen').getAttribute('data-result'),status);
+    assert.equal(await page.locator('#rhoOutcome').textContent(),text);
+  }
+  const sample='1,.02,.02,.02,.02\n.02,1,.02,.02,.02\n.02,.02,1,.02,.02\n.02,.02,.02,1,.02\n.02,.02,.02,.02,1';
+  await input.fill(sample);
+  assert.equal(await page.locator('#rhoOutcome').textContent(),'FDR < 5.0120%');
+  await page.locator('[data-matrix="near"]').click();
+  await page.locator('#matrixScreen').screenshot({path:path.join(folder,'matrix-'+name+'.png')});
+  await page.locator('#rhoProof').click();
+  assert(page.url().endsWith('#compression'));
+  await page.locator('#restoreMatrix').click();
+  assert.equal(await input.inputValue(),sample);
+  await input.fill('1 1 1 0\n1 1 0 0\n1 0 1 0\n0 0 0 1');
+  assert.equal(await input.getAttribute('aria-invalid'),'true');
+  assert((await page.locator('#rhoWhy').textContent()).includes('半正定'));
+  assert(!await page.locator('#rhoProof').isVisible());
+  await page.locator('[data-matrix="example"]').click();
+  await page.locator('#asymptotic a[href="#projection"]').click();
+  assert(page.url().endsWith('#projection'));
+  const rates=await page.evaluate(()=>{
+    const e=id=>document.getElementById(id);
+    for(let j=1;j<=40;j++){
+      const input=e('lawRange');input.value=j;input.dispatchEvent(new Event('input'));
+      let value=Math.min(j,20)/20;
+      if(+e('lawRatio').textContent!==value||+e('lawA').textContent!==j/20)throw Error('limit value');
+      if(Math.abs(+e('lawPoint').getAttribute('cy')-160+137*value)>1e-8)throw Error('vertical axis');
+      if(Math.abs(+e('lawPoint').getAttribute('cx')-34-150*j/20)>1e-8)throw Error('horizontal axis');
+    }
+    e('lawRange').value=12;e('lawRange').dispatchEvent(new Event('input'));return 40;
+  });
+  for(const proof of ['sparse','direct']){
+    await page.locator('#scaling a[href="#'+proof+'"]').click();
+    assert(page.url().endsWith('#'+proof));
+  }
+  await page.locator('#scaling').screenshot({path:path.join(folder,'law-'+name+'.png')});
   await page.locator('[data-test="3,8,8"]').click();
   await page.locator('.demo').screenshot({path:path.join(folder,'demo-'+name+'.png')});
   if(width<990){
@@ -112,9 +185,18 @@ async function test(browser,width,name,source){
   assert.equal(await page.evaluate(()=>JSON.parse(document.getElementById('sourceText').textContent).length),277);
   await page.keyboard.press('Escape');
   assert.equal(await page.locator('#sheet').isVisible(),false);
+  await page.locator('#files button[data-file="near.json"]').click();
+  assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(document.getElementById('sourceText').textContent)).length),10);
+  await page.locator('#closeSheet').click();
+  await page.locator('#files button[data-file="compression.json"]').click();
+  assert.equal(await page.evaluate(()=>Object.keys(JSON.parse(document.getElementById('sourceText').textContent)).length),12);
+  await page.locator('#closeSheet').click();
+  await page.locator('#files button[data-file="logs/separated-fine.txt"]').click();
+  assert((await page.locator('#sourceText').textContent()).includes('PASS seven'));
+  await page.locator('#closeSheet').click();
   assert(!issues.length,JSON.stringify(issues));
   assert(layout.width<=layout.viewport+1 && !layout.wide.length,JSON.stringify(layout));
-  console.log('PASS',name,results.length,'rows,',all.length,'general bounds,',demo,'rank examples, file dialogs, no external requests');
+  console.log('PASS',name,results.length,'rows,',all.length,'general bounds,',demo,'rank examples,',grouped.count,'group choices,',rates,'growth rates, matrix screening, file dialogs, no external requests');
   await page.close();
 }
 (async()=>{

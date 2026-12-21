@@ -1,0 +1,45 @@
+Arb bits 160 panels 61440 error per rectangle <= 2.152855611509747e-06
+higher overlaps {3: Fraction(745455661, 500000000), 4: Fraction(150847871, 62500000), 5: Fraction(418823497, 62500000)}
+four: grid 130 extreme 0.8275110845827611 high 2.582911084582761 joint 2.563413889
+four singleton overlap 0.4138071658165066 upper / h 6.996718250399268
+isolated pair and triple upper / h 0.2383776692564321 0.002472536609322643
+reference pair and triple upper / h 0.002644583767310922 0.0044749073061195336
+reference with a positive edge -0.015337125200665722
+two oriented inequalities and overlaps checked on 32768 states
+cost boxes 1919 panels per unit 2048 normal CDF steps per unit 2048 tail bound -0.3784068888609096 on [2,3] 0.0034999349421781993
+doublets: cells 5760000 height 1800 costs 1.007307243 0.7485013 0.108193142
+rotation increment 0.006436319 one-signal bounds 1.007307243 0.7485013 0.108193142
+late integral lower 151786999/200000000
+rotation cases 6.996658748865754 6.623903156532421 6.976883093365755 7.004535382683691 7.0066
+path 2 3 peak 6/5 slope <= 16329767297/125000000000
+path 1 2 peak 1/4 slope <= 177779780617/1000000000000
+path 1 2 peak 1/3 slope <= 128083671177/1000000000000
+path 2 2 peak 1/3 slope <= 45584513479/200000000000
+path 3 2 peak 2/5 slope <= 131939505617/500000000000
+path 4 2 peak 2/5 slope <= 299527952179/1000000000000
+rank four gate: small 438 large 3612 both pass bound 2.6075950386666666
+triple: cells 23040000 height 3600 peak index 4073 cost 2.70344041712
+groups (1, 1, 2) upper / h 6.982575378114767
+gate 3 2 joint upper per signal 0.46967926442
+groups (1, 1, 1, 2) upper / h 6.966648462286332
+gate 3 3 joint upper per signal 0.359287824358
+groups (1, 1, 3) upper / h 6.936455842480836
+groups (1, 1, 1, 1, 2) upper / h 6.973911540328365
+groups (1, 1, 1, 3) upper / h 6.981759475707476
+groups (1, 1, 2, 2) upper / h 6.906412163085757
+groups (1, 1, 4) upper / h 6.953780087859989
+groups (1, 2, 3) upper / h 6.914804348069532
+groups (2, 2, 2) upper / h 6.834202455354993
+largest exact representative bound 7.0066
+(1, 2, 2) rounding / h 0.012844797938 upper / h times 1e9 7019444798
+(1, 1, 2) rounding / h 0.007332646853 upper / h times 1e9 6989908025
+(1, 1, 1, 2) rounding / h 0.009286295628 upper / h times 1e9 6975934758
+(1, 1, 3) rounding / h 0.007772445188 upper / h times 1e9 6944228288
+(1, 1, 1, 1, 2) rounding / h 0.007466198635 upper / h times 1e9 6981377739
+(1, 1, 1, 3) rounding / h 0.00765072726 upper / h times 1e9 6989410203
+(1, 1, 2, 2) rounding / h 0.011718874306 upper / h times 1e9 6918131038
+(1, 1, 4) rounding / h 0.00458062074 upper / h times 1e9 6958360709
+(1, 2, 3) rounding / h 0.008753365958 upper / h times 1e9 6923557715
+(2, 2, 2) rounding / h 0.012758027013 upper / h times 1e9 6846960483
+all cases with >=3 groups and at least one pair 7.019444797938
+PASS seven at 5 percent, no intermediate true correlation

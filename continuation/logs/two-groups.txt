@@ -1,0 +1,38 @@
+path 2 3 peak 6/5 slope <= 16329767297/125000000000
+path 1 2 peak 1/4 slope <= 177779780617/1000000000000
+path 1 2 peak 1/3 slope <= 128083671177/1000000000000
+path 2 2 peak 1/3 slope <= 45584513479/200000000000
+path 3 2 peak 2/5 slope <= 131939505617/500000000000
+path 4 2 peak 2/5 slope <= 299527952179/1000000000000
+Arb bits 100 panels 30720 error per rectangle <= 8.610025462177065e-06
+  one group 4 upper / h in 1e-9 6038095239
+  one group 5 upper / h in 1e-9 6547619048
+  one group 6 upper / h in 1e-9 6857142858
+groups 1 3 labelled states 32768
+  oracle upper / h in 1e-9 6934082121
+groups 2 2 labelled states 32768
+  oracle upper / h in 1e-9 6172376339
+  weak 2 upper / h in 1e-9 6960263380
+groups 1 4 labelled states 4096
+  oracle upper / h in 1e-9 6547710965
+  weak 1 upper / h in 1e-9 6980837764
+  weak 4 upper / h in 1e-9 6704917403
+  split upper / h in 1e-9 6971150320
+groups 2 3 labelled states 4096
+  oracle upper / h in 1e-9 6547644878
+  weak 2 upper / h in 1e-9 6984091560
+  weak 3 upper / h in 1e-9 6909592851
+  split upper / h in 1e-9 6956931024
+groups 1 5 labelled states 512
+  oracle upper / h in 1e-9 6857168688
+  weak 1 upper / h in 1e-9 6956523365
+  weak 5 upper / h in 1e-9 6676831326
+groups 2 4 labelled states 512
+  oracle upper / h in 1e-9 6857168688
+  weak 2 upper / h in 1e-9 6941538010
+  weak 4 upper / h in 1e-9 6828067321
+groups 3 3 labelled states 512
+  oracle upper / h in 1e-9 6857168688
+  weak 3 upper / h in 1e-9 6902452328
+  overall upper / h in 1e-9 6984091560
+PASS seven tests at 5 percent with at most two true-null representatives

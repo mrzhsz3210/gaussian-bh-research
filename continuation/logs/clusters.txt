@@ -1,0 +1,30 @@
+Arb bits 100 panels 30720 error per rectangle <= 8.610025462177065e-06
+  4 single 760/1000 upper / h in 1e-9 6991615025
+  4 average 875/1000 upper / h in 1e-9 6971712997
+  5 single 900/1000 upper / h in 1e-9 6994502069
+  5 average 965/1000 upper / h in 1e-9 6975288717
+  6 single 965/1000 upper / h in 1e-9 6985201295
+  6 average 993/1000 upper / h in 1e-9 6985866098
+groups 1 3 labelled states 32768
+  within 9950/10000 upper / h in 1e-9 6984103148
+  within 9930/10000 upper / h in 1e-9 7015660168
+groups 2 2 labelled states 32768
+  within 9981/10000 upper / h in 1e-9 6997051549
+  within 9976/10000 upper / h in 1e-9 7016223610
+groups 1 4 labelled states 4096
+  within 9986/10000 upper / h in 1e-9 6997220723
+  within 9981/10000 upper / h in 1e-9 7013978399
+groups 2 3 labelled states 4096
+  within 9990/10000 upper / h in 1e-9 6996125229
+  within 9985/10000 upper / h in 1e-9 7015432094
+groups 1 5 labelled states 512
+  within 9983/10000 upper / h in 1e-9 6992062595
+  within 9979/10000 upper / h in 1e-9 7011194449
+groups 2 4 labelled states 512
+  within 9984/10000 upper / h in 1e-9 6990876532
+  within 9981/10000 upper / h in 1e-9 7011202058
+groups 3 3 labelled states 512
+  within 9978/10000 upper / h in 1e-9 6986538829
+  within 9975/10000 upper / h in 1e-9 7009282789
+labelled inequalities 14680064
+PASS seven tests at 5 percent with one or two clusters

@@ -139,28 +139,32 @@ def integer_chain(weights, profiles):
     return int(prev[-1])
 
 
-def mesh_bound(x, step, weights):
+def mesh_bound(x, step, weights, size=1):
     # x is a rational positive upper endpoint of a correlation interval.
     beta = real(x) / (1 - real(x) ** 2).sqrt()
     scale = 1 / (beta * step)
     radius = 10 * step
-    centre = z(1)
-    assert z(4) > 0 and density(centre) / real(H) < real(F(14, 5))
+    # Divide the group charge by its multiplicity before applying
+    # integer_chain. At size=2 the three ranks are 5,4,3.
+    assert size in (1, 2)
+    centre = z(size)
+    mass = real(H * size)
+    assert z(size + 3) > 0 and density(centre) / mass < real(F(14, 5))
     profiles = [[] for _ in range(3)]
     for i in range(-radius, radius + 1):
-        u = tail(centre + i * scale) / real(H)
-        for row, j in zip(profiles, (4, 3, 2)):
+        u = tail(centre + i * scale) / mass
+        for row, j in zip(profiles, range(size + 3, size, -1), strict=True):
             # The sign of i fixes which affine branch applies.
             if i < 0:
-                v = (1 - u / j).max(arb(0))
+                v = (1 - size * u / j).max(arb(0))
             else:
-                v = (j - 1) * u / j
+                v = (j - size) * u / j
             row.append(ceil(v, S))
     peak = integer_chain(weights, profiles)
     # Two interpolation errors. Negative curvature mass per function
-    # is at most 2*lambda_1/beta. Each error has factor phi(0)/(8 step^2).
-    err = 12 * density(arb(0)) * density(centre) / (real(H) * beta * 8 * step**2)
-    return F(peak, S * S) + F(ceil(err + 2 * tail(arb(5)), S), S)
+    # is at most 2*lambda_size/beta. Each error has factor phi(0)/(8 step^2).
+    err = 12 * density(arb(0)) * density(centre) / (mass * beta * 8 * step**2)
+    return size * (F(peak, S * S) + F(ceil(err + 2 * tail(arb(5)), S), S))
 
 
 def moderate(step):

@@ -19,6 +19,18 @@ const chapters=[
   ['weak-positive','允许少量正相关'],
   ['seven','两个重复对和单独项'],
   ['seven-tiny','七维小水平反例'],
+  ['two-groups','两种真零值与任意备择'],
+  ['clusters','一组或两组相近真零'],
+  ['turns','两对和单项的方向偏转'],
+  ['families','合并重复真零后的比较'],
+  ['separated','必须出现的正相关区间'],
+  ['compression','放宽组内相关与唯一例外'],
+  ['hierarchy','树形分组与对数余项'],
+  ['projection','多种投影的高维构造'],
+  ['occupancy','竞争叶子与投影误差'],
+  ['schedule','预设秩与三重对数下界'],
+  ['sparse','任意增长路径的首项'],
+  ['direct','首项的单尺度证明'],
   ['audit','交叉核验与证明依赖']
 ];
 const ids=chapters.map(c=>c[0]);
@@ -37,10 +49,10 @@ function style(){
 }
 function gather(){
   const sources={};
-  let names=fs.readdirSync(root).filter(x=>x.endsWith('.py')||['aligned.json','requirements.txt'].includes(x)).sort();
+  let names=fs.readdirSync(root).filter(x=>x.endsWith('.py')||['aligned.json','near.json','compression.json','requirements.txt'].includes(x)).sort();
   names.push(...fs.readdirSync(path.join(root,'logs')).filter(x=>x.endsWith('.txt')).sort().map(x=>'logs/'+x));
   for(const name of names)sources[name]=file(name);
-  assert.equal(names.filter(x=>x.startsWith('logs/')).length,24);
+  assert.equal(names.filter(x=>x.startsWith('logs/')).length,37);
   return sources;
 }
 function numbers(sources){
@@ -113,7 +125,7 @@ function build(){
   const selectors=['U · 两项','V · 两项','W · 一项'].map((s,i)=>'<label>'+s+'<select id="pick'+s[0]+'">'+Array.from({length:8},(_,j)=>'<option value="'+(j+1)+'" '+(j===[2,7,7][i]?'selected':'')+'>'+(j===7?'大于 5%':'第 '+(j+1)+' 箱')+'</option>').join('')+'</select></label>');
   const dict={
     BRIDGE:safe(bins),BINS:labels.map((s,i)=>'<option value="'+i+'"'+(i===8?' selected':'')+'>'+s+'</option>').join(''),
-    CSS:style(),JS:local('app.js'),TOC:nav,ROWS:safe(rows),TABLE:numTable(rows),SELECTS:selectors.join(''),
+    CSS:style(),JS:local('screen.js')+'\n'+local('app.js'),TOC:nav,ROWS:safe(rows),TABLE:numTable(rows),SELECTS:selectors.join(''),
     STAGES:Array.from({length:7},(_,i)=>'<div class="stage"><span>秩 '+(i+1)+'</span><strong></strong><small></small></div>').join(''),
     PICKS:[8,12,31,49,50].map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join(''),
     CHAPTERS:chaptersHtml, SOURCES:safe(sources),

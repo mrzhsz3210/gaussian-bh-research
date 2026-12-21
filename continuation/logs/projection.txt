@@ -1,0 +1,11 @@
+rational margins including s=0 and s=A True -877727/51150000000000
+two conditional exponent regimes 539 433
+omission and cutoff tuples 19208 forced misses 8763
+integer ramp tables 6561
+persistent checks 4032 intermediate ranks 0 larger ranks without large deficits 120
+expiring checks 6176 intermediate ranks 420 larger ranks without large deficits 756
+common-coordinate overlap exponents 5150
+common-coordinate direct ranks 65536 intermediate 65536
+two rank regimes, sorted finite configurations 41658
+single-scale exponent and margin cases 88200
+PASS exact margins and finite illustration only; asymptotics require review

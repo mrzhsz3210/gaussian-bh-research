@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
-<title>高斯 BH 检验 · 5% 的维数边界与七维反例</title>
+<title>高斯 BH 检验 · 七维的正相关条件与高维下界</title>
 <style>@@CSS@@</style>
 </head>
 <body>
 <header class="mast"><div>
 <a class="mark" href="#top">Gaussian <i>BH</i></a><span class="caption">最坏错误发现率研究</span>
-<span class="stamp"><time>2026.12.19</time> 未发布研究稿</span>
+<span class="stamp"><time>2026.12.21</time> 未发布研究稿</span>
 <button type="button" id="menu" aria-controls="side" aria-expanded="false">目录</button>
 </div></header>
 <div class="wrap">
@@ -19,8 +19,9 @@
 <div class="overline">研究结论</div>
 <a href="#top"><span>01</span>5% 时的维数边界</a>
 <a href="#compare"><span>02</span>对照 8 至 50 维</a>
-<a href="#seven-summary"><span>03</span>七维为什么还没定论</a>
+<a href="#seven-summary"><span>03</span>七维例子与矩阵筛查</a>
 <a href="#scope"><span>04</span>各区间适用范围</a>
+<a href="#asymptotic"><span>05</span>两个参数同时变化</a>
 <div class="overline">技术证明</div>
 @@TOC@@
 <div class="overline">复算资料</div><a href="#files"><span>＋</span>程序、证书与记录</a>
@@ -30,9 +31,10 @@
 <main>
 <section id="top" class="lead">
 <div class="kicker">单侧高斯模型　/　研究续稿</div>
-<h1>5% 时，八项检验已有反例</h1>
-<p class="intro">按现有证明，第一次出现严格反例的维数只剩 <strong>7 或 8</strong>。在八维，一种混合配置的平均误报比例，已经高过所有全零配置的统一上界。七维还没有定论。</p>
+<h1>5% 时，七维还差哪一步</h1>
+<p class="intro">八维已有严格反例，首次失败的维数只剩 <strong>7 或 8</strong>。七维已有混合例子超过 5%，但要成为严格反例，还得超过所有原假设都成立时能达到的最坏值。</p>
 <p>这里的误报比例，是每轮入选项中原假设实际成立的比例。没有入选项时记为 0。把它取平均，就是错误发现率（FDR）。如果每一项的原假设都成立，FDR 就等于至少选中一项的概率。</p>
+<div class="callout"><p><strong>本次续推</strong>　七维若有严格反例，必须有一对真零的相关系数落在 <a href="#compression">(0.01, 0.9985)</a>。当检验数增加、名义水平趋于零时，<a href="#asymptotic">两个对数中较小的一个决定最坏值的增长率</a>。</p></div>
 <p class="note">模型源自 <a href="https://arxiv.org/abs/2611.19589">Lyu 与 Wang</a>。真零使用标准正态的均匀变换。每个备择只读自己的高斯坐标，可以采用任意非降函数。两边各自选择相关矩阵。</p>
 </section>
 <section id="compare" class="block">
@@ -66,8 +68,9 @@
 <p>要找到严格反例，目标是超过全零配置能够达到的最坏值。单看 5% 这条线会得出错误判断。</p>
 <ul class="sevenList">
 <li><b>5.00187766%</b><span>一个混合例子的近似值。五个真零分成两对重复值和一个单独值。</span></li>
+<li><b>&lt; 5.004715%</b><span>同一个分组下，若组间相关均不超过 0.01，<a href="#separated">允许备择指向任意方向</a>也达不到已知全零例子。</span></li>
 <li><b>≤ 5.01171429%</b><span>在这五个真零的结构下，若两项备择分别由两对的反向坐标生成，即使重新选择相关矩阵和单调函数，整族也过不了这个上界。</span></li>
-<li><b>5.01439490%</b><span>一个七维全零例子的近似值。任意两项的相关系数都是 −0.131127。这一个例子已经超过上一行。</span></li>
+<li><b>5.01439490%</b><span>一个七维全零例子的近似值。任意两项的相关系数都是 −0.131127。这一个例子已经超过上面的混合上界。</span></li>
 </ul>
 <div class="demo">
 <h3>亲手算一轮拒绝数</h3>
@@ -79,7 +82,47 @@
 <div class="outcomes"><span>入选 <strong id="exR"></strong></span><span>其中真零 <strong id="exV"></strong></span><span>本轮误报比例 <strong id="exD"></strong></span></div>
 <p id="demoText" class="note" aria-live="polite"></p>
 </div>
-<div class="callout"><p><strong>七维还需要查哪些情况？</strong> 真零数只剩 4、5、6。若在 5% 存在严格反例，至少一对真零的相关系数必须分别超过 1/300、1/50、2/125。这些只是必要条件。<a href="#weak-positive">看推导</a></p></div>
+<div class="callout"><p><strong>七维还需要查哪些情况？</strong> 真零数只剩 4、5、6。若在 5% 存在严格反例，至少一对真零的相关系数必须分别超过 1/100、1/50、2/125。五、六个真零时，满足另一项区间条件的可以是不同的一对。<a href="#separated">看推导</a></p></div>
+</section>
+<section id="repcheck" class="block">
+<h2>哪些分组已经排除</h2>
+<p>选择七项检验里真零的分组方式和相关条件。每个数字是一组的真零数，余下各项是备择。相关系数指高斯潜变量的相关。这里都允许备择取任意方向。若所有真零相关都避开 (0.01, 0.9985)，按相关至少 0.9985 分组，则只有 <a href="#compression">2 + 2 + 1</a> 可能超过 5%。</p>
+<div id="repCard" class="compare">
+<div class="regime">
+<label>真零的分组<select id="repParts"></select></label>
+<label>相关条件<select id="repMode">
+<option value="nonpos">组内相同，组间 ≤ 0</option>
+<option value="loose">组内相同，组间 ≤ 0.01</option>
+<option value="near">组内 ≥ 0.9985，组间 ≤ 0.01</option>
+<option value="any">组内相同，组间不限</option></select></label></div>
+<div class="tiles" id="repTiles" aria-hidden="true"></div>
+<div class="repText" aria-live="polite">
+<p class="note" id="repLabel"></p>
+<p><strong id="repAnswer"></strong></p>
+<p id="repReason"></p>
+<a id="repProof" class="jump" href="#separated">查看相应推导</a>
+</div></div>
+<p class="note">这里列出已证明的充分条件。选择“组间不限”时显示尚未排除，表示仅凭分组信息还无法判断。请勿把上界当作实际达到的数值。</p>
+<div class="compare" id="matrixScreen">
+<h3>手里的相关矩阵还值得继续找吗</h3>
+<p class="note">仅适用于七维、名义水平 5%。填入 4 至 6 个真零的潜在高斯相关矩阵，省去所有备择行列。只在本页计算。</p>
+<div class="examples" aria-label="相关矩阵示例">
+<button type="button" data-matrix="example">已知混合例子</button>
+<button type="button" data-matrix="near">拆开两个重复对</button>
+<button type="button" data-matrix="nominal">低于 5%</button>
+<button type="button" data-matrix="open">仍需研究</button>
+<button type="button" id="restoreMatrix" hidden>恢复手动输入</button>
+</div>
+<label for="rhoInput">真零相关矩阵</label>
+<textarea id="rhoInput" wrap="off" rows="5" autocomplete="off" spellcheck="false" aria-describedby="rhoHint" maxlength="1600"></textarea>
+<p id="rhoHint" class="note">用空格或逗号分列，换行分行。支持最多 9 位小数，按输入值精确判断。若数据经过舍入，结论只适用于舍入后的矩阵。</p>
+<div class="matrixOutput" role="status" aria-live="polite" aria-atomic="true">
+<strong id="rhoOutcome"></strong>
+<p id="rhoInfo"></p><p id="rhoWhy"></p>
+<a id="rhoProof" class="jump" href="#compression">查看依据</a>
+</div>
+<p class="note">筛查依据包括分组、平均相关和正相关部分的谱范数。只检查必要条件，不计算特定备择的实际 FDR。</p>
+</div>
 </section>
 <section id="scope" class="block">
 <h2>不同维数下的适用范围</h2>
@@ -106,15 +149,44 @@
 <p class="note">各段都保留了大于名义水平 1/50 的余量。界随采用的证明而变，不能据此推断哪一维的真实最坏值更大。<a href="#uniform">全零的统一上界</a>　<a href="#bridge">各段的分组构造</a></p>
 </div>
 <p>若允许自由选择水平，首次严格反例仍可能在 6 或 7 维。当前的 50 是在 5% 连续验证到的维数。51 维以上在 5% 的一般比较还没有解决。</p>
+</section>
+<section id="asymptotic" class="block">
+<h2>维数增加、名义水平下降时，谁决定最坏值</h2>
+<p>令 <i>L</i> = log(1/<i>q</i>)。同时让检验总数 <i>K</i> 趋于无穷、名义水平 <i>q</i> 趋于零，草稿得到以下<a href="#sparse">渐近关系</a>。即使真零严格正相关、每个备择只读自己的坐标，首项仍然相同。</p>
+<div class="compare scaling" id="scaling">
+<div class="law">最坏 FDR ∼ <i>q</i> × min {log <i>K</i>, log(1/<i>q</i>)}</div>
+<p>把维数取为 <i>q</i><sup>−<i>a</i></sup> 向上取整。拖动指数 <i>a</i>，观察最坏 FDR 除以 <i>qL</i> 的极限。</p>
+<div class="lawgrid">
+<svg viewBox="0 0 352 197" role="img" aria-label="极限值为指数和 1 的较小者。图线先线性上升，达到 1 后水平。">
+<path d="M34,23V160H334" class="axes"/><path d="M34,91.5H334M34,23H334M184,23V160" class="guides"/>
+<path d="M34,160L184,23H334" class="rising"/>
+<path id="lawPointer" class="guide-current" d="M124,160V77.8H34"/>
+<circle id="lawPoint" cx="124" cy="77.8" r="6"/>
+<g class="ticks"><text x="24" y="165" text-anchor="end">0</text><text x="24" y="96" text-anchor="end">0.5</text><text x="24" y="28" text-anchor="end">1</text>
+<text x="34" y="182" text-anchor="middle">0</text><text x="184" y="182" text-anchor="middle">1</text><text x="334" y="182" text-anchor="middle">2</text><text x="259" y="182" text-anchor="middle">指数 a</text></g>
+</svg>
+<div class="lawread" aria-live="polite"><span>最坏 FDR / (<i>qL</i>) 的极限</span><strong id="lawRatio">0.6</strong><span id="lawReason">log K 决定首项。</span></div></div>
+<label for="lawRange">增长指数 <i>a</i>　<output for="lawRange" id="lawA">0.6</output></label>
+<input type="range" min="1" max="40" step="1" value="12" id="lawRange">
+<p class="note">图中每一点都是整条增长路径的极限，不能把它当作固定维数下的 FDR 预测。<a href="#sparse">分两段的证明</a>　<a href="#direct">较短的直接证明</a></p>
+</div>
+<h3>维数足够大时，距离首项还有多少</h3>
+<p>对真零严格正相关的受限模型，最坏 FDR 与名义水平之比至多为 <i>L</i> + 1。表中比较三个构造的下界与 <i>L</i> 相差多少，略去有界常数。</p>
+<div class="table"><table><thead><tr><th>构造</th><th>下界从 <i>L</i> 扣除的项</th></tr></thead><tbody>
+<tr><td><a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/advance/smooth/proof.md">公开版分层</a></td><td>log <i>L</i></td></tr>
+<tr><td><a href="#hierarchy">共同节点分组</a></td><td>⅓ log <i>L</i> + ⅔ log log <i>L</i></td></tr>
+<tr><td><a href="#projection">多个投影</a></td><td>log log <i>L</i></td></tr></tbody></table></div>
+<p>最后一行对任意固定的正数 δ，在 <i>q</i> 充分小、<i>K</i> ≥ <i>q</i><sup>−1−δ</sup> 时成立。<a href="#occupancy">误差估计</a>和<a href="#schedule">逐秩证明</a>把差距缩到关于 1/<i>q</i> 的三重对数加有界常数。尚未证明差距本身是否有界。</p>
+<div class="callout"><p>这是渐近结论。证明没有给出可以直接代入 5% 的阈值，也不证明七维在 5% 存在反例。</p></div>
 <div class="brief"><h3>阅读与引用</h3>
 <p>项目共同参与者为 Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang。单篇论文署名另议。生成式 AI 深度参与推演、反例构造、编程和写作。以下均为本地未发布研究稿，未经独立同行评审。旧版签名不覆盖这些新增内容。</p>
-<p>下文含十二章证明。代码和记录可直接在本页查看。外部链接指向论文或 v1.4.0 的历史依据，访问时需要联网。</p>
+<p>下文共二十四章。代码和记录可直接在本页查看。外部链接指向论文或 v1.4.0 的历史依据，访问时需要联网。</p>
 </div>
 </section>
 @@CHAPTERS@@
 <section class="block" id="files">
 <h2>复算资料</h2>
-<p>点击文件名即可离线查看并另存。完整复算包有 24 次核验记录。解压后，在 Python 3.12 独立环境中安装 requirements.txt 所列依赖。运行 <code>python -B reproduce.py --all</code> 可重做两档核验。价格表无需重新搜索。可选的重新搜索另用 SciPy。</p>
+<p>点击文件名即可离线查看并另存。完整复算包有 37 次核验记录。解压后，在 Python 3.12 独立环境中安装 requirements.txt 所列依赖。运行 <code>python -B reproduce.py --all</code> 可重做两档核验。价格表无需重新搜索。可选的重新搜索另用 SciPy。</p>
 <h3>源程序和整数证书</h3><div class="codeLinks">@@CODE@@</div>
 <h3>随稿运行记录</h3><div class="codeLinks">@@LOGS@@</div>
 </section>

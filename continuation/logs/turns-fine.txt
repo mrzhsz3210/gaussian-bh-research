@@ -1,0 +1,14 @@
+doublet mixed path vertices 4
+Arb bits 160 panels 61440 error per rectangle <= 2.152855611509747e-06
+isolated pair and triple upper / h 0.2454761904761905 0.0015787172011661808
+reference pair and triple upper / h 0.002644583767310922 0.003001457725947522
+two oriented inequalities and overlaps checked on 32768 states
+cost boxes 451 panels per unit 2048 normal CDF steps per unit 2048 tail bound -0.3839937192180525 on [2,3] 0.00044869005442708335
+late integral lower 151786999/200000000
+power panels 5000 height panels 600
+costs all, both capped, two small terms 1013284981/1000000000 744408269/1000000000 25851419/250000000
+weak upper / h in 1e-9 7004748158
+same upper / h in 1e-9 6620532927
+late upper / h in 1e-9 6984278068
+distinct upper / h in 1e-9 7006543422
+PASS seven at 5 percent, two doublets and a singleton, nonpositive representatives

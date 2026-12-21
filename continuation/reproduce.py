@@ -30,6 +30,13 @@ SCRIPTS = [
     ("weak_positive", True),
     ("seven_upper", True),
     ("crossings", True),
+    ("two_groups", True),
+    ("clusters", True),
+    ("turns", True),
+    ("families", True),
+    ("separated", True),
+    ("compression", True),
+    ("projection", False),
 ]
 
 

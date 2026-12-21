@@ -1,0 +1,24 @@
+Arb bits 160 panels 61440 error per rectangle <= 2.152855611509747e-06
+path 2 3 peak 6/5 slope <= 16329767297/125000000000
+path 1 2 peak 1/4 slope <= 177779780617/1000000000000
+path 1 2 peak 1/3 slope <= 128083671177/1000000000000
+path 2 2 peak 1/3 slope <= 45584513479/200000000000
+path 3 2 peak 2/5 slope <= 131939505617/500000000000
+path 4 2 peak 2/5 slope <= 299527952179/1000000000000
+groups 1 4 labelled states 4096
+two clusters 1 4 base, within and total / h in 1e-9 6971130733 19267452 6990398184
+groups 2 3 labelled states 4096
+two clusters 2 3 base, within and total / h in 1e-9 6956911076 31273370 6988184446
+groups 112 within and total / h in 1e-9 1124849 6985272849
+groups 1112 within and total / h in 1e-9 368943 6982019943
+groups 113 within and total / h in 1e-9 3369421 6949654421
+groups 11112 within and total / h in 1e-9 48192 6983760192
+groups 1113 within and total / h in 1e-9 1103991 6990122991
+groups 1122 within and total / h in 1e-9 29368768 6943160768
+groups 114 within and total / h in 1e-9 6507540 6965094540
+groups 123 within and total / h in 1e-9 56862961 6976529961
+groups 222 within and total / h in 1e-9 74464444 6913620444
+two doublets, before within-group charges 7012653062 7008669484 7012601687
+groups 221 within and total / h in 1e-9 5077917 7017730978
+labelled inequalities 20971520 largest total / h in 1e-9 7017730978
+PASS seven at 5 percent, within .9985 and between .01

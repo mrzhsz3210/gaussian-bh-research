@@ -37,7 +37,7 @@ async function run(browser){
      page.append(make('div','presshead','<span>Gaussian BH Research</span><span>'+label+'</span>'));
      let body=make('div','pressbody');
      page.append(body);
-     page.append(make('div','pressfoot','<span>未发布研究稿　 /　2026.12.19</span><b>'+String(index).padStart(2,'0')+'</b>'));
+     page.append(make('div','pressfoot','<span>未发布研究稿　 /　2026.12.21</span><b>'+String(index).padStart(2,'0')+'</b>'));
      pages.append(page);
      if(id)sections.push([label,id,index]);
      return body;
@@ -45,6 +45,7 @@ async function run(browser){
    pageFor('单侧高斯检验','cover').append(cover);
    pageFor('读者导引','guide').append(fixed.querySelector('#guide'));
    pageFor('研究路线','road').append(fixed.querySelector('#road'));
+   pageFor('新增结果','advance').append(fixed.querySelector('#advance'));
    const rows=[...tab.querySelectorAll('tbody tr')];
    for(const group of [rows.slice(0,22),rows.slice(22)]){
      const l=group[0].dataset.row,r=group.at(-1).dataset.row;

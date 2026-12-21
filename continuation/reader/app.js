@@ -84,6 +84,109 @@
     demo();
   });
   demo();
+  function parts(n,top=n){
+    if(n===0)return [[]];
+    const output=[];
+    for(let k=Math.min(n,top);k>=1;k--){
+      for(const rest of parts(n-k,k))output.push([k,...rest]);
+    }
+    return output;
+  }
+  const partitions=get('repParts'),condition=get('repMode');
+  for(const n of [4,5,6]){
+    const group=document.createElement('optgroup');
+    group.label=n+' 个真零';
+    for(const p of parts(n))group.append(new Option(p.join(' + '),p.join('')));
+    partitions.append(group);
+  }
+  partitions.value='221';
+  function validateGroup(){
+    const weights=[...partitions.value].map(Number);
+    const n=weights.reduce((a,b)=>a+b,0), mode=condition.value, near=mode==='near';
+    const tiles=get('repTiles');
+    tiles.replaceChildren();
+    function tile(txt,cls){
+      const el=document.createElement('span');
+      el.className=cls;el.textContent=txt;tiles.append(el);
+    }
+    weights.forEach((s,i)=>{for(let j=1;j<=s;j++)tile('组 '+(i+1),'null-'+i%2);});
+    for(let j=n;j<7;j++)tile('备择','other');
+    replace('repLabel',n+' 个真零，'+(7-n)+' 个备择　 /　名义水平 5%');
+    let id='separated',out='FDR < 5%',txt='所有满足这些条件的配置都低于名义水平。';
+    if(near){
+      id='compression';
+      if(partitions.value==='221'){
+        out='FDR < 5.01277%';
+        txt='这是该相关条件下唯一可能超过 5% 的分组，仍低于已知全零例子的 5.01439490%。';
+      }else{
+        txt='在给定相关范围内，即使同组真零并不完全相同，仍低于名义水平。';
+      }
+    }else if(weights.length<=2){
+      id='two-groups';out='FDR < 4.989%';txt='至多两种真零代表值即可得到这个统一上界，代表之间相关不限。';
+    }else if(mode==='any'){
+      id='compression';out='一般情况尚未排除';txt='仅凭这个分组，仍缺少对相关系数的控制。可以继续检查必要的正相关条件。';
+    }else if(weights.length===n){
+      id=mode==='nonpos'?'nonpositive':n===4?'separated':'weak-positive';txt='每组只有一项。所有真零之间的正相关都在已覆盖的范围内。';
+    }else if(partitions.value==='221'){
+      out='FDR < 5.004715%';txt='这类例子可以超过 5%，仍严格低于已知全零例子的 5.01439490%。';
+    }else if(mode==='nonpos'){
+      id='families';txt='对每一种重复次数分别核算，控制各项备择对整组真零的影响。';
+    }
+    replace('repAnswer',out);replace('repReason',txt);get('repProof').href='#'+id;
+    get('repCard').dataset.open=mode==='any'&&weights.length>2?'yes':'no';
+  }
+  [partitions,condition].forEach(el=>el.addEventListener('change',validateGroup));
+  validateGroup();
+  const matrixInput=get('rhoInput');
+  const fillSquare=(n,off)=>Array.from({length:n},(_,i)=>
+    Array.from({length:n},(_,j)=>i===j?1:off(i,j)).join('  ')).join('\n');
+  function paired(v){
+    return fillSquare(5,(i,j)=>Math.max(i,j)===4?-.347:((i>>1)===(j>>1)?v:-.459));
+  }
+  const examples={example:paired(1),near:paired(.9985),
+    nominal:fillSquare(4,(i,j)=>i+j===1?.9985:.01),open:fillSquare(5,()=>.25)};
+  const buttons=[...document.querySelectorAll('[data-matrix]')];
+  let draft=null;
+  function displayMatrix(active){
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.matrix===active));
+    const proof=get('rhoProof');
+    const frame=get('matrixScreen');
+    matrixInput.rows=Math.max(4,Math.min(6,matrixInput.value.trim().split('\n').length));
+    try{
+      const result=BHScreen.check(matrixInput.value);
+      frame.dataset.result=result.status;
+      matrixInput.setAttribute('aria-invalid','false');
+      replace('rhoOutcome',result.status==='open'?'现有判据未排除':'FDR < '+result.upper);
+      replace('rhoInfo',result.info); replace('rhoWhy',result.reason);
+      proof.hidden=false;proof.href='#'+result.link;
+    }catch(err){
+      frame.dataset.result='invalid';matrixInput.setAttribute('aria-invalid','true');
+      replace('rhoOutcome','请检查矩阵');replace('rhoInfo','');replace('rhoWhy',err.message);proof.hidden=true;
+    }
+  }
+  function preset(name){
+    matrixInput.value=examples[name];displayMatrix(name);
+    get('restoreMatrix').hidden=draft===null;
+  }
+  matrixInput.addEventListener('input',()=>{
+    draft=matrixInput.value;get('restoreMatrix').hidden=true;displayMatrix('');
+  });
+  get('restoreMatrix').onclick=()=>{
+    if(draft!==null){matrixInput.value=draft;displayMatrix('');get('restoreMatrix').hidden=true}
+  };
+  buttons.forEach(b=>b.onclick=()=>preset(b.dataset.matrix));
+  preset('example');
+  function growth(){
+    const step=+get('lawRange').value;
+    const a=step/20, ratio=Math.min(1,a), x=34+a*150, y=160-137*ratio;
+    replace('lawA',a);replace('lawRatio',ratio);
+    replace('lawReason',step<20?'维数增长较慢，log K 决定首项。':step===20?'两个对数的比值趋于 1。':'维数增长更快，log(1/q) 决定首项。');
+    get('lawPoint').setAttribute('cx',x);get('lawPoint').setAttribute('cy',y);
+    get('lawPointer').setAttribute('d','M'+x+',160V'+y+'H34');
+    get('lawRange').style.setProperty('--progress',((step-1)/39*100)+'%');
+    get('lawRange').setAttribute('aria-valuetext','指数 '+a+'，极限 '+ratio);
+  }
+  get('lawRange').addEventListener('input',growth);growth();
   const sheet=get('sheet');
   let now='';
   function openSource(id){
