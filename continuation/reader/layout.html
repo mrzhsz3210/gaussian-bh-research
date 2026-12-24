@@ -10,7 +10,7 @@
 <body>
 <header class="mast"><div>
 <a class="mark" href="#top">Gaussian <i>BH</i></a><span class="caption">最坏错误发现率研究</span>
-<span class="stamp"><time>2026.12.21</time> 未发布研究稿</span>
+<span class="stamp"><time>2026.12.24</time> v1.5.0</span>
 <button type="button" id="menu" aria-controls="side" aria-expanded="false">目录</button>
 </div></header>
 <div class="wrap">
@@ -18,7 +18,7 @@
 <nav aria-label="阅读目录">
 <div class="overline">研究结论</div>
 <a href="#top"><span>01</span>5% 时的维数边界</a>
-<a href="#compare"><span>02</span>对照 8 至 50 维</a>
+<a href="#compare"><span>02</span>对照 8 至 84 维</a>
 <a href="#seven-summary"><span>03</span>七维例子与矩阵筛查</a>
 <a href="#scope"><span>04</span>各区间适用范围</a>
 <a href="#asymptotic"><span>05</span>两个参数同时变化</a>
@@ -26,7 +26,7 @@
 @@TOC@@
 <div class="overline">复算资料</div><a href="#files"><span>＋</span>程序、证书与记录</a>
 </nav>
-<div class="links"><a href="https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0">查看 v1.4.0 公开版 ↗</a></div>
+<div class="links"><a href="https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.5.0">查看 v1.5.0 发行页 ↗</a></div>
 </aside>
 <main>
 <section id="top" class="lead">
@@ -45,7 +45,7 @@
 <div class="controls">
 <label for="dim">当前 <output id="current" for="dim">8</output> 维</label>
 <button type="button" id="prev" aria-label="减少一维">−</button>
-<input id="dim" type="range" min="8" max="50" value="8" step="1" aria-label="检验总数">
+<input id="dim" type="range" min="8" max="84" value="8" step="1" aria-label="检验总数">
 <button type="button" id="next" aria-label="增加一维">＋</button>
 </div>
 <div class="figures" aria-live="polite">
@@ -56,11 +56,11 @@
 <div class="ticks"><span>5.00% 名义水平</span><span id="midTick"></span><span id="maxTick"></span></div></div>
 <div class="delta"><span>已证差距至少</span><strong id="gap"></strong></div>
 <p id="group"></p><p class="note" id="rankword"></p>
-<div class="footline note">上界用<a id="method" href="#global">负边计数</a>，下界用<a href="#blocks">分组公式</a>。横轴从 5% 起，右端随维数调整。上下界分别向上、向下舍入。差距按未缩短的小数计算后向下舍入。</div>
+<div class="footline note">上界用<a id="method" href="#global">负边计数</a>，下界用<a id="witness" href="#blocks">分组公式</a>。横轴从 5% 起，右端随维数调整。上下界分别向上、向下舍入。差距按未缩短的小数计算后向下舍入。</div>
 </div>
-<details id="list"><summary>展开 43 个维数的数值和构造参数</summary>
-<p class="note">每个主组含 n 个真零和 1 个备择。r 是主组数，d 是额外的真零副本数，K = r(n + 1) + d。点击第一列可在上方切换维数。</p>
-<div class="table"><table id="numbers"><thead><tr><th>维数</th><th>r</th><th>n</th><th>d</th><th>全零上界</th><th>混合下界</th><th>差距下界<br>百分点</th></tr></thead><tbody>@@TABLE@@</tbody></table></div>
+<details id="list"><summary>展开 77 个维数的数值和构造参数</summary>
+<p class="note">r 为组数，n 为每组真零数。8 至 50 维每组另有 1 个备择，补 d 个真零。51 至 84 维第四列记录完整层数 m 和末层备择数 u，此时 K = r(n + m) + u。点击第一列可在上方切换维数。</p>
+<div class="table"><table id="numbers"><thead><tr><th>维数</th><th>r</th><th>n</th><th>d 或 m/u</th><th>全零上界</th><th>混合下界</th><th>差距下界<br>百分点</th></tr></thead><tbody>@@TABLE@@</tbody></table></div>
 </details>
 </section>
 <section id="seven-summary" class="block">
@@ -82,7 +82,7 @@
 <div class="outcomes"><span>入选 <strong id="exR"></strong></span><span>其中真零 <strong id="exV"></strong></span><span>本轮误报比例 <strong id="exD"></strong></span></div>
 <p id="demoText" class="note" aria-live="polite"></p>
 </div>
-<div class="callout"><p><strong>七维还需要查哪些情况？</strong> 真零数只剩 4、5、6。若在 5% 存在严格反例，至少一对真零的相关系数必须分别超过 1/100、1/50、2/125。五、六个真零时，满足另一项区间条件的可以是不同的一对。<a href="#separated">看推导</a></p></div>
+<div class="callout"><p><strong>七维还需要查哪些情况？</strong> 真零数只剩 4、5、6。若在 5% 存在严格反例，至少一对真零的相关系数必须分别超过 1/100、1/50、<a href="#sixtrue">cos(3π/16) ≈ 0.83147</a>。五、六个真零时，满足另一项区间条件的可以是不同的一对。<a href="#separated">看推导</a></p></div>
 </section>
 <section id="repcheck" class="block">
 <h2>哪些分组已经排除</h2>
@@ -128,12 +128,12 @@
 <h2>不同维数下的适用范围</h2>
 <div class="table"><table><thead><tr><th>检验总数</th><th>名义水平</th><th>已有结论</th></tr></thead><tbody>
 <tr><td>至多 5 项</td><td>全部水平</td><td>沿用<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/README.zh-CN.md">公开版及前人工作</a>，全零可以达到最坏值。</td></tr>
-<tr><td>6 项</td><td>4.9879% 至 5.0134%</td><td>公开版证明混合最坏值较低。另有充分小和高水平结果，<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/wider.md">全水平尚未解决</a>。</td></tr>
+<tr><td>6 项</td><td>4.9879% 至 5.0134%</td><td>混合最坏值较低。另有<a href="#sixlimit/endpoint">显式小水平区间</a>和高水平结果，<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/wider.md">全水平尚未解决</a>。</td></tr>
 <tr><td>7 项</td><td>0 &lt; q ≤ 0.000127%</td><td><a href="#seven-tiny">存在严格反例</a>。这个区间与名义水平 5% 相距很远。</td></tr>
-<tr><td>8 至 50 项</td><td>0 &lt; q ≤ 5%</td><td><a href="#crossings">每个整数维数均有反例</a>，允许正定、真零严格正相关和光滑备择。</td></tr>
+<tr><td>8 至 84 项</td><td>0 &lt; q ≤ 5%</td><td><a href="#quartets/quadruples">每个整数维数均有反例</a>。附加正定、真零严格正相关和逐点受限的解析备择时覆盖到 73 项。</td></tr>
 <tr><td>所有 8 项及以上</td><td>0 &lt; q ≤ 0.2%</td><td><a href="#bridge">混合最坏值高于全零最坏值，差距大于 q/50</a>。还要求备择函数处处低于其零假设变换时，保证至 0.18%。</td></tr>
 </tbody></table></div>
-<p>8 至 31 维在整个 5% 以内的差距超过 0.008q，32 至 50 维超过 0.002q。部分维数的证明还能再往上走，例如反向分组给出八维到 8.6% 的反例。<a data-file="logs/compare-fine.txt" href="#files">查额外区间的计算</a>。</p>
+<p>8 至 31 维在整个 5% 以内的差距超过 0.008q，32 至 84 维超过 0.002q。部分维数的证明还能再往上走，例如反向分组给出八维到 8.6% 的反例。<a data-file="logs/compare-fine.txt" href="#files">查额外区间的计算</a>。</p>
 <div class="compare longrange">
 <h3>所有八维及以上，差距有多大</h3>
 <p class="note">下表按一整段维数保守估计。选择区间和备择条件，查看共同上端点的数值。名义水平更小时，按比例缩放这些界仍成立。</p>
@@ -148,7 +148,7 @@
 <div class="delta"><span>已证差距至少</span><strong id="allGap"></strong></div>
 <p class="note">各段都保留了大于名义水平 1/50 的余量。界随采用的证明而变，不能据此推断哪一维的真实最坏值更大。<a href="#uniform">全零的统一上界</a>　<a href="#bridge">各段的分组构造</a></p>
 </div>
-<p>若允许自由选择水平，首次严格反例仍可能在 6 或 7 维。当前的 50 是在 5% 连续验证到的维数。51 维以上在 5% 的一般比较还没有解决。</p>
+<p>若允许自由选择水平，首次严格反例仍可能在 6 或 7 维。在 5% 处从 8 维连续验证到 84 维。85 维起的一般比较仍待解决。</p>
 </section>
 <section id="asymptotic" class="block">
 <h2>维数增加、名义水平下降时，谁决定最坏值</h2>
@@ -176,21 +176,22 @@
 <tr><td><a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/advance/smooth/proof.md">公开版分层</a></td><td>log <i>L</i></td></tr>
 <tr><td><a href="#hierarchy">共同节点分组</a></td><td>⅓ log <i>L</i> + ⅔ log log <i>L</i></td></tr>
 <tr><td><a href="#projection">多个投影</a></td><td>log log <i>L</i></td></tr></tbody></table></div>
-<p>最后一行对任意固定的正数 δ，在 <i>q</i> 充分小、<i>K</i> ≥ <i>q</i><sup>−1−δ</sup> 时成立。<a href="#occupancy">误差估计</a>和<a href="#schedule">逐秩证明</a>把差距缩到关于 1/<i>q</i> 的三重对数加有界常数。尚未证明差距本身是否有界。</p>
+<p>最后一行对任意固定的正数 δ，在 <i>q</i> 充分小、<i>K</i> ≥ <i>q</i><sup>−1−δ</sup> 时成立。<a href="#occupancy">误差估计</a>和<a href="#schedule">逐秩证明</a>把差距缩到关于 1/<i>q</i> 的三重对数加有界常数。<a href="#dense">新的分组构造</a>进一步缩小所需维数。尚未证明差距本身是否有界。</p>
+<p>全零情形下，<a href="#moving">联合渐近式</a>描述超过名义水平的部分。<a href="#saturation">组间非正</a>与<a href="#power">任意相关</a>的增长规律存在差别。<a href="#recovery">秩恢复</a>给出与权重有关的有限误差。</p>
 <div class="callout"><p>这是渐近结论。证明没有给出可以直接代入 5% 的阈值，也不证明七维在 5% 存在反例。</p></div>
 <div class="brief"><h3>阅读与引用</h3>
-<p>项目共同参与者为 Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang。单篇论文署名另议。生成式 AI 深度参与推演、反例构造、编程和写作。以下均为本地未发布研究稿，未经独立同行评审。旧版签名不覆盖这些新增内容。</p>
+<p>项目共同参与者为 Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang。单篇论文署名另议。生成式 AI 深度参与推演、反例构造、编程和写作。本文是公开研究稿，未经独立同行评审。计算验证只覆盖文中明确列出的步骤。</p>
 <p>下文共二十四章。代码和记录可直接在本页查看。外部链接指向论文或 v1.4.0 的历史依据，访问时需要联网。</p>
 </div>
 </section>
 @@CHAPTERS@@
 <section class="block" id="files">
 <h2>复算资料</h2>
-<p>点击文件名即可离线查看并另存。完整复算包有 37 次核验记录。解压后，在 Python 3.12 独立环境中安装 requirements.txt 所列依赖。运行 <code>python -B reproduce.py --all</code> 可重做两档核验。价格表无需重新搜索。可选的重新搜索另用 SciPy。</p>
+<p>点击文件名即可离线查看并另存。新版入口含 56 项 Python 复算。解压后，在 Python 3.12 独立环境中安装 requirements.txt 所列依赖。运行 <code>python -B reproduce.py --all</code> 可重做常规和加密核验。<a href="#sixtrue">七维六真零</a>的 852 个连续任务另需编译 C++20 内核并传入 <code>--exe</code> 和 <code>--logs</code>。价格表无需重新搜索。可选的重新搜索另用 SciPy。</p>
 <h3>源程序和整数证书</h3><div class="codeLinks">@@CODE@@</div>
 <h3>随稿运行记录</h3><div class="codeLinks">@@LOGS@@</div>
 </section>
-<footer class="footer">Gaussian BH Research　·　未发布研究续稿　·　<a href="#top">回到开头</a></footer>
+<footer class="footer">Gaussian BH Research　·　研究续稿 v1.5.0　·　<a href="#top">回到开头</a></footer>
 </main>
 </div>
 <dialog id="sheet" aria-labelledby="sourceTitle"><header><strong id="sourceTitle"></strong><a class="button" id="saveSource" download>另存</a><button id="closeSheet">关闭</button></header><pre id="sourceText" tabindex="0"></pre></dialog>

@@ -1,4 +1,4 @@
-// Exact tests for decimal correlation matrices in the unreleased seven-test note.
+// Exact tests for decimal correlation matrices in the seven-test note.
 // Arithmetic uses integers scaled by 10^9.  No tolerance or eigenvalue clipping.
 'use strict';
 const BHScreen = (() => {
@@ -95,6 +95,11 @@ const BHScreen = (() => {
     if(possible)return possible;
     if(spectral([10,80,80][n-4]))
       return answer('separated','正相关部分的谱范数满足全零比较判据。这个界没有排除超过名义水平。','weak-positive','5.0120%');
+    // Use cos(3 pi / 8)^2 = (1 - sqrt(1/2))/2 after one doubling.
+    const a=2n*max*max-unit*unit;
+    const h=unit**4n-2n*a*a;
+    if(n===6 && (max<=0n || a<=0n || (h>=0n && 2n*h*h>=unit**8n)))
+      return answer('separated','六个真零的最大相关不超过 cos(3π/16)。单个备择取任意方向和非降函数时，上界仍低于全零例子。','sixtrue','5.0139264%');
     const [i,j,v]=mid[0];
     return answer('open','第 '+(i+1)+'、'+(j+1)+' 项的相关为 '+format(v)+
       '。目前的筛查条件不足以判定，仍需指定备择、计算 FDR，再与全零上确界比较。','compression');

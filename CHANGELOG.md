@@ -1,5 +1,14 @@
 # Release history
 
+## v1.5.0 · 24 December 2026
+
+[Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.5.0) · [Research guide](continuation/README.md) · [中文进展](continuation/PROGRESS.zh-CN.md) · [Reproduction](REPRODUCING.md)
+
+- Extended strict separation throughout $0<q\le0.05$ to all integers from 8 to 84, through 73 with additional restrictions. Extended the common interval over all dimensions at least eight to 0.2%, or 0.18% under those restrictions.
+- Added an explicit, extremely small six-test interval. Extended the seven-test counterexample interval to 0.000127% and narrowed candidates at 5%. Six tests at all levels and seven tests at 5% remain open.
+- Added joint asymptotics, weighted global-null estimates, finite error bounds and mixed constructions for sparse and dense growth.
+- Added 51 chapters, a Chinese offline reader and a 232-page PDF, 56 Python checks and a separate C++20 replay of 852 continuous jobs. Preserved the v1.4.0 timestamped manifest.
+
 ## v1.4.0 · 14 December 2026
 
 [Release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0) · [Proof guide](certificates/README.md) · [中文导读](certificates/README.zh-CN.md) · [Verification](certificates/audit.md)

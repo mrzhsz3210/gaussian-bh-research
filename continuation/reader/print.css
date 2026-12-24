@@ -76,3 +76,8 @@ body{font:15px/1.65 "Noto Serif SC","STSong",serif;color:#182f40}
 #print-measure{position:absolute;left:-10000px;top:0;overflow:visible;height:auto;visibility:hidden}
 #print-measure .pressbody{position:relative;inset:auto}
 @media screen{html{background:#cdd4d7!important}.printpage{margin-bottom:10px}}
+
+#toc-next{margin:14px 0 18px}
+.toc-line{padding:2px 0;font-size:14px}
+.printpage pre{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 Consolas,monospace;background:#eef5f5;padding:10px}
+.printpage :is(p,li) .katex{display:inline;overflow:visible;padding:0;vertical-align:baseline}

@@ -44,3 +44,7 @@ With assistance from OpenAI Codex, this review completed the [664 Lean table che
 Earlier results belong to their cited authors. Key sources include [Lyu and Wang](https://arxiv.org/abs/2611.19589v1), [Wei](https://arxiv.org/abs/2611.40273v1), [Zhang](https://arxiv.org/abs/2611.02513v1), [Su](https://arxiv.org/abs/1812.08965) and [Borell](https://doi.org/10.1007/BF01425510). A third-party preprint supplied with the original research materials has been replaced by links to the authors' arXiv record and PDF.
 
 The supplied HTML readers retain their embedded KaTeX notices. The offline supplement bundles KaTeX 0.16.22 with its [MIT license](certificates/notes/KATEX-LICENSE.txt). This release does not assign an open-source or Creative Commons license to the collection. Third-party materials remain subject to their own terms. Please cite the specific release when discussing the arguments or outputs.
+
+## v1.5.0 continuation
+
+The [continuation](continuation/README.md) includes extensive OpenAI Codex work on derivations, counterexamples, certificate search, numerical checks, writing and software. The two runs of the continuous seven-test calculation use the same mathematical method. Their agreement does not constitute independent review. Project credit remains Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang.

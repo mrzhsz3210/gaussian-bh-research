@@ -28,7 +28,7 @@ async function run(browser){
    const sections=[];
    const fixed=make('div','',front);
    const cover=fixed.querySelector('#cover');
-   const toc=fixed.querySelector('#toc-print');
+   const toc=fixed.querySelector('#toc-print'), next=fixed.querySelector('#toc-next');
    function pageFor(label,id){
      const page=make('div','printpage');
      if(id)page.id='paper-'+id;
@@ -37,7 +37,7 @@ async function run(browser){
      page.append(make('div','presshead','<span>Gaussian BH Research</span><span>'+label+'</span>'));
      let body=make('div','pressbody');
      page.append(body);
-     page.append(make('div','pressfoot','<span>未发布研究稿　 /　2026.12.21</span><b>'+String(index).padStart(2,'0')+'</b>'));
+     page.append(make('div','pressfoot','<span>研究稿 v1.5.0　 /　2026.12.24</span><b>'+String(index).padStart(2,'0')+'</b>'));
      pages.append(page);
      if(id)sections.push([label,id,index]);
      return body;
@@ -45,22 +45,25 @@ async function run(browser){
    pageFor('单侧高斯检验','cover').append(cover);
    pageFor('读者导引','guide').append(fixed.querySelector('#guide'));
    pageFor('研究路线','road').append(fixed.querySelector('#road'));
+   pageFor('研究路线　 /　续','road2').append(fixed.querySelector('#road2'));
    pageFor('新增结果','advance').append(fixed.querySelector('#advance'));
    const rows=[...tab.querySelectorAll('tbody tr')];
-   for(const group of [rows.slice(0,22),rows.slice(22)]){
+   for(const group of [rows.slice(0,22),rows.slice(22,43),rows.slice(43,60),rows.slice(60)]){
      const l=group[0].dataset.row,r=group.at(-1).dataset.row;
      const body=pageFor('5% 数值对照　 /　'+l+' 至 '+r+' 维','values-'+l);
+     const layered=Number(l)>50;
+     const schema=layered?'每组含 n 个相同的真零值。r 为组数，m 为完整备择层数，u 为末层备择数。每行满足 K = r(n + m) + u。':'每个主组有 n 个相同的真零值和 1 个备择。r 为主组数，d 为额外的真零副本数。每行满足 K = r(n + 1) + d。';
      const content=make('section','front','<div class="sup">加密核验数据　 /　5% 名义水平</div><h1>'+l+' 至 '+r+' 维的上界与下界</h1>'+
-      '<p>每个主组有 n 个相同的真零值和 1 个备择。r 为主组数，d 为额外的真零副本数。每行满足 K = r(n + 1) + d。右列以百分点表示，三列结果均向保守方向舍入。</p>');
-     const matrix=make('table','dims','<thead><tr><th>K</th><th>r</th><th>n</th><th>d</th><th>全零上界</th><th>混合下界</th><th>差距下界</th></tr></thead><tbody></tbody>');
+      '<p>'+schema+'右列以百分点表示，三列结果均向保守方向舍入。</p>');
+     const matrix=make('table','dims','<thead><tr><th>K</th><th>r</th><th>n</th><th>'+(layered?'m/u':'d')+'</th><th>全零上界</th><th>混合下界</th><th>差距下界</th></tr></thead><tbody></tbody>');
      for(const row of group){
         let x=row.cloneNode(true);
-        x.className=['8','31','32','49','50'].includes(x.dataset.row)?'marked':'';
+        x.className=['8','31','32','49','50','51','60','61','73','84'].includes(x.dataset.row)?'marked':'';
         x.firstElementChild.textContent=x.dataset.row;
         matrix.querySelector('tbody').append(x);
      }
      content.append(matrix);
-     content.append(make('p','dims-note',l==='8'?'上界取自第一章的负边计数。混合下界向下取整，来自第二章的截短分组例子。八维采用此构造便于横向比较。若使用两组反向的构造，八维下界可达 5.25%。':'8 至 31 维与 32 至 50 维采用不同的全零上界，因此换方法时表值可能下降。49 维是两档核验中证书差距最小的一行。表格不声称真实最坏值随维数单调。'));
+     content.append(make('p','dims-note',layered?'本表使用组间负相关和未截短的分层备择。51 至 60 维的证明见第 24 章，61 至 84 维见第 25 至 27 章。附加条件下的独立分组构造及下界另见离线阅读页。':l==='8'?'上界取自第一章的负边计数。混合下界向下取整，来自第二章的截短分组例子。八维采用此构造便于横向比较。若使用两组反向的构造，八维下界可达 5.25%。':'8 至 31 维与 32 至 50 维采用不同的全零上界，因此换方法时表值可能下降。49 维在这一段的证书差距较小。表格不声称真实最坏值随维数单调。'));
      body.append(content);
    }
    const measure=make('div','printpage');measure.id='print-measure';
@@ -94,7 +97,7 @@ async function run(browser){
        });
        n.querySelectorAll('a[href^="#"]').forEach(a=>a.setAttribute('href','#paper-'+a.hash.slice(1)));
        n.classList.remove('wide-math');
-       if(n.matches('p') && n.firstElementChild?.textContent.includes('未发布研究稿')){
+       if(n.matches('p') && n.firstElementChild?.textContent.startsWith('研究稿，')){
          const head=n.firstElementChild;
          if(head.tagName==='STRONG')head.remove();
        }
@@ -154,7 +157,7 @@ async function run(browser){
      const groups=partition(available-3);
      const num=pages.children.length+1;
      const name=src.querySelector('h1').textContent;
-     toc.append(make('div','toc-line','<span>'+src.dataset.num+'</span><a href="#paper-'+id+'">'+name+'</a><b>'+num+'</b>'));
+     (chap<27?toc:next).append(make('div','toc-line','<span>'+src.dataset.num+'</span><a href="#paper-'+id+'">'+name+'</a><b>'+num+'</b>'));
      let heights=[];
      groups.forEach(([a,b],i)=>{
         const body=pageFor(src.dataset.num+'　/　'+short,i===0?id:null);

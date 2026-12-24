@@ -1,4 +1,4 @@
-"""Rebuild the four-vertex certificates for the unpublished 5% comparison.
+"""Rebuild the four-vertex certificates for the 5% comparison in v1.5.0.
 
 No solver, network or cache is used in the default verification. The separate
 --suggest NEW_DIRECTORY mode is an optional search for alternative multipliers.

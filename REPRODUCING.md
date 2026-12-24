@@ -15,6 +15,24 @@ $env:OPENBLAS_NUM_THREADS = "1"
 $env:PYTHONUTF8 = "1"
 ~~~
 
+## The v1.5.0 continuation
+
+Use Python 3.12 with assertions. From the repository root, run the following in a clean environment. Choose a new path for each output directory.
+
+~~~powershell
+& $py -m pip install -r continuation/requirements.txt
+& $py -B continuation/reproduce.py --all --logs .local/replay
+~~~
+
+This runs 47 calculations with the reference outputs in [logs](continuation/logs), three for [partial layers](continuation/through70/incidence.md), three for [quartets](continuation/quartets/quadruples.md), two for the [six-test endpoint](continuation/sixlimit/endpoint.md), and the Python stage of the [seven-test single-signal calculation](continuation/sixtrue.md). The first 47 output files can be compared by name. The additional groups check their reference logs inside the launcher. The Python stage checks the integer inequalities and regenerates inputs. To include the continuous proof, compile the standalone kernel on a little-endian platform with signed 128-bit integers. Keep overflow traps and assertions enabled.
+
+~~~powershell
+g++ -std=c++20 -O3 -UNDEBUG -ftrapv continuation/sixtrue/verify.cpp -o verify.exe
+& $py -B continuation/reproduce.py --all --logs .local/full --exe ./verify.exe --workers 4
+~~~
+
+The continuous run replaces the quick stage and compares the sorted record of 852 jobs byte for byte with [continuous.txt](continuation/sixtrue/continuous.txt). It can take hours. To rerun just that stage, use the commands in [the chapter](continuation/sixtrue.md). Compiled binaries, scratch inputs and optimizer states are excluded from the release. The [reader guide](continuation/reader/README.md) covers the HTML and PDF builds. Numerical checks leave the analytic arguments open to review.
+
 ## Four through seven tests in v1.4.0
 
 See the [detailed guide](certificates/audit.md) and [run record](certificates/logs/replay.txt). For this group install the specified dependencies in the environment above. Keep assertions enabled. Use g++ with C++17 and OpenMP for continuous rebuilds. Select a Lean 4.36.0 executable for the formal checks.

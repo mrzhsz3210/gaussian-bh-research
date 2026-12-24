@@ -34,7 +34,7 @@ def main():
     parser.add_argument("--cafile", type=Path, help="trusted CA bundle for optional RFC 3161 checks")
     args = parser.parse_args()
     files = check(ROOT)
-    for collection in ("research", "review", "supplement", "advances", "bounds", "pairs", "certificates"):
+    for collection in ("research", "review", "supplement", "advances", "bounds", "pairs", "certificates", "continuation"):
         sub = ROOT / collection
         if (sub / "SHA256SUMS.txt") not in files or not check(sub).issubset(files):
             raise ValueError(collection)
@@ -46,15 +46,17 @@ def main():
         ("record/v1.2.0/SHA256SUMS.txt", "record/v1.2.0/public-files"),
         ("record/v1.3.0/SHA256SUMS.txt", "record/v1.3.0/public-files"),
         ("record/dawn-input.json", "record/dawn-input"),
+        ("record/v1.4.0/SHA256SUMS.txt", "record/v1.4.0/public-files"),
         ("SHA256SUMS.txt", "record/public-files"),
     ]
     if args.cafile:
         for data, key in records:
-            token = ROOT / (key+".digicert.tsr")
+            issuer = "sectigo" if key == "record/public-files" else "digicert"
+            token = ROOT / (key + "." + issuer + ".tsr")
             for flag, name in [("-data", data), ("-queryfile", key+".tsq")]:
                 subprocess.run([args.openssl, "ts", "-verify", flag, str(ROOT / name),
                                 "-in", str(token), "-CAfile", str(args.cafile)], check=True)
-        print("PASS eight RFC 3161 responses, each checked against the data and query.")
+        print("PASS nine RFC 3161 responses, each checked against the data and query.")
     else:
         print("File hashes checked. Add --cafile and use OpenSSL to verify timestamp signatures.")
     print("Unlisted local files and the underlying mathematics are outside this check.")

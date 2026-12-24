@@ -1,6 +1,6 @@
 # 任意维数增长速度下的首项
 
-**未发布研究稿，等待独立核查。** 考虑 $K\to\infty$ 和 $q\downarrow0$，二者可以沿任意路径变化。写
+**研究稿，等待独立核查。** 考虑 $K\to\infty$ 和 $q\downarrow0$，二者可以沿任意路径变化。写
 
 $$
  B=\log K,\qquad L=\log(1/q),\qquad M=\min(B,L).

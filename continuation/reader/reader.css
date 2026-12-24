@@ -223,3 +223,7 @@ article .katex-display>.katex{font-size:1.13em}
 #matrixScreen:is([data-result="invalid"],[data-result="open"]) .matrixOutput{background:#f8eee8;border-color:var(--rust)}
 #matrixScreen:is([data-result="invalid"],[data-result="open"]) #rhoOutcome{color:var(--rust)}
 @media(max-width:600px){#rhoInput{font-size:13px;padding:8px}.matrixOutput{padding:14px}#rhoOutcome{font-size:21px}}
+
+.quick{flex-wrap:wrap}
+article pre{max-width:100%;white-space:pre-wrap;overflow-wrap:anywhere;background:#edf3f3;padding:14px;font:14px/1.55 Consolas,monospace}
+article :is(p,li) .katex{max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;display:inline-block;padding:0.08em 0}

@@ -1,0 +1,3 @@
+# Historical file manifest for v1.4.0
+
+These three files reproduce the public manifest, timestamp request and signed timestamp response from [v1.4.0](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0). They concern [revision 9ab124710e](https://github.com/mrzhsz3210/gaussian-bh-research/tree/9ab124710e41245d32cdc12bfe1e9c218d4d7bac), archived by [Software Heritage](https://archive.softwareheritage.org/swh:1:rev:9ab124710e41245d32cdc12bfe1e9c218d4d7bac/). To verify the files listed in this manifest use the v1.4.0 tree. See the [current verification instructions](../README.md) for signature checks.

@@ -1,6 +1,6 @@
 # 用有限水平的误差界替代取子列
 
-**未发布研究稿，待独立核查。** 本章是[六检验小水平端点](endpoint.md)的近似引理。旧稿的[极值簇模型](https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/research/next/general/one5.md)在取极限后用对数正态权重描述一组真零。本章直接对固定的相关阵和固定的水平估计误差。
+**研究稿，待独立核查。** 本章是[六检验小水平端点](endpoint.md)的近似引理。旧稿的[极值簇模型](https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/research/next/general/one5.md)在取极限后用对数正态权重描述一组真零。本章直接对固定的相关阵和固定的水平估计误差。
 
 ## 1　条件坐标和距离
 

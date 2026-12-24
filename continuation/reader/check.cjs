@@ -28,9 +28,9 @@ async function test(browser,width,name,source){
   console.log(name,JSON.stringify(layout));
   assert.equal(layout.errors,0);
   assert.equal(layout.inline.length,0);
-  assert.equal(layout.articles,24);
-  assert.equal(layout.rows,43);
-  assert(layout.formula>2200);
+  assert.equal(layout.articles,51);
+  assert.equal(layout.rows,77);
+  assert(layout.formula>8000);
   assert(!layout.broken.length);
   await page.screenshot({path:path.join(folder,'reader-'+name+'.png')});
   const results=await page.evaluate(()=>{
@@ -51,7 +51,7 @@ async function test(browser,width,name,source){
     assert(r.gap.startsWith(percent(r.lower-r.upper,false)));
   }
   await page.locator('#prev').click();
-  assert.equal(await page.locator('#current').textContent(),'49');
+  assert.equal(await page.locator('#current').textContent(),'83');
   await page.locator('#next').click();
   assert(await page.locator('#next').isDisabled());
   await page.locator('.quick button[data-k="8"]').click();

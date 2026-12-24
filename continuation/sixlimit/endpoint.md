@@ -1,6 +1,6 @@
 # 六检验在一个显式小水平区间内的精确混合最大值
 
-**本地未发布研究稿，待独立数学核查。** 本章给[公开版的充分小水平结论](https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/night/limit6.md)补出一个保守的显式端点。它极小，只用于量化存在性。不能用这个区间推断常用显著性水平的结果。
+**研究稿，待独立数学核查。** 本章给[公开版的充分小水平结论](https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/certificates/night/limit6.md)补出一个保守的显式端点。它极小，只用于量化存在性。不能用这个区间推断常用显著性水平的结果。
 
 ## 1　陈述与证明路线
 

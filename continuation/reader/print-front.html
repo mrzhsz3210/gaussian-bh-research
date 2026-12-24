@@ -11,12 +11,12 @@
     <p>混合下界已经越过全零上界。两边允许分别选择相关矩阵。</p>
   </div>
   <div class="claims">
-   <div><strong>8 至 50 维</strong><span>每个整数维数在 0 &lt; q ≤ 5% 时都有严格反例。</span></div>
+   <div><strong>8 至 84 维</strong><span>每个整数维数在 0 &lt; q ≤ 5% 时都有严格反例。</span></div>
    <div><strong>所有 8 维及以上</strong><span>在 0 &lt; q ≤ 0.2% 时差距大于 q/50。</span></div>
    <div><strong>7 维</strong><span>5% 的严格反例需有一对真零相关落在 (0.01, 0.9985)。</span></div>
   </div>
   <div class="credit"><b>项目共同参与者</b><br><span>Zhehan Tan　·　Di Wu　·　Xizhi Yang　·　Jialuo Zhang</span></div>
-  <p class="disclose">2026 年 12 月 21 日　·　未发布研究稿<br>生成式 AI 深度参与推导、构造、编程与写作。单篇论文署名另议。本稿尚未通过独立同行评审，v1.4.0 的时间戳和签名不覆盖本稿。</p>
+  <p class="disclose">2026 年 12 月 24 日　·　v1.5.0 研究稿<br>生成式 AI 深度参与推导、构造、编程与写作。单篇论文署名另议。本稿尚未经过独立同行评审。时间戳与有限计算均不证明整篇推导。</p>
 </section>
 <section id="guide" class="front">
 <div class="sup">读者导引</div>
@@ -30,14 +30,20 @@
 <tr><td>7</td><td>指定族至多 5.01171429%</td><td>例子超过 5.01439490%</td><td>排除指定族</td></tr>
 <tr><td>8</td><td>例子超过 5.176255%</td><td>全部全零至多 5.119715%</td><td>严格分离</td></tr></tbody></table>
 <p>七维有一个混合例子达到约 5.00187766%。它已经超出名义水平，仍低于表中的全零例子。第十章证明，在两对重复真零、一个单独真零和两项对应的反向备择这一族内，重新选择任意单调函数和相关矩阵也不够。</p>
-<p>七维如有 5% 严格反例，只剩四、五、六个真零的情形。以上三种情况下，至少有一对真零的相关系数必须分别超过 1/100、1/50、2/125。这个条件本身不足以证明某个例子成功。</p>
+<p>七维如有 5% 严格反例，只剩四、五、六个真零的情形。以上三种情况下，至少有一对真零的相关系数必须分别超过 1/100、1/50、cos(3π/16) ≈ 0.83147。这个条件本身不足以证明某个例子成功。</p>
 <div class="aside"><b>范围与前提</b><br>六维及以下的比较沿用<a href="https://github.com/mrzhsz3210/gaussian-bh-research/blob/v1.4.0/README.zh-CN.md">已发布稿及其引用的结果</a>。若名义水平可以自由选择，最小反例维数仍是 6 或 7。一般单调备择的反例不能直接移用到固定高斯均值平移或双侧检验。</div>
 </section>
 <section id="road" class="front">
 <div class="sup">研究路线</div>
 <h1>证明与核验目录</h1>
-<p>第 1 至 3 章证明 8 至 50 维的比较。第 4 至 6 章处理所有八维及以上的共同区间。第 7 至 17 章研究七维。第 18 至 23 章研究高维极限。点击章名可跳转。</p>
+<p>第 1 至 6 章建立低维比较和共同区间，第 7 至 17 章研究七维，第 18 至 23 章讨论混合增长率。第 24 至 27 章将 5% 比较扩展到 84 维。点击章名跳转。</p>
 <div id="toc-print"></div>
+</section>
+<section id="road2" class="front">
+<div class="sup">研究路线　 /　续</div>
+<h1>七维筛查与六维小水平，两个增长极限</h1>
+<p>第 28 章排除七维的一类候选。第 29 至 34 章给出六维的显式小水平区间。第 35 至 44 章研究全零超额与秩恢复，第 45 至 50 章收紧混合情形的余项。第 51 章复核先期结果。</p>
+<div id="toc-next"></div>
 </section>
 <section id="advance" class="front">
 <div class="sup">新增结果</div>
@@ -47,13 +53,13 @@
 <h2>维数很大而名义水平趋于零时</h2>
 <p>当 K 趋于无穷且 q 趋于零，两种混合模型的最坏 FDR 均以 q × min{log K, log(1/q)} 为首项。例如 K 取 q<sup>−a</sup> 向上取整时，最坏值除以 q log(1/q) 的极限是 a 与 1 的较小者。第 22 章汇总两段的精细估计，第 23 章提供较短的首项证明。</p>
 <h2>5% 及更高的补充区间</h2>
-<p>下表的每个区间都从任意小的正水平起算。上端是已证充分条件。8.6% 这一格采用 Lyu 与 Wang 的反向分组，其余行采用截短分组。</p>
+<p>下表的每个区间都从任意小的正水平起算。8.6% 采用 Lyu 与 Wang 的反向分组。5% 一行含负相关构造，附加正定、真零严格正相关和逐点受限的解析备择时覆盖至 73 维。</p>
 <table class="extra"><thead><tr><th>水平上端</th><th>检验总数</th><th>水平上端</th><th>检验总数</th></tr></thead>
 <tbody>
-<tr><td>5.0%</td><td>8 至 50</td><td>6.5%</td><td>10、12 至 18</td></tr>
+<tr><td>5.0%</td><td>8 至 84</td><td>6.5%</td><td>10、12 至 18</td></tr>
 <tr><td>5.2%</td><td>8 至 28</td><td>6.8%</td><td>10、12、13、15、16</td></tr>
 <tr><td>5.5%</td><td>8 至 26</td><td>8.0%</td><td>12</td></tr>
 <tr><td>6.0%</td><td>8、10、12 至 21</td><td>8.6%</td><td>8，反向分组</td></tr>
 </tbody></table>
-<div class="aside"><b>怎样复算</b><br>研究包有二十四章源稿、整数证书、核验程序和 37 份运行记录。Python 3.12 安装 requirements.txt 中的依赖后，运行 <code>python -B reproduce.py --all</code>。阅读本稿或离线页面无需安装这些软件。外部文献超链接需要联网。</div>
+<div class="aside"><b>怎样复算</b><br>研究包有 51 章源稿和 56 项 Python 核验。Python 3.12 安装 requirements.txt 中的依赖后，运行 <code>python -B reproduce.py --all</code>。第 28 章另有 852 个连续任务，需要编译 C++20 内核。</div>
 </section>

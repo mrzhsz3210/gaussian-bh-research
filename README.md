@@ -7,11 +7,19 @@ Zhehan Tan · Di Wu · Xizhi Yang · Jialuo Zhang
 
 [中文说明](README.zh-CN.md) · [Contributions and AI use](CONTRIBUTORS.md) · [Reproduction](REPRODUCING.md) · [Timestamp evidence](record/README.md)
 
-> **Research materials · 14 December 2026 · v1.4.0**
+> **Research materials · 24 December 2026 · v1.5.0**
 >
 > These are AI-assisted working proofs, computational certificates and research software released for scrutiny. The mathematical claims await independent expert review. This release makes no claim of priority, journal acceptance or complete formal verification.
 
-[Current release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0) · [English papers](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Papers-v1.4.0.pdf) · [中文技术稿](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Technical-Note-zh-CN-v1.4.0.pdf) · [Research ZIP](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Research-v1.4.0.zip)
+[Current release](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.5.0) · [Chinese continuation, 232 pages](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.5.0/Gaussian-BH-Continuation-zh-CN-v1.5.0.pdf) · [Offline reader](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.5.0/Gaussian-BH-Reader-zh-CN-v1.5.0.html) · [English papers, v1.4.0](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Papers-v1.4.0.pdf) · [中文技术稿，v1.4.0](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Technical-Note-zh-CN-v1.4.0.pdf) · [Research ZIP](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.5.0/Gaussian-BH-Research-v1.5.0.zip)
+
+## What changes in v1.5.0
+
+At a nominal 5%, the first possible dimension where a mixture beats every global null is **7 or 8** on these arguments. The [new comparison](continuation/quartets/quadruples.md) gives a strict gap for every dimension from 8 through 84 throughout the interval $0<q\le0.05$. For 84 tests at 5%, a global-null upper bound is 7.242228% and a mixed lower bound is 7.258064%. These are conservative bounds on separate optimizations.
+
+- [Research guide](continuation/README.md) · [中文进展与未决问题](continuation/PROGRESS.zh-CN.md) · [Reproduce the checks](REPRODUCING.md)
+- For seven tests at 5%, [six true nulls with all their pairwise correlations at most $\cos(3\pi/16)$](continuation/sixtrue.md) give a mixed FDR below 5.0139264%. An explicit global-null example exceeds 5.01439490%. The unrestricted seven-test question remains open.
+- For $K\to\infty$ and $q\downarrow0$ along any path, the [mixed supremum](continuation/sparse.md) has leading term $q\min\{\log K,\log(1/q)\}$. The [global-null excess](continuation/moving.md) has separate asymptotics.
 
 ## At a glance
 
@@ -21,15 +29,16 @@ In six one-sided Gaussian tests at nominal level 5%, a mixed configuration can e
 |---:|---|---|
 |4|The global null is least favorable for all levels. For $0<q\le0.10$ the exact mixed maximum is $15q/16$.|[All levels](research/round2/README.md) · [Short paper](certificates/dawn/tight/FourTests.pdf) · [664 Lean rows](certificates/logs/tables.txt)|
 |5|All levels. Strict for $q<5/6$. From $5/6$ a mixed configuration can tie at one.|[Proof](certificates/five.md) · [Gap bounds](certificates/five-gap.md) · [Chinese proof](certificates/night/five.md) · [Slider](certificates/five-demo.html)|
-|6|Strict for $0.049879\le q\le0.050134$. The global null is also least favorable for $q\ge0.6235$. A separate argument treats sufficiently small levels without a numerical cutoff.|[Center](certificates/six.md) · [Interval](certificates/wider.md) · [High](certificates/dawn/high/proof.md) · [Small](certificates/night/small6.md)|
-|7|A mixture strictly beats every global null for $0<q\le1.2\cdot10^{-6}$. The global null is least favorable for $q\ge0.68$. The 5% case remains open here.|[Symmetric example](certificates/seven.md) · [Earlier example](advances/seven-extension.md) · [High levels](certificates/night/finite6/top/proof.md)|
-|8 and above|Strict separation on the common interval $0<q\le1/2500$ in the general monotone model.|[Construction](research/next/general/highdim.md) · [Uniform interval](research/next/general/separate.md)|
+|6|Strict for $0.049879\le q\le0.050134$. The global null is also least favorable for $q\ge0.6235$. The [explicit small-level comparison](continuation/sixlimit/endpoint.md) covers $0<q\le\exp\{-\exp(10^{191})\}$.|[Center](certificates/six.md) · [Interval](certificates/wider.md) · [High](certificates/dawn/high/proof.md) · [Small](certificates/night/small6.md)|
+|7|A mixture strictly beats every global null for $0<q\le1.27\cdot10^{-6}$. The global null is least favorable for $q\ge0.68$. The 5% case remains open here.|[New interval](continuation/seven-tiny.md) · [Symmetric example](certificates/seven.md) · [Earlier example](advances/seven-extension.md) · [High levels](certificates/night/finite6/top/proof.md)|
+|8 to 84|Strict separation on $0<q\le0.05$. The version with additional positivity, analyticity and pointwise constraints reaches 73 tests.|[8–50](continuation/crossings.md) · [51–60](continuation/through70/incidence.md) · [61–84](continuation/quartets/quadruples.md)|
+|All $K\ge8$|The common interval is $0<q\le0.002$ in the general model and $0<q\le0.0018$ with the additional constraints.|[Dimension-free comparison](continuation/bridge.md) · [Original interval](research/next/general/separate.md)|
 
 For seven tests, [two identical signal functions](certificates/seven.md) give strict separation through 0.00012% and a limiting lower bound above 0.00629 for the excess over the global-null supremum divided by the level. The earlier 0.00003% bound used a different signal rule.
 
 The smallest dimension with strict separation at some freely chosen level is **six or seven** on the present proofs. The unrestricted all-level six-test question remains unresolved. [The exact duplicate-pair theorem](pairs/all-levels.md) covers all levels in a particular family.
 
-## New in v1.4.0
+## Earlier results from v1.4.0
 
 The [proof collection](certificates/README.md) joins earlier and newly supplied proofs with additional calculations. For five tests with $d=\min(q,5/6-q)>0$, the gap between the global-null and mixed suprema is [at least $d/15000$ and at most $12d/5$](certificates/five-gap.md). In particular the gap is at least 0.003 percentage points from 5% to 61.4%.
 
@@ -46,7 +55,7 @@ $$
 
 ## Reading and reproducing
 
-Download the [release ZIP](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.4.0/Gaussian-BH-Research-v1.4.0.zip), extract it fully and open **index.html**. The [bilingual reader](certificates/reader.html), [searchable proof index](certificates/library.html) and [interactive 49-cell example](certificates/six-demo.html) work offline. The proof index includes historical bounds and supporting notes. The table above states the current scope.
+Download the [release ZIP](https://github.com/mrzhsz3210/gaussian-bh-research/releases/download/v1.5.0/Gaussian-BH-Research-v1.5.0.zip), extract it fully and open **index.html**. The [v1.5.0 continuation](continuation/index.html), [earlier bilingual reader](certificates/reader.html), [searchable proof index](certificates/library.html) and [interactive 49-cell example](certificates/six-demo.html) work offline. The proof index includes historical bounds and supporting notes. The table above states the current scope.
 
 - [Reproduction guide](REPRODUCING.md) · [Recorded checks](certificates/logs/replay.txt) · [Input and public timestamps](record/README.md)
 - [Research collection](research/next/README.md) · [Review collection](review/README.md) · [Corrections and extensions](advances/README.md) · [Earlier calculations](bounds/README.md) · [Duplicate pairs](pairs/README.md)
@@ -63,6 +72,6 @@ The starting problem is from [Chenxin Lyu and Ruodu Wang, arXiv:2611.19589v1](ht
 
 ## Citation
 
-Zhehan Tan, Di Wu, Xizhi Yang and Jialuo Zhang (project contributors). *Gaussian BH Research. Gaussian Simes tests and the Benjamini–Hochberg false discovery rate*. Research materials, v1.4.0, 14 December 2026. [Version record](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0).
+Zhehan Tan, Di Wu, Xizhi Yang and Jialuo Zhang (project contributors). *Gaussian BH Research. Gaussian Simes tests and the Benjamini–Hochberg false discovery rate*. Research materials, v1.5.0, 24 December 2026. [Version record](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.5.0).
 
 Use the version and commit when citing computations. The [citation file](CITATION.cff) describes this research bundle. Individual manuscript bylines are separate decisions.

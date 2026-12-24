@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gaussian BH Research · 14 December 2026</title>
+<title>Gaussian BH Research · 24 December 2026</title>
 <style>
 :root{--ink:#112c37;--teal:#006b64;--line:#c5d4d1;--sand:#f8f8f3;--rust:#92402c}
 *{box-sizing:border-box}html{background:var(--sand);color:var(--ink);font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif}
@@ -41,13 +41,22 @@ a:focus-visible{outline:3px solid #a1642c;outline-offset:3px}
 @media(max-width:840px){.badges{grid-template-columns:1fr}.badges a{display:grid;grid-template-columns:40% 1fr;column-gap:10px;align-items:center}.badges span{grid-row:1/3;grid-column:1;margin:0}.badges small{grid-column:2}.badges a small:first-child{font-weight:650}}
 @media(max-width:540px){h1{font-size:clamp(2.1rem,9.5vw,2.65rem)}.badges a{padding:11px 12px}.badges{gap:8px}.badges span{font-size:clamp(1.2rem,5.25vw,1.65rem)}.badges small{font-size:.77rem}.line{padding:21px 0}.byline{display:grid;grid-template-columns:1fr 1fr;gap:3px 5px}.trail{gap:8px}.trail a{padding:9px 11px;font-size:.84rem}.scoreboard h2{font-size:1.5rem}.scoreboard{padding-bottom:18px}.line nav{gap:8px 15px}}
 </style></head><body>
-<header><span>STATISTICS &nbsp; / &nbsp; RESEARCH RECORD</span><nav>14 December 2026 &nbsp; · &nbsp; v1.4.0</nav></header>
+<header><span>STATISTICS &nbsp; / &nbsp; RESEARCH RECORD</span><nav>24 December 2026 &nbsp; · &nbsp; v1.5.0</nav></header>
 <main>
 <h1>Gaussian BH Research</h1>
 <p class="lead">When is a mixture of true and false nulls worse than every global null?</p>
 <small>Project contributors</small><strong class="byline"><span>Zhehan Tan</span><span>Di Wu</span><span>Xizhi Yang</span><span>Jialuo Zhang</span></strong>
-<nav class="trail" aria-label="Current edition"><a href="certificates/reader.html#guide" lang="zh-CN">中文导读 →</a><a href="certificates/reader.html#scope">English guide</a><a href="certificates/six-demo.html" lang="zh-CN">六维互动例子</a><a href="certificates/library.html">Proof index · 证明目录</a></nav>
+<nav class="trail" aria-label="Current edition"><a href="continuation/index.html" lang="zh-CN">新版交互导读 →</a><a href="continuation/Gaussian-BH-Continuation-zh-CN.pdf" lang="zh-CN">232 页中文稿</a><a href="continuation/index.html#matrixScreen" lang="zh-CN">七维矩阵筛查</a><a href="continuation/README.md">New results</a></nav>
+<nav class="trail" aria-label="Earlier edition"><a href="certificates/reader.html#guide" lang="zh-CN">v1.4.0 中文导读</a><a href="certificates/reader.html#scope">English guide</a><a href="certificates/six-demo.html" lang="zh-CN">六维互动例子</a><a href="certificates/library.html">Proof index · 证明目录</a></nav>
 <div class="status">These working drafts await independent review. Generative AI contributed to mathematical reasoning, writing, code and checks. Project credit and manuscript authorship are distinct. <a href="CONTRIBUTORS.md">Read the disclosure</a>.</div>
+<section class="scoreboard">
+<h2>At 5%, the first strict separation is at seven or eight tests</h2>
+<p class="summary" lang="zh-CN">8 至 84 项检验在 5% 以内均有反例。七项在 5% 仍待解决。若有六个真零且它们两两相关至多为 cos(3π/16)，任一混合配置都低于下列全零例子。</p>
+<div class="badges">
+<a href="continuation/index.html#sixtrue"><small>Seven tests · six true nulls</small><span>&lt; 5.0139264%</span><small lang="zh-CN">满足相关限制的混合上界</small></a>
+<a href="continuation/index.html#audit"><small>Seven tests · one global null</small><span>&gt; 5.01439490%</span><small lang="zh-CN">全零例子的下界</small></a>
+<a href="continuation/index.html#compare"><small>Compare the bounds</small><span>8 – 84</span><small lang="zh-CN">逐维查看 5% 的比较</small></a>
+</div></section>
 <section class="scoreboard">
 <h2>Six tests at a nominal 5%</h2>
 <p class="summary" lang="zh-CN">同一种筛查规则下，有效和无效项目混在一起时，误报比例可以超过 5%。全无效的一组例子还要更高。</p>
@@ -60,7 +69,7 @@ a:focus-visible{outline:3px solid #a1642c;outline-offset:3px}
 </section>
 <section class="line" lang="en"><div class="tag"><b>01</b> FOUR AND FIVE</div><div><h2>A sharp bound and an all-level result</h2><p>With four tests at 5%, the mixed maximum is 4.6875%. For five tests the global null is least favorable at every level. Mixed configurations can tie from 5/6 onward.</p><nav><a href="certificates/reader.html#five">Proof guide →</a><a href="certificates/reader.html#gap">Five-test gap</a><a href="certificates/dawn/tight/FourTests.pdf">Four tests · PDF</a><a href="certificates/notes/night--five.html" lang="zh-CN">五维全水平证明</a><a href="bounds/four-demo.html" lang="zh-CN">四维滑块演示</a><a href="certificates/five-demo.html" lang="zh-CN">五维并列演示</a></nav></div></section>
 <section class="line" lang="en"><div class="tag"><b>02</b> SIX TESTS</div><div><h2>How far does the comparison extend?</h2><p>The general comparison holds from 4.9879% to 5.0134%, inclusive. A different proof covers 62.35% and above. The all-level proof for duplicate pairs has additional assumptions.</p><nav><a href="certificates/reader.html#six">Central bounds →</a><a href="certificates/reader.html#wider">Level interval</a><a href="certificates/reader.html#smooth">Smooth example</a><a href="certificates/notes/dawn--high--proof.html" lang="zh-CN">高水平区间</a><a href="pairs/reader.html#levels">Duplicate pairs</a></nav></div></section>
-<section class="line" lang="en"><div class="tag"><b>03</b> SEVEN TESTS</div><div><h2>A counterexample at very small levels</h2><p>Some mixtures exceed every global null for levels through 1.2 × 10<sup>−6</sup>. The global null is least favorable at 68% and above. The 5% question for seven tests is still unresolved here.</p><nav><a href="certificates/reader.html#seven">Symmetric example →</a><a href="advances/reader.html#range">Earlier interval</a><a href="seven-tests.html">Seven-test proof</a><a href="certificates/notes/night--finite6--top--proof.html" lang="zh-CN">五至七维高水平证明</a><a href="review/paper/BH-proof.pdf" lang="zh-CN">早期中文技术稿</a></nav></div></section>
+<section class="line" lang="en"><div class="tag"><b>03</b> SEVEN TESTS</div><div><h2>A counterexample at very small levels</h2><p>Some mixtures exceed every global null for levels through 1.27 × 10<sup>−6</sup>. The global null is least favorable at 68% and above. The 5% question for seven tests is still unresolved here.</p><nav><a href="continuation/index.html#seven-tiny">New endpoint →</a><a href="certificates/reader.html#seven">Symmetric example</a><a href="advances/reader.html#range">Earlier interval</a><a href="seven-tests.html">Seven-test proof</a><a href="certificates/notes/night--finite6--top--proof.html" lang="zh-CN">五至七维高水平证明</a><a href="review/paper/BH-proof.pdf" lang="zh-CN">早期中文技术稿</a></nav></div></section>
 <section class="line" lang="en"><div class="tag"><b>04</b> TWO-SIDED</div><div><h2>From four tests to 203</h2><p>For ordinary Gaussian means, two-sided control holds through 10% for three tests and through 5% for four. A 203-test example exceeds a nominal 5%. The first dimension of failure remains unknown.</p><nav><a href="certificates/reader.html#two">Definitions and evidence →</a><a href="certificates/notes/dawn--twoside--uniform.html">Four tests</a><a href="certificates/notes/dawn--bridge--proof.html">Finite examples</a><a href="bounds/reader.html#twosided">Earlier 203-test bound</a></nav></div></section>
 <section class="line" lang="en"><div class="tag"><b>05</b> MANY TESTS</div><div><h2>Uniform small-level asymptotics</h2><p>The earlier manuscript studies increasing dimension and vanishing levels, with separate bounds for unrestricted and coordinatewise monotone alternatives.</p><nav><a href="research/Gaussian-Simes.html">English manuscript →</a><a href="research/BH-research.html" lang="zh-CN">首版中文报告</a><a href="certificates/notes/night--dimension--paper.html">Joint limits</a></nav></div></section>
 <section class="line" lang="en"><div class="tag"><b>06</b> EARLIER WORK</div><div><h2>Earlier collections and corrections</h2><p>The historical readers preserve their original scope. Use the current guide to check which questions have since been covered.</p><nav><a href="pairs/reader.html#guide" lang="zh-CN">v1.3 · 两对重复</a><a href="bounds/reader.html#guide" lang="zh-CN">v1.2 · 有限维比较</a><a href="advances/reader.html#overview" lang="zh-CN">v1.1 · 勘误与扩展</a><a href="research/BH4-proof.html" lang="zh-CN">四维原证明</a><a href="review/paper/BH-guide.html" lang="zh-CN">互动讲解</a></nav></div></section>

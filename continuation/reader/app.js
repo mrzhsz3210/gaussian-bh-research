@@ -9,13 +9,13 @@
     return Math.floor(v/1e6) + '.' + String(v%1e6).padStart(6,'0') + '%';
   };
   function select(n){
-    n = Math.min(50, Math.max(8, +n));
+    n = Math.min(84, Math.max(8, +n));
     const a=rows[n-8];
     get('dim').value=n;
     get('dim').setAttribute('aria-valuetext',n+' 项检验');
-    get('dim').style.setProperty('--progress',((n-8)/42*100)+'%');
+    get('dim').style.setProperty('--progress',((n-8)/76*100)+'%');
     get('prev').disabled=n===8;
-    get('next').disabled=n===50;
+    get('next').disabled=n===84;
     for (const b of document.querySelectorAll('button[data-k]')){
       b.setAttribute('aria-pressed',+b.dataset.k===n?'true':'false');
     }
@@ -23,10 +23,14 @@
     replace('up',percent(a.upper,true));
     replace('lo',percent(a.lower,false));
     replace('gap',percent(a.lower-a.upper,false).replace('%','')+' 个百分点');
-    replace('group',a.r+' 组，每组 '+a.n+' 个相同的真零值和 1 个备择'+(a.d?'，再补 '+a.d+' 个同值真零，填充值独立于各主组':'')+'。');
-    get('method').setAttribute('href',n<32?'#global':'#crossings');
-    replace('method',n<32?'按负相关坐标对合并各秩贡献':'按相邻命中秩限制每次新增的坐标');
-    replace('rankword',n===8?'此处用独立分组的截短例子。允许两组反向时，已有例子可达到 5.25%。':n===49?'这里是这 43 个维数中，证书给出的差距最小的一行。':'数字由分组公式和全零上界计算。维数改变时，用到的分组和上界也会改变。');
+    const large=n>=51, quad=n>=61;
+    const layers=(r,b)=>{const m=Math.floor((n-r*b-1)/r);return r+' 组，每组 '+b+' 个相同的真零值，另有 '+m+' 层完整备择和末层 '+(n-r*(b+m))+' 个备择。'};
+    replace('group',large?'组间负相关。'+layers(a.r,a.n):a.r+' 组，每组 '+a.n+' 个相同的真零值和 1 个备择'+(a.d?'，再补 '+a.d+' 个同值真零，填充值独立于各主组':'')+'。');
+    get('method').setAttribute('href',quad?'#quartets/support':large?'#through70/incidence':n<32?'#global':'#crossings');
+    replace('method',quad?'四点计数与末次命中费用':large?'部分分层和三角形计数':n<32?'按负相关坐标对合并各秩贡献':'按相邻命中秩限制每次新增的坐标');
+    get('witness').href=quad?'#quartets/quadruples':large?'#through70/incidence':'#blocks';
+    replace('witness',quad?'双组入选构造':large?'分层构造':'分组公式');
+    replace('rankword',a.clip?'截短备择另有独立分组例子，下界为 '+percent(a.clip,false)+'。'+layers(a.rc,a.nc):large?'这里给出一般模型的比较。附加严格正相关等限制的 5% 结论目前覆盖至 73 维。':n===8?'此处用独立分组的截短例子。允许两组反向时，已有例子可达到 5.25%。':'分组和上界随维数改变，表中数值不表示精确最坏值。');
     const span = Math.ceil((a.lower*5/1e9-5)*10+.25)/10;
     get('rail').style.setProperty('--hi',(100*(a.upper/1e9-1)*5/span)+'%');
     get('rail').style.setProperty('--lo',(100*(a.lower/1e9-1)*5/span)+'%');

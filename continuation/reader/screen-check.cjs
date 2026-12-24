@@ -52,7 +52,8 @@ for(const [n,t,link,expected] of [
   [4,'.759999999','compression','open'],[4,'.76','clusters','nominal'],
   [5,'.0175','weak-positive','nominal'],[5,'.020','weak-positive','separated'],
   [5,'.020000001','compression','open'],[6,'.016','weak-positive','nominal'],
-  [6,'.016000001','compression','open'],[6,'−.20','compression','nominal'],
+  [6,'.016000001','sixtrue','separated'],[6,'.831469612','sixtrue','separated'],
+  [6,'.831469613','compression','open'],[6,'−.20','compression','nominal'],
   [6,'1','clusters','nominal']]){
   const v=check(equal(n,t));assert.equal(v.status,expected,n+' '+t);assert.equal(v.link,link);
 }
