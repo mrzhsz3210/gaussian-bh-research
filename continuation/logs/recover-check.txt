@@ -1,0 +1,12 @@
+PASS integer cutoffs and first area 23 545822
+one-sided nulls, K=10^j, q=10^-k, ceil(P/q) in units 1e-9
+4 4 1373943629
+6 6 1009241543
+12 6 1014321782
+64 8 1000825038
+10000 10 1001487368
+arbitrary alternatives, one-sided truths, n, m, k, floor, ceil (FDR/a, 1e-9)
+10000 1 6 1499998000 1616828473
+100000000 4 8 2283333283 2289664344
+1000000000000 99 10 5187377507 5189330378
+PASS recovery bounds and examples 128

@@ -40,6 +40,7 @@ SCRIPTS = [
     ("boundary", True),
     ("energy", True),
     ("pair_floor", True),
+    ("recover_check", True),
 ]
 
 
