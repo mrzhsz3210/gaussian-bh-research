@@ -1,0 +1,5 @@
+ball arithmetic bits 120
+radial vertices 7 gaps 1/6 -3/8 -1/2 -2/3 -1/2 -3/8 0
+one-group states 224 350 exceptions 18 joint states 1296
+three upper ratios below [-0.674125928049 +/- 2.43e-13] [-1.77311468539 +/- 4.15e-12] [-0.144584685462 +/- 1.07e-13]
+PASS finite path, state and endpoint checks
