@@ -38,6 +38,7 @@ SCRIPTS = [
     ("compression", True),
     ("projection", False),
     ("boundary", True),
+    ("energy", True),
 ]
 
 
