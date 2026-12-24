@@ -1,5 +1,9 @@
 # Gaussian BH continuation
 
+**24 December 2026 · Research checkpoint.** See the [current results](PROGRESS.zh-CN.md), [comparison through 84 tests](quartets/quadruples.md), [six true nulls at 5%](sixtrue.md) and [six-test small-level theorem](sixlimit/endpoint.md). The earlier overview, HTML reader and PDF below predate these extensions.
+
+---
+
 **Paused, unpublished.** The [supplement](through70/incidence.md) extends the 5% comparison through 70 tests in the general model and 60 under the additional restrictions. The main reader and PDF retain the earlier coverage.
 
 **Unreleased local research draft.** This directory supplements the [public v1.4.0 record](https://github.com/mrzhsz3210/gaussian-bh-research/releases/tag/v1.4.0). It has no release tag or signed timestamp of its own. The proofs and computations have not been independently refereed. OpenAI Codex contributed substantially to the mathematical arguments, searches, code, verification and writing.

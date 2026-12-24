@@ -216,7 +216,7 @@ Stats verify(const Price &p, const Point &g, int debug, int maxdepth, int diviso
         }
         if (pending.empty())
             return stats;
-        if (pending.size() > 500000)
+        if (pending.size() > 2600000)
             break;
         cells.swap(pending);
     }

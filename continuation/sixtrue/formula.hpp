@@ -22,7 +22,7 @@ struct Price {
             return v;
         };
         in >> n >> cut >> key;
-        assert(in && n == 6 && cut == 8 && key >= 0 && key <= 2);
+        assert(in && n == 6 && cut == 6 && key >= 0 && key <= 2);
         lo = get();
         hi = get();
         target = get();

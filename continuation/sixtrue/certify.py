@@ -69,7 +69,7 @@ def prices(row):
     g = row["gates"]
     assert n == 6 and g == [2, 3]
     assert row["joint"] is True
-    assert row["cut"] == 8
+    assert row["cut"] == 6
     assert len(row["bands"]) == len(g)
     for lo, hi in row["bands"]:
         assert 0 <= lo < hi <= ONE

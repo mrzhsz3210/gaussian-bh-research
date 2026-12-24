@@ -18,7 +18,7 @@ import certify
 import seeds
 
 HERE = Path(__file__).resolve().parent
-BOUND = 1839660
+BOUND = 1840119
 REPORT = re.compile(
     r"PASS (\d+) (\d+) (\d+) (\d+) depth (\d+) cells (\d+) upper (-?\d+) goal (-?\d+)"
 )
@@ -93,7 +93,7 @@ def prepare(rows, dest, fine):
             signature(z),
             flush=True,
         )
-    assert total == 768
+    assert total == 852
     seeds.base(dest / "base.bin")
     seeds.sections(dest / "values.bin", nodes)
     print(
@@ -116,7 +116,7 @@ def run(rows, dest, exe, workers):
             "values.bin",
             p["name"] + ".txt",
             "0",
-            "8192",
+            "16384",
             str(step),
         ]
         data = "".join(" ".join(map(str, t)) + "\n" for t in items)
@@ -136,7 +136,7 @@ def run(rows, dest, exe, workers):
             vals = tuple(map(int, m.groups()))
             assert vals[:4] == t
             level, cells, upper, target = vals[4:]
-            assert level in [1 << b for b in range(5, 14)] and cells > 0
+            assert level in [1 << b for b in range(5, 15)] and cells > 0
             assert upper < target == seeds.P * certify.CLEAR * p["goals"][t[0]]
             results.append((p["name"], t, level, cells, upper, target))
         return results
