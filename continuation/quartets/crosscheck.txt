@@ -1,0 +1,5 @@
+PASS sorted jump configurations 15521
+PASS rational band bounds 497080
+PASS double-group sorting by ordered group types 11858
+PASS direct vs induced moment matrices 1740
+PASS rational regressions in both directions 4896
