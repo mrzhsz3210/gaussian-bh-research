@@ -1,0 +1,11 @@
+c 101/100 coefficient limit 211805/20402 example upper 2595547/250000 block length 6950780905022835847
+c 6/5 coefficient limit 155/18 example upper 4307677/500000 block length 265557166749516
+c 2 coefficient limit 11/2 example upper 5501601/1000000 block length 36004201822940
+c 5 coefficient limit 173/50 example upper 1731883/500000 block length 175642252890
+c 20 coefficient limit 271/100 example upper 2710679/1000000 block length 142320613734
+c 1000 coefficient limit 626001/250000 example upper 313161/125000 block length 12285030
+finite code sums 147
+rounding identities 2058
+rank instances 17640
+dyadic bands 512
+PASS exact finite checks only

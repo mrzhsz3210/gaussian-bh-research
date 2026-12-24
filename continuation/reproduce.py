@@ -41,6 +41,7 @@ SCRIPTS = [
     ("energy", True),
     ("pair_floor", True),
     ("recover_check", True),
+    ("label_check", False),
 ]
 
 
