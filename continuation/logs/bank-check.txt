@@ -1,0 +1,4 @@
+strict rational margins PASS
+product addresses 360
+integer BH and clipping cases 110000
+PASS exact finite checks only

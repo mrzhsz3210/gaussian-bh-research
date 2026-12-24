@@ -42,6 +42,7 @@ SCRIPTS = [
     ("pair_floor", True),
     ("recover_check", True),
     ("label_check", False),
+    ("bank_check", False),
 ]
 
 
