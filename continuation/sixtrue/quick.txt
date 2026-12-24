@@ -1,0 +1,12 @@
+Precision 128 source c7468822e72f96928099204e7b32f3772e227e808e5d05a1382e64938d1f9c5a
+PASS bands, total goals <= 1839660 over 36700160
+PASS r1 samples 13728 increments 59598 nodes 27 33 goal 1839659 input 0bd4c2761d74ec8ed5e6542dc6609fb874548cc0aa9ecbd49552c02cfbc66cee
+PASS r2 samples 13728 increments 59598 nodes 23 40 goal 1839659 input d1cbf6a231994a0c43ceb88f0288de24e1b6b4be42cb893e0694ffa43956dd3f
+PASS r3 samples 13728 increments 59598 nodes 20 70 goal 1839659 input aa88f674b489e77e90df4842e9eecec2d52a1f0be58e875c274813c68c36d492
+PASS r4 samples 13728 increments 59598 nodes 32 86 goal 1839660 input ad608a90b327c0ae4bd6fed100afbbcc40db010271f392adc9d27751de01e4da
+PASS r5 samples 13728 increments 59598 nodes 15 80 goal 1839659 input 8e61b7a9fb7f43dee964f0ba2ce6c114e5c9a9f0bdb913357c08c34de26672e5
+PASS r6 samples 13728 increments 59598 nodes 111 225 goal 1839659 input 7e5c6f2bf0696cf01862710aeeb2175ac5759459200f25aa9342358192231291
+PASS common 32768 262144 17179869184 6553688
+PASS inputs 652 157456
+Built 768 jobs 6bca23150d29ed5e1ab20e08e8a105c37a51e83eac66e9fd2e9a630e1b5d9c66 6921a80f1e6935737bd34c4866264d5a0e370988d16e83370c98ad80541c2f9e
+PASS Python checks only. Continuous verification requires --exe.
