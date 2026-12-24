@@ -39,6 +39,7 @@ SCRIPTS = [
     ("projection", False),
     ("boundary", True),
     ("energy", True),
+    ("pair_floor", True),
 ]
 
 
