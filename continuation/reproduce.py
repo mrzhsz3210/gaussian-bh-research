@@ -37,6 +37,7 @@ SCRIPTS = [
     ("separated", True),
     ("compression", True),
     ("projection", False),
+    ("boundary", True),
 ]
 
 

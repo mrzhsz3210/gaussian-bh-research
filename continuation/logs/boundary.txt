@@ -1,0 +1,8 @@
+Arb precision, search bits, grid 128 39 100
+D_1160 root between 137099189377/500000000000 and 2741983787541/10000000000000
+1e16 ceilings on -D(left), D(right) -2450 -945
+n >= 16384, ceiling in 1e-10 -1357132
+other integers >=14 checked 16369 ceiling in 1e-14 -22927
+small-pair cells 6570 ceiling in 1e-9 -100419597
+signed pair identities 381843
+PASS transition inequalities and two-block identities only
